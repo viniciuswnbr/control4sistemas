@@ -1,0 +1,860 @@
+(function () {
+  'use strict';
+
+  var STORAGE_PREFIX = 'ct4_whitelabel_v1:';
+  var storeKey = STORAGE_PREFIX + (location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || 'default');
+  var CONFIG_STORAGE_KEY = storeKey + ':config';
+  var CART_STORAGE_KEY = storeKey + ':cart';
+
+  var FALLBACK_CONFIG = {
+    brandName: 'Ateliê Fio & Alma',
+    tagline: 'Peças em crochê feitas à mão sob encomenda',
+    whatsapp: '5512988148993',
+    defaultLeadTime: 'Prazo médio de produção: 7 a 12 dias úteis',
+    whatsappGreeting: 'Olá! Gostaria de fazer uma encomenda no Ateliê Fio & Alma:',
+    theme: {
+      background: '#FAF6F0',
+      surface: '#FFFFFF',
+      primary: '#B85D43',
+      primaryDark: '#9A4A33',
+      text: '#2E2522',
+      muted: '#6E5D57',
+      border: '#EAE0D5',
+      badgeBg: '#F5E6DF',
+      badgeText: '#8E3F29'
+    },
+    products: [
+      {
+        id: 'bolsa-terracota-boho',
+        name: 'Bolsa Tiracolo Boho Terracota',
+        category: 'Bolsas',
+        price: 189.9,
+        leadTime: '7 a 10 dias úteis',
+        description: 'Confeccionada em fio de malha ecológico com ponto fechado estruturado, alça transversal regulável e fecho magnético.',
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F3EAE0'/><circle cx='300' cy='220' r='130' fill='%23E8D7C8'/><path d='M210 210 Q300 110 390 210' fill='none' stroke='%239A4A33' stroke-width='10' stroke-linecap='round'/><rect x='190' y='205' width='220' height='155' rx='36' fill='%23B85D43'/><path d='M205 245 Q300 280 395 245' fill='none' stroke='%23FAF6F0' stroke-width='4' stroke-dasharray='8 8'/><circle cx='300' cy='265' r='10' fill='%23FAF6F0'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Bolsa Tiracolo Boho</text></svg>"
+      },
+      {
+        id: 'tapete-mandala-cru',
+        name: 'Tapete Mandala Algodão Cru',
+        category: 'Decoração',
+        price: 249.0,
+        leadTime: '10 a 12 dias úteis',
+        description: 'Tapete circular de 1,10m em barbante 100% algodão natural, ideal para sala de estar ou quarto infantil.',
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23EFE6DB'/><circle cx='300' cy='225' r='145' fill='%23FAF6F0' stroke='%23D4B9A3' stroke-width='6' stroke-dasharray='12 8'/><circle cx='300' cy='225' r='105' fill='none' stroke='%23B85D43' stroke-width='5' stroke-dasharray='6 10'/><circle cx='300' cy='225' r='65' fill='%23F5E6DF' stroke='%239A4A33' stroke-width='4'/><circle cx='300' cy='225' r='22' fill='%23B85D43'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Tapete Mandala 1,10m</text></svg>"
+      },
+      {
+        id: 'sousplat-folha-mesa',
+        name: 'Jogo 4 Sousplats Ponto Folha',
+        category: 'Mesa Posta',
+        price: 159.9,
+        leadTime: '7 a 9 dias úteis',
+        description: 'Kit com 4 peças de 38cm em fio 100% algodão mercerizado com acabamento delicado em bico rendado.',
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F5EDE3'/><circle cx='255' cy='235' r='105' fill='%23DFC9B5' stroke='%23B85D43' stroke-width='4' stroke-dasharray='8 6'/><circle cx='345' cy='215' r='105' fill='%23FAF6F0' stroke='%239A4A33' stroke-width='5' stroke-dasharray='10 6'/><circle cx='345' cy='215' r='72' fill='none' stroke='%23D4B9A3' stroke-width='3'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Kit 4 Sousplats</text></svg>"
+      },
+      {
+        id: 'cesto-organizador-trio',
+        name: 'Trio de Cestos Organizadores',
+        category: 'Decoração',
+        price: 175.0,
+        leadTime: '7 a 10 dias úteis',
+        description: 'Conjunto P, M e G em fio de malha firme com base em MDF e alças laterais. Perfeito para bancadas e quartos.',
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F2E8DD'/><rect x='145' y='210' width='120' height='120' rx='18' fill='%23C9856D'/><rect x='250' y='175' width='135' height='155' rx='20' fill='%23B85D43'/><rect x='365' y='230' width='95' height='100' rx='16' fill='%23E3CFC0' stroke='%239A4A33' stroke-width='3'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Trio de Cestos</text></svg>"
+      },
+      {
+        id: 'cardigan-tricot-artesanal',
+        name: 'Cardigã Crochê Square Outono',
+        category: 'Vestuário',
+        price: 289.0,
+        leadTime: '10 a 12 dias úteis',
+        description: 'Peça autoral feita com squares tradicionais em lã acrílica macia antialérgica. Tamanhos P ao GG sob medida.',
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F6EFE7'/><rect x='215' y='130' width='170' height='210' rx='18' fill='%23B85D43'/><rect x='155' y='140' width='68' height='165' rx='16' fill='%239A4A33'/><rect x='377' y='140' width='68' height='165' rx='16' fill='%239A4A33'/><rect x='245' y='165' width='46' height='46' rx='6' fill='%23FAF6F0' opacity='0.85'/><rect x='309' y='165' width='46' height='46' rx='6' fill='%23E8D7C8'/><rect x='245' y='225' width='46' height='46' rx='6' fill='%23E8D7C8'/><rect x='309' y='225' width='46' height='46' rx='6' fill='%23FAF6F0' opacity='0.85'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Cardigã Square</text></svg>"
+      },
+      {
+        id: 'amigurumi-ursinho-linho',
+        name: 'Ursinho Amigurumi Linho & Mel',
+        category: 'Infantil',
+        price: 129.0,
+        leadTime: '5 a 8 dias úteis',
+        description: 'Boneco artesanal em fio 100% algodão com olhos com trava de segurança e enchimento hipoalergênico.',
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F4EBE1'/><circle cx='245' cy='155' r='32' fill='%23C9856D'/><circle cx='355' cy='155' r='32' fill='%23C9856D'/><circle cx='300' cy='200' r='70' fill='%23D49A7E'/><ellipse cx='300' cy='295' rx='65' ry='75' fill='%23B85D43'/><circle cx='278' cy='190' r='6' fill='%232E2522'/><circle cx='322' cy='190' r='6' fill='%232E2522'/><ellipse cx='300' cy='215' rx='22' ry='16' fill='%23FAF6F0'/><circle cx='300' cy='210' r='6' fill='%232E2522'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Ursinho Amigurumi</text></svg>"
+      }
+    ]
+  };
+
+  var state = {
+    baseConfig: null,
+    config: null,
+    cart: [],
+    activeCategory: 'Todas',
+    searchQuery: '',
+    pendingWebpImage: ''
+  };
+
+  var els = {
+    brandName: document.getElementById('brand-name'),
+    brandTagline: document.getElementById('brand-tagline'),
+    footerBrandName: document.getElementById('footer-brand-name'),
+    defaultLeadTime: document.getElementById('default-lead-time'),
+    categoryFilters: document.getElementById('category-filters'),
+    searchInput: document.getElementById('search-input'),
+    productGrid: document.getElementById('product-grid'),
+    emptyState: document.getElementById('empty-state'),
+    cartCount: document.getElementById('cart-count'),
+    mobileCartBar: document.getElementById('mobile-cart-bar'),
+    mobileCartSummary: document.getElementById('mobile-cart-summary'),
+    mobileCartTotal: document.getElementById('mobile-cart-total'),
+    openCartBtn: document.getElementById('open-cart-btn'),
+    mobileOpenCartBtn: document.getElementById('mobile-open-cart-btn'),
+    closeCartBtn: document.getElementById('close-cart-btn'),
+    cartBackdrop: document.getElementById('cart-backdrop'),
+    cartDrawer: document.getElementById('cart-drawer'),
+    cartItems: document.getElementById('cart-items'),
+    customerNotes: document.getElementById('customer-notes'),
+    cartLeadTime: document.getElementById('cart-lead-time'),
+    cartTotalValue: document.getElementById('cart-total-value'),
+    whatsappCheckoutBtn: document.getElementById('whatsapp-checkout-btn'),
+    openAdminBtn: document.getElementById('open-admin-btn'),
+    closeAdminBtn: document.getElementById('close-admin-btn'),
+    adminBackdrop: document.getElementById('admin-backdrop'),
+    adminModal: document.getElementById('admin-modal'),
+    exportConfigBtn: document.getElementById('export-config-btn'),
+    resetConfigBtn: document.getElementById('reset-config-btn'),
+    adminForm: document.getElementById('admin-product-form'),
+    adminFormHeading: document.getElementById('admin-form-heading'),
+    adminEditId: document.getElementById('admin-edit-id'),
+    prodName: document.getElementById('prod-name'),
+    prodCategory: document.getElementById('prod-category'),
+    prodPrice: document.getElementById('prod-price'),
+    prodLeadTime: document.getElementById('prod-leadtime'),
+    prodDescription: document.getElementById('prod-description'),
+    prodImageFile: document.getElementById('prod-image-file'),
+    imagePreviewWrap: document.getElementById('image-preview-wrap'),
+    imagePreview: document.getElementById('image-preview'),
+    imageMeta: document.getElementById('image-meta'),
+    adminCancelEditBtn: document.getElementById('admin-cancel-edit-btn'),
+    adminProductCount: document.getElementById('admin-product-count'),
+    adminProductList: document.getElementById('admin-product-list'),
+    toast: document.getElementById('toast')
+  };
+
+  var toastTimer = null;
+
+  function showToast(message) {
+    els.toast.textContent = message;
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      els.toast.hidden = true;
+    }, 2800);
+  }
+
+  function formatBRL(value) {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    }).format(Number(value) || 0);
+  }
+
+  function escapeHtml(text) {
+    var div = document.createElement('div');
+    div.textContent = text == null ? '' : String(text);
+    return div.innerHTML;
+  }
+
+  function cloneData(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function slugify(text) {
+    return String(text || 'peca')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'peca';
+  }
+
+  function loadBaseConfig() {
+    if (location.protocol === 'file:') {
+      return Promise.resolve(cloneData(FALLBACK_CONFIG));
+    }
+    return fetch('./store-config.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        return res.json();
+      })
+      .catch(function () {
+        return cloneData(FALLBACK_CONFIG);
+      });
+  }
+
+  function mergeWithLocalConfig(baseConfig) {
+    try {
+      var saved = localStorage.getItem(CONFIG_STORAGE_KEY);
+      if (!saved) {
+        return cloneData(baseConfig);
+      }
+      var parsed = JSON.parse(saved);
+      return Object.assign({}, baseConfig, parsed, {
+        theme: Object.assign({}, baseConfig.theme || {}, parsed.theme || {}),
+        products: Array.isArray(parsed.products) ? parsed.products : baseConfig.products
+      });
+    } catch (_err) {
+      return cloneData(baseConfig);
+    }
+  }
+
+  function saveConfigToLocalStorage() {
+    try {
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(state.config));
+      return true;
+    } catch (_err) {
+      showToast('Espaço local cheio. Exporte o store-config.json.');
+      return false;
+    }
+  }
+
+  function loadCart() {
+    try {
+      var raw = localStorage.getItem(CART_STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      state.cart = Array.isArray(parsed) ? parsed : [];
+    } catch (_err) {
+      state.cart = [];
+    }
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+    } catch (_err) {
+      // Ignore storage errors for cart
+    }
+  }
+
+  function applyTheme(theme) {
+    if (!theme) return;
+    var root = document.documentElement.style;
+    var map = {
+      background: '--bg',
+      surface: '--surface',
+      primary: '--primary',
+      primaryDark: '--primary-dark',
+      text: '--text',
+      muted: '--muted',
+      border: '--border',
+      badgeBg: '--badge-bg',
+      badgeText: '--badge-text'
+    };
+    Object.keys(map).forEach(function (key) {
+      if (theme[key]) {
+        root.setProperty(map[key], theme[key]);
+      }
+    });
+  }
+
+  function renderStoreHeader() {
+    var cfg = state.config;
+    document.title = cfg.brandName + ' | ' + cfg.tagline;
+    els.brandName.textContent = cfg.brandName;
+    els.brandTagline.textContent = cfg.tagline;
+    els.footerBrandName.textContent = cfg.brandName;
+    els.defaultLeadTime.textContent = cfg.defaultLeadTime;
+  }
+
+  function renderCategories() {
+    var categories = ['Todas'];
+    state.config.products.forEach(function (prod) {
+      if (prod.category && categories.indexOf(prod.category) === -1) {
+        categories.push(prod.category);
+      }
+    });
+
+    if (categories.indexOf(state.activeCategory) === -1) {
+      state.activeCategory = 'Todas';
+    }
+
+    els.categoryFilters.innerHTML = categories
+      .map(function (cat) {
+        var activeClass = cat === state.activeCategory ? ' active' : '';
+        return (
+          '<button type="button" class="category-pill' +
+          activeClass +
+          '" data-category="' +
+          escapeHtml(cat) +
+          '">' +
+          escapeHtml(cat) +
+          '</button>'
+        );
+      })
+      .join('');
+  }
+
+  function getFilteredProducts() {
+    var q = state.searchQuery.trim().toLowerCase();
+    return state.config.products.filter(function (prod) {
+      var matchesCategory = state.activeCategory === 'Todas' || prod.category === state.activeCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      var haystack = (prod.name + ' ' + prod.category + ' ' + (prod.description || '')).toLowerCase();
+      return haystack.indexOf(q) !== -1;
+    });
+  }
+
+  function renderProducts() {
+    var items = getFilteredProducts();
+    if (items.length === 0) {
+      els.productGrid.innerHTML = '';
+      els.emptyState.hidden = false;
+      return;
+    }
+
+    els.emptyState.hidden = true;
+    els.productGrid.innerHTML = items
+      .map(function (prod) {
+        var lead = prod.leadTime || state.config.defaultLeadTime;
+        var imgSrc = prod.image || FALLBACK_CONFIG.products[0].image;
+        return (
+          '<article class="product-card">' +
+            '<div class="product-media">' +
+              '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="lazy" />' +
+              '<span class="product-lead-badge">Sob encomenda • ' + escapeHtml(lead) + '</span>' +
+            '</div>' +
+            '<div class="product-body">' +
+              '<span class="product-category">' + escapeHtml(prod.category || 'Artesanal') + '</span>' +
+              '<h2 class="product-title">' + escapeHtml(prod.name) + '</h2>' +
+              '<p class="product-description">' + escapeHtml(prod.description || '') + '</p>' +
+              '<div class="product-footer">' +
+                '<span class="product-price">' + formatBRL(prod.price) + '</span>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-add-id="' + escapeHtml(prod.id) + '">' +
+                  'Encomendar' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  function findProductById(id) {
+    return state.config.products.find(function (p) {
+      return p.id === id;
+    });
+  }
+
+  function addToCart(productId) {
+    var prod = findProductById(productId);
+    if (!prod) return;
+
+    var existing = state.cart.find(function (item) {
+      return item.id === productId;
+    });
+
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.cart.push({
+        id: prod.id,
+        qty: 1,
+        note: ''
+      });
+    }
+
+    saveCart();
+    renderCart();
+    showToast('"' + prod.name + '" adicionado à sacola');
+  }
+
+  function updateCartItemQty(productId, delta) {
+    var idx = state.cart.findIndex(function (item) {
+      return item.id === productId;
+    });
+    if (idx === -1) return;
+
+    state.cart[idx].qty += delta;
+    if (state.cart[idx].qty <= 0) {
+      state.cart.splice(idx, 1);
+    }
+    saveCart();
+    renderCart();
+  }
+
+  function removeCartItem(productId) {
+    state.cart = state.cart.filter(function (item) {
+      return item.id !== productId;
+    });
+    saveCart();
+    renderCart();
+  }
+
+  function buildWhatsAppUrl(totalValue, leadTimes) {
+    var phone = String(state.config.whatsapp || '5512988148993').replace(/\D/g, '');
+    if (state.cart.length === 0) {
+      return '#';
+    }
+
+    var lines = [];
+    lines.push(state.config.whatsappGreeting || 'Olá! Gostaria de fazer uma encomenda:');
+    lines.push('');
+
+    state.cart.forEach(function (entry) {
+      var prod = findProductById(entry.id);
+      if (!prod) return;
+      var subtotal = Number(prod.price) * entry.qty;
+      var lead = prod.leadTime || state.config.defaultLeadTime;
+      lines.push('• ' + entry.qty + 'x ' + prod.name + ' — ' + formatBRL(subtotal) + ' (Prazo: ' + lead + ')');
+      if (entry.note && entry.note.trim()) {
+        lines.push('  Obs.: ' + entry.note.trim());
+      }
+    });
+
+    lines.push('');
+    lines.push('*Total estimado:* ' + formatBRL(totalValue));
+    lines.push('*Prazo de produção:* ' + (leadTimes.length ? leadTimes.join(' / ') : state.config.defaultLeadTime));
+
+    var generalNotes = els.customerNotes.value.trim();
+    if (generalNotes) {
+      lines.push('*Observações gerais:* ' + generalNotes);
+    }
+
+    return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function getCartSummary() {
+    var totalQty = 0;
+    var totalValue = 0;
+    var leadTimes = [];
+
+    state.cart.forEach(function (entry) {
+      var prod = findProductById(entry.id);
+      if (!prod) return;
+      var subtotal = Number(prod.price) * entry.qty;
+      var lead = prod.leadTime || state.config.defaultLeadTime;
+      totalQty += entry.qty;
+      totalValue += subtotal;
+      if (lead && leadTimes.indexOf(lead) === -1) {
+        leadTimes.push(lead);
+      }
+    });
+
+    return {
+      totalQty: totalQty,
+      totalValue: totalValue,
+      leadTimes: leadTimes
+    };
+  }
+
+  function renderCart() {
+    // Remove orphaned items if product was deleted in admin
+    state.cart = state.cart.filter(function (entry) {
+      return Boolean(findProductById(entry.id));
+    });
+
+    var summary = getCartSummary();
+    var totalQty = summary.totalQty;
+    var totalValue = summary.totalValue;
+    var leadTimes = summary.leadTimes;
+
+    if (state.cart.length === 0) {
+      els.cartItems.innerHTML =
+        '<div class="cart-empty">' +
+          '<p>Sua sacola está vazia.</p>' +
+          '<p>Escolha uma peça do catálogo para montar sua encomenda sob medida.</p>' +
+        '</div>';
+    } else {
+      els.cartItems.innerHTML = state.cart
+        .map(function (entry) {
+          var prod = findProductById(entry.id);
+          if (!prod) return '';
+          var subtotal = Number(prod.price) * entry.qty;
+          var lead = prod.leadTime || state.config.defaultLeadTime;
+
+          return (
+            '<div class="cart-item" data-cart-id="' + escapeHtml(prod.id) + '">' +
+              '<div class="cart-item-top">' +
+                '<img class="cart-item-thumb" src="' + escapeHtml(prod.image || '') + '" alt="' + escapeHtml(prod.name) + '" />' +
+                '<div class="cart-item-info">' +
+                  '<h3 class="cart-item-name">' + escapeHtml(prod.name) + '</h3>' +
+                  '<span class="cart-item-meta">' + formatBRL(subtotal) + ' • ' + escapeHtml(lead) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<input type="text" class="cart-item-note" data-note-id="' + escapeHtml(prod.id) + '" value="' + escapeHtml(entry.note || '') + '" placeholder="Cor, tamanho ou personalização..." aria-label="Observação de ' + escapeHtml(prod.name) + '" />' +
+              '<div class="cart-item-actions">' +
+                '<div class="qty-control">' +
+                  '<button type="button" class="qty-btn" data-qty-id="' + escapeHtml(prod.id) + '" data-delta="-1" aria-label="Diminuir quantidade">-</button>' +
+                  '<span class="qty-value">' + entry.qty + '</span>' +
+                  '<button type="button" class="qty-btn" data-qty-id="' + escapeHtml(prod.id) + '" data-delta="1" aria-label="Aumentar quantidade">+</button>' +
+                '</div>' +
+                '<button type="button" class="remove-item-btn" data-remove-id="' + escapeHtml(prod.id) + '">Remover</button>' +
+              '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    els.cartCount.textContent = String(totalQty);
+    els.cartTotalValue.textContent = formatBRL(totalValue);
+    els.cartLeadTime.textContent = leadTimes.length ? leadTimes.join(' / ') : state.config.defaultLeadTime;
+
+    if (totalQty > 0) {
+      els.mobileCartBar.hidden = false;
+      els.mobileCartSummary.textContent = totalQty + (totalQty === 1 ? ' peça na sacola' : ' peças na sacola');
+      els.mobileCartTotal.textContent = formatBRL(totalValue);
+      els.whatsappCheckoutBtn.href = buildWhatsAppUrl(totalValue, leadTimes);
+      els.whatsappCheckoutBtn.classList.remove('disabled');
+    } else {
+      els.mobileCartBar.hidden = true;
+      els.whatsappCheckoutBtn.href = '#';
+      els.whatsappCheckoutBtn.classList.add('disabled');
+    }
+  }
+
+  function openCart() {
+    els.cartBackdrop.hidden = false;
+    els.cartDrawer.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    els.cartBackdrop.hidden = true;
+    els.cartDrawer.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  // Admin & Client-side WebP Compression
+  function compressImageToWebp(file, maxDimension, quality) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function () {
+        reject(new Error('Falha ao ler arquivo de imagem.'));
+      };
+      reader.onload = function (ev) {
+        var img = new Image();
+        img.onerror = function () {
+          reject(new Error('Formato de imagem inválido.'));
+        };
+        img.onload = function () {
+          var width = img.naturalWidth || img.width;
+          var height = img.naturalHeight || img.height;
+          var scale = Math.min(1, maxDimension / Math.max(width, height));
+          var targetW = Math.max(1, Math.round(width * scale));
+          var targetH = Math.max(1, Math.round(height * scale));
+
+          var canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          var webpDataUrl = canvas.toDataURL('image/webp', quality);
+          var approxBytes = Math.round((webpDataUrl.length * 3) / 4);
+          resolve({
+            dataUrl: webpDataUrl,
+            width: targetW,
+            height: targetH,
+            sizeKB: Math.max(1, Math.round(approxBytes / 1024))
+          });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function resetAdminForm() {
+    els.adminForm.reset();
+    els.adminEditId.value = '';
+    state.pendingWebpImage = '';
+    els.imagePreviewWrap.hidden = true;
+    els.imagePreview.src = '';
+    els.imageMeta.textContent = '';
+    els.adminFormHeading.textContent = 'Adicionar nova peça';
+    els.adminCancelEditBtn.hidden = true;
+  }
+
+  function renderAdminList() {
+    var products = state.config.products;
+    els.adminProductCount.textContent = String(products.length);
+
+    els.adminProductList.innerHTML = products
+      .map(function (prod) {
+        return (
+          '<div class="admin-product-row">' +
+            '<div class="admin-product-info">' +
+              '<img class="admin-product-thumb" src="' + escapeHtml(prod.image || '') + '" alt="' + escapeHtml(prod.name) + '" />' +
+              '<div class="admin-product-text">' +
+                '<strong>' + escapeHtml(prod.name) + '</strong>' +
+                '<span>' + escapeHtml(prod.category) + ' • ' + formatBRL(prod.price) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="admin-row-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-admin-edit="' + escapeHtml(prod.id) + '">Editar</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-admin-delete="' + escapeHtml(prod.id) + '">Excluir</button>' +
+            '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function openAdmin() {
+    renderAdminList();
+    els.adminBackdrop.hidden = false;
+    els.adminModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAdmin() {
+    els.adminBackdrop.hidden = true;
+    els.adminModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function startEditProduct(id) {
+    var prod = findProductById(id);
+    if (!prod) return;
+    els.adminEditId.value = prod.id;
+    els.prodName.value = prod.name || '';
+    els.prodCategory.value = prod.category || '';
+    els.prodPrice.value = prod.price != null ? prod.price : '';
+    els.prodLeadTime.value = prod.leadTime || '';
+    els.prodDescription.value = prod.description || '';
+    state.pendingWebpImage = prod.image || '';
+
+    if (prod.image) {
+      els.imagePreview.src = prod.image;
+      els.imageMeta.textContent = 'Imagem atual carregada';
+      els.imagePreviewWrap.hidden = false;
+    } else {
+      els.imagePreviewWrap.hidden = true;
+    }
+
+    els.adminFormHeading.textContent = 'Editando: ' + prod.name;
+    els.adminCancelEditBtn.hidden = false;
+    els.adminModal.querySelector('.modal-body').scrollTop = 0;
+  }
+
+  function exportStoreConfig() {
+    var json = JSON.stringify(state.config, null, 2);
+    var blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'store-config.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('store-config.json exportado!');
+  }
+
+  function bindEvents() {
+    els.categoryFilters.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-category]');
+      if (!btn) return;
+      state.activeCategory = btn.getAttribute('data-category');
+      renderCategories();
+      renderProducts();
+    });
+
+    els.searchInput.addEventListener('input', function () {
+      state.searchQuery = els.searchInput.value;
+      renderProducts();
+    });
+
+    els.productGrid.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-add-id]');
+      if (!btn) return;
+      addToCart(btn.getAttribute('data-add-id'));
+    });
+
+    els.openCartBtn.addEventListener('click', openCart);
+    els.mobileOpenCartBtn.addEventListener('click', openCart);
+    els.closeCartBtn.addEventListener('click', closeCart);
+    els.cartBackdrop.addEventListener('click', closeCart);
+
+    els.cartItems.addEventListener('click', function (ev) {
+      var qtyBtn = ev.target.closest('[data-qty-id]');
+      if (qtyBtn) {
+        updateCartItemQty(qtyBtn.getAttribute('data-qty-id'), Number(qtyBtn.getAttribute('data-delta')));
+        return;
+      }
+      var removeBtn = ev.target.closest('[data-remove-id]');
+      if (removeBtn) {
+        removeCartItem(removeBtn.getAttribute('data-remove-id'));
+      }
+    });
+
+    els.cartItems.addEventListener('input', function (ev) {
+      var input = ev.target.closest('[data-note-id]');
+      if (!input) return;
+      var id = input.getAttribute('data-note-id');
+      var entry = state.cart.find(function (item) {
+        return item.id === id;
+      });
+      if (entry) {
+        entry.note = input.value;
+        saveCart();
+        var summary = getCartSummary();
+        els.whatsappCheckoutBtn.href = buildWhatsAppUrl(summary.totalValue, summary.leadTimes);
+      }
+    });
+
+    els.customerNotes.addEventListener('input', function () {
+      renderCart();
+    });
+
+    els.whatsappCheckoutBtn.addEventListener('click', function (ev) {
+      if (state.cart.length === 0) {
+        ev.preventDefault();
+        return;
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', {
+          event_category: 'whatsapp_checkout',
+          event_label: state.config.brandName
+        });
+      }
+    });
+
+    // Admin events
+    els.openAdminBtn.addEventListener('click', openAdmin);
+    els.closeAdminBtn.addEventListener('click', closeAdmin);
+    els.adminBackdrop.addEventListener('click', closeAdmin);
+    els.adminCancelEditBtn.addEventListener('click', resetAdminForm);
+    els.exportConfigBtn.addEventListener('click', exportStoreConfig);
+
+    els.resetConfigBtn.addEventListener('click', function () {
+      localStorage.removeItem(CONFIG_STORAGE_KEY);
+      state.config = cloneData(state.baseConfig);
+      applyTheme(state.config.theme);
+      renderStoreHeader();
+      renderCategories();
+      renderProducts();
+      renderCart();
+      renderAdminList();
+      resetAdminForm();
+      showToast('Catálogo restaurado para o padrão.');
+    });
+
+    els.prodImageFile.addEventListener('change', function () {
+      var file = els.prodImageFile.files && els.prodImageFile.files[0];
+      if (!file) return;
+      compressImageToWebp(file, 800, 0.82)
+        .then(function (result) {
+          state.pendingWebpImage = result.dataUrl;
+          els.imagePreview.src = result.dataUrl;
+          els.imageMeta.textContent =
+            'WebP ' + result.width + 'x' + result.height + 'px • ' + result.sizeKB + ' KB';
+          els.imagePreviewWrap.hidden = false;
+        })
+        .catch(function (err) {
+          showToast(err.message || 'Erro ao processar imagem.');
+        });
+    });
+
+    els.adminForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var editId = els.adminEditId.value.trim();
+      var name = els.prodName.value.trim();
+      var category = els.prodCategory.value.trim() || 'Artesanal';
+      var price = parseFloat(els.prodPrice.value);
+      var leadTime = els.prodLeadTime.value.trim() || state.config.defaultLeadTime;
+      var description = els.prodDescription.value.trim();
+
+      if (!name || isNaN(price)) {
+        showToast('Preencha nome e preço válidos.');
+        return;
+      }
+
+      if (editId) {
+        var existing = findProductById(editId);
+        if (existing) {
+          existing.name = name;
+          existing.category = category;
+          existing.price = price;
+          existing.leadTime = leadTime;
+          existing.description = description;
+          if (state.pendingWebpImage) {
+            existing.image = state.pendingWebpImage;
+          }
+        }
+        showToast('Peça atualizada!');
+      } else {
+        var newId = slugify(name) + '-' + Date.now().toString(36).slice(-4);
+        state.config.products.unshift({
+          id: newId,
+          name: name,
+          category: category,
+          price: price,
+          leadTime: leadTime,
+          description: description,
+          image: state.pendingWebpImage || FALLBACK_CONFIG.products[0].image
+        });
+        showToast('Nova peça adicionada!');
+      }
+
+      saveConfigToLocalStorage();
+      renderCategories();
+      renderProducts();
+      renderCart();
+      renderAdminList();
+      resetAdminForm();
+    });
+
+    els.adminProductList.addEventListener('click', function (ev) {
+      var editBtn = ev.target.closest('[data-admin-edit]');
+      if (editBtn) {
+        startEditProduct(editBtn.getAttribute('data-admin-edit'));
+        return;
+      }
+      var delBtn = ev.target.closest('[data-admin-delete]');
+      if (delBtn) {
+        var id = delBtn.getAttribute('data-admin-delete');
+        state.config.products = state.config.products.filter(function (p) {
+          return p.id !== id;
+        });
+        saveConfigToLocalStorage();
+        renderCategories();
+        renderProducts();
+        renderCart();
+        renderAdminList();
+        showToast('Peça removida.');
+      }
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        if (!els.adminModal.hidden) closeAdmin();
+        if (!els.cartDrawer.hidden) closeCart();
+      }
+    });
+  }
+
+  function init() {
+    loadCart();
+    bindEvents();
+
+    loadBaseConfig().then(function (baseConfig) {
+      state.baseConfig = baseConfig;
+      state.config = mergeWithLocalConfig(baseConfig);
+      applyTheme(state.config.theme);
+      renderStoreHeader();
+      renderCategories();
+      renderProducts();
+      renderCart();
+
+      var params = new URLSearchParams(location.search);
+      if (params.get('admin') === '1') {
+        openAdmin();
+      }
+    });
+  }
+
+  init();
+})();

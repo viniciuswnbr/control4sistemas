@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ateliê Fio &amp; Alma | Peças em Crochê Sob Encomenda</title>
+  <meta
+    name="description"
+    content="Catálogo de peças em crochê feitas à mão sob encomenda. Escolha seus modelos, personalize cores e tamanhos e envie seu pedido direto no WhatsApp."
+  />
+  <meta name="theme-color" content="#FAF6F0" />
+
+  <!-- Garante resolução correta de assets relativos em URLs limpas sem barra final (Vercel cleanUrls) -->
+  <script>
+    (function () {
+      var p = location.pathname;
+      if (location.protocol !== 'file:' && !p.endsWith('/') && !p.endsWith('.html')) {
+        history.replaceState(null, '', p + '/' + location.search + location.hash);
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- DNS Prefetch para Analytics -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] =
+        c[a] ||
+        function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span class="brand-kicker">Feito à mão • Sob encomenda</span>
+        <h1 id="brand-name" class="brand-title">Ateliê Fio &amp; Alma</h1>
+        <p id="brand-tagline" class="brand-tagline">Peças em crochê feitas à mão sob encomenda</p>
+      </div>
+
+      <button
+        type="button"
+        id="open-cart-btn"
+        class="cart-trigger"
+        aria-label="Abrir sacola de encomendas"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="cart-trigger-label">Sacola</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Lead Time Banner & Filters -->
+    <section class="catalog-controls" aria-label="Filtros do catálogo">
+      <div class="lead-time-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span id="default-lead-time">Prazo médio de produção: 7 a 12 dias úteis</span>
+      </div>
+
+      <div class="controls-row">
+        <div id="category-filters" class="category-pills" role="tablist" aria-label="Categorias"></div>
+        <div class="search-box">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar peça..."
+            aria-label="Buscar peça no catálogo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section aria-label="Catálogo de peças">
+      <div id="product-grid" class="product-grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>Nenhuma peça encontrada para o filtro selecionado.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong id="footer-brand-name">Ateliê Fio &amp; Alma</strong> — Encomendas artesanais via WhatsApp
+      </p>
+      <div class="footer-actions">
+        <span class="footer-credit">Vitrine por <a href="https://www.control4sistemas.com.br/" target="_blank" rel="noopener">Control 4 Sistemas</a></span>
+        <button type="button" id="open-admin-btn" class="admin-link-btn">Gerenciar catálogo</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
+    <div class="mobile-cart-info">
+      <span id="mobile-cart-summary">0 itens</span>
+      <strong id="mobile-cart-total">R$ 0,00</strong>
+    </div>
+    <button type="button" id="mobile-open-cart-btn" class="btn btn-primary btn-sm">
+      Ver sacola
+    </button>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-header">
+      <h2 id="cart-title" class="drawer-title">Sua Sacola de Encomendas</h2>
+      <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Fechar sacola">&times;</button>
+    </div>
+
+    <div id="cart-items" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="form-group">
+        <label for="customer-notes" class="form-label">Observações gerais (cor, tamanho ou endereço)</label>
+        <textarea
+          id="customer-notes"
+          class="form-textarea"
+          rows="2"
+          placeholder="Ex.: Cor terracota, tamanho M, entrega em São José dos Campos..."
+        ></textarea>
+      </div>
+
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Prazo estimado</span>
+          <strong id="cart-lead-time">7 a 12 dias úteis</strong>
+        </div>
+        <div class="total-row total-highlight">
+          <span>Total estimado</span>
+          <strong id="cart-total-value">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <a
+        id="whatsapp-checkout-btn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp btn-block"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        Enviar pedido no WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <!-- Admin Modal -->
+  <div id="admin-backdrop" class="modal-backdrop" hidden></div>
+  <section id="admin-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="admin-title" hidden>
+    <div class="modal-header">
+      <div>
+        <h2 id="admin-title" class="modal-title">Modo Admin • Catálogo</h2>
+        <p class="modal-subtitle">Adicione ou edite peças com compressão automática para WebP.</p>
+      </div>
+      <button type="button" id="close-admin-btn" class="icon-btn" aria-label="Fechar modo admin">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="admin-toolbar">
+        <button type="button" id="export-config-btn" class="btn btn-primary btn-sm">
+          Exportar store-config.json
+        </button>
+        <button type="button" id="reset-config-btn" class="btn btn-outline btn-sm">
+          Restaurar padrão
+        </button>
+      </div>
+
+      <form id="admin-product-form" class="admin-form">
+        <input type="hidden" id="admin-edit-id" value="" />
+        <h3 id="admin-form-heading" class="admin-section-title">Adicionar nova peça</h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="prod-name" class="form-label">Nome da peça *</label>
+            <input type="text" id="prod-name" class="form-input" required placeholder="Ex.: Bolsa Crochê Natural" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-category" class="form-label">Categoria *</label>
+            <input type="text" id="prod-category" class="form-input" required placeholder="Ex.: Bolsas" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-price" class="form-label">Preço (R$) *</label>
+            <input type="number" id="prod-price" class="form-input" step="0.01" min="0" required placeholder="189.90" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-leadtime" class="form-label">Prazo de produção</label>
+            <input type="text" id="prod-leadtime" class="form-input" placeholder="7 a 10 dias úteis" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-description" class="form-label">Descrição</label>
+          <textarea id="prod-description" class="form-textarea" rows="2" placeholder="Detalhes do fio, medidas e acabamento..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-image-file" class="form-label">Foto da peça (redimensionada para máx. 800px em WebP)</label>
+          <input type="file" id="prod-image-file" class="form-file" accept="image/*" />
+          <div id="image-preview-wrap" class="image-preview-wrap" hidden>
+            <img id="image-preview" src="" alt="Prévia da peça em WebP" class="image-preview" />
+            <span id="image-meta" class="image-meta"></span>
+          </div>
+        </div>
+
+        <div class="admin-form-actions">
+          <button type="submit" id="admin-save-btn" class="btn btn-primary">Salvar peça</button>
+          <button type="button" id="admin-cancel-edit-btn" class="btn btn-outline" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="admin-list-section">
+        <h3 class="admin-section-title">Peças cadastradas (<span id="admin-product-count">0</span>)</h3>
+        <div id="admin-product-list" class="admin-product-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

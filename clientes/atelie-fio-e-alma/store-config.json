@@ -1,0 +1,74 @@
+{
+  "brandName": "Ateliê Fio & Alma",
+  "tagline": "Peças em crochê feitas à mão sob encomenda",
+  "whatsapp": "5512988148993",
+  "defaultLeadTime": "Prazo médio de produção: 7 a 12 dias úteis",
+  "whatsappGreeting": "Olá! Gostaria de fazer uma encomenda no Ateliê Fio & Alma:",
+  "theme": {
+    "background": "#FAF6F0",
+    "surface": "#FFFFFF",
+    "primary": "#B85D43",
+    "primaryDark": "#9A4A33",
+    "text": "#2E2522",
+    "muted": "#6E5D57",
+    "border": "#EAE0D5",
+    "badgeBg": "#F5E6DF",
+    "badgeText": "#8E3F29"
+  },
+  "products": [
+    {
+      "id": "bolsa-terracota-boho",
+      "name": "Bolsa Tiracolo Boho Terracota",
+      "category": "Bolsas",
+      "price": 189.9,
+      "leadTime": "7 a 10 dias úteis",
+      "description": "Confeccionada em fio de malha ecológico com ponto fechado estruturado, alça transversal regulável e fecho magnético.",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F3EAE0'/><circle cx='300' cy='220' r='130' fill='%23E8D7C8'/><path d='M210 210 Q300 110 390 210' fill='none' stroke='%239A4A33' stroke-width='10' stroke-linecap='round'/><rect x='190' y='205' width='220' height='155' rx='36' fill='%23B85D43'/><path d='M205 245 Q300 280 395 245' fill='none' stroke='%23FAF6F0' stroke-width='4' stroke-dasharray='8 8'/><circle cx='300' cy='265' r='10' fill='%23FAF6F0'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Bolsa Tiracolo Boho</text></svg>"
+    },
+    {
+      "id": "tapete-mandala-cru",
+      "name": "Tapete Mandala Algodão Cru",
+      "category": "Decoração",
+      "price": 249.0,
+      "leadTime": "10 a 12 dias úteis",
+      "description": "Tapete circular de 1,10m em barbante 100% algodão natural, ideal para sala de estar ou quarto infantil.",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23EFE6DB'/><circle cx='300' cy='225' r='145' fill='%23FAF6F0' stroke='%23D4B9A3' stroke-width='6' stroke-dasharray='12 8'/><circle cx='300' cy='225' r='105' fill='none' stroke='%23B85D43' stroke-width='5' stroke-dasharray='6 10'/><circle cx='300' cy='225' r='65' fill='%23F5E6DF' stroke='%239A4A33' stroke-width='4'/><circle cx='300' cy='225' r='22' fill='%23B85D43'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Tapete Mandala 1,10m</text></svg>"
+    },
+    {
+      "id": "sousplat-folha-mesa",
+      "name": "Jogo 4 Sousplats Ponto Folha",
+      "category": "Mesa Posta",
+      "price": 159.9,
+      "leadTime": "7 a 9 dias úteis",
+      "description": "Kit com 4 peças de 38cm em fio 100% algodão mercerizado com acabamento delicado em bico rendado.",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F5EDE3'/><circle cx='255' cy='235' r='105' fill='%23DFC9B5' stroke='%23B85D43' stroke-width='4' stroke-dasharray='8 6'/><circle cx='345' cy='215' r='105' fill='%23FAF6F0' stroke='%239A4A33' stroke-width='5' stroke-dasharray='10 6'/><circle cx='345' cy='215' r='72' fill='none' stroke='%23D4B9A3' stroke-width='3'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Kit 4 Sousplats</text></svg>"
+    },
+    {
+      "id": "cesto-organizador-trio",
+      "name": "Trio de Cestos Organizadores",
+      "category": "Decoração",
+      "price": 175.0,
+      "leadTime": "7 a 10 dias úteis",
+      "description": "Conjunto P, M e G em fio de malha firme com base em MDF e alças laterais. Perfeito para bancadas e quartos.",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F2E8DD'/><rect x='145' y='210' width='120' height='120' rx='18' fill='%23C9856D'/><rect x='250' y='175' width='135' height='155' rx='20' fill='%23B85D43'/><rect x='365' y='230' width='95' height='100' rx='16' fill='%23E3CFC0' stroke='%239A4A33' stroke-width='3'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Trio de Cestos</text></svg>"
+    },
+    {
+      "id": "cardigan-tricot-artesanal",
+      "name": "Cardigã Crochê Square Outono",
+      "category": "Vestuário",
+      "price": 289.0,
+      "leadTime": "10 a 12 dias úteis",
+      "description": "Peça autoral feita com squares tradicionais em lã acrílica macia antialérgica. Tamanhos P ao GG sob medida.",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F6EFE7'/><rect x='215' y='130' width='170' height='210' rx='18' fill='%23B85D43'/><rect x='155' y='140' width='68' height='165' rx='16' fill='%239A4A33'/><rect x='377' y='140' width='68' height='165' rx='16' fill='%239A4A33'/><rect x='245' y='165' width='46' height='46' rx='6' fill='%23FAF6F0' opacity='0.85'/><rect x='309' y='165' width='46' height='46' rx='6' fill='%23E8D7C8'/><rect x='245' y='225' width='46' height='46' rx='6' fill='%23E8D7C8'/><rect x='309' y='225' width='46' height='46' rx='6' fill='%23FAF6F0' opacity='0.85'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Cardigã Square</text></svg>"
+    },
+    {
+      "id": "amigurumi-ursinho-linho",
+      "name": "Ursinho Amigurumi Linho & Mel",
+      "category": "Infantil",
+      "price": 129.0,
+      "leadTime": "5 a 8 dias úteis",
+      "description": "Boneco artesanal em fio 100% algodão com olhos com trava de segurança e enchimento hipoalergênico.",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F4EBE1'/><circle cx='245' cy='155' r='32' fill='%23C9856D'/><circle cx='355' cy='155' r='32' fill='%23C9856D'/><circle cx='300' cy='200' r='70' fill='%23D49A7E'/><ellipse cx='300' cy='295' rx='65' ry='75' fill='%23B85D43'/><circle cx='278' cy='190' r='6' fill='%232E2522'/><circle cx='322' cy='190' r='6' fill='%232E2522'/><ellipse cx='300' cy='215' rx='22' ry='16' fill='%23FAF6F0'/><circle cx='300' cy='210' r='6' fill='%232E2522'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%236E5D57'>Ursinho Amigurumi</text></svg>"
+    }
+  ]
+}
