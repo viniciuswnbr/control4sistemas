@@ -164,6 +164,10 @@
     adminCancelEditBtn: document.getElementById('admin-cancel-edit-btn'),
     adminProductCount: document.getElementById('admin-product-count'),
     adminProductList: document.getElementById('admin-product-list'),
+    lightbox: document.getElementById('image-lightbox'),
+    closeLightboxBtn: document.getElementById('close-lightbox-btn'),
+    lightboxImage: document.getElementById('lightbox-image'),
+    lightboxCaption: document.getElementById('lightbox-caption'),
     toast: document.getElementById('toast')
   };
 
@@ -510,7 +514,7 @@
         var imgSrc = prod.image || FALLBACK_CONFIG.products[0].image;
         return (
           '<article class="product-card">' +
-            '<div class="product-media">' +
+            '<div class="product-media" data-zoom-id="' + escapeHtml(prod.id) + '" role="button" tabindex="0" aria-label="Ampliar foto de ' + escapeHtml(prod.name) + '">' +
               '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="lazy" />' +
               '<span class="product-lead-badge">Sob encomenda • ' + escapeHtml(lead) + '</span>' +
             '</div>' +
@@ -930,6 +934,24 @@
     document.body.style.overflow = '';
   }
 
+  function openLightbox(productId) {
+    var prod = findProductById(productId);
+    if (!prod || !els.lightbox) return;
+    var imgSrc = prod.image || FALLBACK_CONFIG.products[0].image;
+    els.lightboxImage.src = imgSrc;
+    els.lightboxImage.alt = prod.name || 'Peça do catálogo';
+    els.lightboxCaption.textContent = (prod.name || '') + ' • ' + formatBRL(prod.price);
+    els.lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!els.lightbox || els.lightbox.hidden) return;
+    els.lightbox.hidden = true;
+    els.lightboxImage.src = '';
+    document.body.style.overflow = '';
+  }
+
   function startEditProduct(id) {
     var prod = findProductById(id);
     if (!prod) return;
@@ -985,9 +1007,34 @@
 
     els.productGrid.addEventListener('click', function (ev) {
       var btn = ev.target.closest('[data-add-id]');
-      if (!btn) return;
-      addToCart(btn.getAttribute('data-add-id'));
+      if (btn) {
+        addToCart(btn.getAttribute('data-add-id'));
+        return;
+      }
+      var media = ev.target.closest('[data-zoom-id]');
+      if (media) {
+        openLightbox(media.getAttribute('data-zoom-id'));
+      }
     });
+
+    els.productGrid.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var media = ev.target.closest('[data-zoom-id]');
+      if (!media) return;
+      ev.preventDefault();
+      openLightbox(media.getAttribute('data-zoom-id'));
+    });
+
+    if (els.closeLightboxBtn) {
+      els.closeLightboxBtn.addEventListener('click', closeLightbox);
+    }
+    if (els.lightbox) {
+      els.lightbox.addEventListener('click', function (ev) {
+        if (ev.target === els.lightbox) {
+          closeLightbox();
+        }
+      });
+    }
 
     els.openCartBtn.addEventListener('click', openCart);
     els.mobileOpenCartBtn.addEventListener('click', openCart);
@@ -1215,6 +1262,7 @@
 
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
+        if (els.lightbox && !els.lightbox.hidden) closeLightbox();
         if (!els.adminModal.hidden) closeAdmin();
         if (!els.cartDrawer.hidden) closeCart();
       }
