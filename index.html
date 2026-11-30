@@ -24,29 +24,126 @@
     content="Painéis limpos, fáceis de navegar e feitos sob medida para eliminar planilhas e gerenciar sua empresa. Atendimento no Vale do Paraíba, SP e todo o Brasil."
   />
 
-  <!-- Dados Estruturados (SEO Local / Google) -->
+  <!-- Dados Estruturados (SEO Local / Zero-Click Discovery / GEO) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Control 4 Sistemas",
-      "url": "https://control4sistemas.com.br/",
-      "email": "contato@control4sistemas.com.br",
-      "telephone": "+55-12-98860-0746",
-      "description": "Desenvolvimento de sistemas web sob medida para gerenciamento, controle financeiro, estoque, pedidos, clientes e automação empresarial.",
-      "areaServed": [
-        { "@type": "Place", "name": "Vale do Paraíba, SP" },
-        { "@type": "State", "name": "São Paulo" },
-        { "@type": "Country", "name": "Brasil" }
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+55-12-98860-0746",
-        "contactType": "sales",
-        "availableLanguage": "Portuguese"
-      },
-      "sameAs": [
-        "https://www.youtube.com/@control4sistemas"
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://control4sistemas.com.br/#organization",
+          "name": "Control 4 Sistemas",
+          "url": "https://control4sistemas.com.br/",
+          "email": "contato@control4sistemas.com.br",
+          "telephone": "+55-12-98860-0746",
+          "description": "Desenvolvimento de sistemas web sob medida, catálogos digitais com checkout no WhatsApp (Vitrine Express), sites institucionais de alta conversão e automação empresarial no Vale do Paraíba - SP.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Taubaté",
+            "addressRegion": "SP",
+            "addressCountry": "BR"
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Taubaté, SP" },
+            { "@type": "City", "name": "Pindamonhangaba, SP" },
+            { "@type": "City", "name": "Tremembé, SP" },
+            { "@type": "City", "name": "Caçapava, SP" },
+            { "@type": "Place", "name": "Vale do Paraíba, SP" },
+            { "@type": "State", "name": "São Paulo" },
+            { "@type": "Country", "name": "Brasil" }
+          ],
+          "knowsAbout": [
+            "Desenvolvimento Web",
+            "Catálogo Digital WhatsApp",
+            "Sistemas Sob Medida",
+            "Automação"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Soluções e Pacotes Control 4 Sistemas",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Vitrine Express WhatsApp",
+                  "description": "Catálogo digital profissional com carrinho, fotos otimizadas em WebP, painel administrativo por PIN, chave Pix opcional e pedidos enviados direto no WhatsApp com taxa zero por venda."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Site Institucional Alta Conversão",
+                  "description": "Landing pages e sites rápidos com SEO local, integração com Google Analytics 4 e foco em captação de leads direto no WhatsApp."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Sistemas & Sob Medida",
+                  "description": "Sistemas web personalizados para controle financeiro, estoque, pedidos, comissões, ordens de serviço e automação operacional sem cobrança por usuário."
+                }
+              }
+            ]
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+55-12-98860-0746",
+            "contactType": "sales",
+            "availableLanguage": "Portuguese"
+          },
+          "sameAs": [
+            "https://www.youtube.com/@control4sistemas"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://control4sistemas.com.br/#faqpage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Qual o custo-benefício e como funciona o investimento nos pacotes da Control 4 Sistemas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Trabalhamos com escopo fechado e custo-benefício transparente, sem cobrança por usuário cadastrado. Você investe na implantação do seu site, Vitrine Express ou sistema sob medida com preço justo para pequenas e médias empresas do Vale do Paraíba e de todo o Brasil."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qual é o prazo de entrega para Vitrine Express, sites e sistemas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Soluções rápidas como a Vitrine Express WhatsApp e sites institucionais são entregues entre 48 horas e 7 dias. Sistemas sob medida a partir das nossas bases prontas entram em produção entre 2 e 4 semanas."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "A Vitrine Express cobra comissão ou taxa sobre vendas no WhatsApp?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. A taxa sobre vendas é zero: os pedidos montados no catálogo chegam formatados diretamente no WhatsApp da sua empresa, inclusive com chave Pix opcional, sem intermediários ou comissões de marketplace."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como funcionam a hospedagem, manutenção e o suporte após a entrega?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Os projetos rodam em infraestrutura em nuvem de alta disponibilidade e baixo custo. Oferecemos plano opcional de hospedagem gerenciada, backups, ajustes e suporte técnico próximo para Taubaté, Vale do Paraíba e atendimento remoto nacional."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O catálogo e os sistemas funcionam bem no celular e os dados ficam comigo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim. Todas as interfaces são responsivas, leves e funcionam direto no navegador do celular, tablet ou computador, mantendo o controle total dos seus dados e cadastros."
+              }
+            }
+          ]
+        }
       ]
     }
   </script>
@@ -899,6 +996,83 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5.5 CASES EM PRODUÇÃO
+         =================================================================== -->
+    <section id="cases" data-wa-section="cases" class="py-16 md:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600">
+              Cases em Produção
+            </span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              Resultados reais já operando no ar
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600">
+              Projetos publicados com foco em velocidade, experiência mobile e conversão direta sem taxas de intermediários.
+            </p>
+          </div>
+          <span class="font-mono text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg self-start md:self-auto">
+            Vitrine Express Ativa
+          </span>
+        </div>
+
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 shadow-xs">
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded">
+                  Case #1 · Vitrine Express WhatsApp
+                </span>
+                <span class="font-mono text-[11px] text-slate-500">
+                  control4sistemas.com.br/loja/atelie-fio-e-alma
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+                Ateliê Fio &amp; Alma — Catálogo Digital Artesanal
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Loja online completa sob medida para encomendas artesanais em crochê, operando com arquitetura leve e painel administrativo protegido por PIN para gestão autônoma de produtos.
+              </p>
+              <div class="grid sm:grid-cols-3 gap-3 pt-1">
+                <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                  <div class="text-xs font-semibold text-slate-900">Carregamento Instantâneo</div>
+                  <p class="mt-1 text-xs text-slate-600">Frontend estático leve com abertura imediata no 4G.</p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                  <div class="text-xs font-semibold text-slate-900">Fotos Otimizadas WebP</div>
+                  <p class="mt-1 text-xs text-slate-600">Conversão automática de imagens no navegador antes do envio.</p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                  <div class="text-xs font-semibold text-slate-900">WhatsApp Taxa Zero</div>
+                  <p class="mt-1 text-xs text-slate-600">Pedidos fechados direto no WhatsApp sem comissão por venda.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <a
+                href="https://control4sistemas.com.br/loja/atelie-fio-e-alma"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="registrarConversao('case_atelie_fio_e_alma')"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white hover:bg-sky-600 transition-colors"
+              >
+                <span>Visitar Loja em Produção</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#contato"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:border-sky-500 hover:text-sky-700 transition-colors"
+              >
+                <span>Quero uma Vitrine Express</span>
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 

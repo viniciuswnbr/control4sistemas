@@ -37,6 +37,7 @@
     brandName: 'Ateliê Fio & Alma',
     tagline: 'Peças em crochê feitas à mão sob encomenda',
     whatsapp: '5512988148993',
+    pixKey: '',
     defaultLeadTime: 'Prazo médio de produção: 7 a 12 dias úteis',
     whatsappGreeting: 'Olá! Gostaria de fazer uma encomenda no Ateliê Fio & Alma:',
     theme: {
@@ -338,6 +339,7 @@
         brandName: tenant.brand_name || baseConfig.brandName,
         tagline: tenant.tagline || baseConfig.tagline,
         whatsapp: tenant.whatsapp || baseConfig.whatsapp,
+        pixKey: tenant.pix_key || baseConfig.pixKey || '',
         whatsappGreeting: tenant.whatsapp_greeting || baseConfig.whatsappGreeting,
         defaultLeadTime: tenant.default_lead_time || baseConfig.defaultLeadTime,
         theme: Object.assign({}, baseConfig.theme || {}, tenant.theme_json || {}),
@@ -449,11 +451,21 @@
         root.setProperty(map[key], theme[key]);
       }
     });
+    if (theme.background) {
+      var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', theme.background);
+      }
+    }
   }
 
   function renderStoreHeader() {
     var cfg = state.config;
     document.title = cfg.brandName + ' | ' + cfg.tagline;
+    var canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl && location.protocol !== 'file:') {
+      canonicalEl.setAttribute('href', location.origin + '/loja/' + encodeURIComponent(state.tenantSlug));
+    }
     els.brandName.textContent = cfg.brandName;
     els.brandTagline.textContent = cfg.tagline;
     els.footerBrandName.textContent = cfg.brandName;
@@ -614,6 +626,11 @@
     var generalNotes = els.customerNotes.value.trim();
     if (generalNotes) {
       lines.push('*Observações gerais:* ' + generalNotes);
+    }
+
+    var pixKey = state.config.pixKey ? String(state.config.pixKey).trim() : '';
+    if (pixKey) {
+      lines.push('Chave Pix para pagamento: ' + pixKey);
     }
 
     return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n'));

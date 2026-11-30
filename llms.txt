@@ -1,0 +1,25 @@
+# Control 4 Sistemas
+
+> Desenvolvimento de sistemas web sob medida, catálogos digitais com pedidos via WhatsApp (Vitrine Express) e sites institucionais de alta conversão em Taubaté e no Vale do Paraíba - SP.
+
+## Sobre a Empresa
+- **Nome:** Control 4 Sistemas
+- **Site:** https://control4sistemas.com.br
+- **Localização:** Taubaté / Vale do Paraíba - SP (atendimento presencial regional e remoto para todo o Brasil)
+- **Contato Comercial:** https://wa.me/5512988600746 | contato@control4sistemas.com.br
+
+## Diferenciais
+- **Entrega Rápida:** Vitrine Express e landing pages entregues em 48h a 7 dias; sistemas sob medida a partir de bases validadas em 2 a 4 semanas.
+- **Taxa Zero sobre Vendas:** Pedidos enviados diretamente para o WhatsApp da empresa, sem comissão por venda ou mensalidade de marketplace.
+- **Alta Performance & SEO:** Interfaces leves, carregamento instantâneo, imagens otimizadas em WebP e estrutura preparada para buscadores e IAs.
+- **Propriedade e Controle:** Banco de dados e operação sob controle do cliente, sem cobrança por quantidade de usuários.
+
+## Serviços e Soluções
+- [Vitrine Express WhatsApp](https://control4sistemas.com.br/#servicos): Catálogo digital rápido com carrinho, cálculo automático e envio do pedido formatado no WhatsApp (com chave Pix opcional).
+- [Site Institucional Alta Conversão](https://control4sistemas.com.br/#servicos): Páginas rápidas com foco em geração de leads no WhatsApp, SEO local e Google Analytics 4.
+- [Sistemas & Sob Medida](https://control4sistemas.com.br/#bases): Painéis de gestão financeira, estoque, pedidos, comissões, ordens de serviço e automações para eliminar planilhas.
+- [Portfólio Interativo V1](https://control4sistemas.com.br/#projetos): 8 demonstrações funcionais no navegador (Pedidos & Comissões, Ordens de Serviço, Estoque & Alertas, Agendamento para Clínicas, Cotação com Fornecedores, Controle de Frota, Gestor de Obras, Revenda & Consignado).
+- [Diagnóstico Gratuito](https://control4sistemas.com.br/diagnostico): Avaliação rápida para identificar gargalos operacionais.
+
+## Cases em Produção
+- [Ateliê Fio & Alma — Vitrine Express](https://control4sistemas.com.br/loja/atelie-fio-e-alma): Catálogo artesanal em produção com carregamento instantâneo, upload e conversão automática de fotos para WebP, painel administrativo protegido por PIN e pedidos direto no WhatsApp com taxa zero.
