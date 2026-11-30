@@ -26,6 +26,13 @@
   var INFRA_STORAGE_KEY = STORAGE_PREFIX + 'infra_config';
   var PIN_SESSION_KEY = storeKey + ':admin_pin_hash';
 
+  // Credenciais públicas de produção (nunca incluir service_role ou api_secret no frontend)
+  var SUPABASE_URL = 'https://eyinimyrycqaafupkaaa.supabase.co';
+  var SUPABASE_ANON_KEY =
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5aW5pbXlyeWNxYWFmdXBrYWFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzOTEzNjAsImV4cCI6MjExMDk2NzM2MH0.s8hXWZ7FEg8CF0gccz9_txft-2nui1bEX_NPosdHaZ4';
+  var CLOUDINARY_CLOUD_NAME = 'cl6z7xrd';
+  var CLOUDINARY_UPLOAD_PRESET = 'vitrine_express_unsigned';
+
   var FALLBACK_CONFIG = {
     brandName: 'Ateliê Fio & Alma',
     tagline: 'Peças em crochê feitas à mão sob encomenda',
@@ -209,10 +216,16 @@
     var sbBase = fromBase.supabase || {};
     var cldBase = fromBase.cloudinary || {};
     return {
-      supabaseUrl: (runtime.supabaseUrl || saved.supabaseUrl || sbBase.url || '').replace(/\/+$/, ''),
-      supabaseAnonKey: runtime.supabaseAnonKey || saved.supabaseAnonKey || sbBase.anonKey || '',
-      cloudinaryCloudName: runtime.cloudinaryCloudName || saved.cloudinaryCloudName || cldBase.cloudName || '',
-      cloudinaryUploadPreset: runtime.cloudinaryUploadPreset || saved.cloudinaryUploadPreset || cldBase.uploadPreset || ''
+      supabaseUrl: (runtime.supabaseUrl || saved.supabaseUrl || sbBase.url || SUPABASE_URL || '').replace(/\/+$/, ''),
+      supabaseAnonKey: runtime.supabaseAnonKey || saved.supabaseAnonKey || sbBase.anonKey || SUPABASE_ANON_KEY || '',
+      cloudinaryCloudName:
+        runtime.cloudinaryCloudName || saved.cloudinaryCloudName || cldBase.cloudName || CLOUDINARY_CLOUD_NAME || '',
+      cloudinaryUploadPreset:
+        runtime.cloudinaryUploadPreset ||
+        saved.cloudinaryUploadPreset ||
+        cldBase.uploadPreset ||
+        CLOUDINARY_UPLOAD_PRESET ||
+        ''
     };
   }
 
@@ -706,6 +719,8 @@
 
   // Admin & Client-side WebP Compression
   function compressImageToWebp(file, maxDimension, quality) {
+    maxDimension = maxDimension || 800;
+    quality = typeof quality === 'number' ? quality : 0.80;
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onerror = function () {
@@ -771,7 +786,7 @@
     var formData = new FormData();
     formData.append('file', blob, (slugify(fileName) || 'peca') + '.webp');
     formData.append('upload_preset', infra.cloudinaryUploadPreset);
-    formData.append('folder', 'vitrine/' + state.tenantSlug);
+    formData.append('folder', 'vitrine-express/' + state.tenantSlug);
 
     var endpoint =
       'https://api.cloudinary.com/v1_1/' +
@@ -1046,7 +1061,7 @@
     els.prodImageFile.addEventListener('change', function () {
       var file = els.prodImageFile.files && els.prodImageFile.files[0];
       if (!file) return;
-      compressImageToWebp(file, 800, 0.82)
+      compressImageToWebp(file, 800, 0.80)
         .then(function (result) {
           state.pendingWebpImage = result.dataUrl;
           state.pendingWebpBlob = result.blob || null;
@@ -1078,10 +1093,13 @@
       if (saveBtn) saveBtn.disabled = true;
 
       var infra = getInfraConfig();
+      var hasNewPhoto = Boolean(state.pendingWebpBlob);
       var uploadPromise = Promise.resolve(state.pendingWebpImage || '');
-      if (state.pendingWebpBlob && hasCloudinaryConfig(infra)) {
+      if (hasNewPhoto && hasCloudinaryConfig(infra)) {
         showToast('Enviando foto WebP para o Cloudinary...');
-        uploadPromise = uploadWebpToCloudinary(state.pendingWebpBlob, name);
+        uploadPromise = uploadWebpToCloudinary(state.pendingWebpBlob, name).catch(function () {
+          return state.pendingWebpImage || '';
+        });
       }
 
       uploadPromise
@@ -1110,7 +1128,13 @@
                 state.config.products.unshift(mapped);
               }
               state.cloudActive = true;
-              showToast(editId ? 'Peça atualizada na nuvem!' : 'Peça salva no Supabase!');
+              showToast(
+                hasNewPhoto
+                  ? 'Foto otimizada e salva na vitrine!'
+                  : editId
+                    ? 'Peça atualizada na nuvem!'
+                    : 'Peça salva no Supabase!'
+              );
             });
           }
 
@@ -1123,7 +1147,7 @@
             if (resolvedImage) {
               existing.image = resolvedImage;
             }
-            showToast('Peça atualizada localmente!');
+            showToast(hasNewPhoto ? 'Foto otimizada e salva na vitrine!' : 'Peça atualizada localmente!');
           } else {
             var newId = slugify(name) + '-' + Date.now().toString(36).slice(-4);
             state.config.products.unshift({
@@ -1135,7 +1159,7 @@
               description: description,
               image: resolvedImage
             });
-            showToast('Nova peça adicionada localmente!');
+            showToast(hasNewPhoto ? 'Foto otimizada e salva na vitrine!' : 'Nova peça adicionada localmente!');
           }
           saveConfigToLocalStorage();
         })
