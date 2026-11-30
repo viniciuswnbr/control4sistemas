@@ -1,14 +1,23 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'aec_demo_state_v1';
+  const STORAGE_KEY = 'aec_demo_state_v1_1';
+  const SCHEMA_VERSION = '1.1';
 
   const CITIES = ['Taubaté', 'Pindamonhangaba', 'São José dos Campos'];
   const AVAILABILITIES = ['Manhã', 'Tarde', 'Noite', 'Fins de semana'];
   const TIME_SLOTS = ['08:00', '10:00', '14:00', '16:00', '18:00', '19:30'];
+  const PCD_ADAPTATIONS = [
+    'Acelerador e Freio Manual',
+    'Pomo Giratório no Volante',
+    'Inversão de Pedais (Acelerador à Esquerda)',
+    'Embreagem Automatizada',
+    'Prolongador de Pedais'
+  ];
 
   function createSeedState() {
     return {
+      schemaVersion: SCHEMA_VERSION,
       students: [
         {
           id: 'stu-1',
@@ -31,19 +40,27 @@
           status: 'approved',
           correctionReason: '',
           avatarColor: '#2563EB',
-          pricePerLesson: 85,
+          pricePerLesson: 95,
           availability: ['Manhã', 'Tarde', 'Fins de semana'],
-          bio: 'Instrutor credenciado há 8 anos com foco em direção defensiva e perda de medo no trânsito.',
+          speaksLibras: true,
+          librasNote: 'Certificação PROLIBRAS • Atendimento completo em Libras',
+          bio: 'Instrutor credenciado há 8 anos com foco em direção inclusiva (PcD e Libras) e perda de medo no trânsito.',
           vehicleRegistered: true,
           vehicle: {
             model: 'Hyundai HB20 1.0',
             year: 2023,
             color: 'Prata',
             plate: 'BRA2E19',
-            transmission: 'Manual',
+            transmission: 'Automático',
             dualPedal: true,
             docsOk: true,
-            insuranceOk: true
+            insuranceOk: true,
+            adaptedPcd: true,
+            adaptations: [
+              'Acelerador e Freio Manual',
+              'Pomo Giratório no Volante',
+              'Embreagem Automatizada'
+            ]
           },
           reviews: [
             {
@@ -57,7 +74,7 @@
               id: 'rev-2',
               studentName: 'Gabriel Santos',
               rating: 5,
-              comment: 'Muito paciente e pontual. Carro novo e bem cuidado.',
+              comment: 'Atendimento impecável em Libras e carro adaptado muito bem regulado.',
               date: '10/11/2026'
             }
           ]
@@ -76,7 +93,9 @@
           avatarColor: '#0F172A',
           pricePerLesson: 110,
           availability: ['Manhã', 'Tarde', 'Noite'],
-          bio: 'Especialista em câmbio automático, baliza descomplicada e preparação para exame prático.',
+          speaksLibras: true,
+          librasNote: 'Fluente em Libras • 5 anos de experiência com alunos surdos',
+          bio: 'Especialista em atendimento em Libras, câmbio automático e preparação tranquila para exame prático.',
           vehicleRegistered: true,
           vehicle: {
             model: 'Toyota Yaris Hatch 1.5',
@@ -86,14 +105,16 @@
             transmission: 'Automático',
             dualPedal: true,
             docsOk: true,
-            insuranceOk: true
+            insuranceOk: true,
+            adaptedPcd: false,
+            adaptations: []
           },
           reviews: [
             {
               id: 'rev-3',
               studentName: 'Juliana Ferreira',
               rating: 5,
-              comment: 'Aulas tranquilas e objetivas. Recomendo demais para quem quer automático.',
+              comment: 'Comunicação direta em Libras fez toda a diferença nas minhas aulas!',
               date: '22/11/2026'
             }
           ]
@@ -110,27 +131,74 @@
           status: 'approved',
           correctionReason: '',
           avatarColor: '#16A34A',
-          pricePerLesson: 75,
+          pricePerLesson: 85,
           availability: ['Tarde', 'Noite', 'Fins de semana'],
-          bio: 'Didática paciente para iniciantes e habilitados que querem retomar a confiança ao volante.',
+          speaksLibras: false,
+          librasNote: '',
+          bio: 'Instrutor especializado em aulas com veículo adaptado PcD e retomada de confiança ao volante.',
           vehicleRegistered: true,
           vehicle: {
             model: 'Chevrolet Onix 1.0',
             year: 2022,
             color: 'Azul',
             plate: 'PND9A11',
-            transmission: 'Manual',
+            transmission: 'Automático',
             dualPedal: true,
             docsOk: true,
-            insuranceOk: true
+            insuranceOk: true,
+            adaptedPcd: true,
+            adaptations: [
+              'Inversão de Pedais (Acelerador à Esquerda)',
+              'Prolongador de Pedais'
+            ]
           },
           reviews: [
             {
               id: 'rev-4',
               studentName: 'Matheus Oliveira',
-              rating: 4,
-              comment: 'Ótimo custo-benefício e horários flexíveis no fim de tarde.',
+              rating: 5,
+              comment: 'Carro adaptado perfeito para minha necessidade e instrutor muito paciente.',
               date: '14/11/2026'
+            }
+          ]
+        },
+        {
+          id: 'inst-5',
+          name: 'Patrícia Moura',
+          cpf: '310.742.665-40',
+          phone: '(12) 99201-5543',
+          city: 'São José dos Campos',
+          neighborhood: 'Vila Ema',
+          cnh: '05519283740',
+          credentialFile: 'credencial_detran_patricia_2026.pdf',
+          status: 'approved',
+          correctionReason: '',
+          avatarColor: '#0284C7',
+          pricePerLesson: 75,
+          availability: ['Manhã', 'Tarde'],
+          speaksLibras: false,
+          librasNote: '',
+          bio: 'Didática paciente para primeira habilitação em câmbio manual e treinos de baliza.',
+          vehicleRegistered: true,
+          vehicle: {
+            model: 'Volkswagen Polo 1.0',
+            year: 2023,
+            color: 'Preto',
+            plate: 'SJC8D44',
+            transmission: 'Manual',
+            dualPedal: true,
+            docsOk: true,
+            insuranceOk: true,
+            adaptedPcd: false,
+            adaptations: []
+          },
+          reviews: [
+            {
+              id: 'rev-5',
+              studentName: 'Camila Rocha',
+              rating: 4,
+              comment: 'Ótimo custo-benefício e aulas muito bem estruturadas.',
+              date: '19/11/2026'
             }
           ]
         },
@@ -148,7 +216,9 @@
           avatarColor: '#7C3AED',
           pricePerLesson: 90,
           availability: ['Manhã', 'Tarde'],
-          bio: 'Instrutora credenciada com foco em direção urbana e controle de embreagem em aclives.',
+          speaksLibras: true,
+          librasNote: 'Curso intermediário de Libras para aulas práticas',
+          bio: 'Instrutora credenciada com foco em direção urbana e atendimento inclusivo.',
           vehicleRegistered: false,
           vehicle: null,
           reviews: []
@@ -205,7 +275,9 @@
           city: 'Todas',
           priceRange: 'Todas',
           transmission: 'Todos',
-          availability: 'Todas'
+          availability: 'Todas',
+          adaptedPcd: false,
+          libras: false
         }
       }
     };
@@ -229,7 +301,12 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createSeedState();
       const parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.instructors) || !Array.isArray(parsed.students)) {
+      if (
+        !parsed ||
+        parsed.schemaVersion !== SCHEMA_VERSION ||
+        !Array.isArray(parsed.instructors) ||
+        !Array.isArray(parsed.students)
+      ) {
         return createSeedState();
       }
       return parsed;
@@ -321,6 +398,17 @@
       return '<span class="badge badge--red">Correção solicitada</span>';
     }
     return '<span class="badge badge--amber">Em análise</span>';
+  }
+
+  function accessibilityBadgesHtml(inst) {
+    const badges = [];
+    if (inst && inst.vehicle && inst.vehicle.adaptedPcd) {
+      badges.push('<span class="badge badge--pcd">♿ Carro Adaptado</span>');
+    }
+    if (inst && inst.speaksLibras) {
+      badges.push('<span class="badge badge--libras">🤟 Libras</span>');
+    }
+    return badges.join('');
   }
 
   function vehicleSvgHtml(colorName) {
@@ -498,6 +586,16 @@
               <label class="field__label" for="reg-doc">Comprovante de Credenciamento (Simulado)</label>
               <input id="reg-doc" name="credentialFile" class="input" type="text" value="comprovante_credenciamento_detran.pdf" required />
             </div>
+            <label class="check-item">
+              <input type="checkbox" name="speaksLibras" data-toggle-panel="reg-libras-panel" />
+              <span><strong>🤟 Falo Libras</strong> (Língua Brasileira de Sinais)</span>
+            </label>
+            <div id="reg-libras-panel" class="sub-panel is-hidden">
+              <div class="field">
+                <label class="field__label" for="reg-libras-note">Certificação ou observação em Libras (opcional)</label>
+                <input id="reg-libras-note" name="librasNote" class="input" type="text" placeholder="Ex.: PROLIBRAS, fluente ou atendimento básico" />
+              </div>
+            </div>
           `
               : ''
           }
@@ -561,6 +659,8 @@
       if (f.priceRange === 'ate80' && inst.pricePerLesson > 80) return false;
       if (f.priceRange === '80a100' && (inst.pricePerLesson < 80 || inst.pricePerLesson > 100)) return false;
       if (f.priceRange === 'acima100' && inst.pricePerLesson <= 100) return false;
+      if (f.adaptedPcd && !inst.vehicle.adaptedPcd) return false;
+      if (f.libras && !inst.speaksLibras) return false;
       return true;
     });
   }
@@ -574,6 +674,30 @@
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <h2 class="section-title">Encontrar Instrutor</h2>
           <span class="badge badge--blue">${list.length} disponíveis</span>
+        </div>
+
+        <div class="a11y-filters">
+          <span class="a11y-filters__label">Acessibilidade & Inclusão</span>
+          <div class="a11y-toggle-row">
+            <button
+              type="button"
+              class="a11y-toggle a11y-toggle--pcd ${f.adaptedPcd ? 'is-active' : ''}"
+              data-action="toggle-a11y-filter"
+              data-key="adaptedPcd"
+              aria-pressed="${f.adaptedPcd ? 'true' : 'false'}"
+            >
+              ♿ Carro Adaptado (PcD)
+            </button>
+            <button
+              type="button"
+              class="a11y-toggle a11y-toggle--libras ${f.libras ? 'is-active' : ''}"
+              data-action="toggle-a11y-filter"
+              data-key="libras"
+              aria-pressed="${f.libras ? 'true' : 'false'}"
+            >
+              🤟 Atendimento em Libras
+            </button>
+          </div>
         </div>
 
         <div class="filters-grid">
@@ -616,7 +740,7 @@
 
       ${
         list.length === 0
-          ? `<div class="card empty-state">Nenhum instrutor encontrado com esses filtros. Tente ampliar a cidade ou o turno.</div>`
+          ? `<div class="card empty-state">Nenhum instrutor encontrado com esses filtros. Tente ampliar a cidade, o turno ou os filtros de acessibilidade.</div>`
           : list.map(renderInstructorCard).join('')
       }
     `;
@@ -624,6 +748,7 @@
 
   function renderInstructorCard(inst) {
     const rating = getInstructorRating(inst);
+    const a11yBadges = accessibilityBadgesHtml(inst);
     return `
       <article class="card instructor-card">
         <div class="instructor-card__top">
@@ -649,6 +774,8 @@
           <span>🚘 <strong>${escapeHtml(inst.vehicle.model)}</strong> (${escapeHtml(inst.vehicle.year)})</span>
           <span class="badge badge--navy">${escapeHtml(inst.vehicle.transmission)}</span>
         </div>
+
+        ${a11yBadges ? `<div class="tag-row">${a11yBadges}</div>` : ''}
 
         <div class="tag-row">
           ${(inst.availability || []).map((a) => `<span class="badge badge--blue">${escapeHtml(a)}</span>`).join('')}
@@ -932,6 +1059,26 @@
             <label class="field__label" for="inst-file">Comprovante de Credenciamento (Upload simulado)</label>
             <input id="inst-file" name="credentialFile" class="input" type="text" value="${escapeHtml(inst.credentialFile)}" required />
           </div>
+          <div class="field">
+            <label class="field__label">Acessibilidade no Atendimento</label>
+            <label class="check-item">
+              <input type="checkbox" name="speaksLibras" data-toggle-panel="inst-libras-panel" ${inst.speaksLibras ? 'checked' : ''} />
+              <span><strong>🤟 Falo Libras</strong> (Língua Brasileira de Sinais)</span>
+            </label>
+            <div id="inst-libras-panel" class="sub-panel ${inst.speaksLibras ? '' : 'is-hidden'}">
+              <div class="field">
+                <label class="field__label" for="inst-libras-note">Certificação ou observação em Libras (opcional)</label>
+                <input
+                  id="inst-libras-note"
+                  name="librasNote"
+                  class="input"
+                  type="text"
+                  value="${escapeHtml(inst.librasNote || '')}"
+                  placeholder="Ex.: Certificação PROLIBRAS ou fluência no atendimento"
+                />
+              </div>
+            </div>
+          </div>
           <button type="submit" class="btn btn--primary btn--full">
             ${inst.status === 'correction_needed' ? 'Reenviar Documentos para Análise' : 'Salvar / Atualizar Dados'}
           </button>
@@ -961,7 +1108,9 @@
       transmission: 'Manual',
       dualPedal: false,
       docsOk: false,
-      insuranceOk: false
+      insuranceOk: false,
+      adaptedPcd: false,
+      adaptations: []
     };
 
     return `
@@ -1039,6 +1188,27 @@
                 <input type="checkbox" name="insuranceOk" ${v.insuranceOk ? 'checked' : ''} required />
                 <span>Seguro ativo para aulas práticas de direção</span>
               </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label">Acessibilidade do Veículo (PcD)</label>
+            <label class="check-item">
+              <input type="checkbox" name="adaptedPcd" data-toggle-panel="veh-pcd-panel" ${v.adaptedPcd ? 'checked' : ''} />
+              <span><strong>♿ Veículo Adaptado (PcD)</strong></span>
+            </label>
+            <div id="veh-pcd-panel" class="sub-panel ${v.adaptedPcd ? '' : 'is-hidden'}">
+              <span class="field__label">Adaptações instaladas no veículo:</span>
+              <div class="form-stack">
+                ${PCD_ADAPTATIONS.map(
+                  (item) => `
+                  <label class="check-item" style="padding:8px 10px;">
+                    <input type="checkbox" name="adaptations" value="${escapeHtml(item)}" ${(v.adaptations || []).includes(item) ? 'checked' : ''} />
+                    <span>${escapeHtml(item)}</span>
+                  </label>
+                `
+                ).join('')}
+              </div>
             </div>
           </div>
 
@@ -1166,6 +1336,8 @@
   }
 
   function renderAdminInstructorCard(inst) {
+    const a11yBadges = accessibilityBadgesHtml(inst);
+    const hasAdaptations = inst.vehicle && inst.vehicle.adaptedPcd && (inst.vehicle.adaptations || []).length > 0;
     return `
       <article class="card form-stack">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
@@ -1186,6 +1358,26 @@
           <span><strong>CNH:</strong> <span class="mono">${escapeHtml(inst.cnh)}</span></span>
           <span><strong>Comprovante:</strong> 📄 ${escapeHtml(inst.credentialFile)}</span>
         </div>
+
+        ${
+          a11yBadges
+            ? `
+          <div class="a11y-detail-box">
+            <div class="tag-row">${a11yBadges}</div>
+            ${
+              inst.speaksLibras && inst.librasNote
+                ? `<div style="font-size:12px;color:var(--text-muted);"><strong>Libras:</strong> ${escapeHtml(inst.librasNote)}</div>`
+                : ''
+            }
+            ${
+              hasAdaptations
+                ? `<div style="font-size:12px;color:var(--text-muted);"><strong>Adaptações PcD:</strong> ${escapeHtml(inst.vehicle.adaptations.join(' • '))}</div>`
+                : ''
+            }
+          </div>
+        `
+            : ''
+        }
 
         ${
           inst.status === 'correction_needed' && inst.correctionReason
@@ -1283,6 +1475,35 @@
 
           <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.45;">${escapeHtml(inst.bio)}</p>
 
+          ${
+            accessibilityBadgesHtml(inst)
+              ? `
+            <div class="a11y-detail-box">
+              <div class="tag-row">${accessibilityBadgesHtml(inst)}</div>
+              ${
+                inst.speaksLibras
+                  ? `<div style="font-size:12.5px;color:var(--navy);">🤟 <strong>Atendimento em Libras:</strong> ${escapeHtml(inst.librasNote || 'Comunicação em Língua Brasileira de Sinais disponível.')}</div>`
+                  : ''
+              }
+              ${
+                inst.vehicle.adaptedPcd
+                  ? `
+                <div style="font-size:12.5px;color:var(--navy);">
+                  <strong>♿ Adaptações instaladas no veículo:</strong>
+                  ${
+                    (inst.vehicle.adaptations || []).length > 0
+                      ? `<ul class="a11y-detail-list">${inst.vehicle.adaptations.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}</ul>`
+                      : '<span style="color:var(--text-muted);"> Veículo adaptado para PcD.</span>'
+                  }
+                </div>
+              `
+                  : ''
+              }
+            </div>
+          `
+              : ''
+          }
+
           <div class="vehicle-showcase">
             <div class="vehicle-showcase__info">
               <h4>${escapeHtml(inst.vehicle.model)} (${escapeHtml(inst.vehicle.year)})</h4>
@@ -1290,6 +1511,7 @@
               <div class="tag-row" style="margin-top:8px;">
                 <span class="badge badge--green">✓ Duplo comando</span>
                 <span class="badge badge--blue">✓ Docs em dia</span>
+                ${inst.vehicle.adaptedPcd ? '<span class="badge badge--pcd">♿ Adaptado PcD</span>' : ''}
               </div>
             </div>
             ${vehicleSvgHtml(inst.vehicle.color)}
@@ -1669,6 +1891,13 @@
         type: 'admin-correction',
         instructorId: actionEl.dataset.id
       });
+    } else if (action === 'toggle-a11y-filter') {
+      const key = actionEl.dataset.key;
+      if (key === 'adaptedPcd' || key === 'libras') {
+        state.ui.filters[key] = !state.ui.filters[key];
+        saveState();
+        render();
+      }
     }
   });
 
@@ -1681,6 +1910,11 @@
       state.ui.activeInstructorId = e.target.value;
       saveState();
       render();
+    } else if (e.target.matches('[data-toggle-panel]')) {
+      const panel = document.getElementById(e.target.dataset.togglePanel);
+      if (panel) {
+        panel.classList.toggle('is-hidden', !e.target.checked);
+      }
     }
   });
 
@@ -1729,6 +1963,7 @@
         render();
         showToast('Cadastro de aluno concluído!', 'success');
       } else {
+        const speaksLibras = Boolean(fd.get('speaksLibras'));
         const newInst = {
           id: `inst-${Date.now()}`,
           name,
@@ -1743,6 +1978,8 @@
           avatarColor: '#2563EB',
           pricePerLesson: 90,
           availability: ['Manhã', 'Tarde'],
+          speaksLibras,
+          librasNote: speaksLibras ? String(fd.get('librasNote') || '').trim() : '',
           bio: 'Instrutor recém-cadastrado pela plataforma AutoEscola Connect.',
           vehicleRegistered: false,
           vehicle: null,
@@ -1773,6 +2010,8 @@
       inst.city = String(fd.get('city') || CITIES[0]);
       inst.cnh = String(fd.get('cnh') || '').trim();
       inst.credentialFile = String(fd.get('credentialFile') || '').trim();
+      inst.speaksLibras = Boolean(fd.get('speaksLibras'));
+      inst.librasNote = inst.speaksLibras ? String(fd.get('librasNote') || '').trim() : '';
       if (inst.status === 'correction_needed') {
         inst.status = 'pending';
         inst.correctionReason = '';
@@ -1783,6 +2022,8 @@
     } else if (form.id === 'instructor-vehicle-form') {
       const inst = getActiveInstructor();
       const selectedAvail = fd.getAll('availability');
+      const adaptedPcd = Boolean(fd.get('adaptedPcd'));
+      const adaptations = adaptedPcd ? fd.getAll('adaptations').map(String) : [];
       inst.pricePerLesson = Number(fd.get('pricePerLesson') || 90);
       inst.availability = selectedAvail.length > 0 ? selectedAvail : ['Manhã'];
       inst.vehicle = {
@@ -1793,7 +2034,9 @@
         transmission: String(fd.get('transmission') || 'Manual'),
         dualPedal: Boolean(fd.get('dualPedal')),
         docsOk: Boolean(fd.get('docsOk')),
-        insuranceOk: Boolean(fd.get('insuranceOk'))
+        insuranceOk: Boolean(fd.get('insuranceOk')),
+        adaptedPcd,
+        adaptations
       };
       inst.vehicleRegistered = true;
       saveState();
