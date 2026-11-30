@@ -1,6 +1,24 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/loja/:slug/styles.css",
+      "destination": "/clientes/atelie-fio-e-alma/styles.css"
+    },
+    {
+      "source": "/loja/:slug/app.js",
+      "destination": "/clientes/atelie-fio-e-alma/app.js"
+    },
+    {
+      "source": "/loja/:slug/store-config.json",
+      "destination": "/clientes/atelie-fio-e-alma/store-config.json"
+    },
+    {
+      "source": "/loja/:slug",
+      "destination": "/clientes/atelie-fio-e-alma/index.html"
+    }
+  ],
   "redirects": [
     {
       "source": "/(.*)",

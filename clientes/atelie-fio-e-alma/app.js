@@ -1,10 +1,30 @@
 (function () {
   'use strict';
 
-  var STORAGE_PREFIX = 'ct4_whitelabel_v1:';
-  var storeKey = STORAGE_PREFIX + (location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || 'default');
+  function resolveTenantSlug() {
+    var params = new URLSearchParams(location.search);
+    var querySlug = params.get('loja') || params.get('tenant');
+    if (querySlug) {
+      return querySlug.trim().toLowerCase();
+    }
+    var lojaMatch = location.pathname.match(/\/loja\/([^/]+)/i);
+    if (lojaMatch && lojaMatch[1]) {
+      return decodeURIComponent(lojaMatch[1]).trim().toLowerCase();
+    }
+    var clienteMatch = location.pathname.match(/\/clientes\/([^/]+)/i);
+    if (clienteMatch && clienteMatch[1]) {
+      return decodeURIComponent(clienteMatch[1]).trim().toLowerCase();
+    }
+    return 'atelie-fio-e-alma';
+  }
+
+  var TENANT_SLUG = resolveTenantSlug();
+  var STORAGE_PREFIX = 'ct4_whitelabel_v2:';
+  var storeKey = STORAGE_PREFIX + TENANT_SLUG;
   var CONFIG_STORAGE_KEY = storeKey + ':config';
   var CART_STORAGE_KEY = storeKey + ':cart';
+  var INFRA_STORAGE_KEY = STORAGE_PREFIX + 'infra_config';
+  var PIN_SESSION_KEY = storeKey + ':admin_pin_hash';
 
   var FALLBACK_CONFIG = {
     brandName: 'Ateliê Fio & Alma',
@@ -82,12 +102,15 @@
   };
 
   var state = {
+    tenantSlug: TENANT_SLUG,
     baseConfig: null,
     config: null,
     cart: [],
     activeCategory: 'Todas',
     searchQuery: '',
-    pendingWebpImage: ''
+    pendingWebpImage: '',
+    pendingWebpBlob: null,
+    cloudActive: false
   };
 
   var els = {
@@ -174,7 +197,145 @@
       .replace(/^-+|-+$/g, '') || 'peca';
   }
 
-  function loadBaseConfig() {
+  function getInfraConfig(baseConfig) {
+    var runtime = window.VITRINE_CONFIG || {};
+    var fromBase = baseConfig || (state && state.baseConfig) || {};
+    var saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(INFRA_STORAGE_KEY) || '{}');
+    } catch (_err) {
+      saved = {};
+    }
+    var sbBase = fromBase.supabase || {};
+    var cldBase = fromBase.cloudinary || {};
+    return {
+      supabaseUrl: (runtime.supabaseUrl || saved.supabaseUrl || sbBase.url || '').replace(/\/+$/, ''),
+      supabaseAnonKey: runtime.supabaseAnonKey || saved.supabaseAnonKey || sbBase.anonKey || '',
+      cloudinaryCloudName: runtime.cloudinaryCloudName || saved.cloudinaryCloudName || cldBase.cloudName || '',
+      cloudinaryUploadPreset: runtime.cloudinaryUploadPreset || saved.cloudinaryUploadPreset || cldBase.uploadPreset || ''
+    };
+  }
+
+  function hasSupabaseConfig(infra) {
+    return Boolean(infra && infra.supabaseUrl && infra.supabaseAnonKey);
+  }
+
+  function hasCloudinaryConfig(infra) {
+    return Boolean(infra && infra.cloudinaryCloudName && infra.cloudinaryUploadPreset);
+  }
+
+  function sha256Hex(text) {
+    var data = new TextEncoder().encode(String(text || ''));
+    return crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      return Array.from(new Uint8Array(buf))
+        .map(function (b) {
+          return b.toString(16).padStart(2, '0');
+        })
+        .join('');
+    });
+  }
+
+  function getOrPromptAdminPinHash() {
+    var cached = sessionStorage.getItem(PIN_SESSION_KEY);
+    if (cached) {
+      return Promise.resolve(cached);
+    }
+    var pin = window.prompt('Digite o PIN administrativo da loja para salvar na nuvem:');
+    if (pin === null) {
+      return Promise.reject(new Error('Operação cancelada pelo usuário.'));
+    }
+    return sha256Hex(pin.trim()).then(function (hash) {
+      sessionStorage.setItem(PIN_SESSION_KEY, hash);
+      return hash;
+    });
+  }
+
+  function supabaseHeaders(infra, extra) {
+    return Object.assign(
+      {
+        apikey: infra.supabaseAnonKey,
+        Authorization: 'Bearer ' + infra.supabaseAnonKey,
+        'Content-Type': 'application/json'
+      },
+      extra || {}
+    );
+  }
+
+  function mapSupabaseProduct(row, fallbackList) {
+    var img = row.image_url || '';
+    if (!img && Array.isArray(fallbackList)) {
+      var match = fallbackList.find(function (p) {
+        return p.name === row.name;
+      });
+      img = match ? match.image : '';
+    }
+    return {
+      id: row.id,
+      name: row.name,
+      category: row.category || 'Artesanal',
+      price: Number(row.price) || 0,
+      leadTime: row.lead_time || '',
+      description: row.description || '',
+      image: img || FALLBACK_CONFIG.products[0].image,
+      sortOrder: Number(row.sort_order) || 0
+    };
+  }
+
+  function fetchFromSupabase(baseConfig) {
+    var infra = getInfraConfig(baseConfig);
+    if (!hasSupabaseConfig(infra) || !navigator.onLine) {
+      return Promise.resolve(null);
+    }
+
+    var slug = encodeURIComponent(state.tenantSlug);
+    var tenantUrl =
+      infra.supabaseUrl +
+      '/rest/v1/store_tenants?slug=eq.' +
+      slug +
+      '&active=eq.true&select=*';
+    var productsUrl =
+      infra.supabaseUrl +
+      '/rest/v1/store_products?tenant_slug=eq.' +
+      slug +
+      '&active=eq.true&order=sort_order.asc,created_at.desc&select=*';
+
+    var headers = supabaseHeaders(infra);
+
+    return Promise.all([
+      fetch(tenantUrl, { headers: headers, cache: 'no-store' }),
+      fetch(productsUrl, { headers: headers, cache: 'no-store' })
+    ]).then(function (responses) {
+      if (!responses[0].ok || !responses[1].ok) {
+        throw new Error('Supabase HTTP error');
+      }
+      return Promise.all([responses[0].json(), responses[1].json()]);
+    }).then(function (results) {
+      var tenants = results[0];
+      var products = results[1];
+      if (!Array.isArray(tenants) || tenants.length === 0) {
+        return null;
+      }
+      var tenant = tenants[0];
+      var fallbackProducts = (baseConfig && baseConfig.products) || FALLBACK_CONFIG.products;
+      return {
+        brandName: tenant.brand_name || baseConfig.brandName,
+        tagline: tenant.tagline || baseConfig.tagline,
+        whatsapp: tenant.whatsapp || baseConfig.whatsapp,
+        whatsappGreeting: tenant.whatsapp_greeting || baseConfig.whatsappGreeting,
+        defaultLeadTime: tenant.default_lead_time || baseConfig.defaultLeadTime,
+        theme: Object.assign({}, baseConfig.theme || {}, tenant.theme_json || {}),
+        supabase: baseConfig.supabase,
+        cloudinary: baseConfig.cloudinary,
+        products: Array.isArray(products)
+          ? products.map(function (row) {
+              return mapSupabaseProduct(row, fallbackProducts);
+            })
+          : []
+      };
+    });
+  }
+
+  function loadLocalJsonConfig() {
     if (location.protocol === 'file:') {
       return Promise.resolve(cloneData(FALLBACK_CONFIG));
     }
@@ -188,6 +349,24 @@
       .catch(function () {
         return cloneData(FALLBACK_CONFIG);
       });
+  }
+
+  function loadBaseConfig() {
+    return loadLocalJsonConfig().then(function (localConfig) {
+      return fetchFromSupabase(localConfig)
+        .then(function (remoteConfig) {
+          if (remoteConfig) {
+            state.cloudActive = true;
+            return remoteConfig;
+          }
+          state.cloudActive = false;
+          return localConfig;
+        })
+        .catch(function () {
+          state.cloudActive = false;
+          return localConfig;
+        });
+    });
   }
 
   function mergeWithLocalConfig(baseConfig) {
@@ -553,12 +732,30 @@
 
           var webpDataUrl = canvas.toDataURL('image/webp', quality);
           var approxBytes = Math.round((webpDataUrl.length * 3) / 4);
-          resolve({
-            dataUrl: webpDataUrl,
-            width: targetW,
-            height: targetH,
-            sizeKB: Math.max(1, Math.round(approxBytes / 1024))
-          });
+
+          if (typeof canvas.toBlob === 'function') {
+            canvas.toBlob(
+              function (blob) {
+                resolve({
+                  dataUrl: webpDataUrl,
+                  blob: blob,
+                  width: targetW,
+                  height: targetH,
+                  sizeKB: Math.max(1, Math.round((blob ? blob.size : approxBytes) / 1024))
+                });
+              },
+              'image/webp',
+              quality
+            );
+          } else {
+            resolve({
+              dataUrl: webpDataUrl,
+              blob: null,
+              width: targetW,
+              height: targetH,
+              sizeKB: Math.max(1, Math.round(approxBytes / 1024))
+            });
+          }
         };
         img.src = ev.target.result;
       };
@@ -566,10 +763,113 @@
     });
   }
 
+  function uploadWebpToCloudinary(blob, fileName) {
+    var infra = getInfraConfig();
+    if (!hasCloudinaryConfig(infra)) {
+      return Promise.resolve('');
+    }
+    var formData = new FormData();
+    formData.append('file', blob, (slugify(fileName) || 'peca') + '.webp');
+    formData.append('upload_preset', infra.cloudinaryUploadPreset);
+    formData.append('folder', 'vitrine/' + state.tenantSlug);
+
+    var endpoint =
+      'https://api.cloudinary.com/v1_1/' +
+      encodeURIComponent(infra.cloudinaryCloudName) +
+      '/image/upload';
+
+    return fetch(endpoint, {
+      method: 'POST',
+      body: formData
+    })
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error('Falha no upload Cloudinary (HTTP ' + res.status + ').');
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !data.secure_url) {
+          throw new Error('Resposta inválida do Cloudinary.');
+        }
+        return data.secure_url;
+      });
+  }
+
+  function isUuid(value) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(value || ''));
+  }
+
+  function upsertProductInSupabase(payload) {
+    var infra = getInfraConfig();
+    if (!hasSupabaseConfig(infra)) {
+      return Promise.resolve(null);
+    }
+    return getOrPromptAdminPinHash().then(function (pinHash) {
+      var rpcUrl = infra.supabaseUrl + '/rest/v1/rpc/vitrine_upsert_product';
+      return fetch(rpcUrl, {
+        method: 'POST',
+        headers: supabaseHeaders(infra),
+        body: JSON.stringify({
+          p_tenant_slug: state.tenantSlug,
+          p_pin_hash: pinHash,
+          p_product_id: isUuid(payload.id) ? payload.id : null,
+          p_name: payload.name,
+          p_category: payload.category,
+          p_price: payload.price,
+          p_lead_time: payload.leadTime,
+          p_description: payload.description,
+          p_image_url: payload.image || '',
+          p_sort_order: payload.sortOrder || 0
+        })
+      }).then(function (res) {
+        if (!res.ok) {
+          return res.text().then(function (txt) {
+            if (res.status === 400 || res.status === 401 || txt.indexOf('PIN') !== -1) {
+              sessionStorage.removeItem(PIN_SESSION_KEY);
+            }
+            throw new Error('Erro ao salvar no Supabase: ' + (txt || res.status));
+          });
+        }
+        return res.json();
+      });
+    });
+  }
+
+  function deleteProductInSupabase(productId) {
+    var infra = getInfraConfig();
+    if (!hasSupabaseConfig(infra) || !isUuid(productId)) {
+      return Promise.resolve(false);
+    }
+    return getOrPromptAdminPinHash().then(function (pinHash) {
+      var rpcUrl = infra.supabaseUrl + '/rest/v1/rpc/vitrine_delete_product';
+      return fetch(rpcUrl, {
+        method: 'POST',
+        headers: supabaseHeaders(infra),
+        body: JSON.stringify({
+          p_tenant_slug: state.tenantSlug,
+          p_pin_hash: pinHash,
+          p_product_id: productId
+        })
+      }).then(function (res) {
+        if (!res.ok) {
+          return res.text().then(function (txt) {
+            if (txt.indexOf('PIN') !== -1) {
+              sessionStorage.removeItem(PIN_SESSION_KEY);
+            }
+            throw new Error('Erro ao excluir no Supabase: ' + (txt || res.status));
+          });
+        }
+        return true;
+      });
+    });
+  }
+
   function resetAdminForm() {
     els.adminForm.reset();
     els.adminEditId.value = '';
     state.pendingWebpImage = '';
+    state.pendingWebpBlob = null;
     els.imagePreviewWrap.hidden = true;
     els.imagePreview.src = '';
     els.imageMeta.textContent = '';
@@ -625,6 +925,7 @@
     els.prodLeadTime.value = prod.leadTime || '';
     els.prodDescription.value = prod.description || '';
     state.pendingWebpImage = prod.image || '';
+    state.pendingWebpBlob = null;
 
     if (prod.image) {
       els.imagePreview.src = prod.image;
@@ -748,6 +1049,7 @@
       compressImageToWebp(file, 800, 0.82)
         .then(function (result) {
           state.pendingWebpImage = result.dataUrl;
+          state.pendingWebpBlob = result.blob || null;
           els.imagePreview.src = result.dataUrl;
           els.imageMeta.textContent =
             'WebP ' + result.width + 'x' + result.height + 'px • ' + result.sizeKB + ' KB';
@@ -772,39 +1074,84 @@
         return;
       }
 
-      if (editId) {
-        var existing = findProductById(editId);
-        if (existing) {
-          existing.name = name;
-          existing.category = category;
-          existing.price = price;
-          existing.leadTime = leadTime;
-          existing.description = description;
-          if (state.pendingWebpImage) {
-            existing.image = state.pendingWebpImage;
-          }
-        }
-        showToast('Peça atualizada!');
-      } else {
-        var newId = slugify(name) + '-' + Date.now().toString(36).slice(-4);
-        state.config.products.unshift({
-          id: newId,
-          name: name,
-          category: category,
-          price: price,
-          leadTime: leadTime,
-          description: description,
-          image: state.pendingWebpImage || FALLBACK_CONFIG.products[0].image
-        });
-        showToast('Nova peça adicionada!');
+      var saveBtn = document.getElementById('admin-save-btn');
+      if (saveBtn) saveBtn.disabled = true;
+
+      var infra = getInfraConfig();
+      var uploadPromise = Promise.resolve(state.pendingWebpImage || '');
+      if (state.pendingWebpBlob && hasCloudinaryConfig(infra)) {
+        showToast('Enviando foto WebP para o Cloudinary...');
+        uploadPromise = uploadWebpToCloudinary(state.pendingWebpBlob, name);
       }
 
-      saveConfigToLocalStorage();
-      renderCategories();
-      renderProducts();
-      renderCart();
-      renderAdminList();
-      resetAdminForm();
+      uploadPromise
+        .then(function (finalImageUrl) {
+          var existing = editId ? findProductById(editId) : null;
+          var resolvedImage =
+            finalImageUrl ||
+            (existing ? existing.image : '') ||
+            FALLBACK_CONFIG.products[0].image;
+
+          if (hasSupabaseConfig(infra) && navigator.onLine) {
+            return upsertProductInSupabase({
+              id: editId || null,
+              name: name,
+              category: category,
+              price: price,
+              leadTime: leadTime,
+              description: description,
+              image: resolvedImage,
+              sortOrder: existing ? existing.sortOrder || 0 : 0
+            }).then(function (savedRow) {
+              var mapped = mapSupabaseProduct(savedRow, FALLBACK_CONFIG.products);
+              if (editId && existing) {
+                Object.assign(existing, mapped);
+              } else {
+                state.config.products.unshift(mapped);
+              }
+              state.cloudActive = true;
+              showToast(editId ? 'Peça atualizada na nuvem!' : 'Peça salva no Supabase!');
+            });
+          }
+
+          if (editId && existing) {
+            existing.name = name;
+            existing.category = category;
+            existing.price = price;
+            existing.leadTime = leadTime;
+            existing.description = description;
+            if (resolvedImage) {
+              existing.image = resolvedImage;
+            }
+            showToast('Peça atualizada localmente!');
+          } else {
+            var newId = slugify(name) + '-' + Date.now().toString(36).slice(-4);
+            state.config.products.unshift({
+              id: newId,
+              name: name,
+              category: category,
+              price: price,
+              leadTime: leadTime,
+              description: description,
+              image: resolvedImage
+            });
+            showToast('Nova peça adicionada localmente!');
+          }
+          saveConfigToLocalStorage();
+        })
+        .then(function () {
+          renderCategories();
+          renderProducts();
+          renderCart();
+          renderAdminList();
+          resetAdminForm();
+        })
+        .catch(function (err) {
+          showToast(err.message || 'Erro ao salvar peça.');
+        })
+        .finally(function () {
+          if (saveBtn) saveBtn.disabled = false;
+        });
     });
 
     els.adminProductList.addEventListener('click', function (ev) {
@@ -816,15 +1163,29 @@
       var delBtn = ev.target.closest('[data-admin-delete]');
       if (delBtn) {
         var id = delBtn.getAttribute('data-admin-delete');
-        state.config.products = state.config.products.filter(function (p) {
-          return p.id !== id;
-        });
-        saveConfigToLocalStorage();
-        renderCategories();
-        renderProducts();
-        renderCart();
-        renderAdminList();
-        showToast('Peça removida.');
+        var infra = getInfraConfig();
+        var deletePromise =
+          hasSupabaseConfig(infra) && navigator.onLine && isUuid(id)
+            ? deleteProductInSupabase(id)
+            : Promise.resolve(false);
+
+        deletePromise
+          .then(function (deletedRemotely) {
+            state.config.products = state.config.products.filter(function (p) {
+              return p.id !== id;
+            });
+            if (!deletedRemotely) {
+              saveConfigToLocalStorage();
+            }
+            renderCategories();
+            renderProducts();
+            renderCart();
+            renderAdminList();
+            showToast(deletedRemotely ? 'Peça removida do Supabase.' : 'Peça removida.');
+          })
+          .catch(function (err) {
+            showToast(err.message || 'Erro ao remover peça.');
+          });
       }
     });
 
@@ -842,7 +1203,7 @@
 
     loadBaseConfig().then(function (baseConfig) {
       state.baseConfig = baseConfig;
-      state.config = mergeWithLocalConfig(baseConfig);
+      state.config = state.cloudActive ? cloneData(baseConfig) : mergeWithLocalConfig(baseConfig);
       applyTheme(state.config.theme);
       renderStoreHeader();
       renderCategories();
