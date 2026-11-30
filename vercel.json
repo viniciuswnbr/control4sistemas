@@ -16,7 +16,7 @@
     },
     {
       "source": "/loja/:slug",
-      "destination": "/clientes/atelie-fio-e-alma/index.html"
+      "destination": "/clientes/atelie-fio-e-alma"
     }
   ],
   "headers": [
