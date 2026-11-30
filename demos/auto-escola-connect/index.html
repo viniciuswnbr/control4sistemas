@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AutoEscola Connect | Marketplace de Aulas Práticas de Direção — Demo Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Protótipo comercial interativo de marketplace para aulas práticas de direção: fluxo completo de aluno, instrutor credenciado e painel administrativo."
+  />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] =
+        c[a] ||
+        function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra Superior Discreta de Demonstração Comercial -->
+  <header class="demo-bar" role="banner">
+    <div class="demo-bar__inner">
+      <div class="demo-bar__brand">
+        <span class="demo-bar__dot" aria-hidden="true"></span>
+        <span class="demo-bar__label">Control 4 • Demo Ao Vivo</span>
+      </div>
+
+      <nav class="demo-bar__nav" aria-label="Seletor de Jornada">
+        <button type="button" class="demo-pill" data-journey="home">Início</button>
+        <button type="button" class="demo-pill" data-journey="student">1. Jornada do Aluno</button>
+        <button type="button" class="demo-pill" data-journey="instructor">2. Jornada do Instrutor</button>
+        <button type="button" class="demo-pill" data-journey="admin">3. Painel Admin</button>
+      </nav>
+
+      <button type="button" id="btn-reset-demo" class="demo-reset" title="Restaurar dados iniciais da demonstração">
+        Resetar Demo
+      </button>
+    </div>
+  </header>
+
+  <!-- Shell Principal Mobile-First -->
+  <main class="viewport-stage">
+    <div id="app-shell" class="app-shell" aria-live="polite"></div>
+  </main>
+
+  <!-- Camada de Modais e Notificações -->
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+  <div id="toast-root" class="toast-root" aria-live="assertive"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
