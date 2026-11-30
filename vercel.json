@@ -19,19 +19,6 @@
       "destination": "/clientes/atelie-fio-e-alma/index.html"
     }
   ],
-  "redirects": [
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.control4sistemas.com.br"
-        }
-      ],
-      "destination": "https://control4sistemas.com.br/$1",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/sitemap.xml",
