@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /obrigado
 
-Sitemap: https://www.control4sistemas.com.br/sitemap.xml
+Sitemap: https://control4sistemas.com.br/sitemap.xml
