@@ -161,6 +161,8 @@
     prodDescription: document.getElementById('prod-description'),
     prodImageAspect: document.getElementById('prod-image-aspect'),
     prodImageFile: document.getElementById('prod-image-file'),
+    prodImageLabelText: document.getElementById('prod-image-label-text'),
+    inappBrowserWarning: document.getElementById('inapp-browser-warning'),
     imagePreviewWrap: document.getElementById('image-preview-wrap'),
     imagePreview: document.getElementById('image-preview'),
     imageMeta: document.getElementById('image-meta'),
@@ -940,6 +942,9 @@
     els.imagePreviewWrap.hidden = true;
     els.imagePreview.src = '';
     els.imageMeta.textContent = '';
+    if (els.prodImageLabelText) {
+      els.prodImageLabelText.textContent = 'Escolher foto da galeria ou câmera';
+    }
     els.adminFormHeading.textContent = 'Adicionar nova peça';
     els.adminCancelEditBtn.hidden = true;
   }
@@ -971,6 +976,11 @@
 
   function openAdmin() {
     renderAdminList();
+    if (els.inappBrowserWarning) {
+      var ua = navigator.userAgent || '';
+      var isInApp = /Instagram|FBAN|FBAV|FB_IAB|Line|MicroMessenger|wv\)/i.test(ua);
+      els.inappBrowserWarning.hidden = !isInApp;
+    }
     els.adminBackdrop.hidden = false;
     els.adminModal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1156,6 +1166,11 @@
     function handleAdminPhotoSelection() {
       var file = els.prodImageFile.files && els.prodImageFile.files[0];
       if (!file) return;
+      if (els.prodImageLabelText) {
+        els.prodImageLabelText.textContent = file.name;
+      }
+      els.imageMeta.textContent = 'Processando imagem...';
+      els.imagePreviewWrap.hidden = false;
       var aspect = els.prodImageAspect ? els.prodImageAspect.value : '1:1';
       compressImageToWebp(file, 800, 0.80, aspect)
         .then(function (result) {
@@ -1167,6 +1182,7 @@
           els.imagePreviewWrap.hidden = false;
         })
         .catch(function (err) {
+          els.imagePreviewWrap.hidden = true;
           showToast(err.message || 'Erro ao processar imagem.');
         });
     }
