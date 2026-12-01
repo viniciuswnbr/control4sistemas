@@ -8,8 +8,9 @@
   --border: #EAE0D5;
   --badge-bg: #F5E6DF;
   --badge-text: #8E3F29;
-  --whatsapp: #1F8A4C;
-  --whatsapp-dark: #176D3B;
+  --whatsapp: #1E7E34;
+  --whatsapp-bright: #25D366;
+  --whatsapp-dark: #166127;
   --radius: 16px;
   --shadow: 0 8px 24px rgba(46, 37, 34, 0.06);
 }
@@ -170,10 +171,13 @@ textarea {
 }
 
 .category-pill {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
-  padding: 7px 14px;
+  padding: 8px 14px;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -214,7 +218,7 @@ textarea {
 /* Product Grid */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -299,9 +303,10 @@ textarea {
 
 .product-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding-top: 10px;
   margin-top: 4px;
   border-top: 1px solid var(--border);
@@ -311,6 +316,72 @@ textarea {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--text);
+}
+
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Quick Color & Size Chips */
+.quick-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.option-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option-chip:hover {
+  border-color: var(--primary);
+}
+
+.option-chip.active {
+  background: var(--badge-bg);
+  border-color: var(--primary);
+  color: var(--badge-text);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(46, 37, 34, 0.22);
+  flex-shrink: 0;
+}
+
+.product-card .quick-options {
+  padding-top: 4px;
+}
+
+.product-card .option-chip {
+  padding: 5px 9px;
+  font-size: 0.74rem;
 }
 
 .empty-state {
@@ -328,6 +399,7 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   border: 1px solid transparent;
   border-radius: 12px;
   padding: 10px 16px;
@@ -343,9 +415,34 @@ textarea {
 }
 
 .btn-sm {
+  min-height: 40px;
   padding: 8px 13px;
   font-size: 0.84rem;
   border-radius: 10px;
+}
+
+.btn-whatsapp-outline {
+  background: rgba(37, 211, 102, 0.1);
+  border-color: rgba(30, 126, 52, 0.35);
+  color: var(--whatsapp);
+}
+
+.btn-whatsapp-outline:hover {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: #FFFFFF;
+}
+
+.btn-subtle {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  font-size: 0.82rem;
+}
+
+.btn-subtle:hover {
+  color: var(--primary);
 }
 
 .btn-block {
@@ -387,8 +484,8 @@ textarea {
 }
 
 .icon-btn {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -398,6 +495,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 /* Footer */
@@ -449,28 +547,32 @@ textarea {
 /* Mobile Floating Cart Bar */
 .mobile-cart-bar {
   position: fixed;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   z-index: 25;
   background: var(--text);
   color: #FFFFFF;
   border-radius: 14px;
-  padding: 10px 14px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 12px 30px rgba(46, 37, 34, 0.25);
+  gap: 10px;
+  box-shadow: 0 12px 30px rgba(46, 37, 34, 0.28);
 }
 
 .mobile-cart-info {
   display: flex;
-  flex-direction: column;
-  font-size: 0.82rem;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-width: 0;
 }
 
-.mobile-cart-info strong {
-  font-size: 1rem;
+.mobile-cart-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 @media (min-width: 768px) {
@@ -526,10 +628,20 @@ textarea {
   color: var(--muted);
 }
 
+.shared-cart-banner {
+  background: #F5E6DF;
+  color: #8E3F29;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .drawer-body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 20px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -598,8 +710,8 @@ textarea {
 }
 
 .qty-btn {
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
   border: none;
   background: var(--bg);
   cursor: pointer;
@@ -607,13 +719,15 @@ textarea {
 }
 
 .qty-value {
-  min-width: 28px;
+  min-width: 30px;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 
 .remove-item-btn {
+  min-height: 40px;
+  padding: 0 8px;
   background: none;
   border: none;
   color: var(--muted);
@@ -624,31 +738,60 @@ textarea {
 
 .cart-item-note {
   width: 100%;
+  min-height: 40px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 7px 10px;
+  padding: 8px 10px;
   font-size: 0.82rem;
   background: var(--bg);
 }
 
 .drawer-footer {
-  padding: 16px 20px 20px;
+  padding: 14px 16px 18px;
   background: var(--surface);
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  max-height: 58vh;
+  overflow-y: auto;
+}
+
+.customer-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.customer-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 420px) {
+  .customer-fields-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-input-sm {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
 }
 
 .cart-totals {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .total-row {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   font-size: 0.88rem;
   color: var(--muted);
 }
@@ -656,6 +799,19 @@ textarea {
 .total-highlight {
   font-size: 1.05rem;
   color: var(--text);
+}
+
+.shipping-note {
+  margin: 0;
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.cart-share-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 /* Modal (Admin) */

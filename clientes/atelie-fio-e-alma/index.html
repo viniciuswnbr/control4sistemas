@@ -140,11 +140,10 @@
   <!-- Floating Mobile Cart Bar -->
   <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
     <div class="mobile-cart-info">
-      <span id="mobile-cart-summary">0 itens</span>
-      <strong id="mobile-cart-total">R$ 0,00</strong>
+      <span id="mobile-cart-summary">0 itens • R$ 0,00</span>
     </div>
-    <button type="button" id="mobile-open-cart-btn" class="btn btn-primary btn-sm">
-      Ver sacola
+    <button type="button" id="mobile-open-cart-btn" class="btn btn-whatsapp btn-sm mobile-cart-cta">
+      Ver Sacola / Pedir &rarr;
     </button>
   </div>
 
@@ -156,28 +155,56 @@
       <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Fechar sacola">&times;</button>
     </div>
 
+    <div id="shared-cart-banner" class="shared-cart-banner" hidden>
+      ✨ Sacola pré-montada para você! Confira os detalhes e clique abaixo para confirmar.
+    </div>
+
     <div id="cart-items" class="drawer-body"></div>
 
     <div class="drawer-footer">
-      <div class="form-group">
-        <label for="customer-notes" class="form-label">Observações gerais (cor, tamanho ou endereço)</label>
-        <textarea
-          id="customer-notes"
-          class="form-textarea"
-          rows="2"
-          placeholder="Ex.: Cor terracota, tamanho M, entrega em São José dos Campos..."
-        ></textarea>
+      <div class="customer-fields">
+        <div class="customer-fields-row">
+          <div class="form-group">
+            <label for="customer-name" class="form-label">Seu nome</label>
+            <input
+              type="text"
+              id="customer-name"
+              class="form-input form-input-sm"
+              placeholder="Ex.: Maria Silva"
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="customer-location" class="form-label">Cidade / Bairro para entrega</label>
+            <input
+              type="text"
+              id="customer-location"
+              class="form-input form-input-sm"
+              placeholder="Ex.: São José dos Campos / Centro"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customer-notes" class="form-label">Observações extras (opcional)</label>
+          <textarea
+            id="customer-notes"
+            class="form-textarea form-input-sm"
+            rows="2"
+            placeholder="Ex.: Detalhes de ponto, embrulho para presente..."
+          ></textarea>
+        </div>
       </div>
 
       <div class="cart-totals">
         <div class="total-row">
-          <span>Prazo estimado</span>
-          <strong id="cart-lead-time">7 a 12 dias úteis</strong>
+          <span>Prazo estimado do pedido</span>
+          <strong id="cart-lead-time">até 12 dias úteis</strong>
         </div>
         <div class="total-row total-highlight">
           <span>Total estimado</span>
           <strong id="cart-total-value">R$ 0,00</strong>
         </div>
+        <p class="shipping-note">(Frete a combinar no WhatsApp)</p>
       </div>
 
       <a
@@ -193,14 +220,22 @@
         Enviar pedido no WhatsApp
       </a>
 
-      <button
-        type="button"
-        id="share-cart-btn"
-        class="btn btn-outline btn-block"
-        style="margin-top: 0.5rem;"
-      >
-        🔗 Compartilhar Carrinho
-      </button>
+      <div class="cart-share-actions">
+        <button
+          type="button"
+          id="share-cart-btn"
+          class="btn btn-outline btn-sm"
+        >
+          🔗 Compartilhar Carrinho
+        </button>
+        <button
+          type="button"
+          id="copy-quote-link-btn"
+          class="btn btn-subtle btn-sm"
+        >
+          📋 Copiar link do orçamento
+        </button>
+      </div>
     </div>
   </aside>
 
