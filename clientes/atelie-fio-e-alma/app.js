@@ -144,6 +144,7 @@
     cartLeadTime: document.getElementById('cart-lead-time'),
     cartTotalValue: document.getElementById('cart-total-value'),
     whatsappCheckoutBtn: document.getElementById('whatsapp-checkout-btn'),
+    shareCartBtn: document.getElementById('share-cart-btn'),
     openAdminBtn: document.getElementById('open-admin-btn'),
     closeAdminBtn: document.getElementById('close-admin-btn'),
     adminBackdrop: document.getElementById('admin-backdrop'),
@@ -158,6 +159,7 @@
     prodPrice: document.getElementById('prod-price'),
     prodLeadTime: document.getElementById('prod-leadtime'),
     prodDescription: document.getElementById('prod-description'),
+    prodImageAspect: document.getElementById('prod-image-aspect'),
     prodImageFile: document.getElementById('prod-image-file'),
     imagePreviewWrap: document.getElementById('image-preview-wrap'),
     imagePreview: document.getElementById('image-preview'),
@@ -719,10 +721,12 @@
       els.mobileCartTotal.textContent = formatBRL(totalValue);
       els.whatsappCheckoutBtn.href = buildWhatsAppUrl(totalValue, leadTimes);
       els.whatsappCheckoutBtn.classList.remove('disabled');
+      if (els.shareCartBtn) els.shareCartBtn.disabled = false;
     } else {
       els.mobileCartBar.hidden = true;
       els.whatsappCheckoutBtn.href = '#';
       els.whatsappCheckoutBtn.classList.add('disabled');
+      if (els.shareCartBtn) els.shareCartBtn.disabled = true;
     }
   }
 
@@ -738,10 +742,13 @@
     document.body.style.overflow = '';
   }
 
-  // Admin & Client-side WebP Compression
-  function compressImageToWebp(file, maxDimension, quality) {
+  // Admin & Client-side WebP Compression with Centered Auto-Crop (1:1 or 4:5)
+  function compressImageToWebp(file, maxDimension, quality, aspectRatio) {
     maxDimension = maxDimension || 800;
     quality = typeof quality === 'number' ? quality : 0.80;
+    aspectRatio = aspectRatio === '4:5' ? '4:5' : '1:1';
+    var targetRatio = aspectRatio === '4:5' ? 4 / 5 : 1;
+
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onerror = function () {
@@ -755,16 +762,40 @@
         img.onload = function () {
           var width = img.naturalWidth || img.width;
           var height = img.naturalHeight || img.height;
-          var scale = Math.min(1, maxDimension / Math.max(width, height));
-          var targetW = Math.max(1, Math.round(width * scale));
-          var targetH = Math.max(1, Math.round(height * scale));
+
+          // Mathematical object-fit: cover centered crop
+          var sx = 0;
+          var sy = 0;
+          var sWidth = width;
+          var sHeight = height;
+
+          if (width / height > targetRatio) {
+            sHeight = height;
+            sWidth = height * targetRatio;
+            sx = (width - sWidth) / 2;
+          } else {
+            sWidth = width;
+            sHeight = width / targetRatio;
+            sy = (height - sHeight) / 2;
+          }
+
+          var targetW;
+          var targetH;
+          if (aspectRatio === '4:5') {
+            targetH = Math.max(1, Math.min(maxDimension, Math.round(sHeight)));
+            targetW = Math.max(1, Math.round(targetH * (4 / 5)));
+          } else {
+            var side = Math.max(1, Math.min(maxDimension, Math.round(Math.min(sWidth, sHeight))));
+            targetW = side;
+            targetH = side;
+          }
 
           var canvas = document.createElement('canvas');
           canvas.width = targetW;
           canvas.height = targetH;
 
           var ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, targetW, targetH);
+          ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
 
           var webpDataUrl = canvas.toDataURL('image/webp', quality);
           var approxBytes = Math.round((webpDataUrl.length * 3) / 4);
@@ -1122,22 +1153,28 @@
       showToast('Catálogo restaurado para o padrão.');
     });
 
-    els.prodImageFile.addEventListener('change', function () {
+    function handleAdminPhotoSelection() {
       var file = els.prodImageFile.files && els.prodImageFile.files[0];
       if (!file) return;
-      compressImageToWebp(file, 800, 0.80)
+      var aspect = els.prodImageAspect ? els.prodImageAspect.value : '1:1';
+      compressImageToWebp(file, 800, 0.80, aspect)
         .then(function (result) {
           state.pendingWebpImage = result.dataUrl;
           state.pendingWebpBlob = result.blob || null;
           els.imagePreview.src = result.dataUrl;
           els.imageMeta.textContent =
-            'WebP ' + result.width + 'x' + result.height + 'px • ' + result.sizeKB + ' KB';
+            'WebP ' + result.width + 'x' + result.height + 'px (' + aspect + ') • ' + result.sizeKB + ' KB';
           els.imagePreviewWrap.hidden = false;
         })
         .catch(function (err) {
           showToast(err.message || 'Erro ao processar imagem.');
         });
-    });
+    }
+
+    els.prodImageFile.addEventListener('change', handleAdminPhotoSelection);
+    if (els.prodImageAspect) {
+      els.prodImageAspect.addEventListener('change', handleAdminPhotoSelection);
+    }
 
     els.adminForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -1277,6 +1314,37 @@
       }
     });
 
+    if (els.shareCartBtn) {
+      els.shareCartBtn.addEventListener('click', function () {
+        if (state.cart.length === 0) {
+          showToast('Adicione peças à sacola antes de compartilhar.');
+          return;
+        }
+        var serialized = state.cart
+          .map(function (entry) {
+            return encodeURIComponent(entry.id) + ':' + Math.max(1, Number(entry.qty) || 1);
+          })
+          .join(',');
+
+        var url = new URL(location.href);
+        url.searchParams.set('cart', serialized);
+        var shareUrl = url.toString();
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(shareUrl)
+            .then(function () {
+              showToast('Link do carrinho copiado!');
+            })
+            .catch(function () {
+              window.prompt('Copie o link do carrinho:', shareUrl);
+            });
+        } else {
+          window.prompt('Copie o link do carrinho:', shareUrl);
+        }
+      });
+    }
+
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
         if (els.lightbox && !els.lightbox.hidden) closeLightbox();
@@ -1284,6 +1352,30 @@
         if (!els.cartDrawer.hidden) closeCart();
       }
     });
+  }
+
+  function applySharedCartFromUrl(params) {
+    var cartParam = params.get('cart');
+    if (!cartParam) return false;
+
+    var items = [];
+    cartParam.split(',').forEach(function (pair) {
+      var parts = pair.split(':');
+      if (parts.length < 2) return;
+      var id = decodeURIComponent(parts[0] || '').trim();
+      var qty = Math.max(1, parseInt(parts[1], 10) || 1);
+      var prod = getProductById(id);
+      if (prod) {
+        items.push({ id: prod.id, qty: qty, note: '' });
+      }
+    });
+
+    if (items.length > 0) {
+      state.cart = items;
+      saveCart();
+      return true;
+    }
+    return false;
   }
 
   function init() {
@@ -1297,9 +1389,16 @@
       renderStoreHeader();
       renderCategories();
       renderProducts();
-      renderCart();
 
       var params = new URLSearchParams(location.search);
+      var loadedShared = applySharedCartFromUrl(params);
+      renderCart();
+
+      if (loadedShared) {
+        openCart();
+        showToast('Carrinho compartilhado carregado!');
+      }
+
       if (params.get('admin') === '1') {
         openAdmin();
       }

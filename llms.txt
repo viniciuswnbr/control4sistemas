@@ -15,11 +15,16 @@
 - **Propriedade e Controle:** Banco de dados e operação sob controle do cliente, sem cobrança por quantidade de usuários.
 
 ## Serviços e Soluções
-- [Vitrine Express WhatsApp](https://control4sistemas.com.br/#servicos): Catálogo digital rápido com carrinho, cálculo automático e envio do pedido formatado no WhatsApp (com chave Pix opcional).
-- [Site Institucional Alta Conversão](https://control4sistemas.com.br/#servicos): Páginas rápidas com foco em geração de leads no WhatsApp, SEO local e Google Analytics 4.
-- [Sistemas & Sob Medida](https://control4sistemas.com.br/#bases): Painéis de gestão financeira, estoque, pedidos, comissões, ordens de serviço e automações para eliminar planilhas.
+- [Vitrine Express WhatsApp](https://control4sistemas.com.br/#servicos): Catálogo digital rápido (a partir de R$ 397 setup + R$ 49/mês hospedagem/suporte) com carrinho, fotos WebP, carrinho compartilhável, chave Pix e envio do pedido formatado no WhatsApp com taxa 0% sobre vendas.
+- [Site Profissional + Google/IA](https://control4sistemas.com.br/#servicos): Landing pages e sites de alta conversão (a partir de R$ 697) com SEO local Vale do Paraíba, Schema JSON-LD e botão WhatsApp.
+- [Sistema & Automação Sob Medida](https://control4sistemas.com.br/#bases): Painéis de gestão financeira, estoque, pedidos, comissões, ordens de serviço, integrações Supabase/APIs e fluxos personalizados (a partir de R$ 1.490).
 - [Portfólio Interativo V1](https://control4sistemas.com.br/#projetos): 8 demonstrações funcionais no navegador (Pedidos & Comissões, Ordens de Serviço, Estoque & Alertas, Agendamento para Clínicas, Cotação com Fornecedores, Controle de Frota, Gestor de Obras, Revenda & Consignado).
-- [Diagnóstico Gratuito](https://control4sistemas.com.br/diagnostico): Avaliação rápida para identificar gargalos operacionais.
+
+## Ferramentas Gratuitas & Parceiros
+- [Auditoria Gratuita de Presença Digital](https://control4sistemas.com.br/auditoria): Diagnóstico instantâneo com nota de presença digital, estimativa de receita perdida por ano e cartão visual PNG para download.
+- [Gerador Gratuito de Placa Pix + QR Code](https://control4sistemas.com.br/placa-pix): Gerador público de placa de balcão com payload EMV Pix oficial (CRC16 válido), upload opcional de logo, download em PNG e impressão em PDF A4.
+- [Diagnóstico Operacional Gratuito](https://control4sistemas.com.br/diagnostico): Avaliação rápida para identificar gargalos operacionais.
+- [Kit Parceiro (Comissão 20% a 30%)](https://control4sistemas.com.br/kit-parceiro): Programa de indicação para designers, social medias e fotógrafos com 20% a 30% de comissão sobre o setup, scripts prontos e gerador de artes.
 
 ## Cases em Produção
 - [Ateliê Fio & Alma — Vitrine Express](https://control4sistemas.com.br/loja/atelie-fio-e-alma): Catálogo artesanal em produção com carregamento instantâneo, upload e conversão automática de fotos para WebP, painel administrativo protegido por PIN e pedidos direto no WhatsApp com taxa zero.

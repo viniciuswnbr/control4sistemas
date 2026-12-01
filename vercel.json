@@ -3,6 +3,18 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/kit-parceiro",
+      "destination": "/kit-parceiro.html"
+    },
+    {
+      "source": "/auditoria",
+      "destination": "/auditoria.html"
+    },
+    {
+      "source": "/placa-pix",
+      "destination": "/placa-pix.html"
+    },
+    {
       "source": "/loja/:slug/styles.css",
       "destination": "/clientes/atelie-fio-e-alma/styles.css"
     },

@@ -178,6 +178,7 @@
 
   function updateFloatingWhatsApp(sectionId) {
     if (!waFloatBtn) return;
+    if (waFloatBtn.getAttribute('data-wa-locked') === 'true') return;
     const ctx = WA_CONTEXT_MAP[sectionId];
     if (!ctx) return;
 
@@ -189,11 +190,14 @@
   }
 
   if (waFloatBtn) {
+    const isLocked = waFloatBtn.getAttribute('data-wa-locked') === 'true';
     const defaultMsg = waFloatBtn.getAttribute('data-wa-default');
-    if (defaultMsg) {
-      waFloatBtn.href = buildWhatsAppUrl(defaultMsg);
-    } else {
-      updateFloatingWhatsApp('hero');
+    if (!isLocked) {
+      if (defaultMsg) {
+        waFloatBtn.href = buildWhatsAppUrl(defaultMsg);
+      } else {
+        updateFloatingWhatsApp('hero');
+      }
     }
 
     waFloatBtn.addEventListener('click', () => {
