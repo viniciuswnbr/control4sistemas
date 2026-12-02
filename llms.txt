@@ -21,10 +21,16 @@
 - [Portfólio Interativo V1](https://control4sistemas.com.br/#projetos): 8 demonstrações funcionais no navegador (Pedidos & Comissões, Ordens de Serviço, Estoque & Alertas, Agendamento para Clínicas, Cotação com Fornecedores, Controle de Frota, Gestor de Obras, Revenda & Consignado).
 
 ## Ferramentas Gratuitas & Parceiros
-- [Auditoria Gratuita de Presença Digital](https://control4sistemas.com.br/auditoria): Diagnóstico instantâneo com nota de presença digital, estimativa de receita perdida por ano e cartão visual PNG para download.
+- [Link de Cobrança Pix com Valor Fixo](https://control4sistemas.com.br/pagar): Gerador gratuito de link de pagamento Pix travado no valor exato do serviço (EMV CRC16 campo 54) com QR Code e botão Copia-e-Cola.
+- [Auditoria Gratuita de Presença Digital & PageSpeed](https://control4sistemas.com.br/auditoria): Diagnóstico instantâneo com consulta ao Google PageSpeed Insights Mobile, nota comparativa e estimativa de receita perdida por ano.
 - [Gerador Gratuito de Placa Pix + QR Code](https://control4sistemas.com.br/placa-pix): Gerador público de placa de balcão com payload EMV Pix oficial (CRC16 válido), upload opcional de logo, download em PNG e impressão em PDF A4.
+- [Onboarding Rápido (Começar Projeto)](https://control4sistemas.com.br/comecar): Fluxo guiado em 5 perguntas para estruturar sua Vitrine Express, Site Profissional ou Sistema Sob Medida.
+- [Para Gestores de Tráfego & Agências](https://control4sistemas.com.br/para-gestores): Entrega expressa em 48h de Landing Pages (PageSpeed 95+) e Vitrines Express em modelo White-Label ou Comissão Recorrente.
 - [Diagnóstico Operacional Gratuito](https://control4sistemas.com.br/diagnostico): Avaliação rápida para identificar gargalos operacionais.
 - [Kit Parceiro (Comissão 20% a 30%)](https://control4sistemas.com.br/kit-parceiro): Programa de indicação para designers, social medias e fotógrafos com 20% a 30% de comissão sobre o setup, scripts prontos e gerador de artes.
 
-## Cases em Produção
+## Cases & Demos em Produção
 - [Ateliê Fio & Alma — Vitrine Express](https://control4sistemas.com.br/loja/atelie-fio-e-alma): Catálogo artesanal em produção com carregamento instantâneo, upload e conversão automática de fotos para WebP, painel administrativo protegido por PIN e pedidos direto no WhatsApp com taxa zero.
+- [Forno & Brasa Pizzaria — Demo Gastronomia](https://control4sistemas.com.br/loja/demo-pizzaria): Loja demo interativa de pizzaria/delivery com carrinho WhatsApp sem taxas.
+- [Studio Bella — Demo Moda & Acessórios](https://control4sistemas.com.br/loja/demo-moda): Loja demo interativa de moda feminina com seleção de cores e tamanhos.
+- [Espaço Lumina — Demo Estética & Serviços](https://control4sistemas.com.br/loja/demo-estetica): Loja demo interativa de clínica estética e agendamentos.

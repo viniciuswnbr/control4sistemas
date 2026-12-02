@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link de Cobrança Pix com Valor Fixo Grátis | Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Gere gratuitamente um link de pagamento Pix com valor travado, QR Code oficial (EMV CRC16) e botão Copia e Cola para enviar no WhatsApp."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/pagar" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://control4sistemas.com.br/pagar" />
+  <meta property="og:title" content="Link de Cobrança Pix com Valor Fixo Grátis | Control 4 Sistemas" />
+  <meta
+    property="og:description"
+    content="Crie seu link de cobrança Pix travado no valor exato do serviço e envie no WhatsApp sem pagar taxas."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="/" class="inline-flex items-center gap-2 font-mono text-sm sm:text-base font-bold tracking-wider text-slate-900">
+          <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+          <span>CONTROL 4 <span class="text-sky-600">//</span> SISTEMAS</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="/placa-pix" class="hover:text-sky-600 transition-colors">Placa Pix Balcão</a>
+          <a href="/pagar" class="text-emerald-600 font-semibold">Link Pix Valor Fixo</a>
+          <a href="/auditoria" class="hover:text-sky-600 transition-colors">Auditoria Grátis</a>
+          <a href="/comecar" class="hover:text-sky-600 transition-colors">Começar Projeto</a>
+        </nav>
+        <a href="/comecar" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 transition-colors">
+          <span>Quero Minha Vitrine</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <!-- MODO PAGADOR (quando aberto via link de cobrança) -->
+    <section id="payer-view" class="max-w-md mx-auto hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-emerald-600 px-6 py-5 text-white">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-emerald-200"></span>
+              Cobrança Pix Segura
+            </span>
+            <span id="payer-city-badge" class="text-xs font-mono text-emerald-100"></span>
+          </div>
+          <h1 id="payer-merchant-name" class="mt-3 text-xl font-extrabold">Profissional</h1>
+          <p id="payer-service-desc" class="text-sm text-emerald-100 mt-0.5">Serviço / Pagamento</p>
+        </div>
+
+        <div class="p-6 text-center space-y-5">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl py-3 px-4">
+            <span class="block text-xs font-mono uppercase text-slate-500">Valor exato a pagar</span>
+            <strong id="payer-amount-display" class="text-3xl font-extrabold text-slate-900">R$ 0,00</strong>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <div id="payer-qr-box" class="p-3 bg-white border-2 border-slate-200 rounded-2xl shadow-sm inline-block"></div>
+            <p class="mt-2 text-xs text-slate-500">Escaneie o QR Code no app do seu banco</p>
+          </div>
+
+          <button
+            type="button"
+            id="payer-copy-btn"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
+          >
+            <span>📋 Copiar Código Pix Copia-e-Cola</span>
+          </button>
+
+          <div class="text-left">
+            <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Código EMV Pix</label>
+            <p id="payer-emv-code" class="text-[11px] font-mono bg-slate-100 text-slate-600 p-2.5 rounded-lg break-all border border-slate-200 max-h-20 overflow-y-auto"></p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <button type="button" id="switch-to-generator-btn" class="text-sky-600 font-semibold hover:underline">
+              + Criar meu próprio link Pix
+            </button>
+            <span class="text-slate-400">Taxa 0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODO GERADOR (padrão em /pagar) -->
+    <section id="generator-view" class="max-w-5xl mx-auto">
+      <div class="max-w-2xl mb-8">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-mono font-medium text-emerald-700 mb-3">
+          <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+          <span>FERRAMENTA GRATUITA • SEM TAXAS</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          Gerador de Link de Cobrança Pix com Valor Fixo
+        </h1>
+        <p class="mt-3 text-base text-slate-600">
+          Ideal para prestadores de serviço, autônomos e entregas. Gere um link profissional já travado no valor exato do serviço para seu cliente pagar em 1 clique.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Formulário -->
+        <form id="pix-link-form" class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div>
+            <label for="gen-name" class="block text-sm font-semibold text-slate-700 mb-1">Seu Nome ou Empresa *</label>
+            <input type="text" id="gen-name" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" placeholder="Ex.: Studio Ana Manicure" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="gen-key" class="block text-sm font-semibold text-slate-700 mb-1">Chave Pix *</label>
+              <input type="text" id="gen-key" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" placeholder="CPF, CNPJ, E-mail ou Celular" />
+            </div>
+            <div>
+              <label for="gen-city" class="block text-sm font-semibold text-slate-700 mb-1">Cidade *</label>
+              <input type="text" id="gen-city" required value="Taubate" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" placeholder="Ex.: Taubaté" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="gen-amount" class="block text-sm font-semibold text-slate-700 mb-1">Valor da Cobrança (R$) *</label>
+              <input type="number" id="gen-amount" step="0.01" min="0.01" required value="150.00" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono font-bold focus:border-emerald-500 focus:outline-none" placeholder="150.00" />
+            </div>
+            <div>
+              <label for="gen-desc" class="block text-sm font-semibold text-slate-700 mb-1">Descrição do Serviço</label>
+              <input type="text" id="gen-desc" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" placeholder="Ex.: Alongamento em Gel" />
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <label class="block text-xs font-mono uppercase text-slate-500 mb-1.5">Link de Cobrança Gerado</label>
+            <div class="flex gap-2">
+              <input type="text" id="generated-link-output" readonly class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-700" />
+              <button type="button" id="copy-generated-link-btn" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 whitespace-nowrap">
+                Copiar Link
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a id="share-link-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">
+              <span>Enviar Cobrança no WhatsApp</span>
+            </a>
+            <button type="button" id="preview-payer-btn" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+              Visualizar Tela
+            </button>
+          </div>
+        </form>
+
+        <!-- Prévia ao vivo -->
+        <div class="lg:col-span-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden max-w-md mx-auto">
+            <div class="bg-emerald-600 px-5 py-4 text-white flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-mono uppercase text-emerald-100">Prévia da Tela do Pagador</p>
+                <h2 id="preview-merchant" class="text-lg font-extrabold">Studio Ana Manicure</h2>
+                <p id="preview-desc" class="text-xs text-emerald-100">Serviço agendado</p>
+              </div>
+              <div class="text-right">
+                <span class="block text-[10px] font-mono uppercase text-emerald-100">Valor Fixo</span>
+                <strong id="preview-amount" class="text-xl font-extrabold">R$ 150,00</strong>
+              </div>
+            </div>
+            <div class="p-5 text-center space-y-4">
+              <div id="preview-qr-box" class="inline-block p-2.5 border border-slate-200 rounded-xl bg-white"></div>
+              <button type="button" id="preview-copy-emv-btn" class="w-full rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 py-2.5 text-xs font-bold hover:bg-emerald-100">
+                📋 Testar Copiar Código Pix Copia-e-Cola
+              </button>
+              <p id="preview-emv-text" class="text-[10px] font-mono text-slate-400 break-all text-left bg-slate-50 p-2 rounded-lg border border-slate-100"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 px-4 text-center">
+    <p class="text-xs text-slate-500">
+      Criado gratuitamente por <a href="/" class="font-semibold text-sky-600 hover:underline">Control 4 Sistemas</a> — Tenha seu site ou catálogo sem taxas.
+    </p>
+  </footer>
+
+  <script src="/pagar.js"></script>
+  <script>
+    if (window.lucide) { window.lucide.createIcons(); }
+  </script>
+</body>
+</html>

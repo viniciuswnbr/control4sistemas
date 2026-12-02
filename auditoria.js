@@ -49,6 +49,11 @@
   const downloadBtn = document.getElementById('download-audit-btn');
   const shareBtn = document.getElementById('share-audit-btn');
   const waCta = document.getElementById('audit-wa-cta');
+  const psCurrentScoreEl = document.getElementById('ps-current-score');
+  const psStatusEl = document.getElementById('pagespeed-status');
+
+  let livePageSpeedScore = null;
+  let lastTestedUrl = '';
 
   function formatBRL(val) {
     return Number(val || 0).toLocaleString('pt-BR', {
@@ -89,7 +94,9 @@
     const profile = CHANNEL_PROFILES[channelKey] || CHANNEL_PROFILES.direct;
 
     let score = profile.score;
-    if (handle.includes('.com') || handle.includes('http')) {
+    if (livePageSpeedScore !== null) {
+      score = livePageSpeedScore;
+    } else if (handle.includes('.com') || handle.includes('http')) {
       score = Math.min(64, score + 6);
     }
 
@@ -242,7 +249,13 @@
     if (scoreBadge) {
       scoreBadge.textContent = data.score + '/100';
       scoreBadge.className =
-        'font-mono text-base font-extrabold ' + (data.score < 45 ? 'text-amber-600' : 'text-sky-600');
+        'font-mono text-base font-extrabold ' + (data.score < 45 ? 'text-amber-600' : data.score >= 85 ? 'text-emerald-600' : 'text-sky-600');
+    }
+
+    if (psCurrentScoreEl) {
+      psCurrentScoreEl.textContent = data.score + '/100';
+      psCurrentScoreEl.className =
+        'text-2xl font-mono font-extrabold ' + (data.score < 50 ? 'text-rose-600' : data.score < 85 ? 'text-amber-600' : 'text-emerald-600');
     }
 
     if (summaryHeadline) {
@@ -264,10 +277,67 @@
     return data;
   }
 
+  function normalizeWebsiteUrl(raw) {
+    const val = String(raw || '').trim();
+    if (!val || val.startsWith('@') || val.includes(' ')) return '';
+    if (/^https?:\/\//i.test(val)) return val;
+    if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(val)) return 'https://' + val;
+    return '';
+  }
+
+  async function runPageSpeedCheck(rawHandle) {
+    const targetUrl = normalizeWebsiteUrl(rawHandle);
+    if (!targetUrl) {
+      livePageSpeedScore = null;
+      lastTestedUrl = '';
+      if (psStatusEl) psStatusEl.textContent = 'Estimativa de canal';
+      updateDiagnostic();
+      return;
+    }
+    if (targetUrl === lastTestedUrl && livePageSpeedScore !== null) {
+      return;
+    }
+
+    if (psStatusEl) psStatusEl.textContent = 'Consultando Google PageSpeed...';
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+
+    try {
+      const apiUrl =
+        'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=' +
+        encodeURIComponent(targetUrl) +
+        '&strategy=mobile';
+      const res = await fetch(apiUrl, controller ? { signal: controller.signal } : undefined);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      const rawScore =
+        json &&
+        json.lighthouseResult &&
+        json.lighthouseResult.categories &&
+        json.lighthouseResult.categories.performance &&
+        json.lighthouseResult.categories.performance.score;
+
+      if (typeof rawScore === 'number') {
+        livePageSpeedScore = Math.round(rawScore * 100);
+        lastTestedUrl = targetUrl;
+        if (psStatusEl) psStatusEl.textContent = 'Google PageSpeed Mobile ao vivo';
+      } else {
+        throw new Error('Score indisponível');
+      }
+    } catch (_err) {
+      livePageSpeedScore = null;
+      if (psStatusEl) psStatusEl.textContent = 'Estimativa (API PageSpeed indisponível)';
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+      updateDiagnostic();
+    }
+  }
+
   if (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       const data = updateDiagnostic();
+      runPageSpeedCheck(bizHandleInput ? bizHandleInput.value : '');
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'auditoria_gerada', {
           event_category: 'lead_magnet',
@@ -277,7 +347,13 @@
       }
     });
 
-    form.addEventListener('input', updateDiagnostic);
+    form.addEventListener('input', function () {
+      if (!normalizeWebsiteUrl(bizHandleInput ? bizHandleInput.value : '')) {
+        livePageSpeedScore = null;
+        if (psStatusEl) psStatusEl.textContent = 'Estimativa de canal';
+      }
+      updateDiagnostic();
+    });
     form.addEventListener('change', updateDiagnostic);
   }
 

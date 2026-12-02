@@ -1120,3 +1120,237 @@ textarea {
 [hidden] {
   display: none !important;
 }
+
+/* Buyer Express Autofill Badge */
+.buyer-autofill-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.buyer-clear-btn {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.buyer-clear-btn:hover {
+  opacity: 0.8;
+}
+
+/* AI Magic Copy Button */
+.ai-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ai-label-row .form-label {
+  margin-bottom: 0;
+}
+
+.btn-ai-magic {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--primary);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-ai-magic:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-ai-magic:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Admin Widget Snippet Box */
+.admin-widget-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.admin-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+}
+
+.admin-widget-code {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Print-only Offline Catalog Sheet */
+.print-catalog-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .site-header,
+  .main-content,
+  .site-footer,
+  .mobile-cart-bar,
+  .drawer-backdrop,
+  .drawer,
+  .modal-backdrop,
+  .modal,
+  .lightbox,
+  .toast,
+  #ct4-widget-root {
+    display: none !important;
+  }
+
+  .print-catalog-sheet {
+    display: block !important;
+    width: 100%;
+  }
+
+  .print-sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #0F172A;
+  }
+
+  .print-sheet-brand h1 {
+    margin: 0 0 4px;
+    font-size: 22pt;
+    color: #0F172A;
+  }
+
+  .print-sheet-brand p {
+    margin: 0;
+    font-size: 10pt;
+    color: #475569;
+  }
+
+  .print-sheet-contact {
+    text-align: right;
+    font-size: 9.5pt;
+    line-height: 1.5;
+    color: #1E293B;
+  }
+
+  .print-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .print-sheet-card {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .print-sheet-card img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid #E2E8F0;
+  }
+
+  .print-sheet-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .print-sheet-cat {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    font-weight: 700;
+  }
+
+  .print-sheet-title {
+    margin: 2px 0 4px;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0F172A;
+  }
+
+  .print-sheet-desc {
+    margin: 0 0 6px;
+    font-size: 8.5pt;
+    color: #334155;
+    line-height: 1.35;
+  }
+
+  .print-sheet-price {
+    font-size: 11pt;
+    font-weight: 800;
+    color: #0F172A;
+  }
+
+  .print-sheet-footer {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px solid #CBD5E1;
+    font-size: 8pt;
+    color: #64748B;
+    text-align: center;
+  }
+}

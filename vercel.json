@@ -15,6 +15,44 @@
       "destination": "/placa-pix.html"
     },
     {
+      "source": "/comecar",
+      "destination": "/comecar.html"
+    },
+    {
+      "source": "/para-gestores",
+      "destination": "/para-gestores.html"
+    },
+    {
+      "source": "/pagar",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot).*"
+        }
+      ],
+      "destination": "/api/og-store?type=pagar"
+    },
+    {
+      "source": "/pagar/:cliente",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot).*"
+        }
+      ],
+      "destination": "/api/og-store?type=pagar&cliente=:cliente"
+    },
+    {
+      "source": "/pagar",
+      "destination": "/pagar.html"
+    },
+    {
+      "source": "/pagar/:cliente",
+      "destination": "/pagar.html"
+    },
+    {
       "source": "/loja/:slug/styles.css",
       "destination": "/clientes/atelie-fio-e-alma/styles.css"
     },
@@ -25,6 +63,17 @@
     {
       "source": "/loja/:slug/store-config.json",
       "destination": "/clientes/atelie-fio-e-alma/store-config.json"
+    },
+    {
+      "source": "/loja/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot).*"
+        }
+      ],
+      "destination": "/api/og-store?type=loja&slug=:slug"
     },
     {
       "source": "/loja/:slug",

@@ -26,6 +26,7 @@
   var INFRA_STORAGE_KEY = STORAGE_PREFIX + 'infra_config';
   var PIN_SESSION_KEY = storeKey + ':admin_pin_hash';
   var CUSTOMER_STORAGE_KEY = 'atelie_fio_alma_cliente';
+  var BUYER_PROFILE_KEY = 'ct4_buyer_profile';
 
   var QUICK_COLORS = [
     { label: 'Cru', swatch: '#F2ECE1' },
@@ -154,8 +155,13 @@
     sharedCartBanner: document.getElementById('shared-cart-banner'),
     cartItems: document.getElementById('cart-items'),
     customerName: document.getElementById('customer-name'),
+    customerPhone: document.getElementById('customer-phone'),
     customerLocation: document.getElementById('customer-location'),
+    customerPaymentPref: document.getElementById('customer-payment-pref'),
+    customerDeliveryPref: document.getElementById('customer-delivery-pref'),
     customerNotes: document.getElementById('customer-notes'),
+    buyerAutofillBadge: document.getElementById('buyer-autofill-badge'),
+    clearBuyerProfileBtn: document.getElementById('clear-buyer-profile-btn'),
     cartLeadTime: document.getElementById('cart-lead-time'),
     cartTotalValue: document.getElementById('cart-total-value'),
     whatsappCheckoutBtn: document.getElementById('whatsapp-checkout-btn'),
@@ -165,6 +171,9 @@
     closeAdminBtn: document.getElementById('close-admin-btn'),
     adminBackdrop: document.getElementById('admin-backdrop'),
     adminModal: document.getElementById('admin-modal'),
+    printCatalogPdfBtn: document.getElementById('print-catalog-pdf-btn'),
+    adminWidgetSnippet: document.getElementById('admin-widget-snippet'),
+    copyWidgetSnippetBtn: document.getElementById('copy-widget-snippet-btn'),
     exportConfigBtn: document.getElementById('export-config-btn'),
     resetConfigBtn: document.getElementById('reset-config-btn'),
     adminForm: document.getElementById('admin-product-form'),
@@ -175,6 +184,9 @@
     prodPrice: document.getElementById('prod-price'),
     prodLeadTime: document.getElementById('prod-leadtime'),
     prodDescription: document.getElementById('prod-description'),
+    prodTags: document.getElementById('prod-tags'),
+    adminAiCopyBtn: document.getElementById('admin-ai-copy-btn'),
+    printCatalogSheet: document.getElementById('print-catalog-sheet'),
     prodImageAspect: document.getElementById('prod-image-aspect'),
     prodImageFile: document.getElementById('prod-image-file'),
     prodImageLabelText: document.getElementById('prod-image-label-text'),
@@ -374,7 +386,196 @@
     });
   }
 
+  var DEMO_TENANTS = {
+    'demo-pizzaria': {
+      brandName: 'Forno & Brasa Pizzaria',
+      tagline: 'Massa artesanal de fermentação natural assada em forno a lenha',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Entrega rápida: 30 a 45 minutos',
+      whatsappGreeting: 'Olá! Gostaria de fazer um pedido na Forno & Brasa Pizzaria:',
+      theme: {
+        background: '#FFFBF5',
+        surface: '#FFFFFF',
+        primary: '#DC2626',
+        primaryDark: '#B91C1C',
+        text: '#1C1917',
+        muted: '#57534E',
+        border: '#F3E8E2',
+        badgeBg: '#FEE2E2',
+        badgeText: '#991B1B'
+      },
+      products: [
+        {
+          id: 'pizza-margherita',
+          name: 'Pizza Margherita Napoletana (G)',
+          category: 'Pizzas Clássicas',
+          price: 58.9,
+          leadTime: '30 a 40 min',
+          description: 'Molho de tomate italiano San Marzano, mozzarella di bufala, manjericão fresco e azeite extravirgem.',
+          tags: ['pizza', 'margherita', 'artesanal', 'forno-a-lenha'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FEF2F2'/><circle cx='300' cy='230' r='140' fill='%23F59E0B'/><circle cx='300' cy='230' r='118' fill='%23DC2626'/><circle cx='255' cy='195' r='22' fill='%23FFFBEB'/><circle cx='340' cy='210' r='24' fill='%23FFFBEB'/><circle cx='290' cy='270' r='22' fill='%23FFFBEB'/><ellipse cx='305' cy='220' rx='16' ry='8' fill='%2316A34A' transform='rotate(-25 305 220)'/><ellipse cx='265' cy='245' rx='14' ry='7' fill='%2316A34A' transform='rotate(20 265 245)'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%237F1D1D'>Margherita Napoletana</text></svg>"
+        },
+        {
+          id: 'pizza-calabresa',
+          name: 'Pizza Calabresa Artesanal & Cebola Roxa',
+          category: 'Pizzas Clássicas',
+          price: 54.9,
+          leadTime: '30 a 40 min',
+          description: 'Calabresa defumada fatiada fina, cebola roxa caramelizada, orégano e borda crocante de 48h.',
+          tags: ['calabresa', 'tradicional', 'delivery'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FFF7ED'/><circle cx='300' cy='230' r='140' fill='%23D97706'/><circle cx='300' cy='230' r='118' fill='%23FDE68A'/><circle cx='250' cy='190' r='18' fill='%23B91C1C'/><circle cx='335' cy='195' r='18' fill='%23B91C1C'/><circle cx='300' cy='245' r='18' fill='%23B91C1C'/><circle cx='245' cy='265' r='18' fill='%23B91C1C'/><circle cx='345' cy='265' r='18' fill='%23B91C1C'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%2378350F'>Calabresa Artesanal</text></svg>"
+        },
+        {
+          id: 'combo-familia',
+          name: 'Combo Família (2 Pizzas G + Refri 2L)',
+          category: 'Combos',
+          price: 109.9,
+          leadTime: '35 a 45 min',
+          description: 'Escolha 2 sabores tradicionais tamanho grande + refrigerante 2 litros bem gelado.',
+          tags: ['combo', 'familia', 'promocao'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FEF2F2'/><circle cx='230' cy='230' r='95' fill='%23DC2626' stroke='%23F59E0B' stroke-width='12'/><circle cx='370' cy='230' r='95' fill='%23B91C1C' stroke='%23F59E0B' stroke-width='12'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%237F1D1D'>Combo Família 2 Pizzas</text></svg>"
+        },
+        {
+          id: 'pizza-nutella',
+          name: 'Corniccione de Nutella com Morango',
+          category: 'Doces',
+          price: 46.0,
+          leadTime: '25 a 35 min',
+          description: 'Massa leve assada no forno a lenha com creme de avelã original e morangos frescos.',
+          tags: ['doce', 'nutella', 'sobremesa'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FDF2F8'/><circle cx='300' cy='230' r='130' fill='%2378350F' stroke='%23F59E0B' stroke-width='12'/><circle cx='260' cy='205' r='16' fill='%23EF4444'/><circle cx='335' cy='210' r='16' fill='%23EF4444'/><circle cx='295' cy='265' r='16' fill='%23EF4444'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%2378350F'>Nutella com Morango</text></svg>"
+        }
+      ]
+    },
+    'demo-moda': {
+      brandName: 'Studio Bella Moda & Acessórios',
+      tagline: 'Curadoria feminina, alfaiataria leve e acessórios exclusivos',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Envio em até 24h úteis ou retirada na loja',
+      whatsappGreeting: 'Olá! Gostaria de encomendar peças do Studio Bella:',
+      theme: {
+        background: '#FDF8FA',
+        surface: '#FFFFFF',
+        primary: '#BE185D',
+        primaryDark: '#9D174D',
+        text: '#1F2937',
+        muted: '#6B7280',
+        border: '#F3E8EE',
+        badgeBg: '#FCE7F3',
+        badgeText: '#9D174D'
+      },
+      products: [
+        {
+          id: 'conjunto-linho',
+          name: 'Conjunto Alfaiataria Linho Off-White',
+          category: 'Conjuntos',
+          price: 229.9,
+          leadTime: 'Envio em 24h',
+          description: 'Colete estruturado e calça pantalona em linho misto com caimento impecável e bolsos laterais.',
+          tags: ['alfaiataria', 'linho', 'conjunto'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FDF2F8'/><rect x='230' y='110' width='140' height='120' rx='14' fill='%23FBCFE8' stroke='%23BE185D' stroke-width='4'/><path d='M235 235 L365 235 L385 375 L315 375 L300 285 L285 375 L215 375 Z' fill='%23FCE7F3' stroke='%23BE185D' stroke-width='4'/><text x='300' y='430' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23831843'>Conjunto Linho</text></svg>"
+        },
+        {
+          id: 'vestido-midi',
+          name: 'Vestido Midi Fluido Terracota',
+          category: 'Vestidos',
+          price: 189.0,
+          leadTime: 'Envio em 24h',
+          description: 'Tecido viscose premium com alças reguláveis, lastex nas costas e fenda discreta.',
+          tags: ['vestido', 'midi', 'viscose'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FFF1F2'/><path d='M245 120 L355 120 L335 210 L395 365 L205 365 L265 210 Z' fill='%23BE185D'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23831843'>Vestido Midi Fluido</text></svg>"
+        },
+        {
+          id: 'bolsa-baguete',
+          name: 'Bolsa Baguete Couro Ecológico',
+          category: 'Acessórios',
+          price: 139.9,
+          leadTime: 'Envio em 24h',
+          description: 'Acabamento matelassê, ferragens douradas antioxidação e alça dupla removível.',
+          tags: ['bolsa', 'baguete', 'acessorios'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FAF5FF'/><path d='M210 215 Q300 120 390 215' fill='none' stroke='%239D174D' stroke-width='10'/><rect x='175' y='210' width='250' height='135' rx='30' fill='%23BE185D'/><circle cx='300' cy='270' r='12' fill='%23FDE68A'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23831843'>Bolsa Baguete</text></svg>"
+        },
+        {
+          id: 'brinco-argola',
+          name: 'Brinco Argola Orgânica Banho Ouro 18k',
+          category: 'Acessórios',
+          price: 79.9,
+          leadTime: 'Envio em 24h',
+          description: 'Design minimalista ultraleve com tarraxa anatômica e verniz hipoalergênico.',
+          tags: ['brinco', 'semijoia', 'ouro'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FFFBEB'/><circle cx='245' cy='230' r='58' fill='none' stroke='%23D97706' stroke-width='16'/><circle cx='355' cy='230' r='58' fill='none' stroke='%23D97706' stroke-width='16'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%2378350F'>Argola Ouro 18k</text></svg>"
+        }
+      ]
+    },
+    'demo-estetica': {
+      brandName: 'Espaço Lumina Estética & Serviços',
+      tagline: 'Protocolos faciais, spa corporal e pacotes de bem-estar',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Atendimento com hora marcada (Seg a Sáb)',
+      whatsappGreeting: 'Olá! Gostaria de agendar um protocolo no Espaço Lumina:',
+      theme: {
+        background: '#F6FBF9',
+        surface: '#FFFFFF',
+        primary: '#0F766E',
+        primaryDark: '#115E59',
+        text: '#0F172A',
+        muted: '#475569',
+        border: '#D1FAE5',
+        badgeBg: '#CCFBF1',
+        badgeText: '#0F766E'
+      },
+      products: [
+        {
+          id: 'limpeza-pele',
+          name: 'Limpeza de Pele Profunda + Peeling de Diamante',
+          category: 'Facial',
+          price: 149.0,
+          leadTime: 'Sessão 60 min',
+          description: 'Extração indolor com vapor de ozônio, peeling de diamante, máscara calmante e LED terapia.',
+          tags: ['facial', 'limpeza-de-pele', 'skincare'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23ECFDF5'/><circle cx='300' cy='220' r='120' fill='%23CCFBF1' stroke='%230F766E' stroke-width='6'/><path d='M255 215 Q300 260 345 215' fill='none' stroke='%230F766E' stroke-width='6' stroke-linecap='round'/><circle cx='270' cy='190' r='7' fill='%230F766E'/><circle cx='330' cy='190' r='7' fill='%230F766E'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Limpeza de Pele</text></svg>"
+        },
+        {
+          id: 'massagem-pedras',
+          name: 'Massagem Relaxante Pedras Quentes',
+          category: 'Corporal',
+          price: 165.0,
+          leadTime: 'Sessão 60 min',
+          description: 'Alívio imediato de tensões musculares com óleos essenciais de lavanda e pedras vulcânicas.',
+          tags: ['massagem', 'spa', 'relaxante'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F0FDFA'/><ellipse cx='300' cy='290' rx='110' ry='42' fill='%23115E59'/><ellipse cx='300' cy='230' rx='85' ry='34' fill='%230F766E'/><ellipse cx='300' cy='178' rx='60' ry='26' fill='%2314B8A6'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Pedras Quentes</text></svg>"
+        },
+        {
+          id: 'combo-detox',
+          name: 'Combo Detox Corporal (4 Sessões)',
+          category: 'Pacotes',
+          price: 480.0,
+          leadTime: '4x 50 min',
+          description: 'Drenagem linfática associada a manta térmica e ativos redutores para retenção de líquidos.',
+          tags: ['detox', 'drenagem', 'pacote'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23ECFDF5'/><rect x='170' y='135' width='260' height='190' rx='24' fill='%230F766E'/><text x='300' y='225' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='44' fill='%23FFFFFF'>4 SESSÕES</text><text x='300' y='265' text-anchor='middle' font-family='sans-serif' font-size='20' fill='%23CCFBF1'>DETOX CORPORAL</text><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Combo Detox 4x</text></svg>"
+        },
+        {
+          id: 'design-sobrancelhas',
+          name: 'Design de Sobrancelhas + Henna',
+          category: 'Olhar',
+          price: 65.0,
+          leadTime: 'Sessão 35 min',
+          description: 'Mapeamento facial personalizado com visagismo e aplicação de henna de longa duração.',
+          tags: ['sobrancelha', 'henna', 'visagismo'],
+          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F0FDFA'/><path d='M160 220 Q230 165 280 205' fill='none' stroke='%230F766E' stroke-width='14' stroke-linecap='round'/><path d='M320 205 Q370 165 440 220' fill='none' stroke='%230F766E' stroke-width='14' stroke-linecap='round'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Design + Henna</text></svg>"
+        }
+      ]
+    }
+  };
+
   function loadLocalJsonConfig() {
+    if (DEMO_TENANTS[TENANT_SLUG]) {
+      return Promise.resolve(cloneData(DEMO_TENANTS[TENANT_SLUG]));
+    }
     if (location.protocol === 'file:') {
       return Promise.resolve(cloneData(FALLBACK_CONFIG));
     }
@@ -454,15 +655,36 @@
 
   function loadCustomerInfo() {
     try {
-      var raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
-      if (!raw) return;
+      var rawGlobal = localStorage.getItem(BUYER_PROFILE_KEY);
+      var rawLegacy = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+      var raw = rawGlobal || rawLegacy;
+      if (!raw) {
+        if (els.buyerAutofillBadge) els.buyerAutofillBadge.hidden = true;
+        return;
+      }
       var parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
+        var filledAny = false;
         if (els.customerName && parsed.name) {
           els.customerName.value = String(parsed.name);
+          filledAny = true;
+        }
+        if (els.customerPhone && parsed.phone) {
+          els.customerPhone.value = String(parsed.phone);
+          filledAny = true;
         }
         if (els.customerLocation && parsed.location) {
           els.customerLocation.value = String(parsed.location);
+          filledAny = true;
+        }
+        if (els.customerPaymentPref && parsed.paymentPref) {
+          els.customerPaymentPref.value = String(parsed.paymentPref);
+        }
+        if (els.customerDeliveryPref && parsed.deliveryPref) {
+          els.customerDeliveryPref.value = String(parsed.deliveryPref);
+        }
+        if (els.buyerAutofillBadge) {
+          els.buyerAutofillBadge.hidden = !filledAny;
         }
       }
     } catch (_err) {
@@ -474,12 +696,33 @@
     try {
       var payload = {
         name: els.customerName ? els.customerName.value.trim() : '',
-        location: els.customerLocation ? els.customerLocation.value.trim() : ''
+        phone: els.customerPhone ? els.customerPhone.value.trim() : '',
+        location: els.customerLocation ? els.customerLocation.value.trim() : '',
+        paymentPref: els.customerPaymentPref ? els.customerPaymentPref.value : 'Pix',
+        deliveryPref: els.customerDeliveryPref ? els.customerDeliveryPref.value : 'Entrega'
       };
+      localStorage.setItem(BUYER_PROFILE_KEY, JSON.stringify(payload));
       localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(payload));
     } catch (_err) {
       // Ignore storage errors for customer info
     }
+  }
+
+  function clearBuyerProfile() {
+    try {
+      localStorage.removeItem(BUYER_PROFILE_KEY);
+      localStorage.removeItem(CUSTOMER_STORAGE_KEY);
+    } catch (_err) {
+      // Ignore
+    }
+    if (els.customerName) els.customerName.value = '';
+    if (els.customerPhone) els.customerPhone.value = '';
+    if (els.customerLocation) els.customerLocation.value = '';
+    if (els.customerPaymentPref) els.customerPaymentPref.value = 'Pix';
+    if (els.customerDeliveryPref) els.customerDeliveryPref.value = 'Entrega';
+    if (els.buyerAutofillBadge) els.buyerAutofillBadge.hidden = true;
+    els.whatsappCheckoutBtn.href = buildWhatsAppUrlForItems(state.cart);
+    showToast('Dados do comprador limpos.');
   }
 
   function buildChipPrefix(color, size) {
@@ -664,7 +907,15 @@
       var matchesCategory = state.activeCategory === 'Todas' || prod.category === state.activeCategory;
       if (!matchesCategory) return false;
       if (!q) return true;
-      var haystack = (prod.name + ' ' + prod.category + ' ' + (prod.description || '')).toLowerCase();
+      var haystack = (
+        prod.name +
+        ' ' +
+        prod.category +
+        ' ' +
+        (prod.description || '') +
+        ' ' +
+        (Array.isArray(prod.tags) ? prod.tags.join(' ') : prod.tags || '')
+      ).toLowerCase();
       return haystack.indexOf(q) !== -1;
     });
   }
@@ -812,7 +1063,10 @@
 
     var totalValue = 0;
     var lines = [];
-    lines.push('Olá, Ateliê Fio & Alma! Gostaria de fazer uma encomenda:');
+    var greeting =
+      (state.config && state.config.whatsappGreeting) ||
+      'Olá, ' + ((state.config && state.config.brandName) || 'Loja') + '! Gostaria de fazer um pedido:';
+    lines.push(greeting);
     lines.push('');
 
     items.forEach(function (entry) {
@@ -824,7 +1078,7 @@
 
       var details = buildChipPrefix(entry.color, entry.size);
       var extra = extractExtraNote(entry.note);
-      var line = '🧶 *' + qty + 'x ' + prod.name + '*' + (details ? ' (' + details + ')' : '') + ' — ' + formatBRL(subtotal);
+      var line = '• *' + qty + 'x ' + prod.name + '*' + (details ? ' (' + details + ')' : '') + ' — ' + formatBRL(subtotal);
       lines.push(line);
       if (extra) {
         lines.push('   Obs.: ' + extra);
@@ -833,15 +1087,21 @@
 
     var maxDays = getMaxLeadTimeDays(items);
     var customerName = els.customerName ? els.customerName.value.trim() : '';
+    var customerPhone = els.customerPhone ? els.customerPhone.value.trim() : '';
     var customerLocation = els.customerLocation ? els.customerLocation.value.trim() : '';
+    var paymentPref = els.customerPaymentPref ? els.customerPaymentPref.value : '';
+    var deliveryPref = els.customerDeliveryPref ? els.customerDeliveryPref.value : '';
     var generalNotes = els.customerNotes ? els.customerNotes.value.trim() : '';
     var shareUrl = buildShareCartUrl(items);
 
     lines.push('');
     lines.push('💰 *Total estimado:* ' + formatBRL(totalValue) + ' (+ frete a combinar)');
-    lines.push('⏳ *Prazo de produção:* até ' + maxDays + ' dias úteis');
-    lines.push('👤 *Cliente:* ' + (customerName || 'A informar'));
-    lines.push('📍 *Entrega:* ' + (customerLocation || 'A informar'));
+    lines.push('⏳ *Prazo:* até ' + maxDays + ' dias úteis');
+    lines.push('👤 *Cliente:* ' + (customerName || 'A informar') + (customerPhone ? ' (' + customerPhone + ')' : ''));
+    lines.push('📍 *' + (deliveryPref || 'Entrega') + ':* ' + (customerLocation || 'A informar'));
+    if (paymentPref) {
+      lines.push('💳 *Pagamento:* ' + paymentPref);
+    }
     if (generalNotes) {
       lines.push('📝 *Obs:* ' + generalNotes);
     }
@@ -1207,6 +1467,12 @@
   }
 
   function openAdmin() {
+    if (els.adminWidgetSnippet) {
+      els.adminWidgetSnippet.textContent =
+        '<script src="https://control4sistemas.com.br/widget.js" data-slug="' +
+        state.tenantSlug +
+        '"></script>';
+    }
     renderAdminList();
     if (els.inappBrowserWarning) {
       var ua = navigator.userAgent || '';
@@ -1251,6 +1517,9 @@
     els.prodPrice.value = prod.price != null ? prod.price : '';
     els.prodLeadTime.value = prod.leadTime || '';
     els.prodDescription.value = prod.description || '';
+    if (els.prodTags) {
+      els.prodTags.value = Array.isArray(prod.tags) ? prod.tags.join(', ') : (prod.tags || '');
+    }
     state.pendingWebpImage = prod.image || '';
     state.pendingWebpBlob = null;
 
@@ -1265,6 +1534,66 @@
     els.adminFormHeading.textContent = 'Editando: ' + prod.name;
     els.adminCancelEditBtn.hidden = false;
     els.adminModal.querySelector('.modal-body').scrollTop = 0;
+  }
+
+  function renderPrintCatalogSheet() {
+    if (!els.printCatalogSheet || !state.config) return;
+    var cfg = state.config;
+    var products = Array.isArray(cfg.products) ? cfg.products : [];
+    var waDisplay = String(cfg.whatsapp || '').replace(/\D/g, '');
+    var pixDisplay = cfg.pixKey ? String(cfg.pixKey).trim() : '';
+
+    var cardsHtml = products
+      .map(function (p) {
+        return (
+          '<div class="print-sheet-card">' +
+            '<img src="' + escapeHtml(p.image || FALLBACK_CONFIG.products[0].image) + '" alt="' + escapeHtml(p.name) + '" />' +
+            '<div class="print-sheet-info">' +
+              '<div class="print-sheet-cat">' + escapeHtml(p.category || 'Catálogo') + '</div>' +
+              '<h3 class="print-sheet-title">' + escapeHtml(p.name) + '</h3>' +
+              '<p class="print-sheet-desc">' + escapeHtml(p.description || '') + '</p>' +
+              '<div class="print-sheet-price">' + formatBRL(p.price) + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    els.printCatalogSheet.innerHTML =
+      '<div class="print-sheet-header">' +
+        '<div class="print-sheet-brand">' +
+          '<h1>' + escapeHtml(cfg.brandName) + '</h1>' +
+          '<p>' + escapeHtml(cfg.tagline) + '</p>' +
+        '</div>' +
+        '<div class="print-sheet-contact">' +
+          (waDisplay ? '<div><strong>WhatsApp:</strong> +' + escapeHtml(waDisplay) + '</div>' : '') +
+          (pixDisplay ? '<div><strong>Chave Pix:</strong> ' + escapeHtml(pixDisplay) + '</div>' : '') +
+          '<div><strong>Prazo:</strong> ' + escapeHtml(cfg.defaultLeadTime || '') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="print-sheet-grid">' + cardsHtml + '</div>' +
+      '<div class="print-sheet-footer">Catálogo gerado via Control 4 Sistemas • control4sistemas.com.br/loja/' + escapeHtml(state.tenantSlug) + '</div>';
+  }
+
+  function generateLocalAiFallback(name, category, storeName) {
+    var lower = (name + ' ' + category).toLowerCase();
+    var title = name;
+    var description = '';
+    var tags = [];
+    if (/bolo|doce|torta|pizza|lanche|combo|marmita/.test(lower)) {
+      title = name.indexOf('Artesanal') !== -1 ? name : name + ' — Feito na Hora';
+      description = 'Preparado com ingredientes selecionados e frescor garantido pela ' + storeName + '. Sabor marcante e embalagem segura. Peça direto pelo WhatsApp sem taxas.';
+      tags = [category.toLowerCase() || 'gastronomia', 'artesanal', 'feito-na-hora', 'delivery'];
+    } else if (/bolsa|croche|tapete|vestido|conjunto|moda|brinco/.test(lower)) {
+      title = name + ' — Acabamento Premium';
+      description = 'Peça exclusiva desenvolvida com materiais de alta durabilidade e acabamento cuidadoso nos detalhes. Ideal para uso diário ou presente. Encomende direto pelo WhatsApp.';
+      tags = [category.toLowerCase() || 'moda', 'acabamento-premium', 'exclusivo', 'presente'];
+    } else {
+      title = name + ' — Seleção Especial';
+      description = name + ' da linha ' + (category || 'Catálogo') + ', com padrão de qualidade ' + storeName + ' e excelente custo-benefício. Garanta o seu direto pelo WhatsApp.';
+      tags = [category.toLowerCase() || 'catalogo', 'qualidade', 'pedido-whatsapp'];
+    }
+    return { title: title, description: description, tags: tags };
   }
 
   function exportStoreConfig() {
@@ -1452,11 +1781,23 @@
     if (els.customerName) {
       els.customerName.addEventListener('input', handleCustomerFieldInput);
     }
+    if (els.customerPhone) {
+      els.customerPhone.addEventListener('input', handleCustomerFieldInput);
+    }
     if (els.customerLocation) {
       els.customerLocation.addEventListener('input', handleCustomerFieldInput);
     }
+    if (els.customerPaymentPref) {
+      els.customerPaymentPref.addEventListener('change', handleCustomerFieldInput);
+    }
+    if (els.customerDeliveryPref) {
+      els.customerDeliveryPref.addEventListener('change', handleCustomerFieldInput);
+    }
     if (els.customerNotes) {
       els.customerNotes.addEventListener('input', handleCustomerFieldInput);
+    }
+    if (els.clearBuyerProfileBtn) {
+      els.clearBuyerProfileBtn.addEventListener('click', clearBuyerProfile);
     }
 
     els.whatsappCheckoutBtn.addEventListener('click', function (ev) {
@@ -1479,6 +1820,72 @@
     els.adminCancelEditBtn.addEventListener('click', resetAdminForm);
     els.exportConfigBtn.addEventListener('click', exportStoreConfig);
 
+    if (els.printCatalogPdfBtn) {
+      els.printCatalogPdfBtn.addEventListener('click', function () {
+        renderPrintCatalogSheet();
+        window.print();
+      });
+    }
+
+    if (els.copyWidgetSnippetBtn && els.adminWidgetSnippet) {
+      els.copyWidgetSnippetBtn.addEventListener('click', function () {
+        var snippet = els.adminWidgetSnippet.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(snippet).then(function () {
+            showToast('Código do widget copiado!');
+          });
+        } else {
+          window.prompt('Copie o código do widget:', snippet);
+        }
+      });
+    }
+
+    if (els.adminAiCopyBtn) {
+      els.adminAiCopyBtn.addEventListener('click', function () {
+        var rawName = els.prodName ? els.prodName.value.trim() : '';
+        var rawCategory = els.prodCategory ? els.prodCategory.value.trim() : '';
+        var storeName = (state.config && state.config.brandName) || 'Loja';
+        if (!rawName) {
+          showToast('Digite o nome da peça/produto primeiro.');
+          if (els.prodName) els.prodName.focus();
+          return;
+        }
+        els.adminAiCopyBtn.disabled = true;
+        var prevLabel = els.adminAiCopyBtn.textContent;
+        els.adminAiCopyBtn.textContent = '✨ Gerando...';
+
+        var reqPromise =
+          location.protocol === 'file:'
+            ? Promise.resolve(generateLocalAiFallback(rawName, rawCategory, storeName))
+            : fetch('/api/generate-copy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: rawName, category: rawCategory, storeName: storeName })
+              })
+                .then(function (res) {
+                  if (!res.ok) throw new Error('HTTP ' + res.status);
+                  return res.json();
+                })
+                .catch(function () {
+                  return generateLocalAiFallback(rawName, rawCategory, storeName);
+                });
+
+        reqPromise
+          .then(function (result) {
+            if (result.title && els.prodName) els.prodName.value = result.title;
+            if (result.description && els.prodDescription) els.prodDescription.value = result.description;
+            if (Array.isArray(result.tags) && els.prodTags) {
+              els.prodTags.value = result.tags.join(', ');
+            }
+            showToast('Descrição persuasiva gerada!');
+          })
+          .finally(function () {
+            els.adminAiCopyBtn.disabled = false;
+            els.adminAiCopyBtn.textContent = prevLabel;
+          });
+      });
+    }
+
     els.resetConfigBtn.addEventListener('click', function () {
       localStorage.removeItem(CONFIG_STORAGE_KEY);
       state.config = cloneData(state.baseConfig);
@@ -1487,7 +1894,13 @@
       renderCategories();
       renderProducts();
       renderCart();
-      renderAdminList();
+      if (els.adminWidgetSnippet) {
+      els.adminWidgetSnippet.textContent =
+        '<script src="https://control4sistemas.com.br/widget.js" data-slug="' +
+        state.tenantSlug +
+        '"></script>';
+    }
+    renderAdminList();
       resetAdminForm();
       showToast('Catálogo restaurado para o padrão.');
     });
@@ -1590,6 +2003,9 @@
             existing.price = price;
             existing.leadTime = leadTime;
             existing.description = description;
+            existing.tags = els.prodTags
+              ? els.prodTags.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean)
+              : [];
             if (resolvedImage) {
               existing.image = resolvedImage;
             }
@@ -1603,6 +2019,9 @@
               price: price,
               leadTime: leadTime,
               description: description,
+              tags: els.prodTags
+                ? els.prodTags.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean)
+                : [],
               image: resolvedImage
             });
             showToast(hasNewPhoto ? 'Foto otimizada e salva na vitrine!' : 'Nova peça adicionada localmente!');
@@ -1650,7 +2069,13 @@
             renderCategories();
             renderProducts();
             renderCart();
-            renderAdminList();
+            if (els.adminWidgetSnippet) {
+      els.adminWidgetSnippet.textContent =
+        '<script src="https://control4sistemas.com.br/widget.js" data-slug="' +
+        state.tenantSlug +
+        '"></script>';
+    }
+    renderAdminList();
             showToast(deletedRemotely ? 'Peça removida do Supabase.' : 'Peça removida.');
           })
           .catch(function (err) {

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Começar Meu Projeto em 1 Minuto | Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Responda 5 perguntas rápidas e receba uma prévia e proposta personalizada para sua Vitrine Express, Site Profissional ou Sistema Sob Medida."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/comecar" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://control4sistemas.com.br/comecar" />
+  <meta property="og:title" content="Começar Meu Projeto em 1 Minuto | Control 4 Sistemas" />
+  <meta property="og:description" content="Onboarding rápido: 5 perguntas para estruturar sua vitrine, site ou sistema sem taxas." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30">
+
+  <!-- Top Progress Bar -->
+  <div class="fixed top-0 inset-x-0 z-50 bg-slate-900/90 backdrop-blur border-b border-slate-800">
+    <div class="h-1.5 bg-slate-800 w-full">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width: 20%;"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="/" class="font-mono text-xs sm:text-sm font-bold tracking-wider text-white flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>CONTROL 4 <span class="text-sky-400">//</span> SISTEMAS</span>
+      </a>
+      <span id="step-indicator" class="font-mono text-xs text-slate-400">Passo 1 de 5</span>
+    </div>
+  </div>
+
+  <!-- Main Wizard -->
+  <main class="flex-1 flex items-center justify-center px-4 pt-24 pb-16">
+    <div class="w-full max-w-2xl">
+      <form id="typeform-wizard" novalidate>
+        <!-- Step 1 -->
+        <div class="wizard-step" data-step="1">
+          <span class="inline-block font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">01 → Projeto</span>
+          <label for="tf-company" class="block text-2xl sm:text-4xl font-extrabold tracking-tight mb-6">
+            Qual o nome da sua empresa ou projeto?
+          </label>
+          <input
+            type="text"
+            id="tf-company"
+            autofocus
+            class="w-full bg-transparent border-b-2 border-slate-700 focus:border-sky-400 py-3 text-xl sm:text-2xl text-white placeholder-slate-600 focus:outline-none transition-colors"
+            placeholder="Ex.: Doceria Sabor Real"
+          />
+          <p class="mt-4 text-xs text-slate-400">Pressione <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 font-mono">Enter ↵</kbd> para continuar</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="wizard-step hidden" data-step="2">
+          <span class="inline-block font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">02 → Localização</span>
+          <label for="tf-city" class="block text-2xl sm:text-4xl font-extrabold tracking-tight mb-6">
+            Em qual cidade ou região vocês atuam?
+          </label>
+          <input
+            type="text"
+            id="tf-city"
+            class="w-full bg-transparent border-b-2 border-slate-700 focus:border-sky-400 py-3 text-xl sm:text-2xl text-white placeholder-slate-600 focus:outline-none transition-colors"
+            placeholder="Ex.: Taubaté / Vale do Paraíba - SP"
+          />
+          <p class="mt-4 text-xs text-slate-400">Atendemos presencialmente no Vale do Paraíba e remotamente em todo o Brasil.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="wizard-step hidden" data-step="3">
+          <span class="inline-block font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">03 → Solução</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-6">
+            O que você precisa hoje?
+          </h2>
+          <div class="grid sm:grid-cols-2 gap-3" id="need-options">
+            <button type="button" data-need="Vitrine Express WhatsApp" class="need-card text-left p-4 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-sky-400 transition-all">
+              <strong class="block text-base font-bold text-white">🛍️ Vitrine Express WhatsApp</strong>
+              <span class="block text-xs text-slate-400 mt-1">Catálogo rápido com carrinho e taxa 0% (a partir de R$ 397)</span>
+            </button>
+            <button type="button" data-need="Site Profissional" class="need-card text-left p-4 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-sky-400 transition-all">
+              <strong class="block text-base font-bold text-white">🚀 Site Profissional</strong>
+              <span class="block text-xs text-slate-400 mt-1">Landing page de alta conversão + SEO Google/IA</span>
+            </button>
+            <button type="button" data-need="Sistema Sob Medida" class="need-card text-left p-4 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-sky-400 transition-all">
+              <strong class="block text-base font-bold text-white">⚙️ Sistema Sob Medida</strong>
+              <span class="block text-xs text-slate-400 mt-1">Gestão, estoque, OS, comissões ou automação</span>
+            </button>
+            <button type="button" data-need="Parceria" class="need-card text-left p-4 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-sky-400 transition-all">
+              <strong class="block text-base font-bold text-white">🤝 Parceria / Agência</strong>
+              <span class="block text-xs text-slate-400 mt-1">White-label ou comissão para gestores e social media</span>
+            </button>
+          </div>
+          <input type="hidden" id="tf-need" value="" />
+        </div>
+
+        <!-- Step 4 -->
+        <div class="wizard-step hidden" data-step="4">
+          <span class="inline-block font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">04 → Momento Atual</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-6">
+            Qual o momento ou faturamento mensal atual?
+          </h2>
+          <div class="grid gap-3" id="revenue-options">
+            <button type="button" data-rev="Começando agora (até R$ 5 mil/mês)" class="rev-card text-left p-4 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-emerald-400 transition-all">
+              <strong class="text-base font-semibold text-white">🌱 Começando agora (até R$ 5 mil/mês)</strong>
+            </button>
+            <button type="button" data-rev="Em crescimento (R$ 5 mil a R$ 25 mil/mês)" class="rev-card text-left p-4 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-emerald-400 transition-all">
+              <strong class="text-base font-semibold text-white">📈 Em crescimento (R$ 5 mil a R$ 25 mil/mês)</strong>
+            </button>
+            <button type="button" data-rev="Operação consolidada (acima de R$ 25 mil/mês)" class="rev-card text-left p-4 rounded-xl border border-slate-700 bg-slate-900/70 hover:border-emerald-400 transition-all">
+              <strong class="text-base font-semibold text-white">🏢 Operação consolidada (acima de R$ 25 mil/mês)</strong>
+            </button>
+          </div>
+          <input type="hidden" id="tf-revenue" value="" />
+        </div>
+
+        <!-- Step 5 -->
+        <div class="wizard-step hidden" data-step="5">
+          <span class="inline-block font-mono text-xs uppercase tracking-widest text-emerald-400 mb-3">05 → Último Passo</span>
+          <label for="tf-whatsapp" class="block text-2xl sm:text-4xl font-extrabold tracking-tight mb-6">
+            Qual seu WhatsApp para enviarmos a prévia e proposta?
+          </label>
+          <input
+            type="tel"
+            id="tf-whatsapp"
+            class="w-full bg-transparent border-b-2 border-slate-700 focus:border-emerald-400 py-3 text-xl sm:text-2xl text-white placeholder-slate-600 focus:outline-none transition-colors"
+            placeholder="Ex.: (12) 99999-9999"
+          />
+          <p class="mt-4 text-xs text-slate-400">Ao finalizar, salvamos sua solicitação e abrimos o WhatsApp com o resumo pronto.</p>
+        </div>
+
+        <!-- Error message -->
+        <p id="wizard-error" class="mt-4 text-sm text-rose-400 font-medium hidden"></p>
+
+        <!-- Navigation Controls -->
+        <div id="wizard-controls" class="mt-8 flex items-center justify-between gap-4">
+          <button type="button" id="prev-step-btn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-300 hover:bg-slate-800 hidden">
+            &larr; Voltar
+          </button>
+          <button type="button" id="next-step-btn" class="ml-auto inline-flex items-center gap-2 rounded-xl bg-sky-500 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-sky-400 transition-colors">
+            <span>Continuar</span>
+            <span>&rarr;</span>
+          </button>
+          <button type="submit" id="submit-wizard-btn" class="ml-auto hidden inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors">
+            <span>Enviar e Abrir WhatsApp</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Success State -->
+      <div id="wizard-success" class="hidden text-center space-y-5 bg-slate-900 border border-slate-800 rounded-2xl p-8">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl">✓</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Solicitação registrada com sucesso!</h2>
+        <p class="text-slate-300 text-sm max-w-md mx-auto">
+          Recebemos os dados do seu projeto. Se o WhatsApp não abriu automaticamente, clique no botão abaixo.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a id="manual-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400">
+            Abrir WhatsApp Agora
+          </a>
+          <a href="/" class="rounded-xl border border-slate-700 px-6 py-3 text-sm font-semibold text-slate-300 hover:bg-slate-800">
+            Voltar ao Site
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-900 py-5 px-4 text-center">
+    <p class="text-xs text-slate-500">
+      Criado gratuitamente por <a href="/" class="text-sky-400 hover:underline">Control 4 Sistemas</a> — Tenha seu site ou catálogo sem taxas.
+    </p>
+  </footer>
+
+  <script src="/comecar.js"></script>
+</body>
+</html>
