@@ -185,6 +185,7 @@
     prodLeadTime: document.getElementById('prod-leadtime'),
     prodDescription: document.getElementById('prod-description'),
     prodTags: document.getElementById('prod-tags'),
+    adminAutofillBtn: document.getElementById('admin-autofill-btn'),
     adminAiCopyBtn: document.getElementById('admin-ai-copy-btn'),
     printCatalogSheet: document.getElementById('print-catalog-sheet'),
     prodImageAspect: document.getElementById('prod-image-aspect'),
@@ -1596,6 +1597,80 @@
     return { title: title, description: description, tags: tags };
   }
 
+  var autofillCursor = 0;
+
+  function fetchProductCopySuggestion(rawName, rawCategory, storeName) {
+    if (location.protocol === 'file:') {
+      return Promise.resolve(generateLocalAiFallback(rawName, rawCategory, storeName));
+    }
+    return fetch('/api/generate-copy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: rawName, category: rawCategory, storeName: storeName })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .catch(function () {
+        return generateLocalAiFallback(rawName, rawCategory, storeName);
+      });
+  }
+
+  function inferProductNameFromFileName(fileName) {
+    if (!fileName) return '';
+    var base = String(fileName).replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+    if (!base) return '';
+    if (/^(img|dsc|pxl|vid|mvimg|photo|foto|image|imagem|dcim|cam|screenshot|captura de tela|whatsapp image)/i.test(base)) {
+      return '';
+    }
+    var cleaned = base.replace(/\b\d{4,}\b/g, '').replace(/\s+/g, ' ').trim();
+    if (cleaned.length < 3) return '';
+    return cleaned.replace(/\b\w/g, function (c) {
+      return c.toUpperCase();
+    });
+  }
+
+  function buildAutofillPreset() {
+    var products = (state.config && Array.isArray(state.config.products)) ? state.config.products : [];
+    var existingCategories = [];
+    var totalPrice = 0;
+    var priceCount = 0;
+
+    products.forEach(function (p) {
+      if (p && p.category && existingCategories.indexOf(p.category) === -1) {
+        existingCategories.push(p.category);
+      }
+      if (p && typeof p.price === 'number' && p.price > 0) {
+        totalPrice += p.price;
+        priceCount += 1;
+      }
+    });
+
+    var avgPrice = priceCount > 0 ? Math.round((totalPrice / priceCount) * 10) / 10 : 129.9;
+    var defaultLead = (state.config && state.config.defaultLeadTime) || '7 a 10 dias úteis';
+
+    var presets = [
+      { name: 'Bolsa Crochê Natural', category: existingCategories[0] || 'Bolsas', price: 189.9, leadTime: defaultLead },
+      { name: 'Sousplat Terracota', category: existingCategories[1] || existingCategories[0] || 'Mesa Posta', price: 65.0, leadTime: defaultLead },
+      { name: 'Cesto Organizador Fio de Malha', category: existingCategories[2] || existingCategories[0] || 'Decoração', price: 119.9, leadTime: defaultLead },
+      { name: 'Capa de Almofada Boho', category: existingCategories[0] || 'Decoração', price: 98.0, leadTime: defaultLead }
+    ];
+
+    var chosen = presets[autofillCursor % presets.length];
+    autofillCursor += 1;
+
+    var selectedFile = els.prodImageFile && els.prodImageFile.files && els.prodImageFile.files[0];
+    var fileBasedName = selectedFile ? inferProductNameFromFileName(selectedFile.name) : '';
+
+    return {
+      name: fileBasedName || chosen.name,
+      category: chosen.category,
+      price: (chosen.price || avgPrice).toFixed(2),
+      leadTime: chosen.leadTime
+    };
+  }
+
   function exportStoreConfig() {
     var json = JSON.stringify(state.config, null, 2);
     var blob = new Blob([json], { type: 'application/json;charset=utf-8' });
@@ -1840,6 +1915,45 @@
       });
     }
 
+    if (els.adminAutofillBtn) {
+      els.adminAutofillBtn.addEventListener('click', function () {
+        var preset = buildAutofillPreset();
+        var currentName = els.prodName ? els.prodName.value.trim() : '';
+        var currentCat = els.prodCategory ? els.prodCategory.value.trim() : '';
+        var currentPrice = els.prodPrice ? els.prodPrice.value.trim() : '';
+        var currentLead = els.prodLeadTime ? els.prodLeadTime.value.trim() : '';
+
+        var allCoreFilled = Boolean(currentName && currentCat && currentPrice);
+        var finalName = (!currentName || allCoreFilled) ? preset.name : currentName;
+        var finalCat = (!currentCat || allCoreFilled) ? preset.category : currentCat;
+        var finalPrice = (!currentPrice || allCoreFilled) ? preset.price : currentPrice;
+        var finalLead = (!currentLead || allCoreFilled) ? preset.leadTime : currentLead;
+
+        if (els.prodName) els.prodName.value = finalName;
+        if (els.prodCategory) els.prodCategory.value = finalCat;
+        if (els.prodPrice) els.prodPrice.value = finalPrice;
+        if (els.prodLeadTime) els.prodLeadTime.value = finalLead;
+
+        var storeName = (state.config && state.config.brandName) || 'Loja';
+        els.adminAutofillBtn.disabled = true;
+        var prevLabel = els.adminAutofillBtn.textContent;
+        els.adminAutofillBtn.textContent = '⚡ Preenchendo...';
+
+        fetchProductCopySuggestion(finalName, finalCat, storeName)
+          .then(function (result) {
+            if (result.description && els.prodDescription) els.prodDescription.value = result.description;
+            if (Array.isArray(result.tags) && els.prodTags) {
+              els.prodTags.value = result.tags.join(', ');
+            }
+            showToast('Campos preenchidos automaticamente!');
+          })
+          .finally(function () {
+            els.adminAutofillBtn.disabled = false;
+            els.adminAutofillBtn.textContent = prevLabel;
+          });
+      });
+    }
+
     if (els.adminAiCopyBtn) {
       els.adminAiCopyBtn.addEventListener('click', function () {
         var rawName = els.prodName ? els.prodName.value.trim() : '';
@@ -1854,23 +1968,7 @@
         var prevLabel = els.adminAiCopyBtn.textContent;
         els.adminAiCopyBtn.textContent = '✨ Gerando...';
 
-        var reqPromise =
-          location.protocol === 'file:'
-            ? Promise.resolve(generateLocalAiFallback(rawName, rawCategory, storeName))
-            : fetch('/api/generate-copy', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: rawName, category: rawCategory, storeName: storeName })
-              })
-                .then(function (res) {
-                  if (!res.ok) throw new Error('HTTP ' + res.status);
-                  return res.json();
-                })
-                .catch(function () {
-                  return generateLocalAiFallback(rawName, rawCategory, storeName);
-                });
-
-        reqPromise
+        fetchProductCopySuggestion(rawName, rawCategory, storeName)
           .then(function (result) {
             if (result.title && els.prodName) els.prodName.value = result.title;
             if (result.description && els.prodDescription) els.prodDescription.value = result.description;
