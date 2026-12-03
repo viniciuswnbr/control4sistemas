@@ -39,6 +39,10 @@
       "destination": "/duvidas.html"
     },
     {
+      "source": "/conteudos",
+      "destination": "/conteudos.html"
+    },
+    {
       "source": "/pagar",
       "has": [
         {
