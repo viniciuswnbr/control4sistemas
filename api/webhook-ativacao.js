@@ -240,11 +240,14 @@ function parsePaymentApproval(payload, query) {
 
   const slug = String(
     p.s1 ||
-      (p.TrackingParameters && p.TrackingParameters.s1) ||
-      (p.tracking_parameters && p.tracking_parameters.s1) ||
+      p.sck ||
+      p.xcod ||
+      (p.TrackingParameters && (p.TrackingParameters.s1 || p.TrackingParameters.sck)) ||
+      (p.tracking_parameters && (p.tracking_parameters.s1 || p.tracking_parameters.sck)) ||
+      (p.data && p.data.purchase && p.data.purchase.origin && (p.data.purchase.origin.sck || p.data.purchase.origin.xcod)) ||
       (p.metadata && (p.metadata.s1 || p.metadata.slug)) ||
       p.external_reference ||
-      (query && (query.s1 || query.slug)) ||
+      (query && (query.s1 || query.sck || query.slug)) ||
       ''
   )
     .trim()
@@ -261,12 +264,78 @@ function parsePaymentApproval(payload, query) {
     .trim()
     .toLowerCase();
 
+  const productId = String(
+    (p.data && p.data.product && (p.data.product.ucode || p.data.product.id)) ||
+      p.prod ||
+      p.product_id ||
+      ''
+  ).trim();
+
+  const productName = String(
+    (p.data && p.data.product && p.data.product.name) ||
+      p.prod_name ||
+      p.product_name ||
+      ''
+  ).trim();
+
+  const rawPrice =
+    (p.data && p.data.purchase && p.data.purchase.price && p.data.purchase.price.value) ||
+    (p.data && p.data.purchase && p.data.purchase.original_offer_price && p.data.purchase.original_offer_price.value) ||
+    p.cms_marketplace ||
+    p.price ||
+    0;
+
+  const amount = Number(rawPrice) || 0;
+  const currency = String(
+    (p.data && p.data.purchase && p.data.purchase.price && p.data.purchase.price.currency_value) || 'BRL'
+  ).trim();
+
+  const eventName = String(
+    p.event || p.webhook_event_type || p.status || p.order_status || (isHotmart ? 'PURCHASE_APPROVED' : 'UNKNOWN')
+  ).trim();
+
+  const transactionId = String(
+    (p.data && p.data.purchase && p.data.purchase.transaction) || p.transaction || p.order_id || p.id || ''
+  ).trim();
+
   return {
     approved: Boolean(provider),
     provider,
     slug,
-    email
+    email,
+    productId,
+    productName,
+    amount,
+    currency,
+    eventName,
+    transactionId
   };
+}
+
+async function recordSalesEvent(parsed, payload) {
+  try {
+    const p = payload && typeof payload === 'object' ? payload : {};
+    const provider = parsed.provider || (p.data && p.data.purchase ? 'hotmart' : p.order_status ? 'kiwify' : 'unknown');
+    await supabaseFetch('sales_events', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        provider,
+        event_name: parsed.eventName || 'UNKNOWN',
+        status: parsed.approved ? 'approved' : String(p.event || p.order_status || 'pending').toLowerCase(),
+        product_id: parsed.productId || null,
+        product_name: parsed.productName || null,
+        amount: parsed.amount || 0,
+        currency: parsed.currency || 'BRL',
+        buyer_email: parsed.email || null,
+        store_slug: parsed.slug || null,
+        transaction_id: parsed.transactionId || null,
+        raw_payload: p
+      })
+    });
+  } catch (_err) {
+    // Non-blocking: never fail store provisioning if telemetry table is not yet created
+  }
 }
 
 async function supabaseFetch(path, options) {
@@ -320,8 +389,10 @@ module.exports = async function handler(req, res) {
   }
 
   const parsed = parsePaymentApproval(payload, req.query);
+  await recordSalesEvent(parsed, payload);
+
   if (!parsed.approved) {
-    res.status(200).json({ ignored: true, reason: 'Payment status not approved' });
+    res.status(200).json({ ignored: true, recorded: true, reason: 'Payment status not approved' });
     return;
   }
 
@@ -341,6 +412,15 @@ module.exports = async function handler(req, res) {
     }
 
     if (!Array.isArray(pendingRows) || pendingRows.length === 0) {
+      if (!parsed.slug && parsed.productId) {
+        res.status(200).json({
+          ok: true,
+          recorded: true,
+          provisioned: false,
+          productId: parsed.productId
+        });
+        return;
+      }
       res.status(404).json({ error: 'Pending store record not found', slug: parsed.slug, email: parsed.email });
       return;
     }

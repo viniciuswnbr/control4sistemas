@@ -301,6 +301,8 @@
             '&name=' +
             encodeURIComponent(nome) +
             '&s1=' +
+            encodeURIComponent(slug) +
+            '&sck=' +
             encodeURIComponent(slug);
 
           window.location.href = checkoutTarget;
