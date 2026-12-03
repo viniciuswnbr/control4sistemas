@@ -6,7 +6,7 @@
    * Substitua CHECKOUT_VITRINE_URL pelo link oficial do checkout (Kiwify / Hotmart / Mercado Pago).
    */
   global.CT4_FUNNEL = {
-    CHECKOUT_VITRINE_URL: 'https://pay.kiwify.com.br/SEU_CHECKOUT_VITRINE',
+    CHECKOUT_VITRINE_URL: 'https://pay.hotmart.com/W108591562M',
     WHATSAPP_SUPPORT: '5512988600746',
     SITE_URL: 'https://control4sistemas.com.br',
     SUPABASE_URL: 'https://eyinimyrycqaafupkaaa.supabase.co',
