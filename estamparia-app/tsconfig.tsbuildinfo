@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/tabcalculadora.tsx","./src/components/tabfinancas.tsx","./src/components/tabpedidos.tsx","./src/services/estampariastore.ts","./src/types/estamparia.ts","./src/utils/estampariacalc.ts"],"version":"5.7.3"}

@@ -78,6 +78,14 @@
     {
       "source": "/loja/:slug",
       "destination": "/clientes/atelie-fio-e-alma"
+    },
+    {
+      "source": "/estamparia",
+      "destination": "/estamparia/index.html"
+    },
+    {
+      "source": "/estamparia/:slug",
+      "destination": "/estamparia/index.html"
     }
   ],
   "headers": [
