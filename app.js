@@ -866,4 +866,75 @@
       });
     }
   })();
+
+  /* -------------------------------------------------------------------------
+   * 13. TESTADOR INSTANTÂNEO DE PRÉVIA (HOME /#testar E /testar)
+   * ------------------------------------------------------------------------- */
+  (function initInstantPreviewForm() {
+    const form = document.getElementById('instant-preview-form');
+    if (!form) return;
+
+    const nameInput = document.getElementById('preview-store-name');
+    const segmentInput = document.getElementById('preview-store-segment');
+    const whatsInput = document.getElementById('preview-store-whats');
+    const errorEl = document.getElementById('instant-preview-error');
+
+    if (whatsInput) {
+      whatsInput.addEventListener('input', () => {
+        let digits = whatsInput.value.replace(/\D/g, '').slice(0, 11);
+        if (digits.length > 6) {
+          whatsInput.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+        } else if (digits.length > 2) {
+          whatsInput.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+        } else {
+          whatsInput.value = digits;
+        }
+      });
+    }
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const nome = (nameInput ? nameInput.value : '').trim();
+      const segmento = (segmentInput ? segmentInput.value : 'pizzaria').trim() || 'pizzaria';
+      let whatsDigits = (whatsInput ? whatsInput.value : '').replace(/\D/g, '');
+
+      if (errorEl) errorEl.classList.add('hidden');
+
+      if (nome.length < 2) {
+        if (errorEl) {
+          errorEl.textContent = 'Informe o nome da sua loja para gerar a prévia.';
+          errorEl.classList.remove('hidden');
+        }
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (whatsDigits.length < 10) {
+        if (errorEl) {
+          errorEl.textContent = 'Informe um WhatsApp válido com DDD (ex.: 12 99999-9999).';
+          errorEl.classList.remove('hidden');
+        }
+        if (whatsInput) whatsInput.focus();
+        return;
+      }
+
+      if (whatsDigits.length <= 11 && !whatsDigits.startsWith('55')) {
+        whatsDigits = `55${whatsDigits}`;
+      }
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'instant_preview_generate', {
+          event_category: 'vitrine_express',
+          event_label: segmento,
+        });
+      }
+      if (typeof window.clarity === 'function') {
+        window.clarity('set', 'preview_segmento', segmento);
+        window.clarity('event', 'instant_preview_generate');
+      }
+
+      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&preview=1`;
+      window.location.href = targetUrl;
+    });
+  })();
 })();

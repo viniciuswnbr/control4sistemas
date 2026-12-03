@@ -23,6 +23,22 @@
       "destination": "/para-gestores.html"
     },
     {
+      "source": "/testar",
+      "destination": "/testar.html"
+    },
+    {
+      "source": "/ativar",
+      "destination": "/ativar.html"
+    },
+    {
+      "source": "/loja-ativa",
+      "destination": "/loja-ativa.html"
+    },
+    {
+      "source": "/duvidas",
+      "destination": "/duvidas.html"
+    },
+    {
       "source": "/pagar",
       "has": [
         {

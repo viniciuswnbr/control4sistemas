@@ -25,6 +25,10 @@
 - [Auditoria Gratuita de Presença Digital & PageSpeed](https://control4sistemas.com.br/auditoria): Diagnóstico instantâneo com consulta ao Google PageSpeed Insights Mobile, nota comparativa e estimativa de receita perdida por ano.
 - [Gerador Gratuito de Placa Pix + QR Code](https://control4sistemas.com.br/placa-pix): Gerador público de placa de balcão com payload EMV Pix oficial (CRC16 válido), upload opcional de logo, download em PNG e impressão em PDF A4.
 - [Onboarding Rápido (Começar Projeto)](https://control4sistemas.com.br/comecar): Fluxo guiado em 5 perguntas para estruturar sua Vitrine Express, Site Profissional ou Sistema Sob Medida.
+- [Testador Instantâneo de Loja (Prévia em 10s)](https://control4sistemas.com.br/testar): Gere uma prévia funcional da Vitrine Express com o nome da sua loja e seu WhatsApp sem cadastro prévio.
+- [Ativação Self-Service 24h](https://control4sistemas.com.br/ativar): Escolha seu endereço, defina seu PIN admin de 4 dígitos e ative sua loja com provisionamento automático via webhook.
+- [Confirmação de Loja Ativa](https://control4sistemas.com.br/loja-ativa): Página de entrega instantânea do link público, painel admin e suporte VIP após pagamento aprovado.
+- [Dúvidas Frequentes (FAQ Vitrine Express)](https://control4sistemas.com.br/duvidas): Respostas sobre catálogo no WhatsApp sem taxa, pedido direto, CNPJ, custos, domínio próprio e placa Pix.
 - [Para Gestores de Tráfego & Agências](https://control4sistemas.com.br/para-gestores): Entrega expressa em 48h de Landing Pages (PageSpeed 95+) e Vitrines Express em modelo White-Label ou Comissão Recorrente.
 - [Diagnóstico Operacional Gratuito](https://control4sistemas.com.br/diagnostico): Avaliação rápida para identificar gargalos operacionais.
 - [Kit Parceiro (Comissão 20% a 30%)](https://control4sistemas.com.br/kit-parceiro): Programa de indicação para designers, social medias e fotógrafos com 20% a 30% de comissão sobre o setup, scripts prontos e gerador de artes.

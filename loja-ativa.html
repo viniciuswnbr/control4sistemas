@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sua Loja Está Ativa! | Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Acompanhe a ativação automática da sua Vitrine Express e acesse o link público e painel administrativo."
+  />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/loja-ativa" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30">
+
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="font-mono text-xs sm:text-sm font-bold tracking-wider text-white flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>CONTROL 4 <span class="text-sky-400">//</span> SISTEMAS</span>
+      </a>
+      <span class="text-xs font-mono text-sky-400">Provisionamento 24h</span>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/80 p-6 sm:p-10 shadow-2xl">
+      <!-- Estado Aguardando Webhook -->
+      <div id="state-loading" class="text-center space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-full border-4 border-slate-700 border-t-emerald-400 animate-spin"></div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold">Finalizando a instalação da sua loja...</h1>
+        <p class="text-sm text-slate-300">
+          Estamos confirmando o pagamento e criando seu banco de dados para <strong id="loading-slug" class="text-sky-400 font-mono"></strong>.
+        </p>
+        <p id="loading-attempt" class="text-xs text-slate-400 font-mono">Verificando a cada 3 segundos...</p>
+        <div class="pt-2">
+          <button
+            type="button"
+            id="manual-recheck-btn"
+            class="rounded-xl border border-slate-700 hover:border-sky-400 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+          >
+            🔄 Verificar Agora
+          </button>
+        </div>
+      </div>
+
+      <!-- Estado Loja Pronta -->
+      <div id="state-ready" class="hidden space-y-6">
+        <div class="text-center">
+          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300 mb-3">
+            ✅ Loja Provisionada com Sucesso!
+          </span>
+          <h1 id="ready-title" class="text-2xl sm:text-3xl font-extrabold">Sua Vitrine Express está no ar!</h1>
+          <p class="text-sm text-slate-300 mt-1">
+            Tudo configurado e pronto para receber pedidos no seu WhatsApp com taxa zero.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-xl border border-slate-700 bg-slate-950 p-4">
+            <span class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">
+              1. Link Público da Sua Loja (para Bio, Instagram e WhatsApp)
+            </span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <a id="public-store-link" href="#" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-emerald-400 break-all hover:underline"></a>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="copy-public-btn" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-semibold cursor-pointer">
+                  Copiar
+                </button>
+                <a id="open-public-btn" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-2 text-xs font-bold">
+                  Abrir Loja ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-700 bg-slate-950 p-4">
+            <span class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">
+              2. Painel Administrativo (Editar Produtos, Fotos e Chave Pix)
+            </span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <a id="admin-store-link" href="#" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-sky-400 break-all hover:underline"></a>
+              <a id="open-admin-btn" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 px-3 py-2 text-xs font-bold text-center">
+                Acessar Painel Admin ↗
+              </a>
+            </div>
+            <p class="mt-2 text-xs text-slate-300">
+              PIN de acesso escolhido: <strong id="ready-pin" class="font-mono text-white bg-slate-800 px-2 py-0.5 rounded">••••</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-emerald-500/30 bg-emerald-950/30 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-xs text-slate-200">
+            <strong class="block text-sm text-white">Quer conectar seu domínio próprio (.com.br)?</strong>
+            Nossa equipe configura o DNS e certificado SSL sem custo adicional no suporte VIP.
+          </div>
+          <a
+            id="vip-whatsapp-btn"
+            href="https://wa.me/5512988600746"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-4 py-3"
+          >
+            💬 Suporte VIP WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/config/ct4-funnel.js"></script>
+  <script src="/loja-ativa.js"></script>
+</body>
+</html>

@@ -570,7 +570,8 @@
           image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F0FDFA'/><path d='M160 220 Q230 165 280 205' fill='none' stroke='%230F766E' stroke-width='14' stroke-linecap='round'/><path d='M320 205 Q370 165 440 220' fill='none' stroke='%230F766E' stroke-width='14' stroke-linecap='round'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Design + Henna</text></svg>"
         }
       ]
-    }
+    },
+    'demo-artesanato': cloneData(FALLBACK_CONFIG)
   };
 
   function loadLocalJsonConfig() {
@@ -2260,20 +2261,70 @@
     return false;
   }
 
+  function resolvePreviewSegment(slug) {
+    if (!slug) return 'geral';
+    if (slug.indexOf('pizzaria') !== -1) return 'pizzaria';
+    if (slug.indexOf('moda') !== -1) return 'moda';
+    if (slug.indexOf('estetica') !== -1) return 'estetica';
+    if (slug.indexOf('artesanato') !== -1 || slug === 'atelie-fio-e-alma') return 'artesanato';
+    return 'geral';
+  }
+
+  function applyPreviewModeFromUrl(params) {
+    var previewFlag = params.get('preview');
+    var nomeParam = (params.get('nome') || '').trim();
+    var whatsParam = (params.get('whats') || '').replace(/\D/g, '');
+    if (whatsParam && whatsParam.length <= 11 && whatsParam.indexOf('55') !== 0) {
+      whatsParam = '55' + whatsParam;
+    }
+
+    if (previewFlag !== '1' && !nomeParam && !whatsParam) {
+      return;
+    }
+
+    if (nomeParam) {
+      state.config.brandName = nomeParam;
+      state.config.whatsappGreeting = 'Olá! Gostaria de fazer um pedido em ' + nomeParam + ':';
+      document.title = nomeParam + ' | Catálogo Digital';
+    }
+    if (whatsParam) {
+      state.config.whatsapp = whatsParam;
+    }
+
+    var bar = document.getElementById('preview-mode-bar');
+    var cta = document.getElementById('preview-activate-cta');
+    if (bar) {
+      bar.hidden = false;
+    }
+    if (cta) {
+      var seg = resolvePreviewSegment(state.tenantSlug);
+      var finalNome = nomeParam || state.config.brandName || '';
+      var finalWhats = whatsParam || state.config.whatsapp || '';
+      cta.href =
+        '/ativar?nome=' +
+        encodeURIComponent(finalNome) +
+        '&nicho=' +
+        encodeURIComponent(seg) +
+        '&whats=' +
+        encodeURIComponent(finalWhats);
+    }
+  }
+
   function init() {
     loadCart();
     loadCustomerInfo();
     bindEvents();
 
     loadBaseConfig().then(function (baseConfig) {
+      var params = new URLSearchParams(location.search);
       state.baseConfig = baseConfig;
       state.config = state.cloudActive ? cloneData(baseConfig) : mergeWithLocalConfig(baseConfig);
+      applyPreviewModeFromUrl(params);
       applyTheme(state.config.theme);
       renderStoreHeader();
       renderCategories();
       renderProducts();
 
-      var params = new URLSearchParams(location.search);
       var loadedShared = applySharedCartFromUrl(params);
       renderCart();
 

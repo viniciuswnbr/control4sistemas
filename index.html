@@ -566,6 +566,86 @@
     </section>
 
     <!-- ===================================================================
+         3B. TESTADOR INSTANTÂNEO VITRINE EXPRESS (PRÉVIA EM 10 SEGUNDOS)
+         =================================================================== -->
+    <section id="testar" data-wa-section="testar-instantaneo" class="py-14 md:py-16 bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white border-b border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300 mb-3">
+            ⚡ Sem cadastro • Sem cartão • Resultado na hora
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            Teste Sua Loja Pronta em 10 Segundos (Grátis)
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 mt-2">
+            Coloque o nome da sua loja e seu WhatsApp para ver seu catálogo funcionando e testar um pedido real chegando no seu celular.
+          </p>
+        </div>
+
+        <form id="instant-preview-form" class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-5 sm:p-8 shadow-2xl">
+          <div class="grid md:grid-cols-3 gap-4">
+            <div>
+              <label for="preview-store-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                Nome da sua loja
+              </label>
+              <input
+                type="text"
+                id="preview-store-name"
+                name="nome"
+                required
+                placeholder="Ex.: Doceria da Ana"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="preview-store-segment" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                Segmento
+              </label>
+              <select
+                id="preview-store-segment"
+                name="segmento"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none"
+              >
+                <option value="pizzaria">Pizzaria / Delivery</option>
+                <option value="moda">Moda &amp; Acessórios</option>
+                <option value="estetica">Estética &amp; Serviços</option>
+                <option value="artesanato">Artesanato / Geral</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="preview-store-whats" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                Seu WhatsApp (com DDD)
+              </label>
+              <input
+                type="tel"
+                id="preview-store-whats"
+                name="whats"
+                required
+                placeholder="(12) 99999-9999"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p id="instant-preview-error" class="text-xs text-rose-400 hidden" role="alert"></p>
+            <p class="text-xs text-slate-400">
+              Seu catálogo abre na hora com o seu nome e pedidos indo direto para o seu WhatsApp.
+            </p>
+            <button
+              type="submit"
+              class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base px-6 py-3.5 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
+            >
+              ⚡ Gerar Minha Prévia Agora
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================
          4. CALCULADORA DE PREJUÍZO COM PLANILHAS (WIDGET INTERATIVO CRO)
          =================================================================== -->
     <section id="calculadora-prejuizo" data-wa-section="calculadora-prejuizo" class="py-16 md:py-20 bg-white">

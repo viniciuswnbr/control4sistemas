@@ -1,0 +1,319 @@
+(function () {
+  'use strict';
+
+  var funnel = window.CT4_FUNNEL || {};
+  var SUPABASE_URL = funnel.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
+  var SUPABASE_ANON_KEY = funnel.SUPABASE_ANON_KEY || '';
+  var CHECKOUT_URL = funnel.CHECKOUT_VITRINE_URL || 'https://pay.kiwify.com.br/SEU_CHECKOUT_VITRINE';
+
+  var form = document.getElementById('activate-form');
+  var nameInput = document.getElementById('act-name');
+  var nicheInput = document.getElementById('act-niche');
+  var slugInput = document.getElementById('act-slug');
+  var whatsInput = document.getElementById('act-whats');
+  var pinInput = document.getElementById('act-pin');
+  var emailInput = document.getElementById('act-email');
+  var slugStatus = document.getElementById('slug-status');
+  var errorEl = document.getElementById('act-error');
+  var submitBtn = document.getElementById('act-submit-btn');
+
+  var slugEditedManually = false;
+  var slugAvailable = false;
+  var slugCheckTimer = null;
+
+  function slugify(text) {
+    return String(text || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48);
+  }
+
+  function cleanPhone(raw) {
+    var digits = String(raw || '').replace(/\D/g, '');
+    if (digits.length >= 10 && digits.length <= 11 && digits.indexOf('55') !== 0) {
+      digits = '55' + digits;
+    }
+    return digits;
+  }
+
+  function formatPhoneMask(raw) {
+    var digits = String(raw || '').replace(/\D/g, '');
+    if (digits.indexOf('55') === 0 && digits.length >= 12) {
+      digits = digits.slice(2);
+    }
+    digits = digits.slice(0, 11);
+    if (digits.length > 6) {
+      return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + '-' + digits.slice(7);
+    }
+    if (digits.length > 2) {
+      return '(' + digits.slice(0, 2) + ') ' + digits.slice(2);
+    }
+    return digits;
+  }
+
+  function sha256Hex(text) {
+    var encoder = new TextEncoder();
+    var data = encoder.encode(text);
+    return crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      return Array.from(new Uint8Array(buf))
+        .map(function (b) {
+          return ('00' + b.toString(16)).slice(-2);
+        })
+        .join('');
+    });
+  }
+
+  function setSlugStatus(message, tone) {
+    if (!slugStatus) return;
+    slugStatus.textContent = message;
+    slugStatus.className = 'mt-1.5 text-xs';
+    if (tone === 'ok') {
+      slugStatus.classList.add('text-emerald-400');
+    } else if (tone === 'err') {
+      slugStatus.classList.add('text-rose-400');
+    } else {
+      slugStatus.classList.add('text-slate-400');
+    }
+  }
+
+  function checkSlugAvailability(slug) {
+    if (!slug || slug.length < 3) {
+      slugAvailable = false;
+      setSlugStatus('Use pelo menos 3 caracteres (letras, números e hífen).', 'err');
+      return Promise.resolve(false);
+    }
+
+    if (slug.indexOf('demo-') === 0 || slug === 'atelie-fio-e-alma') {
+      slugAvailable = false;
+      setSlugStatus('Esse endereço é reservado. Escolha outro nome para sua loja.', 'err');
+      return Promise.resolve(false);
+    }
+
+    setSlugStatus('Verificando disponibilidade...', 'muted');
+
+    return fetch(
+      SUPABASE_URL +
+        '/rest/v1/store_tenants?select=slug&slug=eq.' +
+        encodeURIComponent(slug) +
+        '&limit=1',
+      {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + SUPABASE_ANON_KEY
+        }
+      }
+    )
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (rows) {
+        if (Array.isArray(rows) && rows.length > 0) {
+          slugAvailable = false;
+          setSlugStatus('Este endereço já está em uso. Tente outro nome.', 'err');
+          return false;
+        }
+        slugAvailable = true;
+        setSlugStatus('✓ Endereço disponível! Sua loja ficará em /loja/' + slug, 'ok');
+        return true;
+      })
+      .catch(function () {
+        slugAvailable = true;
+        setSlugStatus('Endereço pronto: /loja/' + slug, 'muted');
+        return true;
+      });
+  }
+
+  function scheduleSlugCheck() {
+    if (slugCheckTimer) clearTimeout(slugCheckTimer);
+    slugCheckTimer = setTimeout(function () {
+      var clean = slugify(slugInput.value);
+      slugInput.value = clean;
+      checkSlugAvailability(clean);
+    }, 320);
+  }
+
+  function prefillFromUrl() {
+    var params = new URLSearchParams(location.search);
+    var nome = (params.get('nome') || '').trim();
+    var nicho = (params.get('nicho') || '').trim().toLowerCase();
+    var whats = (params.get('whats') || '').trim();
+
+    if (nome && nameInput) {
+      nameInput.value = nome;
+      var generated = slugify(nome);
+      if (slugInput && generated) {
+        slugInput.value = generated;
+        checkSlugAvailability(generated);
+      }
+    }
+
+    if (nicho && nicheInput) {
+      var allowed = ['pizzaria', 'moda', 'estetica', 'artesanato'];
+      if (allowed.indexOf(nicho) !== -1) {
+        nicheInput.value = nicho;
+      }
+    }
+
+    if (whats && whatsInput) {
+      whatsInput.value = formatPhoneMask(whats);
+    }
+  }
+
+  if (nameInput) {
+    nameInput.addEventListener('input', function () {
+      if (!slugEditedManually && slugInput) {
+        slugInput.value = slugify(nameInput.value);
+        scheduleSlugCheck();
+      }
+    });
+  }
+
+  if (slugInput) {
+    slugInput.addEventListener('input', function () {
+      slugEditedManually = true;
+      scheduleSlugCheck();
+    });
+  }
+
+  if (whatsInput) {
+    whatsInput.addEventListener('input', function () {
+      whatsInput.value = formatPhoneMask(whatsInput.value);
+    });
+  }
+
+  if (pinInput) {
+    pinInput.addEventListener('input', function () {
+      pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 4);
+    });
+  }
+
+  function showError(msg) {
+    if (!errorEl) return;
+    errorEl.textContent = msg;
+    errorEl.classList.remove('hidden');
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (errorEl) errorEl.classList.add('hidden');
+
+      var nome = (nameInput ? nameInput.value : '').trim();
+      var nicho = (nicheInput ? nicheInput.value : 'artesanato').trim();
+      var slug = slugify(slugInput ? slugInput.value : '');
+      var whats = cleanPhone(whatsInput ? whatsInput.value : '');
+      var pin = (pinInput ? pinInput.value : '').trim();
+      var email = (emailInput ? emailInput.value : '').trim().toLowerCase();
+
+      if (nome.length < 2) {
+        showError('Informe o nome da sua loja.');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (slug.length < 3) {
+        showError('Escolha um endereço válido para sua loja (mínimo 3 caracteres).');
+        if (slugInput) slugInput.focus();
+        return;
+      }
+      if (whats.length < 12) {
+        showError('Informe um WhatsApp válido com DDD.');
+        if (whatsInput) whatsInput.focus();
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        showError('Escolha um PIN numérico de exatamente 4 dígitos.');
+        if (pinInput) pinInput.focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('Informe um e-mail válido para receber a confirmação.');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Preparando seu ambiente...';
+      }
+
+      checkSlugAvailability(slug)
+        .then(function (isAvailable) {
+          if (!isAvailable) {
+            throw new Error('Este endereço de loja já está em uso. Escolha outro.');
+          }
+          return sha256Hex(pin);
+        })
+        .then(function (pinHash) {
+          return fetch(SUPABASE_URL + '/rest/v1/ct4_pending_stores', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify({
+              slug: slug,
+              brand_name: nome,
+              niche: nicho,
+              whatsapp: whats,
+              email: email,
+              admin_pin_hash: pinHash,
+              status: 'pending_payment'
+            })
+          }).then(function (res) {
+            if (!res.ok) {
+              throw new Error('Não foi possível registrar sua pré-ativação. Tente novamente.');
+            }
+          });
+        })
+        .then(function () {
+          try {
+            localStorage.setItem(
+              'ct4_pending_activation',
+              JSON.stringify({ slug: slug, brandName: nome, email: email, pin: pin })
+            );
+          } catch (_err) {
+            // ignore storage errors
+          }
+
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'begin_checkout', {
+              event_category: 'vitrine_express',
+              event_label: slug
+            });
+          }
+          if (typeof window.clarity === 'function') {
+            window.clarity('set', 'ativacao_slug', slug);
+            window.clarity('event', 'begin_checkout');
+          }
+
+          var separator = CHECKOUT_URL.indexOf('?') !== -1 ? '&' : '?';
+          var checkoutTarget =
+            CHECKOUT_URL +
+            separator +
+            'email=' +
+            encodeURIComponent(email) +
+            '&name=' +
+            encodeURIComponent(nome) +
+            '&s1=' +
+            encodeURIComponent(slug);
+
+          window.location.href = checkoutTarget;
+        })
+        .catch(function (err) {
+          showError(err && err.message ? err.message : 'Erro ao iniciar ativação.');
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '🔒 Ir para Pagamento Seguro & Ativar Loja';
+          }
+        });
+    });
+  }
+
+  prefillFromUrl();
+})();

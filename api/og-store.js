@@ -29,6 +29,11 @@ const FALLBACK_STORES = {
     brand_name: 'Espaço Lumina Estética & Serviços',
     tagline: 'Protocolos faciais, spa corporal e pacotes de bem-estar com agendamento direto.',
     image: 'https://control4sistemas.com.br/assets/og-vitrine.png'
+  },
+  'demo-artesanato': {
+    brand_name: 'Vitrine Artesanato & Geral',
+    tagline: 'Catálogo digital artesanal — Peça direto no WhatsApp sem taxas.',
+    image: 'https://control4sistemas.com.br/assets/og-vitrine.png'
   }
 };
 

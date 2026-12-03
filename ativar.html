@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ativar Minha Loja Oficial (24h) | Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Escolha o endereço da sua loja, defina seu PIN de administrador e ative sua Vitrine Express com provisionamento automático."
+  />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/ativar" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30">
+
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="font-mono text-xs sm:text-sm font-bold tracking-wider text-white flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>CONTROL 4 <span class="text-sky-400">//</span> SISTEMAS</span>
+      </a>
+      <span class="text-xs font-mono text-emerald-400">Ativação Self-Service 24h</span>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-2xl">
+      <div class="mb-8 text-center">
+        <span class="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-semibold text-sky-300 mb-3">
+          🚀 Passo Final • Instalação Automática
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Ative Sua Vitrine Express Oficial
+        </h1>
+        <p class="text-sm text-slate-300 mt-2">
+          Confirme os dados da sua loja, escolha o link exclusivo e o PIN de 4 dígitos do seu painel administrativo.
+        </p>
+      </div>
+
+      <form id="activate-form" class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 sm:p-8 shadow-2xl space-y-5" novalidate>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="act-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Nome da loja
+            </label>
+            <input
+              type="text"
+              id="act-name"
+              required
+              placeholder="Ex.: Doceria da Ana"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="act-niche" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Segmento
+            </label>
+            <select
+              id="act-niche"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none"
+            >
+              <option value="pizzaria">Pizzaria / Delivery</option>
+              <option value="moda">Moda &amp; Acessórios</option>
+              <option value="estetica">Estética &amp; Serviços</option>
+              <option value="artesanato">Artesanato / Geral</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="act-slug" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Endereço da sua loja
+          </label>
+          <div class="flex items-center rounded-xl border border-slate-700 bg-slate-950 overflow-hidden focus-within:border-sky-400">
+            <span class="px-3 py-3 text-xs font-mono text-slate-400 bg-slate-900 border-r border-slate-800 select-none">
+              control4sistemas.com.br/loja/
+            </span>
+            <input
+              type="text"
+              id="act-slug"
+              required
+              placeholder="doceria-da-ana"
+              class="w-full bg-transparent px-3 py-3 text-sm font-mono text-white placeholder-slate-500 focus:outline-none"
+            />
+          </div>
+          <p id="slug-status" class="mt-1.5 text-xs text-slate-400">
+            Digite o nome ou personalize o link acima.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="act-whats" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              WhatsApp dos pedidos (com DDD)
+            </label>
+            <input
+              type="tel"
+              id="act-whats"
+              required
+              placeholder="(12) 99999-9999"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="act-pin" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              PIN Admin (4 dígitos)
+            </label>
+            <input
+              type="password"
+              id="act-pin"
+              inputmode="numeric"
+              maxlength="4"
+              required
+              placeholder="Ex.: 2026"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-mono tracking-widest text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="act-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Seu melhor e-mail (para recibo e acesso)
+          </label>
+          <input
+            type="email"
+            id="act-email"
+            required
+            placeholder="contato@sualoja.com.br"
+            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+          />
+        </div>
+
+        <p id="act-error" class="text-xs text-rose-400 hidden" role="alert"></p>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            id="act-submit-btn"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-extrabold text-base px-6 py-4 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
+          >
+            🔒 Ir para Pagamento Seguro &amp; Ativar Loja
+          </button>
+          <p class="text-[11px] text-slate-400 text-center mt-3">
+            Assim que o pagamento for aprovado, sua loja é criada automaticamente em segundos e liberada na página de confirmação.
+          </p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/config/ct4-funnel.js"></script>
+  <script src="/ativar.js"></script>
+</body>
+</html>
