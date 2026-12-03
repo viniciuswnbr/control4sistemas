@@ -136,14 +136,19 @@
   };
 
   var els = {
+    brandKicker: document.getElementById('brand-kicker'),
     brandName: document.getElementById('brand-name'),
     brandTagline: document.getElementById('brand-tagline'),
     footerBrandName: document.getElementById('footer-brand-name'),
+    footerTagline: document.getElementById('footer-tagline'),
     defaultLeadTime: document.getElementById('default-lead-time'),
     categoryFilters: document.getElementById('category-filters'),
     searchInput: document.getElementById('search-input'),
     productGrid: document.getElementById('product-grid'),
     emptyState: document.getElementById('empty-state'),
+    emptyStateText: document.getElementById('empty-state-text'),
+    cartTriggerLabel: document.getElementById('cart-trigger-label'),
+    cartTitle: document.getElementById('cart-title'),
     cartCount: document.getElementById('cart-count'),
     mobileCartBar: document.getElementById('mobile-cart-bar'),
     mobileCartSummary: document.getElementById('mobile-cart-summary'),
@@ -387,191 +392,721 @@
     });
   }
 
+  var UI_PROFILES = {
+    alimentacao: {
+      eyebrow: 'CARDÁPIO DIGITAL • PEDIDO DIRETO',
+      searchPlaceholder: 'Buscar no cardápio...',
+      cartLabel: 'Meu Pedido',
+      cartTitle: 'Seu Pedido',
+      mobileCartCta: 'Ver Pedido',
+      badgePrefix: '',
+      defaultBadge: 'Entrega Rápida / Retirada',
+      actionBtn: 'Adicionar',
+      emptyText: 'Nenhum item encontrado para o filtro selecionado.',
+      footerTagline: 'Cardápio digital com pedido direto no WhatsApp',
+      showQuickChips: false
+    },
+    varejo: {
+      eyebrow: 'CATÁLOGO OFICIAL • COMPRA DIRETA',
+      searchPlaceholder: 'Buscar produto...',
+      cartLabel: 'Sacola',
+      cartTitle: 'Sua Sacola',
+      mobileCartCta: 'Ver Sacola',
+      badgePrefix: '',
+      defaultBadge: 'Pronta Entrega',
+      actionBtn: 'Comprar',
+      emptyText: 'Nenhum produto encontrado para o filtro selecionado.',
+      footerTagline: 'Catálogo oficial com pedido direto no WhatsApp',
+      showQuickChips: false
+    },
+    servicos: {
+      eyebrow: 'PORTFÓLIO DE SERVIÇOS & PACOTES',
+      searchPlaceholder: 'Buscar procedimento ou serviço...',
+      cartLabel: 'Agendar / Seleção',
+      cartTitle: 'Sua Seleção de Serviços',
+      mobileCartCta: 'Ver Seleção',
+      badgePrefix: '',
+      defaultBadge: 'Atendimento Agendado',
+      actionBtn: 'Selecionar',
+      emptyText: 'Nenhum serviço encontrado para o filtro selecionado.',
+      footerTagline: 'Agendamento e orçamento direto pelo WhatsApp',
+      showQuickChips: false
+    }
+  };
+
+  var THEME_ALIMENTACAO = {
+    background: '#FFFBF7',
+    surface: '#FFFFFF',
+    primary: '#991B1B',
+    primaryDark: '#7F1D1D',
+    text: '#1C1917',
+    muted: '#57534E',
+    border: '#F3E8E2',
+    badgeBg: '#FEF2F2',
+    badgeText: '#991B1B'
+  };
+
+  var THEME_ALIMENTACAO_AMBER = {
+    background: '#FFFDF7',
+    surface: '#FFFFFF',
+    primary: '#B45309',
+    primaryDark: '#92400E',
+    text: '#1C1917',
+    muted: '#57534E',
+    border: '#F5E8D3',
+    badgeBg: '#FEF3C7',
+    badgeText: '#92400E'
+  };
+
+  var THEME_VAREJO = {
+    background: '#F8FAFC',
+    surface: '#FFFFFF',
+    primary: '#0F172A',
+    primaryDark: '#1E293B',
+    text: '#0F172A',
+    muted: '#475569',
+    border: '#E2E8F0',
+    badgeBg: '#F1F5F9',
+    badgeText: '#0F172A'
+  };
+
+  var THEME_SERVICOS = {
+    background: '#F0F9FF',
+    surface: '#FFFFFF',
+    primary: '#0284C7',
+    primaryDark: '#082F49',
+    text: '#082F49',
+    muted: '#475569',
+    border: '#E0F2FE',
+    badgeBg: '#E0F2FE',
+    badgeText: '#082F49'
+  };
+
   var DEMO_TENANTS = {
     'demo-pizzaria': {
       brandName: 'Forno & Brasa Pizzaria',
-      tagline: 'Massa artesanal de fermentação natural assada em forno a lenha',
+      tagline: 'Escolha seus itens e envie o pedido pronto no WhatsApp sem taxas',
       whatsapp: '5512988600746',
       pixKey: 'contato@control4sistemas.com.br',
-      defaultLeadTime: 'Entrega rápida: 30 a 45 minutos',
+      defaultLeadTime: 'Entrega Rápida / Retirada • 30 a 45 min',
       whatsappGreeting: 'Olá! Gostaria de fazer um pedido na Forno & Brasa Pizzaria:',
-      theme: {
-        background: '#FFFBF5',
-        surface: '#FFFFFF',
-        primary: '#DC2626',
-        primaryDark: '#B91C1C',
-        text: '#1C1917',
-        muted: '#57534E',
-        border: '#F3E8E2',
-        badgeBg: '#FEE2E2',
-        badgeText: '#991B1B'
-      },
+      ui: UI_PROFILES.alimentacao,
+      theme: THEME_ALIMENTACAO,
       products: [
         {
           id: 'pizza-margherita',
           name: 'Pizza Margherita Napoletana (G)',
           category: 'Pizzas Clássicas',
           price: 58.9,
-          leadTime: '30 a 40 min',
+          leadTime: 'Entrega Rápida • 35 min',
           description: 'Molho de tomate italiano San Marzano, mozzarella di bufala, manjericão fresco e azeite extravirgem.',
-          tags: ['pizza', 'margherita', 'artesanal', 'forno-a-lenha'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FEF2F2'/><circle cx='300' cy='230' r='140' fill='%23F59E0B'/><circle cx='300' cy='230' r='118' fill='%23DC2626'/><circle cx='255' cy='195' r='22' fill='%23FFFBEB'/><circle cx='340' cy='210' r='24' fill='%23FFFBEB'/><circle cx='290' cy='270' r='22' fill='%23FFFBEB'/><ellipse cx='305' cy='220' rx='16' ry='8' fill='%2316A34A' transform='rotate(-25 305 220)'/><ellipse cx='265' cy='245' rx='14' ry='7' fill='%2316A34A' transform='rotate(20 265 245)'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%237F1D1D'>Margherita Napoletana</text></svg>"
+          tags: ['pizza', 'margherita', 'forno-a-lenha'],
+          image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'pizza-calabresa',
-          name: 'Pizza Calabresa Artesanal & Cebola Roxa',
-          category: 'Pizzas Clássicas',
-          price: 54.9,
-          leadTime: '30 a 40 min',
-          description: 'Calabresa defumada fatiada fina, cebola roxa caramelizada, orégano e borda crocante de 48h.',
-          tags: ['calabresa', 'tradicional', 'delivery'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FFF7ED'/><circle cx='300' cy='230' r='140' fill='%23D97706'/><circle cx='300' cy='230' r='118' fill='%23FDE68A'/><circle cx='250' cy='190' r='18' fill='%23B91C1C'/><circle cx='335' cy='195' r='18' fill='%23B91C1C'/><circle cx='300' cy='245' r='18' fill='%23B91C1C'/><circle cx='245' cy='265' r='18' fill='%23B91C1C'/><circle cx='345' cy='265' r='18' fill='%23B91C1C'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%2378350F'>Calabresa Artesanal</text></svg>"
+          id: 'pizza-pepperoni',
+          name: 'Pizza Pepperoni Crocante & Mel Picante',
+          category: 'Pizzas Especiais',
+          price: 64.9,
+          leadTime: 'Entrega Rápida • 35 min',
+          description: 'Massa de fermentação natural 48h, pepperoni americano fatiado e finalização com mel picante.',
+          tags: ['pepperoni', 'especial', 'delivery'],
+          image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'smash-burger-duplo',
+          name: 'Smash Burger Duplo Bacon + Fritas',
+          category: 'Burgers',
+          price: 42.9,
+          leadTime: 'Entrega Rápida • 25 min',
+          description: 'Dois blends bovinos 90g prensados na chapa, cheddar inglês, bacon crocante e batata rústica.',
+          tags: ['burger', 'smash', 'combo'],
+          image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'combo-familia',
           name: 'Combo Família (2 Pizzas G + Refri 2L)',
           category: 'Combos',
-          price: 109.9,
-          leadTime: '35 a 45 min',
+          price: 114.9,
+          leadTime: 'Entrega Rápida / Retirada',
           description: 'Escolha 2 sabores tradicionais tamanho grande + refrigerante 2 litros bem gelado.',
           tags: ['combo', 'familia', 'promocao'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FEF2F2'/><circle cx='230' cy='230' r='95' fill='%23DC2626' stroke='%23F59E0B' stroke-width='12'/><circle cx='370' cy='230' r='95' fill='%23B91C1C' stroke='%23F59E0B' stroke-width='12'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%237F1D1D'>Combo Família 2 Pizzas</text></svg>"
+          image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    },
+    'demo-confeitaria': {
+      brandName: 'Atelier Doce Encanto',
+      tagline: 'Escolha seus itens e envie o pedido pronto no WhatsApp sem taxas',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Pronta entrega hoje ou encomenda programada',
+      whatsappGreeting: 'Olá! Gostaria de encomendar doces no Atelier Doce Encanto:',
+      ui: UI_PROFILES.alimentacao,
+      theme: THEME_ALIMENTACAO_AMBER,
+      products: [
+        {
+          id: 'bolo-red-velvet',
+          name: 'Bolo Red Velvet Cream Cheese (1,5kg)',
+          category: 'Bolos',
+          price: 138.0,
+          leadTime: 'Entrega Rápida / Retirada',
+          description: 'Massa aveludada de cacau, recheio de cream cheese frosting e frutas vermelhas frescas.',
+          tags: ['bolo', 'red velvet', 'festa'],
+          image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'pizza-nutella',
-          name: 'Corniccione de Nutella com Morango',
-          category: 'Doces',
-          price: 46.0,
-          leadTime: '25 a 35 min',
-          description: 'Massa leve assada no forno a lenha com creme de avelã original e morangos frescos.',
-          tags: ['doce', 'nutella', 'sobremesa'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FDF2F8'/><circle cx='300' cy='230' r='130' fill='%2378350F' stroke='%23F59E0B' stroke-width='12'/><circle cx='260' cy='205' r='16' fill='%23EF4444'/><circle cx='335' cy='210' r='16' fill='%23EF4444'/><circle cx='295' cy='265' r='16' fill='%23EF4444'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%2378350F'>Nutella com Morango</text></svg>"
+          id: 'caixa-brigadeiros',
+          name: 'Caixa Degustação 12 Brigadeiros Gourmet',
+          category: 'Doces Finos',
+          price: 49.9,
+          leadTime: 'Entrega Rápida • 30 min',
+          description: 'Seleção com chocolate belga ao leite, pistache, creme brûlée e ninho com nutella.',
+          tags: ['brigadeiro', 'belga', 'presente'],
+          image: 'https://images.unsplash.com/photo-1548848221-0c2e497ed557?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'torta-limao-merengue',
+          name: 'Torta de Limão Siciliano & Merengue',
+          category: 'Tortas',
+          price: 94.0,
+          leadTime: 'Entrega Rápida / Retirada',
+          description: 'Base sablée crocante, curd cremoso de limão siciliano e merengue suíço maçaricado.',
+          tags: ['torta', 'limao', 'sobremesa'],
+          image: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'brownie-pistache',
+          name: 'Box 6 Brownies Recheados Premium',
+          category: 'Doces Finos',
+          price: 58.0,
+          leadTime: 'Entrega Rápida / Retirada',
+          description: 'Brownies úmidos de chocolate 70% com cobertura de doce de leite argentino e castanhas.',
+          tags: ['brownie', 'chocolate', 'box'],
+          image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    },
+    'demo-marmitaria': {
+      brandName: 'Sabor & Saúde Cozinha',
+      tagline: 'Escolha seus itens e envie o pedido pronto no WhatsApp sem taxas',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Entrega Rápida / Retirada • Almoço e Jantar',
+      whatsappGreeting: 'Olá! Gostaria de fazer meu pedido na Sabor & Saúde Cozinha:',
+      ui: UI_PROFILES.alimentacao,
+      theme: THEME_ALIMENTACAO,
+      products: [
+        {
+          id: 'marmita-exec-frango',
+          name: 'Marmita Fit Frango Grelhado & Purê de Batata Doce',
+          category: 'Marmitas Fit',
+          price: 26.9,
+          leadTime: 'Entrega Rápida • 30 min',
+          description: '400g balanceados com filé de frango em ervas finas, purê cremoso e mix de legumes no vapor.',
+          tags: ['marmita', 'fit', 'almoco'],
+          image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'combo-10-marmitas',
+          name: 'Kit Semanal 10 Marmitas Personalizadas',
+          category: 'Kits Semanais',
+          price: 229.0,
+          leadTime: 'Entrega Programada',
+          description: 'Monte 10 refeições ultracongeladas de 350g com opções low carb, tradicionais ou vegetarianas.',
+          tags: ['kit', 'semanal', 'congeladas'],
+          image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'acai-tigela-500',
+          name: 'Açaí Puro na Tigela 500ml + 4 Adicionais',
+          category: 'Açaí & Bowls',
+          price: 29.9,
+          leadTime: 'Entrega Rápida • 25 min',
+          description: 'Açaí cremoso batido na hora com banana, morango, granola artesanal e leite em pó.',
+          tags: ['acai', 'sobremesa', 'delivery'],
+          image: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'feijoada-completa',
+          name: 'Feijoada Executiva Individual + Acompanhamentos',
+          category: 'Tradicionais',
+          price: 38.9,
+          leadTime: 'Entrega Rápida • 35 min',
+          description: 'Feijoada leve com carnes nobres, arroz branco, couve refogada, farofa crocante e laranja.',
+          tags: ['feijoada', 'executiva', 'almoco'],
+          image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    },
+    'demo-bebidas': {
+      brandName: 'Adega & Empório Reserva',
+      tagline: 'Escolha seus itens e envie o pedido pronto no WhatsApp sem taxas',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Entrega Rápida / Retirada • Bebidas Geladas',
+      whatsappGreeting: 'Olá! Gostaria de pedir na Adega & Empório Reserva:',
+      ui: UI_PROFILES.alimentacao,
+      theme: THEME_ALIMENTACAO_AMBER,
+      products: [
+        {
+          id: 'vinho-malbec',
+          name: 'Vinho Tinto Reserva Malbec 750ml',
+          category: 'Vinhos',
+          price: 89.9,
+          leadTime: 'Entrega Rápida / Retirada',
+          description: 'Safra selecionada com notas de frutas negras, toque de carvalho e taninos macios.',
+          tags: ['vinho', 'malbec', 'adega'],
+          image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'kit-cervejas-artesanais',
+          name: 'Pack 6 Cervejas Artesanais IPA & Pilsen',
+          category: 'Cervejas',
+          price: 78.0,
+          leadTime: 'Entrega Gelada • 30 min',
+          description: 'Seleção com 3 American IPA e 3 Munich Helles em lata 473ml na temperatura ideal.',
+          tags: ['cerveja', 'ipa', 'pack'],
+          image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'cafe-especial-graos',
+          name: 'Café Especial Torra Média em Grãos 500g',
+          category: 'Cafeteria',
+          price: 54.0,
+          leadTime: 'Entrega Rápida / Retirada',
+          description: '100% Arábica de altitude da Mantiqueira, notas de chocolate ao leite e caramelo.',
+          tags: ['cafe', 'graos', 'emporio'],
+          image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'tabua-frios-emporio',
+          name: 'Tábua de Frios & Queijos Artesanais (2 Pessoas)',
+          category: 'Empório',
+          price: 112.0,
+          leadTime: 'Entrega Rápida • 40 min',
+          description: 'Queijo brie, parmesão maturado, presunto parma, castanhas, geleia de pimenta e torradas.',
+          tags: ['frios', 'queijos', 'petisco'],
+          image: 'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80'
         }
       ]
     },
     'demo-moda': {
-      brandName: 'Studio Bella Moda & Acessórios',
-      tagline: 'Curadoria feminina, alfaiataria leve e acessórios exclusivos',
+      brandName: 'Studio Bella Moda',
+      tagline: 'Confira a coleção disponível e finalize seu pedido pelo WhatsApp',
       whatsapp: '5512988600746',
       pixKey: 'contato@control4sistemas.com.br',
-      defaultLeadTime: 'Envio em até 24h úteis ou retirada na loja',
-      whatsappGreeting: 'Olá! Gostaria de encomendar peças do Studio Bella:',
-      theme: {
-        background: '#FDF8FA',
-        surface: '#FFFFFF',
-        primary: '#BE185D',
-        primaryDark: '#9D174D',
-        text: '#1F2937',
-        muted: '#6B7280',
-        border: '#F3E8EE',
-        badgeBg: '#FCE7F3',
-        badgeText: '#9D174D'
-      },
+      defaultLeadTime: 'Pronta Entrega • Envio em 24h úteis',
+      whatsappGreeting: 'Olá! Gostaria de encomendar peças do Studio Bella Moda:',
+      ui: UI_PROFILES.varejo,
+      theme: THEME_VAREJO,
       products: [
         {
           id: 'conjunto-linho',
           name: 'Conjunto Alfaiataria Linho Off-White',
           category: 'Conjuntos',
-          price: 229.9,
-          leadTime: 'Envio em 24h',
+          price: 249.9,
+          leadTime: 'Pronta Entrega',
           description: 'Colete estruturado e calça pantalona em linho misto com caimento impecável e bolsos laterais.',
           tags: ['alfaiataria', 'linho', 'conjunto'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FDF2F8'/><rect x='230' y='110' width='140' height='120' rx='14' fill='%23FBCFE8' stroke='%23BE185D' stroke-width='4'/><path d='M235 235 L365 235 L385 375 L315 375 L300 285 L285 375 L215 375 Z' fill='%23FCE7F3' stroke='%23BE185D' stroke-width='4'/><text x='300' y='430' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23831843'>Conjunto Linho</text></svg>"
+          image: 'https://images.unsplash.com/photo-1483985988635-f99373579371?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'vestido-midi',
-          name: 'Vestido Midi Fluido Terracota',
+          name: 'Vestido Midi Fluido Premium',
           category: 'Vestidos',
           price: 189.0,
-          leadTime: 'Envio em 24h',
-          description: 'Tecido viscose premium com alças reguláveis, lastex nas costas e fenda discreta.',
+          leadTime: 'Pronta Entrega',
+          description: 'Tecido viscose premium com alças reguláveis, lastex nas costas e acabamento refinado.',
           tags: ['vestido', 'midi', 'viscose'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FFF1F2'/><path d='M245 120 L355 120 L335 210 L395 365 L205 365 L265 210 Z' fill='%23BE185D'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23831843'>Vestido Midi Fluido</text></svg>"
+          image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'bolsa-baguete',
-          name: 'Bolsa Baguete Couro Ecológico',
-          category: 'Acessórios',
-          price: 139.9,
-          leadTime: 'Envio em 24h',
-          description: 'Acabamento matelassê, ferragens douradas antioxidação e alça dupla removível.',
-          tags: ['bolsa', 'baguete', 'acessorios'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FAF5FF'/><path d='M210 215 Q300 120 390 215' fill='none' stroke='%239D174D' stroke-width='10'/><rect x='175' y='210' width='250' height='135' rx='30' fill='%23BE185D'/><circle cx='300' cy='270' r='12' fill='%23FDE68A'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23831843'>Bolsa Baguete</text></svg>"
+          id: 'blazer-estruturado',
+          name: 'Blazer Alfaiataria Corte Reto',
+          category: 'Casacos',
+          price: 279.0,
+          leadTime: 'Pronta Entrega',
+          description: 'Forro acetinado, ombreiras discretas e botões forrados para compor looks casuais ou sociais.',
+          tags: ['blazer', 'alfaiataria', 'social'],
+          image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'brinco-argola',
-          name: 'Brinco Argola Orgânica Banho Ouro 18k',
-          category: 'Acessórios',
-          price: 79.9,
-          leadTime: 'Envio em 24h',
-          description: 'Design minimalista ultraleve com tarraxa anatômica e verniz hipoalergênico.',
-          tags: ['brinco', 'semijoia', 'ouro'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23FFFBEB'/><circle cx='245' cy='230' r='58' fill='none' stroke='%23D97706' stroke-width='16'/><circle cx='355' cy='230' r='58' fill='none' stroke='%23D97706' stroke-width='16'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%2378350F'>Argola Ouro 18k</text></svg>"
+          id: 'tenis-couro-minimal',
+          name: 'Tênis Casual Couro Minimalista',
+          category: 'Calçados',
+          price: 219.9,
+          leadTime: 'Pronta Entrega',
+          description: 'Couro legítimo macio, palmilha anatômica em gel e solado caixa baixo super versátil.',
+          tags: ['tenis', 'calcados', 'couro'],
+          image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    },
+    'demo-acessorios': {
+      brandName: 'Maison Aurelia Joias & Ótica',
+      tagline: 'Confira a coleção disponível e finalize seu pedido pelo WhatsApp',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Pronta Entrega • Garantia e Certificado',
+      whatsappGreeting: 'Olá! Gostaria de adquirir peças da Maison Aurelia:',
+      ui: UI_PROFILES.varejo,
+      theme: THEME_VAREJO,
+      products: [
+        {
+          id: 'anel-ouro-18k',
+          name: 'Anel Solitário Ouro 18k & Zircônia',
+          category: 'Joias',
+          price: 169.9,
+          leadTime: 'Pronta Entrega',
+          description: 'Banho em ouro 18k com 10 camadas, verniz hipoalergênico e cravação de alta precisão.',
+          tags: ['anel', 'ouro', 'semijoia'],
+          image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'oculos-polarizado',
+          name: 'Óculos de Sol Acetato Italiano UV400',
+          category: 'Ótica',
+          price: 249.0,
+          leadTime: 'Pronta Entrega',
+          description: 'Armação leve em acetato tartaruga com lentes polarizadas e proteção UVA/UVB total.',
+          tags: ['oculos', 'otica', 'solar'],
+          image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'relogio-aco',
+          name: 'Relógio Minimalista Aço Escovado',
+          category: 'Relógios',
+          price: 389.0,
+          leadTime: 'Pronta Entrega',
+          description: 'Mostrador safira resistente a riscos, caixa 40mm e resistência à água 5 ATM.',
+          tags: ['relogio', 'aco', 'presente'],
+          image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'colar-veneziana',
+          name: 'Colar Ponto de Luz Corrente Veneziana',
+          category: 'Joias',
+          price: 129.0,
+          leadTime: 'Pronta Entrega',
+          description: 'Prata 925 legítima com pingente solitário 6mm e extensor ajustável de 45cm.',
+          tags: ['colar', 'prata', 'presente'],
+          image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    },
+    'demo-petshop': {
+      brandName: 'Amigo Fiel Pet Shop',
+      tagline: 'Confira a coleção disponível e finalize seu pedido pelo WhatsApp',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Pronta Entrega • Delivery Pet no mesmo dia',
+      whatsappGreeting: 'Olá! Gostaria de fazer um pedido no Amigo Fiel Pet Shop:',
+      ui: UI_PROFILES.varejo,
+      theme: THEME_VAREJO,
+      products: [
+        {
+          id: 'racao-super-premium',
+          name: 'Ração Super Premium Cães Adultos 10,1kg',
+          category: 'Alimentação',
+          price: 189.9,
+          leadTime: 'Pronta Entrega',
+          description: 'Fórmula rica em proteínas de alta digestibilidade, ômega 3 e 6 para pelagem brilhante.',
+          tags: ['racao', 'caes', 'premium'],
+          image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'cama-nuvem-pet',
+          name: 'Cama Nuvem Pelúcia Lavável (Tam. M)',
+          category: 'Conforto',
+          price: 124.9,
+          leadTime: 'Pronta Entrega',
+          description: 'Fundo impermeável antiderrapante, zíper para lavagem fácil e enchimento siliconado.',
+          tags: ['cama', 'pet', 'conforto'],
+          image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'kit-brinquedos-corda',
+          name: 'Kit 4 Brinquedos Interativos + Mordedor',
+          category: 'Brinquedos',
+          price: 64.9,
+          leadTime: 'Pronta Entrega',
+          description: 'Bolinha com dispenser de petiscos, corda trançada resistente e pelúcia com apito.',
+          tags: ['brinquedo', 'mordedor', 'caes'],
+          image: 'https://images.unsplash.com/photo-1535294435445-d7249524ef2e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'arranhador-torre-gatos',
+          name: 'Arranhador Torre Sisal Natural para Gatos',
+          category: 'Gatos',
+          price: 149.0,
+          leadTime: 'Pronta Entrega',
+          description: 'Base estável revestida em pelúcia, poste em sisal natural e bolinha suspensa.',
+          tags: ['gatos', 'arranhador', 'sisal'],
+          image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    },
+    'demo-artesanato': {
+      brandName: 'Casa & Papel Presentes',
+      tagline: 'Confira a coleção disponível e finalize seu pedido pelo WhatsApp',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Pronta Entrega • Embalagem para presente grátis',
+      whatsappGreeting: 'Olá! Gostaria de encomendar na Casa & Papel Presentes:',
+      ui: UI_PROFILES.varejo,
+      theme: THEME_VAREJO,
+      products: [
+        {
+          id: 'planner-anual-linho',
+          name: 'Planner Permanente Capa Linho Dourado',
+          category: 'Papelaria',
+          price: 89.9,
+          leadTime: 'Pronta Entrega',
+          description: 'Miolo 120g/m² que não marca o verso, divisórias mensais, bolso duplo e cartela de adesivos.',
+          tags: ['planner', 'papelaria', 'organizacao'],
+          image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'vela-aromatica-cera-coco',
+          name: 'Vela Aromática Cera de Coco Lavanda & Baunilha',
+          category: 'Casa & Decor',
+          price: 68.0,
+          leadTime: 'Pronta Entrega',
+          description: 'Pavio 100% algodão, 35h de queima limpa em pote de vidro âmbar reutilizável.',
+          tags: ['vela', 'decoracao', 'presente'],
+          image: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'caneca-ceramica-artesanal',
+          name: 'Caneca Cerâmica Artesanal Esmaltada 320ml',
+          category: 'Presentes',
+          price: 59.0,
+          leadTime: 'Pronta Entrega',
+          description: 'Queimada em alta temperatura, pode ir ao micro-ondas e lava-louças com alça ergonômica.',
+          tags: ['caneca', 'ceramica', 'artesanal'],
+          image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'kit-presente-spa',
+          name: 'Box Presente Difusor + Sabonete Botânico',
+          category: 'Presentes',
+          price: 119.0,
+          leadTime: 'Pronta Entrega',
+          description: 'Caixa rígida presenteável com laço em cetim, difusor de varetas 200ml e sabonete vegetal.',
+          tags: ['box', 'presente', 'aromas'],
+          image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80'
         }
       ]
     },
     'demo-estetica': {
-      brandName: 'Espaço Lumina Estética & Serviços',
-      tagline: 'Protocolos faciais, spa corporal e pacotes de bem-estar',
+      brandName: 'Clínica Lumina Estética & Spa',
+      tagline: 'Selecione os procedimentos ou pacotes e agende direto pelo WhatsApp',
       whatsapp: '5512988600746',
       pixKey: 'contato@control4sistemas.com.br',
-      defaultLeadTime: 'Atendimento com hora marcada (Seg a Sáb)',
-      whatsappGreeting: 'Olá! Gostaria de agendar um protocolo no Espaço Lumina:',
-      theme: {
-        background: '#F6FBF9',
-        surface: '#FFFFFF',
-        primary: '#0F766E',
-        primaryDark: '#115E59',
-        text: '#0F172A',
-        muted: '#475569',
-        border: '#D1FAE5',
-        badgeBg: '#CCFBF1',
-        badgeText: '#0F766E'
-      },
+      defaultLeadTime: 'Atendimento Agendado • Segunda a Sábado',
+      whatsappGreeting: 'Olá! Gostaria de agendar um procedimento na Clínica Lumina:',
+      ui: UI_PROFILES.servicos,
+      theme: THEME_SERVICOS,
       products: [
         {
           id: 'limpeza-pele',
-          name: 'Limpeza de Pele Profunda + Peeling de Diamante',
+          name: 'Limpeza de Pele Profunda + Peeling Diamante',
           category: 'Facial',
-          price: 149.0,
-          leadTime: 'Sessão 60 min',
+          price: 159.0,
+          leadTime: 'Atendimento Agendado • 60 min',
           description: 'Extração indolor com vapor de ozônio, peeling de diamante, máscara calmante e LED terapia.',
           tags: ['facial', 'limpeza-de-pele', 'skincare'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23ECFDF5'/><circle cx='300' cy='220' r='120' fill='%23CCFBF1' stroke='%230F766E' stroke-width='6'/><path d='M255 215 Q300 260 345 215' fill='none' stroke='%230F766E' stroke-width='6' stroke-linecap='round'/><circle cx='270' cy='190' r='7' fill='%230F766E'/><circle cx='330' cy='190' r='7' fill='%230F766E'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Limpeza de Pele</text></svg>"
+          image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'massagem-pedras',
-          name: 'Massagem Relaxante Pedras Quentes',
-          category: 'Corporal',
-          price: 165.0,
-          leadTime: 'Sessão 60 min',
+          name: 'Massagem Relaxante com Pedras Quentes',
+          category: 'Spa Corporal',
+          price: 175.0,
+          leadTime: 'Atendimento Agendado • 60 min',
           description: 'Alívio imediato de tensões musculares com óleos essenciais de lavanda e pedras vulcânicas.',
           tags: ['massagem', 'spa', 'relaxante'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F0FDFA'/><ellipse cx='300' cy='290' rx='110' ry='42' fill='%23115E59'/><ellipse cx='300' cy='230' rx='85' ry='34' fill='%230F766E'/><ellipse cx='300' cy='178' rx='60' ry='26' fill='%2314B8A6'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Pedras Quentes</text></svg>"
+          image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'combo-detox',
-          name: 'Combo Detox Corporal (4 Sessões)',
+          name: 'Protocolo Detox Corporal (4 Sessões)',
           category: 'Pacotes',
-          price: 480.0,
-          leadTime: '4x 50 min',
+          price: 490.0,
+          leadTime: 'Atendimento Agendado • 4x 50 min',
           description: 'Drenagem linfática associada a manta térmica e ativos redutores para retenção de líquidos.',
           tags: ['detox', 'drenagem', 'pacote'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23ECFDF5'/><rect x='170' y='135' width='260' height='190' rx='24' fill='%230F766E'/><text x='300' y='225' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='44' fill='%23FFFFFF'>4 SESSÕES</text><text x='300' y='265' text-anchor='middle' font-family='sans-serif' font-size='20' fill='%23CCFBF1'>DETOX CORPORAL</text><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Combo Detox 4x</text></svg>"
+          image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80'
         },
         {
-          id: 'design-sobrancelhas',
-          name: 'Design de Sobrancelhas + Henna',
+          id: 'harmonizacao-sobrancelhas',
+          name: 'Design de Sobrancelhas + Brow Lamination',
           category: 'Olhar',
-          price: 65.0,
-          leadTime: 'Sessão 35 min',
-          description: 'Mapeamento facial personalizado com visagismo e aplicação de henna de longa duração.',
-          tags: ['sobrancelha', 'henna', 'visagismo'],
-          image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'><rect width='600' height='480' fill='%23F0FDFA'/><path d='M160 220 Q230 165 280 205' fill='none' stroke='%230F766E' stroke-width='14' stroke-linecap='round'/><path d='M320 205 Q370 165 440 220' fill='none' stroke='%230F766E' stroke-width='14' stroke-linecap='round'/><text x='300' y='425' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23115E59'>Design + Henna</text></svg>"
+          price: 110.0,
+          leadTime: 'Atendimento Agendado • 45 min',
+          description: 'Mapeamento facial personalizado com visagismo, alinhamento dos fios e hidratação.',
+          tags: ['sobrancelha', 'visagismo', 'olhar'],
+          image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80'
         }
       ]
     },
-    'demo-artesanato': cloneData(FALLBACK_CONFIG)
+    'demo-barbearia': {
+      brandName: 'Barbearia Navalha Nobre',
+      tagline: 'Selecione os procedimentos ou pacotes e agende direto pelo WhatsApp',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Atendimento Agendado • Sem fila de espera',
+      whatsappGreeting: 'Olá! Gostaria de agendar um horário na Barbearia Navalha Nobre:',
+      ui: UI_PROFILES.servicos,
+      theme: THEME_SERVICOS,
+      products: [
+        {
+          id: 'combo-corte-barba',
+          name: 'Combo Corte Degradê + Barba Navalhada',
+          category: 'Combos',
+          price: 85.0,
+          leadTime: 'Atendimento Agendado • 60 min',
+          description: 'Corte na tesoura ou máquina com acabamento navalhado, toalha quente e óleo pós-barba.',
+          tags: ['corte', 'barba', 'combo'],
+          image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'corte-social-masculino',
+          name: 'Corte Masculino Clássico ou Fade',
+          category: 'Cabelo',
+          price: 55.0,
+          leadTime: 'Atendimento Agendado • 35 min',
+          description: 'Consultoria de visagismo, lavagem com shampoo refrescante e finalização com pomada matte.',
+          tags: ['corte', 'fade', 'cabelo'],
+          image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'barboterapia-premium',
+          name: 'Barboterapia Completa com Ozônio',
+          category: 'Barba',
+          price: 50.0,
+          leadTime: 'Atendimento Agendado • 30 min',
+          description: 'Esfoliação facial, vapor de ozônio, toalha quente aromática e hidratação dos fios.',
+          tags: ['barba', 'barboterapia', 'toalha-quente'],
+          image: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'plano-mensal-barbearia',
+          name: 'Plano Mensal Ilimitado (Corte + Barba)',
+          category: 'Planos',
+          price: 189.9,
+          leadTime: 'Atendimento Agendado • Mensal',
+          description: 'Mantenha o visual sempre alinhado o mês inteiro com agendamento prioritário.',
+          tags: ['plano', 'assinatura', 'mensal'],
+          image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    },
+    'demo-suplementos': {
+      brandName: 'VittaLab Suplementos & Manipulação',
+      tagline: 'Selecione os procedimentos ou pacotes e agende direto pelo WhatsApp',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Atendimento Agendado / Retirada Rápida',
+      whatsappGreeting: 'Olá! Gostaria de encomendar na VittaLab:',
+      ui: UI_PROFILES.servicos,
+      theme: THEME_SERVICOS,
+      products: [
+        {
+          id: 'whey-isolado-900',
+          name: 'Whey Protein Isolado 900g (Baunilha)',
+          category: 'Proteínas',
+          price: 189.9,
+          leadTime: 'Pronta Entrega / Retirada',
+          description: '27g de proteína por dose, zero adição de açúcar, rápida absorção e laudo de pureza.',
+          tags: ['whey', 'proteina', 'fitness'],
+          image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'creatina-creapure',
+          name: 'Creatina Monohidratada 300g Pura',
+          category: 'Performance',
+          price: 94.9,
+          leadTime: 'Pronta Entrega / Retirada',
+          description: '100% pura com alta solubilidade para ganho de força, resistência e recuperação muscular.',
+          tags: ['creatina', 'forca', 'treino'],
+          image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'protocolo-imunidade',
+          name: 'Combo Imunidade & Energia (Ômega 3 + Polivitamínico)',
+          category: 'Saúde & Bem-Estar',
+          price: 119.0,
+          leadTime: 'Atendimento Agendado',
+          description: 'Suplementação diária para foco, disposição e saúde cardiovascular com orientação farmacêutica.',
+          tags: ['vitaminas', 'omega3', 'saude'],
+          image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'avaliacao-bioimpedancia',
+          name: 'Avaliação Corporal por Bioimpedância + Plano',
+          category: 'Consultoria',
+          price: 95.0,
+          leadTime: 'Atendimento Agendado • 30 min',
+          description: 'Mapeamento completo de massa magra, percentual de gordura e recomendação de protocolo.',
+          tags: ['bioimpedancia', 'avaliacao', 'consultoria'],
+          image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    },
+    'demo-servicos': {
+      brandName: 'TechFix Assistência & Serviços',
+      tagline: 'Selecione os procedimentos ou pacotes e agende direto pelo WhatsApp',
+      whatsapp: '5512988600746',
+      pixKey: 'contato@control4sistemas.com.br',
+      defaultLeadTime: 'Atendimento Agendado • Orçamento sem compromisso',
+      whatsappGreeting: 'Olá! Gostaria de agendar um serviço na TechFix:',
+      ui: UI_PROFILES.servicos,
+      theme: THEME_SERVICOS,
+      products: [
+        {
+          id: 'limpeza-ar-condicionado',
+          name: 'Higienização Completa Ar-Condicionado Split',
+          category: 'Climatização',
+          price: 180.0,
+          leadTime: 'Atendimento Agendado • 90 min',
+          description: 'Limpeza química da evaporadora e condensadora, eliminação de fungos e checagem de gás.',
+          tags: ['ar-condicionado', 'higienizacao', 'manutencao'],
+          image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'revisao-notebook-ssd',
+          name: 'Manutenção Preventiva Notebook + Troca Pasta Térmica',
+          category: 'Informática',
+          price: 149.0,
+          leadTime: 'Atendimento Agendado • 24h',
+          description: 'Limpeza interna completa, aplicação de pasta térmica prata e otimização de sistema.',
+          tags: ['notebook', 'informatica', 'manutencao'],
+          image: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'instalacao-eletrica-residencial',
+          name: 'Visita Técnica & Diagnóstico Elétrico Residencial',
+          category: 'Elétrica',
+          price: 120.0,
+          leadTime: 'Atendimento Agendado • No dia',
+          description: 'Avaliação de quadro de disjuntores, tomadas 220V, chuveiros e iluminação LED com laudo.',
+          tags: ['eletricista', 'visita', 'residencial'],
+          image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'higienizacao-estofados',
+          name: 'Higienização & Impermeabilização Sofá 3 Lugares',
+          category: 'Casa & Estofados',
+          price: 239.0,
+          leadTime: 'Atendimento Agendado • Em domicílio',
+          description: 'Extração profunda de ácaros e manchas com produtos biodegradáveis e secagem rápida.',
+          tags: ['sofa', 'limpeza', 'domicilio'],
+          image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80'
+        }
+      ]
+    }
   };
 
   function loadLocalJsonConfig() {
@@ -864,15 +1399,38 @@
 
   function renderStoreHeader() {
     var cfg = state.config;
+    var ui = cfg.ui || {};
     document.title = cfg.brandName + ' | ' + cfg.tagline;
     var canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl && location.protocol !== 'file:') {
       canonicalEl.setAttribute('href', location.origin + '/loja/' + encodeURIComponent(state.tenantSlug));
     }
+    if (els.brandKicker && ui.eyebrow) {
+      els.brandKicker.textContent = ui.eyebrow;
+    }
     els.brandName.textContent = cfg.brandName;
     els.brandTagline.textContent = cfg.tagline;
     els.footerBrandName.textContent = cfg.brandName;
+    if (els.footerTagline && ui.footerTagline) {
+      els.footerTagline.textContent = ui.footerTagline;
+    }
     els.defaultLeadTime.textContent = cfg.defaultLeadTime;
+    if (els.searchInput && ui.searchPlaceholder) {
+      els.searchInput.placeholder = ui.searchPlaceholder;
+      els.searchInput.setAttribute('aria-label', ui.searchPlaceholder);
+    }
+    if (els.cartTriggerLabel && ui.cartLabel) {
+      els.cartTriggerLabel.textContent = ui.cartLabel;
+    }
+    if (els.cartTitle && ui.cartTitle) {
+      els.cartTitle.textContent = ui.cartTitle;
+    }
+    if (els.mobileOpenCartBtn && ui.mobileCartCta) {
+      els.mobileOpenCartBtn.innerHTML = escapeHtml(ui.mobileCartCta) + ' &rarr;';
+    }
+    if (els.emptyStateText && ui.emptyText) {
+      els.emptyStateText.textContent = ui.emptyText;
+    }
   }
 
   function renderCategories() {
@@ -953,28 +1511,38 @@
     }
 
     els.emptyState.hidden = true;
+    var ui = state.config.ui || {};
+    var showQuickChips = ui.showQuickChips !== false;
+    var badgePrefix = typeof ui.badgePrefix === 'string' ? ui.badgePrefix : 'Sob encomenda • ';
+    var actionLabel = ui.actionBtn || 'Encomendar';
+
     els.productGrid.innerHTML = items
       .map(function (prod) {
         var lead = prod.leadTime || state.config.defaultLeadTime;
+        var badgeText = badgePrefix ? badgePrefix + lead : (prod.leadTime || ui.defaultBadge || lead);
         var imgSrc = prod.image || FALLBACK_CONFIG.products[0].image;
         var sel = getCardSelection(prod.id);
         var quickUrl = buildQuickOrderUrl(prod.id);
         return (
           '<article class="product-card" data-product-card="' + escapeHtml(prod.id) + '">' +
             '<div class="product-media" data-zoom-id="' + escapeHtml(prod.id) + '" role="button" tabindex="0" aria-label="Ampliar foto de ' + escapeHtml(prod.name) + '">' +
-              '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="lazy" />' +
-              '<span class="product-lead-badge">Sob encomenda • ' + escapeHtml(lead) + '</span>' +
+              '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'is-fallback\');this.style.display=\'none\';" />' +
+              '<div class="product-media-fallback" aria-hidden="true">' +
+                '<span class="product-media-fallback-cat">' + escapeHtml(prod.category || 'Catálogo') + '</span>' +
+                '<span class="product-media-fallback-title">' + escapeHtml(prod.name) + '</span>' +
+              '</div>' +
+              '<span class="product-lead-badge">' + escapeHtml(badgeText) + '</span>' +
             '</div>' +
             '<div class="product-body">' +
-              '<span class="product-category">' + escapeHtml(prod.category || 'Artesanal') + '</span>' +
+              '<span class="product-category">' + escapeHtml(prod.category || 'Catálogo') + '</span>' +
               '<h2 class="product-title">' + escapeHtml(prod.name) + '</h2>' +
               '<p class="product-description">' + escapeHtml(prod.description || '') + '</p>' +
-              renderQuickChipsHtml('card', prod.id, sel.color, sel.size) +
+              (showQuickChips ? renderQuickChipsHtml('card', prod.id, sel.color, sel.size) : '') +
               '<div class="product-footer">' +
                 '<span class="product-price">' + formatBRL(prod.price) + '</span>' +
                 '<div class="product-actions">' +
                   '<button type="button" class="btn btn-primary btn-sm" data-add-id="' + escapeHtml(prod.id) + '">' +
-                    'Encomendar' +
+                    escapeHtml(actionLabel) +
                   '</button>' +
                   '<a href="' + escapeHtml(quickUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-outline btn-sm" data-quick-order-id="' + escapeHtml(prod.id) + '" title="Pedir 1 unidade direto no WhatsApp">' +
                     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -2263,10 +2831,24 @@
 
   function resolvePreviewSegment(slug) {
     if (!slug) return 'geral';
-    if (slug.indexOf('pizzaria') !== -1) return 'pizzaria';
-    if (slug.indexOf('moda') !== -1) return 'moda';
-    if (slug.indexOf('estetica') !== -1) return 'estetica';
-    if (slug.indexOf('artesanato') !== -1 || slug === 'atelie-fio-e-alma') return 'artesanato';
+    var known = [
+      'pizzaria',
+      'confeitaria',
+      'marmitaria',
+      'bebidas',
+      'moda',
+      'acessorios',
+      'petshop',
+      'artesanato',
+      'estetica',
+      'barbearia',
+      'suplementos',
+      'servicos'
+    ];
+    for (var i = 0; i < known.length; i += 1) {
+      if (slug.indexOf(known[i]) !== -1) return known[i];
+    }
+    if (slug === 'atelie-fio-e-alma') return 'artesanato';
     return 'geral';
   }
 

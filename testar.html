@@ -101,10 +101,24 @@
               name="segmento"
               class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none"
             >
-              <option value="pizzaria">Pizzaria / Delivery</option>
-              <option value="moda">Moda &amp; Acessórios</option>
-              <option value="estetica">Estética &amp; Serviços</option>
-              <option value="artesanato">Artesanato / Geral</option>
+              <optgroup label="Alimentação &amp; Delivery">
+                <option value="pizzaria">Pizzaria &amp; Hamburgueria</option>
+                <option value="confeitaria">Doceria, Bolos &amp; Confeitaria</option>
+                <option value="marmitaria">Marmitaria, Restaurante &amp; Açaí</option>
+                <option value="bebidas">Adega, Cafeteria &amp; Empório</option>
+              </optgroup>
+              <optgroup label="Moda, Casa &amp; Varejo">
+                <option value="moda">Moda, Roupas &amp; Calçados</option>
+                <option value="acessorios">Joias, Ótica &amp; Acessórios</option>
+                <option value="petshop">Pet Shop &amp; Agropecuária</option>
+                <option value="artesanato">Papelaria, Presentes &amp; Artesanato</option>
+              </optgroup>
+              <optgroup label="Beleza, Saúde &amp; Serviços">
+                <option value="estetica">Clínica de Estética &amp; Spa</option>
+                <option value="barbearia">Barbearia &amp; Salão de Beleza</option>
+                <option value="suplementos">Suplementos, Fitness &amp; Farmácia</option>
+                <option value="servicos">Serviços Locais, Assistência &amp; Autônomos</option>
+              </optgroup>
             </select>
           </div>
 
@@ -116,6 +130,8 @@
               type="tel"
               id="preview-store-whats"
               name="whats"
+              inputmode="numeric"
+              maxlength="15"
               required
               placeholder="(12) 99999-9999"
               class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
