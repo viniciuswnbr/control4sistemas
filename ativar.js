@@ -9,6 +9,8 @@
   var form = document.getElementById('activate-form');
   var nameInput = document.getElementById('act-name');
   var nicheInput = document.getElementById('act-niche');
+  var nicheCustomWrap = document.getElementById('act-niche-custom-wrap');
+  var nicheCustomInput = document.getElementById('act-niche-custom');
   var slugInput = document.getElementById('act-slug');
   var whatsInput = document.getElementById('act-whats');
   var pinInput = document.getElementById('act-pin');
@@ -152,15 +154,45 @@
     }
 
     if (nicho && nicheInput) {
-      var allowed = ['pizzaria', 'moda', 'estetica', 'artesanato'];
+      var allowed = [
+        'pizzaria',
+        'confeitaria',
+        'marmitaria',
+        'bebidas',
+        'moda',
+        'acessorios',
+        'petshop',
+        'artesanato',
+        'estetica',
+        'barbearia',
+        'suplementos',
+        'servicos',
+        'outro'
+      ];
       if (allowed.indexOf(nicho) !== -1) {
         nicheInput.value = nicho;
+      } else {
+        nicheInput.value = 'outro';
+        if (nicheCustomInput) nicheCustomInput.value = nicho;
+      }
+      if (nicheCustomWrap) {
+        nicheCustomWrap.classList.toggle('hidden', nicheInput.value !== 'outro');
       }
     }
 
     if (whats && whatsInput) {
       whatsInput.value = formatPhoneMask(whats);
     }
+  }
+
+  if (nicheInput && nicheCustomWrap) {
+    nicheInput.addEventListener('change', function () {
+      var isOutro = nicheInput.value === 'outro';
+      nicheCustomWrap.classList.toggle('hidden', !isOutro);
+      if (isOutro && nicheCustomInput) {
+        nicheCustomInput.focus();
+      }
+    });
   }
 
   if (nameInput) {
@@ -203,7 +235,9 @@
       if (errorEl) errorEl.classList.add('hidden');
 
       var nome = (nameInput ? nameInput.value : '').trim();
-      var nicho = (nicheInput ? nicheInput.value : 'artesanato').trim();
+      var selectedNiche = (nicheInput ? nicheInput.value : 'artesanato').trim();
+      var customNiche = (nicheCustomInput ? nicheCustomInput.value : '').trim();
+      var nicho = selectedNiche === 'outro' && customNiche ? customNiche : selectedNiche;
       var slug = slugify(slugInput ? slugInput.value : '');
       var whats = cleanPhone(whatsInput ? whatsInput.value : '');
       var pin = (pinInput ? pinInput.value : '').trim();

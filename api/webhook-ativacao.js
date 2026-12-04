@@ -174,6 +174,17 @@ const NICHE_PRESETS = {
   }
 };
 
+const NICHE_ALIASES = {
+  confeitaria: 'pizzaria',
+  marmitaria: 'pizzaria',
+  bebidas: 'pizzaria',
+  acessorios: 'moda',
+  petshop: 'artesanato',
+  barbearia: 'estetica',
+  suplementos: 'estetica',
+  servicos: 'estetica'
+};
+
 function safeEqual(a, b) {
   const bufA = Buffer.from(String(a || ''), 'utf8');
   const bufB = Buffer.from(String(b || ''), 'utf8');
@@ -426,7 +437,8 @@ module.exports = async function handler(req, res) {
     }
 
     const pending = pendingRows[0];
-    const preset = NICHE_PRESETS[pending.niche] || NICHE_PRESETS.artesanato;
+    const presetKey = NICHE_ALIASES[pending.niche] || pending.niche;
+    const preset = NICHE_PRESETS[presetKey] || NICHE_PRESETS.artesanato;
 
     await supabaseFetch('store_tenants?on_conflict=slug', {
       method: 'POST',
