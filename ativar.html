@@ -65,6 +65,14 @@
       </div>
 
       <form id="activate-form" class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 sm:p-8 shadow-2xl space-y-5" novalidate>
+        <div
+          id="preview-prefill-notice"
+          class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs font-medium text-emerald-300"
+          role="status"
+        >
+          ✨ Dados da sua prévia carregados! Falta apenas seu e-mail para liberar sua loja.
+        </div>
+
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label for="act-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
@@ -191,7 +199,31 @@
 
         <p id="act-error" class="text-xs text-rose-400 hidden" role="alert"></p>
 
-        <div class="pt-2">
+        <div class="grid sm:grid-cols-3 gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-[11px] leading-snug text-slate-300" aria-label="Garantias da ativação">
+          <div class="flex items-start gap-2">
+            <span class="shrink-0 text-sm" aria-hidden="true">⚡</span>
+            <div>
+              <strong class="block text-white font-semibold">Liberação Automática:</strong>
+              <span>Loja e painel liberados na tela em até 30s após o Pix.</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="shrink-0 text-sm" aria-hidden="true">🛡️</span>
+            <div>
+              <strong class="block text-white font-semibold">Garantia Hotmart 7 Dias:</strong>
+              <span>Pagamento 100% protegido com reembolso integral se não gostar.</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="shrink-0 text-sm" aria-hidden="true">💰</span>
+            <div>
+              <strong class="block text-white font-semibold">Zero Comissão por Venda:</strong>
+              <span>Os pedidos chegam direto no seu WhatsApp, sem intermediários.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1">
           <button
             type="submit"
             id="act-submit-btn"

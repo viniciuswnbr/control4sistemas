@@ -3589,13 +3589,23 @@
       var seg = resolvePreviewSegment(state.tenantSlug);
       var finalNome = nomeParam || state.config.brandName || '';
       var finalWhats = whatsParam || state.config.whatsapp || '';
+      var slugSugerido =
+        finalNome
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 48) || '';
       cta.href =
         '/ativar?nome=' +
         encodeURIComponent(finalNome) +
         '&nicho=' +
         encodeURIComponent(seg) +
         '&whats=' +
-        encodeURIComponent(finalWhats);
+        encodeURIComponent(finalWhats) +
+        '&slug=' +
+        encodeURIComponent(slugSugerido);
     }
   }
 

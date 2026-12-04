@@ -18,6 +18,7 @@
   var slugStatus = document.getElementById('slug-status');
   var slugSuggestionsEl = document.getElementById('slug-suggestions');
   var errorEl = document.getElementById('act-error');
+  var previewNoticeEl = document.getElementById('preview-prefill-notice');
   var submitBtn = document.getElementById('act-submit-btn');
 
   var slugEditedManually = false;
@@ -240,14 +241,20 @@
     var nome = (params.get('nome') || '').trim();
     var nicho = (params.get('nicho') || '').trim().toLowerCase();
     var whats = (params.get('whats') || '').trim();
+    var slugParam = slugify((params.get('slug') || '').trim());
+    var hasPreviewData = Boolean(nome || nicho || whats || slugParam);
 
     if (nome && nameInput) {
       nameInput.value = nome;
-      var generated = slugify(nome);
-      if (slugInput && generated) {
-        slugInput.value = generated;
-        checkSlugAvailability(generated);
+    }
+
+    var targetSlug = slugParam || (nome ? slugify(nome) : '');
+    if (slugInput && targetSlug) {
+      slugInput.value = targetSlug;
+      if (slugParam) {
+        slugEditedManually = true;
       }
+      checkSlugAvailability(targetSlug);
     }
 
     if (nicho && nicheInput) {
@@ -279,6 +286,10 @@
 
     if (whats && whatsInput) {
       whatsInput.value = formatPhoneMask(whats);
+    }
+
+    if (hasPreviewData && previewNoticeEl) {
+      previewNoticeEl.classList.remove('hidden');
     }
   }
 
