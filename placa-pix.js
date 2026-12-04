@@ -12,6 +12,8 @@
   const canvas = document.getElementById('pix-plaque-canvas');
   const downloadPngBtn = document.getElementById('download-pix-png');
   const printA4Btn = document.getElementById('print-pix-a4');
+  const trojanCard = document.getElementById('placa-pix-trojan-card');
+  const trojanCta = document.getElementById('placa-pix-trojan-cta');
 
   let loadedLogoImg = null;
 
@@ -294,6 +296,11 @@
     });
   }
 
+  function highlightTrojanCard() {
+    if (!trojanCard) return;
+    trojanCard.classList.add('ring-2', 'ring-emerald-500', 'shadow-lg');
+  }
+
   if (downloadPngBtn && canvas) {
     downloadPngBtn.addEventListener('click', function () {
       const slug = (storeInput.value || 'loja')
@@ -304,6 +311,7 @@
       link.download = 'placa-pix-' + slug + '.png';
       link.href = canvas.toDataURL('image/png');
       link.click();
+      highlightTrojanCard();
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'placa_pix_download_png', { event_category: 'lead_magnet' });
       }
@@ -312,10 +320,22 @@
 
   if (printA4Btn) {
     printA4Btn.addEventListener('click', function () {
+      highlightTrojanCard();
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'placa_pix_print_a4', { event_category: 'lead_magnet' });
       }
       window.print();
+    });
+  }
+
+  if (trojanCta) {
+    trojanCta.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'placa_pix_trojan_cta_click', { event_category: 'lead_magnet' });
+      }
+      if (typeof window.clarity === 'function') {
+        window.clarity('event', 'placa_pix_trojan_cta_click');
+      }
     });
   }
 

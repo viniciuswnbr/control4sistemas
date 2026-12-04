@@ -1,6 +1,11 @@
 'use strict';
 
 const crypto = require('crypto');
+const {
+  sendResendEmail,
+  buildAbandonedCartEmail,
+  buildOnboardingDay1Email
+} = require('./_email');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
 const SUPABASE_SERVICE_KEY =
@@ -222,6 +227,14 @@ function verifyWebhookAuth(req, rawBody) {
   return false;
 }
 
+const ABANDONED_HOTMART_EVENTS = new Set([
+  'PURCHASE_CANCELED',
+  'PURCHASE_PROTESTED',
+  'PURCHASE_BILLET_PRINTED',
+  'PURCHASE_EXPIRED',
+  'CART_ABANDONMENT'
+]);
+
 function parsePaymentApproval(payload, query) {
   const p = payload && typeof payload === 'object' ? payload : {};
 
@@ -231,9 +244,16 @@ function parsePaymentApproval(payload, query) {
     p.webhook_event_type === 'order_approved';
 
   // Hotmart
+  const hotmartEvent = String(p.event || '').trim().toUpperCase();
+  const hotmartStatus = String((p.data && p.data.purchase && p.data.purchase.status) || '').trim().toUpperCase();
   const isHotmart =
-    p.event === 'PURCHASE_APPROVED' ||
-    (p.data && p.data.purchase && p.data.purchase.status === 'APPROVED');
+    hotmartEvent === 'PURCHASE_APPROVED' ||
+    hotmartStatus === 'APPROVED';
+
+  const isHotmartAbandoned =
+    !isHotmart &&
+    (ABANDONED_HOTMART_EVENTS.has(hotmartEvent) ||
+      ['CANCELED', 'PROTESTED', 'BILLET_PRINTED', 'EXPIRED'].includes(hotmartStatus));
 
   // Mercado Pago
   const isMercadoPago =
@@ -243,7 +263,7 @@ function parsePaymentApproval(payload, query) {
 
   const provider = isKiwify
     ? 'kiwify'
-    : isHotmart
+    : isHotmart || isHotmartAbandoned
       ? 'hotmart'
       : isMercadoPago
         ? 'mercadopago'
@@ -310,7 +330,8 @@ function parsePaymentApproval(payload, query) {
   ).trim();
 
   return {
-    approved: Boolean(provider),
+    approved: Boolean(provider) && !isHotmartAbandoned,
+    abandoned: isHotmartAbandoned,
     provider,
     slug,
     email,
@@ -327,13 +348,18 @@ async function recordSalesEvent(parsed, payload) {
   try {
     const p = payload && typeof payload === 'object' ? payload : {};
     const provider = parsed.provider || (p.data && p.data.purchase ? 'hotmart' : p.order_status ? 'kiwify' : 'unknown');
+    const eventStatus = parsed.approved
+      ? 'approved'
+      : parsed.abandoned
+        ? 'abandoned'
+        : String(p.event || p.order_status || 'pending').toLowerCase();
     await supabaseFetch('sales_events', {
       method: 'POST',
       headers: { Prefer: 'return=minimal' },
       body: JSON.stringify({
         provider,
         event_name: parsed.eventName || 'UNKNOWN',
-        status: parsed.approved ? 'approved' : String(p.event || p.order_status || 'pending').toLowerCase(),
+        status: eventStatus,
         product_id: parsed.productId || null,
         product_name: parsed.productName || null,
         amount: parsed.amount || 0,
@@ -401,6 +427,51 @@ module.exports = async function handler(req, res) {
 
   const parsed = parsePaymentApproval(payload, req.query);
   await recordSalesEvent(parsed, payload);
+
+  if (parsed.abandoned) {
+    let brandName = '';
+    let resolvedSlug = parsed.slug;
+    try {
+      let pendingRows = [];
+      if (parsed.slug) {
+        pendingRows = await supabaseFetch(
+          `ct4_pending_stores?slug=eq.${encodeURIComponent(parsed.slug)}&order=created_at.desc&limit=1`,
+          { method: 'GET' }
+        );
+      } else if (parsed.email) {
+        pendingRows = await supabaseFetch(
+          `ct4_pending_stores?email=eq.${encodeURIComponent(parsed.email)}&order=created_at.desc&limit=1`,
+          { method: 'GET' }
+        );
+      }
+      if (Array.isArray(pendingRows) && pendingRows.length > 0) {
+        brandName = pendingRows[0].brand_name || '';
+        resolvedSlug = resolvedSlug || pendingRows[0].slug || '';
+      }
+    } catch (_err) {
+      // Non-blocking lookup for recovery email enrichment
+    }
+
+    const recoveryEmail = parsed.email
+      ? await sendResendEmail({
+          to: parsed.email,
+          ...buildAbandonedCartEmail({
+            slug: resolvedSlug,
+            email: parsed.email,
+            brandName
+          })
+        })
+      : { sent: false, skipped: true, reason: 'missing_buyer_email' };
+
+    res.status(200).json({
+      ok: true,
+      recorded: true,
+      status: 'abandoned',
+      slug: resolvedSlug || null,
+      recoveryEmail
+    });
+    return;
+  }
 
   if (!parsed.approved) {
     res.status(200).json({ ignored: true, recorded: true, reason: 'Payment status not approved' });
@@ -495,10 +566,23 @@ module.exports = async function handler(req, res) {
       })
     });
 
+    const buyerEmail = pending.email || parsed.email || '';
+    const onboardingEmail = buyerEmail
+      ? await sendResendEmail({
+          to: buyerEmail,
+          ...buildOnboardingDay1Email({
+            slug: pending.slug,
+            email: buyerEmail,
+            brandName: pending.brand_name
+          })
+        })
+      : { sent: false, skipped: true, reason: 'missing_buyer_email' };
+
     res.status(200).json({
       ok: true,
       slug: pending.slug,
-      status: 'provisioned'
+      status: 'provisioned',
+      onboardingEmail
     });
   } catch (err) {
     res.status(500).json({

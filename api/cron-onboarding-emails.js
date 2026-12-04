@@ -1,0 +1,185 @@
+'use strict';
+
+const crypto = require('crypto');
+const {
+  sendResendEmail,
+  buildOnboardingDay2Email,
+  buildOnboardingDay7Email
+} = require('./_email');
+
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
+const SUPABASE_SERVICE_KEY =
+  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || '';
+const CRON_SECRET = process.env.CRON_SECRET || '';
+const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
+
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a || ''), 'utf8');
+  const bufB = Buffer.from(String(b || ''), 'utf8');
+  if (bufA.length === 0 || bufA.length !== bufB.length) {
+    return false;
+  }
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function isAuthorizedCron(req) {
+  if (!CRON_SECRET) {
+    return true;
+  }
+  const authHeader = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+  const customHeader = String(req.headers['x-cron-secret'] || '').trim();
+  return safeEqual(authHeader, CRON_SECRET) || safeEqual(customHeader, CRON_SECRET);
+}
+
+async function supabaseFetch(path, options) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_SERVICE_KEY,
+      Authorization: `Bearer ${SUPABASE_SERVICE_KEY}`,
+      ...(options && options.headers ? options.headers : {})
+    }
+  });
+
+  const text = await res.text();
+  let json = null;
+  try {
+    json = text ? JSON.parse(text) : null;
+  } catch (_err) {
+    json = text;
+  }
+
+  if (!res.ok) {
+    const errMsg = typeof json === 'object' && json && json.message ? json.message : `HTTP ${res.status}`;
+    throw new Error(errMsg);
+  }
+  return json;
+}
+
+async function recordOnboardingEmailSent(store, eventName, emailId) {
+  try {
+    await supabaseFetch('sales_events', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        provider: 'resend',
+        event_name: eventName,
+        status: 'sent',
+        amount: 0,
+        currency: 'BRL',
+        buyer_email: store.email || null,
+        store_slug: store.slug || null,
+        transaction_id: emailId || null,
+        raw_payload: {
+          slug: store.slug,
+          brand_name: store.brand_name,
+          provisioned_at: store.provisioned_at
+        }
+      })
+    });
+  } catch (_err) {
+    // Non-blocking telemetry insert
+  }
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    res.status(405).json({ error: 'Method Not Allowed' });
+    return;
+  }
+
+  if (!isAuthorizedCron(req)) {
+    res.status(401).json({ error: 'Unauthorized' });
+    return;
+  }
+
+  if (!SUPABASE_SERVICE_KEY) {
+    res.status(500).json({ error: 'SUPABASE_SERVICE_ROLE_KEY not configured' });
+    return;
+  }
+
+  if (!RESEND_API_KEY) {
+    console.log('[cron-onboarding-emails] RESEND_API_KEY não configurada; execução ignorada.');
+    res.status(200).json({
+      ok: true,
+      skipped: true,
+      reason: 'RESEND_API_KEY not configured'
+    });
+    return;
+  }
+
+  try {
+    const stores = await supabaseFetch(
+      'ct4_pending_stores?select=id,slug,brand_name,email,provisioned_at&status=eq.provisioned&provisioned_at=not.is.null&order=provisioned_at.desc&limit=200',
+      { method: 'GET' }
+    );
+
+    const sentEvents = await supabaseFetch(
+      'sales_events?select=store_slug,event_name&provider=eq.resend&event_name=in.(ONBOARDING_EMAIL_DAY2,ONBOARDING_EMAIL_DAY7)',
+      { method: 'GET' }
+    );
+
+    const sentSet = new Set(
+      (Array.isArray(sentEvents) ? sentEvents : []).map((ev) => `${ev.store_slug}:${ev.event_name}`)
+    );
+
+    const nowMs = Date.now();
+    let sentDay2 = 0;
+    let sentDay7 = 0;
+    let errors = 0;
+
+    for (const store of Array.isArray(stores) ? stores : []) {
+      if (!store || !store.slug || !store.email || !store.provisioned_at) continue;
+      const provisionedMs = Date.parse(store.provisioned_at);
+      if (!Number.isFinite(provisionedMs)) continue;
+
+      const ageHours = (nowMs - provisionedMs) / 3600000;
+
+      if (ageHours >= 48 && ageHours < 168 && !sentSet.has(`${store.slug}:ONBOARDING_EMAIL_DAY2`)) {
+        const result = await sendResendEmail({
+          to: store.email,
+          ...buildOnboardingDay2Email({
+            slug: store.slug,
+            brandName: store.brand_name
+          })
+        });
+        if (result.sent) {
+          sentDay2 += 1;
+          sentSet.add(`${store.slug}:ONBOARDING_EMAIL_DAY2`);
+          await recordOnboardingEmailSent(store, 'ONBOARDING_EMAIL_DAY2', result.id);
+        } else if (!result.skipped) {
+          errors += 1;
+        }
+      } else if (ageHours >= 168 && !sentSet.has(`${store.slug}:ONBOARDING_EMAIL_DAY7`)) {
+        const result = await sendResendEmail({
+          to: store.email,
+          ...buildOnboardingDay7Email({
+            slug: store.slug,
+            brandName: store.brand_name
+          })
+        });
+        if (result.sent) {
+          sentDay7 += 1;
+          sentSet.add(`${store.slug}:ONBOARDING_EMAIL_DAY7`);
+          await recordOnboardingEmailSent(store, 'ONBOARDING_EMAIL_DAY7', result.id);
+        } else if (!result.skipped) {
+          errors += 1;
+        }
+      }
+    }
+
+    res.status(200).json({
+      ok: true,
+      checked: Array.isArray(stores) ? stores.length : 0,
+      sentDay2,
+      sentDay7,
+      errors
+    });
+  } catch (err) {
+    res.status(500).json({
+      error: 'Cron onboarding emails failed',
+      details: err && err.message ? err.message : 'Unknown error'
+    });
+  }
+};

@@ -38,3 +38,17 @@
 - [Forno & Brasa Pizzaria — Demo Gastronomia](https://control4sistemas.com.br/loja/demo-pizzaria): Loja demo interativa de pizzaria/delivery com carrinho WhatsApp sem taxas.
 - [Studio Bella — Demo Moda & Acessórios](https://control4sistemas.com.br/loja/demo-moda): Loja demo interativa de moda feminina com seleção de cores e tamanhos.
 - [Espaço Lumina — Demo Estética & Serviços](https://control4sistemas.com.br/loja/demo-estetica): Loja demo interativa de clínica estética e agendamentos.
+
+## Soluções por Segmento (Páginas Dedicadas)
+- [Sistema para Pizzaria e Hamburgueria](https://control4sistemas.com.br/sistema-para-pizzaria): Cardápio digital sem comissão por pedido com envio direto ao WhatsApp.
+- [Cardápio para Confeitaria e Doceria](https://control4sistemas.com.br/cardapio-para-confeitaria): Catálogo com fotos WebP, prazos de encomenda e Pix sem taxas.
+- [Sistema para Marmitaria e Restaurante](https://control4sistemas.com.br/sistema-para-marmitaria): Pedidos do almoço organizados no WhatsApp sem pagar 27% aos apps.
+- [Catálogo para Adega, Cafeteria e Empório](https://control4sistemas.com.br/catalogo-para-adega-cafeteria): Venda combos, bebidas e cafés especiais com taxa zero.
+- [Catálogo para Loja de Roupas e Moda](https://control4sistemas.com.br/catalogo-para-loja-de-roupas): Vitrine para bio do Instagram com peças, tamanhos e sacola WhatsApp.
+- [Vitrine para Joias, Semijoias e Ótica](https://control4sistemas.com.br/vitrine-para-joias-otica): Vitrine premium para atendimento consultivo no WhatsApp.
+- [Sistema para Pet Shop e Banho e Tosa](https://control4sistemas.com.br/sistema-para-petshop): Recompra de ração e agendamentos no WhatsApp sem comissão.
+- [Loja para Artesanato e Papelaria Personalizada](https://control4sistemas.com.br/loja-para-artesanato-papelaria): Encomendas com prazo de produção visível e zero taxa.
+- [Agenda e Catálogo para Clínica de Estética](https://control4sistemas.com.br/agenda-para-estetica): Protocolos, duração de sessões e pacotes direto no WhatsApp.
+- [Agenda e Catálogo para Barbearia](https://control4sistemas.com.br/agenda-para-barbearia): Cortes, combos e produtos com agendamento rápido no WhatsApp.
+- [Catálogo para Loja de Suplementos](https://control4sistemas.com.br/catalogo-para-suplementos): Recompra mensal de whey, creatina e combos fitness sem taxas.
+- [Orçamento para Serviços Locais e Assistência](https://control4sistemas.com.br/orcamento-para-servicos-locais): Tabela profissional de serviços e orçamento direto no WhatsApp.
