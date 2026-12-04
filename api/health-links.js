@@ -23,11 +23,18 @@ const CHECKOUT_TARGETS = [
     price: null
   },
   {
+    id: 'robo-carrosseis-ia',
+    brand: 'Control 4 Sistemas',
+    name: 'Do Zero ao Piloto Automático: Robô de Carrosséis com IA',
+    url: 'https://pay.hotmart.com/W108591562M',
+    price: null
+  },
+  {
     id: 'vitrine-express',
     brand: 'Control 4 Sistemas',
     name: 'Vitrine Express (Contratação 100% Online)',
-    url: 'https://pay.hotmart.com/W108591562M',
-    price: null
+    url: 'https://pay.hotmart.com/T108789332B',
+    price: 397.0
   }
 ];
 

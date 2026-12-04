@@ -4,7 +4,7 @@
   var funnel = window.CT4_FUNNEL || {};
   var SUPABASE_URL = funnel.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
   var SUPABASE_ANON_KEY = funnel.SUPABASE_ANON_KEY || '';
-  var CHECKOUT_URL = funnel.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/W108591562M';
+  var CHECKOUT_URL = funnel.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/T108789332B';
 
   var form = document.getElementById('activate-form');
   var nameInput = document.getElementById('act-name');
