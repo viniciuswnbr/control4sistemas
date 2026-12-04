@@ -381,6 +381,7 @@
         return null;
       }
       var tenant = tenants[0];
+      var themeObj = tenant.theme_json && typeof tenant.theme_json === 'object' ? tenant.theme_json : {};
       var fallbackProducts = (baseConfig && baseConfig.products) || FALLBACK_CONFIG.products;
       return {
         brandName: tenant.brand_name || baseConfig.brandName,
@@ -389,7 +390,12 @@
         pixKey: tenant.pix_key || baseConfig.pixKey || '',
         whatsappGreeting: tenant.whatsapp_greeting || baseConfig.whatsappGreeting,
         defaultLeadTime: tenant.default_lead_time || baseConfig.defaultLeadTime,
-        theme: Object.assign({}, baseConfig.theme || {}, tenant.theme_json || {}),
+        deliveryFee: Number(themeObj.deliveryFee) || 0,
+        minOrder: Number(themeObj.minOrder) || 0,
+        storeStatus: themeObj.storeStatus === 'paused' ? 'paused' : 'open',
+        pausedNotice: themeObj.pausedNotice || '',
+        customDomain: themeObj.customDomain || '',
+        theme: Object.assign({}, baseConfig.theme || {}, themeObj),
         supabase: baseConfig.supabase,
         cloudinary: baseConfig.cloudinary,
         products: Array.isArray(products)
@@ -1440,6 +1446,16 @@
     if (els.emptyStateText && ui.emptyText) {
       els.emptyStateText.textContent = ui.emptyText;
     }
+    var pausedBanner = document.getElementById('store-paused-banner');
+    var pausedNoticeEl = document.getElementById('store-paused-notice-text');
+    if (pausedBanner) {
+      var isPaused = cfg.storeStatus === 'paused';
+      pausedBanner.hidden = !isPaused;
+      if (pausedNoticeEl) {
+        pausedNoticeEl.textContent =
+          cfg.pausedNotice || 'No momento não estamos recebendo novos pedidos. Volte em breve!';
+      }
+    }
   }
 
   function renderCategories() {
@@ -1634,18 +1650,37 @@
     renderCart();
   }
 
-  function buildWhatsAppUrlForItems(items) {
+  function generateOrderCode() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var code = 'P';
+    for (var i = 0; i < 5; i += 1) {
+      code += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return code;
+  }
+
+  function getActiveOrderCode() {
+    if (!state.pendingOrderCode) {
+      state.pendingOrderCode = generateOrderCode();
+    }
+    return state.pendingOrderCode;
+  }
+
+  function buildWhatsAppUrlForItems(items, explicitOrderCode) {
     var phone = String(state.config.whatsapp || '5512988148993').replace(/\D/g, '');
     if (!Array.isArray(items) || items.length === 0) {
       return '#';
     }
 
+    var orderCode = explicitOrderCode || getActiveOrderCode();
+    var deliveryFee = Math.max(0, Number(state.config.deliveryFee) || 0);
     var totalValue = 0;
     var lines = [];
     var greeting =
       (state.config && state.config.whatsappGreeting) ||
       'Olá, ' + ((state.config && state.config.brandName) || 'Loja') + '! Gostaria de fazer um pedido:';
     lines.push(greeting);
+    lines.push('🧾 *Pedido #' + orderCode + '*');
     lines.push('');
 
     items.forEach(function (entry) {
@@ -1672,9 +1707,21 @@
     var deliveryPref = els.customerDeliveryPref ? els.customerDeliveryPref.value : '';
     var generalNotes = els.customerNotes ? els.customerNotes.value.trim() : '';
     var shareUrl = buildShareCartUrl(items);
+    var finalTotal = totalValue + (deliveryPref === 'Retirada no local' ? 0 : deliveryFee);
+    var trackingUrl =
+      (location.protocol === 'file:' ? 'https://control4sistemas.com.br' : location.origin) +
+      '/loja/' +
+      encodeURIComponent(state.tenantSlug) +
+      '?pedido=' +
+      encodeURIComponent(orderCode);
 
     lines.push('');
-    lines.push('💰 *Total estimado:* ' + formatBRL(totalValue) + ' (+ frete a combinar)');
+    if (deliveryFee > 0 && deliveryPref !== 'Retirada no local') {
+      lines.push('🚚 *Taxa fixa de entrega:* ' + formatBRL(deliveryFee));
+      lines.push('💰 *Total do pedido:* ' + formatBRL(finalTotal));
+    } else {
+      lines.push('💰 *Total estimado:* ' + formatBRL(finalTotal) + ' (+ frete a combinar)');
+    }
     lines.push('⏳ *Prazo:* até ' + maxDays + ' dias úteis');
     lines.push('👤 *Cliente:* ' + (customerName || 'A informar') + (customerPhone ? ' (' + customerPhone + ')' : ''));
     lines.push('📍 *' + (deliveryPref || 'Entrega') + ':* ' + (customerLocation || 'A informar'));
@@ -1691,6 +1738,7 @@
     }
 
     lines.push('');
+    lines.push('📦 *Acompanhar status:* ' + trackingUrl);
     lines.push('🔗 *Link da sacola:* ' + shareUrl);
 
     return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n'));
@@ -1782,13 +1830,46 @@
         .join('');
     }
 
+    var deliveryFee = Math.max(0, Number(state.config.deliveryFee) || 0);
+    var minOrder = Math.max(0, Number(state.config.minOrder) || 0);
+    var isPaused = state.config.storeStatus === 'paused';
+    var deliveryPref = els.customerDeliveryPref ? els.customerDeliveryPref.value : 'Entrega';
+    var appliedFee = totalQty > 0 && deliveryPref !== 'Retirada no local' ? deliveryFee : 0;
+    var finalTotal = totalValue + appliedFee;
+
     els.cartCount.textContent = String(totalQty);
-    els.cartTotalValue.textContent = formatBRL(totalValue);
+    els.cartTotalValue.textContent = formatBRL(finalTotal);
     els.cartLeadTime.textContent = 'até ' + maxDays + ' dias úteis';
+
+    var deliveryRow = document.getElementById('cart-delivery-row');
+    var deliveryValEl = document.getElementById('cart-delivery-value');
+    var shippingNoteEl = document.getElementById('cart-shipping-note');
+    var minOrderWarnEl = document.getElementById('cart-min-order-warning');
+    if (deliveryRow && deliveryValEl) {
+      deliveryRow.hidden = !(appliedFee > 0);
+      deliveryValEl.textContent = formatBRL(appliedFee);
+    }
+    if (shippingNoteEl) {
+      shippingNoteEl.hidden = appliedFee > 0;
+    }
+
+    var belowMin = minOrder > 0 && totalValue < minOrder;
+    if (minOrderWarnEl) {
+      if (isPaused) {
+        minOrderWarnEl.hidden = false;
+        minOrderWarnEl.textContent = '⏸️ Loja temporariamente pausada para novos pedidos.';
+      } else if (belowMin && totalQty > 0) {
+        minOrderWarnEl.hidden = false;
+        minOrderWarnEl.textContent =
+          'Pedido mínimo: ' + formatBRL(minOrder) + ' (faltam ' + formatBRL(minOrder - totalValue) + ').';
+      } else {
+        minOrderWarnEl.hidden = true;
+      }
+    }
 
     updateMobileCartBar(summary);
 
-    if (totalQty > 0) {
+    if (totalQty > 0 && !belowMin && !isPaused) {
       els.whatsappCheckoutBtn.href = buildWhatsAppUrlForItems(state.cart);
       els.whatsappCheckoutBtn.classList.remove('disabled');
       if (els.shareCartBtn) els.shareCartBtn.disabled = false;
@@ -1796,8 +1877,8 @@
     } else {
       els.whatsappCheckoutBtn.href = '#';
       els.whatsappCheckoutBtn.classList.add('disabled');
-      if (els.shareCartBtn) els.shareCartBtn.disabled = true;
-      if (els.copyQuoteLinkBtn) els.copyQuoteLinkBtn.disabled = true;
+      if (els.shareCartBtn) els.shareCartBtn.disabled = totalQty === 0;
+      if (els.copyQuoteLinkBtn) els.copyQuoteLinkBtn.disabled = totalQty === 0;
     }
   }
 
@@ -2058,6 +2139,18 @@
       var isInApp = /Instagram|FBAN|FBAV|FB_IAB|Line|MicroMessenger|wv\)/i.test(ua);
       els.inappBrowserWarning.hidden = !isInApp;
     }
+
+    var pinGate = document.getElementById('admin-pin-gate');
+    var adminMain = document.getElementById('admin-main-content');
+    var needsGate = state.cloudActive && !sessionStorage.getItem(PIN_SESSION_KEY);
+    if (pinGate && adminMain) {
+      pinGate.hidden = !needsGate;
+      adminMain.hidden = needsGate;
+    }
+    if (!needsGate) {
+      onAdminUnlocked();
+    }
+
     els.adminBackdrop.hidden = false;
     els.adminModal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -2454,10 +2547,15 @@
     }
 
     els.whatsappCheckoutBtn.addEventListener('click', function (ev) {
-      if (state.cart.length === 0) {
+      if (state.cart.length === 0 || els.whatsappCheckoutBtn.classList.contains('disabled')) {
         ev.preventDefault();
         return;
       }
+      var orderCode = getActiveOrderCode();
+      els.whatsappCheckoutBtn.href = buildWhatsAppUrlForItems(state.cart, orderCode);
+      recordCustomerOrder(orderCode);
+      state.pendingOrderCode = '';
+
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'generate_lead', {
           event_category: 'whatsapp_checkout',
@@ -3468,7 +3566,8 @@
       whatsParam = '55' + whatsParam;
     }
 
-    if (previewFlag !== '1' && !nomeParam && !whatsParam) {
+    var isDemoSlug = state.tenantSlug.indexOf('demo-') === 0;
+    if (previewFlag !== '1' && !nomeParam && !whatsParam && !isDemoSlug) {
       return;
     }
 
@@ -3532,11 +3631,731 @@
         }
       }
 
+      if (params.get('pedido')) {
+        initOrderTracking(params.get('pedido'));
+      }
+
       if (params.get('admin') === '1') {
         openAdmin();
       }
     });
   }
 
+  /* =========================================================================
+     CT4 BLOCO 3 — Zero Suporte Admin, Tracking de Pedido & Captura de Prévia
+     ========================================================================= */
+
+  var ORDERS_LOCAL_KEY = storeKey + ':orders';
+  var TOUR_DONE_KEY = 'ct4_admin_tour_done:' + TENANT_SLUG;
+
+  function loadLocalOrders() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(ORDERS_LOCAL_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (_err) {
+      return [];
+    }
+  }
+
+  function saveLocalOrder(order) {
+    var list = loadLocalOrders().filter(function (o) {
+      return o.orderCode !== order.orderCode;
+    });
+    list.unshift(order);
+    try {
+      localStorage.setItem(ORDERS_LOCAL_KEY, JSON.stringify(list.slice(0, 30)));
+    } catch (_err) {
+      // ignore storage errors
+    }
+  }
+
+  function recordCustomerOrder(orderCode) {
+    var summary = getCartSummary();
+    var deliveryFee = Math.max(0, Number(state.config.deliveryFee) || 0);
+    var deliveryPref = els.customerDeliveryPref ? els.customerDeliveryPref.value : 'Entrega';
+    var appliedFee = deliveryPref === 'Retirada no local' ? 0 : deliveryFee;
+    var total = summary.totalValue + appliedFee;
+
+    var itemsPayload = state.cart
+      .map(function (entry) {
+        var prod = findProductById(entry.id);
+        if (!prod) return null;
+        return {
+          name: prod.name,
+          qty: Math.max(1, Number(entry.qty) || 1),
+          price: Number(prod.price) || 0
+        };
+      })
+      .filter(Boolean);
+
+    var orderObj = {
+      slug: state.tenantSlug,
+      orderCode: orderCode,
+      status: 'recebido',
+      customerName: els.customerName ? els.customerName.value.trim() : '',
+      customerPhone: els.customerPhone ? els.customerPhone.value.trim() : '',
+      customerLocation: els.customerLocation ? els.customerLocation.value.trim() : '',
+      paymentPref: els.customerPaymentPref ? els.customerPaymentPref.value : 'Pix',
+      deliveryPref: deliveryPref,
+      deliveryFee: appliedFee,
+      total: total,
+      items: itemsPayload,
+      createdAt: new Date().toISOString()
+    };
+
+    saveLocalOrder(orderObj);
+
+    if (location.protocol !== 'file:') {
+      fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderObj)
+      }).catch(function () {
+        // non-blocking
+      });
+    }
+  }
+
+  function statusLabel(status) {
+    if (status === 'em_preparo') return '👩‍🍳 Em Preparo';
+    if (status === 'saiu_para_entrega') return '🛵 Saiu para Entrega';
+    return '📥 Recebido';
+  }
+
+  function renderOrderTrackingBanner(orderCode, order) {
+    var banner = document.getElementById('order-tracking-banner');
+    var codeEl = document.getElementById('tracking-order-code');
+    var metaEl = document.getElementById('tracking-order-meta');
+    if (!banner || !codeEl) return;
+
+    banner.hidden = false;
+    codeEl.textContent = '#' + orderCode;
+
+    var currentStatus = (order && order.status) || 'recebido';
+    var stepOrder = ['recebido', 'em_preparo', 'saiu_para_entrega'];
+    var activeIdx = Math.max(0, stepOrder.indexOf(currentStatus));
+
+    banner.querySelectorAll('.tracking-step').forEach(function (stepEl) {
+      var stepName = stepEl.getAttribute('data-step');
+      var idx = stepOrder.indexOf(stepName);
+      stepEl.classList.toggle('is-done', idx < activeIdx);
+      stepEl.classList.toggle('is-active', idx === activeIdx);
+    });
+
+    if (metaEl) {
+      if (order) {
+        metaEl.textContent =
+          'Status atual: ' +
+          statusLabel(currentStatus) +
+          (order.customerName ? ' • Cliente: ' + order.customerName : '') +
+          (order.total ? ' • Total: ' + formatBRL(order.total) : '');
+      } else {
+        metaEl.textContent = 'Status atual: 📥 Recebido — aguardando confirmação da loja.';
+      }
+    }
+  }
+
+  function fetchOrderTracking(orderCode) {
+    var cleanCode = String(orderCode || '').trim().toUpperCase();
+    var localMatch = loadLocalOrders().find(function (o) {
+      return o.orderCode === cleanCode;
+    });
+
+    if (location.protocol === 'file:') {
+      renderOrderTrackingBanner(cleanCode, localMatch || null);
+      return;
+    }
+
+    fetch(
+      '/api/orders?slug=' +
+        encodeURIComponent(state.tenantSlug) +
+        '&pedido=' +
+        encodeURIComponent(cleanCode),
+      { cache: 'no-store' }
+    )
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (data) {
+        var remoteOrder =
+          data && Array.isArray(data.orders) && data.orders.length > 0 ? data.orders[0] : null;
+        renderOrderTrackingBanner(cleanCode, remoteOrder || localMatch || null);
+      })
+      .catch(function () {
+        renderOrderTrackingBanner(cleanCode, localMatch || null);
+      });
+  }
+
+  function initOrderTracking(orderCode) {
+    var cleanCode = String(orderCode || '').trim().toUpperCase();
+    if (!cleanCode) return;
+    fetchOrderTracking(cleanCode);
+    var refreshBtn = document.getElementById('tracking-refresh-btn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function () {
+        fetchOrderTracking(cleanCode);
+        showToast('Status atualizado!');
+      });
+    }
+    setInterval(function () {
+      fetchOrderTracking(cleanCode);
+    }, 30000);
+  }
+
+  function populateSettingsForm() {
+    var cfg = state.config || {};
+    var brandInput = document.getElementById('cfg-brand-name');
+    var whatsInput = document.getElementById('cfg-whatsapp');
+    var feeInput = document.getElementById('cfg-delivery-fee');
+    var minInput = document.getElementById('cfg-min-order');
+    var statusSelect = document.getElementById('cfg-store-status');
+    var noticeInput = document.getElementById('cfg-paused-notice');
+    var domainInput = document.getElementById('cfg-custom-domain');
+
+    if (brandInput) brandInput.value = cfg.brandName || '';
+    if (whatsInput) whatsInput.value = cfg.whatsapp || '';
+    if (feeInput) feeInput.value = cfg.deliveryFee ? String(cfg.deliveryFee) : '';
+    if (minInput) minInput.value = cfg.minOrder ? String(cfg.minOrder) : '';
+    if (statusSelect) statusSelect.value = cfg.storeStatus === 'paused' ? 'paused' : 'open';
+    if (noticeInput) noticeInput.value = cfg.pausedNotice || '';
+    if (domainInput) domainInput.value = cfg.customDomain || '';
+  }
+
+  function renderAdminOrders(orders) {
+    var listEl = document.getElementById('admin-orders-list');
+    var badgeEl = document.getElementById('admin-orders-badge');
+    if (!listEl) return;
+
+    var pendingCount = orders.filter(function (o) {
+      return o.status !== 'saiu_para_entrega';
+    }).length;
+    if (badgeEl) {
+      badgeEl.hidden = pendingCount === 0;
+      badgeEl.textContent = String(pendingCount);
+    }
+
+    if (!Array.isArray(orders) || orders.length === 0) {
+      listEl.innerHTML =
+        '<div class="empty-state"><p>Nenhum pedido registrado ainda. Quando um cliente finalizar no WhatsApp, o pedido aparecerá aqui.</p></div>';
+      return;
+    }
+
+    listEl.innerHTML = orders
+      .map(function (order) {
+        var itemsSummary = Array.isArray(order.items)
+          ? order.items
+              .map(function (it) {
+                return (it.qty || 1) + 'x ' + (it.name || 'Item');
+              })
+              .join(', ')
+          : '';
+        return (
+          '<div class="admin-order-card" data-order-code="' +
+          escapeHtml(order.orderCode) +
+          '">' +
+            '<div class="admin-order-top">' +
+              '<strong>#' +
+              escapeHtml(order.orderCode) +
+              ' • ' +
+              escapeHtml(order.customerName || 'Cliente') +
+              '</strong>' +
+              '<span class="admin-order-status-pill">' +
+              statusLabel(order.status) +
+              '</span>' +
+            '</div>' +
+            '<div class="admin-order-items">' +
+              (itemsSummary ? escapeHtml(itemsSummary) + '<br/>' : '') +
+              '<strong>Total: ' +
+              formatBRL(order.total || 0) +
+              '</strong>' +
+              (order.customerPhone ? ' • WhatsApp: ' + escapeHtml(order.customerPhone) : '') +
+            '</div>' +
+            '<div class="admin-order-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-order-action="em_preparo" data-order-id="' +
+              escapeHtml(order.orderCode) +
+              '">👩‍🍳 Aceitar (Em Preparo)</button>' +
+              '<button type="button" class="btn btn-whatsapp btn-sm" data-order-action="saiu_para_entrega" data-order-id="' +
+              escapeHtml(order.orderCode) +
+              '">🛵 Saiu para Entrega + WhatsApp</button>' +
+            '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function loadAdminOrders() {
+    var localOrders = loadLocalOrders();
+    if (location.protocol === 'file:') {
+      renderAdminOrders(localOrders);
+      return;
+    }
+
+    fetch('/api/orders?slug=' + encodeURIComponent(state.tenantSlug), { cache: 'no-store' })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (data) {
+        var remote = data && Array.isArray(data.orders) ? data.orders : [];
+        var seen = {};
+        var merged = [];
+        remote.concat(localOrders).forEach(function (o) {
+          if (o && o.orderCode && !seen[o.orderCode]) {
+            seen[o.orderCode] = true;
+            merged.push(o);
+          }
+        });
+        state.adminOrders = merged;
+        renderAdminOrders(merged);
+      })
+      .catch(function () {
+        state.adminOrders = localOrders;
+        renderAdminOrders(localOrders);
+      });
+  }
+
+  function updateOrderStatus(orderCode, nextStatus) {
+    var orders = state.adminOrders || loadLocalOrders();
+    var target = orders.find(function (o) {
+      return o.orderCode === orderCode;
+    });
+    if (target) {
+      target.status = nextStatus;
+      saveLocalOrder(target);
+      renderAdminOrders(orders);
+    }
+
+    var pinHash = sessionStorage.getItem(PIN_SESSION_KEY) || '';
+    if (location.protocol !== 'file:') {
+      fetch('/api/orders', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: state.tenantSlug,
+          pinHash: pinHash,
+          orderCode: orderCode,
+          status: nextStatus
+        })
+      }).catch(function () {
+        // non-blocking
+      });
+    }
+
+    var trackingUrl =
+      (location.protocol === 'file:' ? 'https://control4sistemas.com.br' : location.origin) +
+      '/loja/' +
+      encodeURIComponent(state.tenantSlug) +
+      '?pedido=' +
+      encodeURIComponent(orderCode);
+
+    var statusMsg =
+      nextStatus === 'saiu_para_entrega'
+        ? '🛵 Olá! Seu pedido *#' +
+          orderCode +
+          '* em *' +
+          state.config.brandName +
+          '* acabou de *sair para entrega*! Acompanhe aqui: ' +
+          trackingUrl
+        : '👩‍🍳 Olá! Seu pedido *#' +
+          orderCode +
+          '* em *' +
+          state.config.brandName +
+          '* foi *aceito e está em preparo*! Acompanhe em tempo real: ' +
+          trackingUrl;
+
+    var customerDigits = target && target.customerPhone ? String(target.customerPhone).replace(/\D/g, '') : '';
+    if (customerDigits.length >= 10 && customerDigits.length <= 11 && customerDigits.indexOf('55') !== 0) {
+      customerDigits = '55' + customerDigits;
+    }
+
+    if (customerDigits.length >= 12) {
+      window.open(
+        'https://wa.me/' + customerDigits + '?text=' + encodeURIComponent(statusMsg),
+        '_blank',
+        'noopener'
+      );
+    } else {
+      showToast('Status atualizado para ' + statusLabel(nextStatus) + '!');
+    }
+  }
+
+  function onAdminUnlocked() {
+    var tourBanner = document.getElementById('admin-tour-banner');
+    if (tourBanner) {
+      var tourDone = false;
+      try {
+        tourDone = localStorage.getItem(TOUR_DONE_KEY) === '1';
+      } catch (_err) {
+        tourDone = false;
+      }
+      tourBanner.hidden = tourDone;
+    }
+    populateSettingsForm();
+    loadAdminOrders();
+  }
+
+  function bindBloco3Events() {
+    // 1. PIN Gate & Esqueci meu PIN
+    var pinForm = document.getElementById('admin-pin-form');
+    var pinInput = document.getElementById('admin-pin-input');
+    var pinError = document.getElementById('admin-pin-error');
+    var pinSuccess = document.getElementById('admin-pin-success');
+    var forgotPinBtn = document.getElementById('forgot-pin-btn');
+
+    if (pinForm && pinInput) {
+      pinForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (pinError) pinError.hidden = true;
+        if (pinSuccess) pinSuccess.hidden = true;
+        var rawPin = pinInput.value.trim();
+        if (!rawPin) return;
+
+        sha256Hex(rawPin).then(function (hash) {
+          return fetch('/api/store-settings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ slug: state.tenantSlug, pinHash: hash, verifyOnly: true })
+          })
+            .then(function (res) {
+              return res.json().then(function (data) {
+                if (!res.ok) throw new Error((data && data.error) || 'PIN inválido.');
+                return hash;
+              });
+            })
+            .then(function (validHash) {
+              sessionStorage.setItem(PIN_SESSION_KEY, validHash);
+              var pinGate = document.getElementById('admin-pin-gate');
+              var adminMain = document.getElementById('admin-main-content');
+              if (pinGate) pinGate.hidden = true;
+              if (adminMain) adminMain.hidden = false;
+              pinInput.value = '';
+              onAdminUnlocked();
+            })
+            .catch(function (err) {
+              if (pinError) {
+                pinError.textContent = err && err.message ? err.message : 'PIN incorreto.';
+                pinError.hidden = false;
+              }
+            });
+        });
+      });
+    }
+
+    if (forgotPinBtn) {
+      forgotPinBtn.addEventListener('click', function () {
+        if (pinError) pinError.hidden = true;
+        if (pinSuccess) pinSuccess.hidden = true;
+        forgotPinBtn.disabled = true;
+        forgotPinBtn.textContent = 'Enviando PIN...';
+
+        fetch('/api/reset-pin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: state.tenantSlug })
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              if (!res.ok) throw new Error((data && data.error) || 'Não foi possível enviar o PIN.');
+              return data;
+            });
+          })
+          .then(function (data) {
+            if (pinSuccess) {
+              pinSuccess.textContent =
+                '✅ PIN enviado para ' + (data.maskedEmail || 'seu e-mail cadastrado') + '!';
+              pinSuccess.hidden = false;
+            }
+          })
+          .catch(function (err) {
+            if (pinError) {
+              pinError.textContent = err && err.message ? err.message : 'Erro ao recuperar PIN.';
+              pinError.hidden = false;
+            }
+          })
+          .finally(function () {
+            forgotPinBtn.disabled = false;
+            forgotPinBtn.textContent = 'Esqueci meu PIN';
+          });
+      });
+    }
+
+    // 2. Tabs
+    document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetTab = btn.getAttribute('data-admin-tab');
+        document.querySelectorAll('[data-admin-tab]').forEach(function (b) {
+          var active = b.getAttribute('data-admin-tab') === targetTab;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        ['products', 'orders', 'settings'].forEach(function (tabName) {
+          var panel = document.getElementById('admin-tab-' + tabName);
+          if (panel) panel.hidden = tabName !== targetTab;
+        });
+        if (targetTab === 'orders') loadAdminOrders();
+        if (targetTab === 'settings') populateSettingsForm();
+      });
+    });
+
+    // 3. Tour & Ajuda Rápida
+    var tourDismissBtn = document.getElementById('admin-tour-dismiss-btn');
+    if (tourDismissBtn) {
+      tourDismissBtn.addEventListener('click', function () {
+        var tourBanner = document.getElementById('admin-tour-banner');
+        if (tourBanner) tourBanner.hidden = true;
+        try {
+          localStorage.setItem(TOUR_DONE_KEY, '1');
+        } catch (_err) {
+          // ignore
+        }
+      });
+    }
+
+    var helpFab = document.getElementById('admin-help-fab');
+    var helpDrawer = document.getElementById('admin-help-drawer');
+    var closeHelpBtn = document.getElementById('close-admin-help-btn');
+    if (helpFab && helpDrawer) {
+      helpFab.addEventListener('click', function () {
+        var willOpen = helpDrawer.hidden;
+        helpDrawer.hidden = !willOpen;
+        helpFab.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    }
+    if (closeHelpBtn && helpDrawer && helpFab) {
+      closeHelpBtn.addEventListener('click', function () {
+        helpDrawer.hidden = true;
+        helpFab.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    // 4. Configurações da Loja + Domínio Próprio
+    var settingsForm = document.getElementById('admin-settings-form');
+    if (settingsForm) {
+      settingsForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var brandName = (document.getElementById('cfg-brand-name').value || '').trim();
+        var whatsapp = (document.getElementById('cfg-whatsapp').value || '').replace(/\D/g, '');
+        if (whatsapp.length >= 10 && whatsapp.length <= 11 && whatsapp.indexOf('55') !== 0) {
+          whatsapp = '55' + whatsapp;
+        }
+        var deliveryFee = Math.max(0, Number(document.getElementById('cfg-delivery-fee').value) || 0);
+        var minOrder = Math.max(0, Number(document.getElementById('cfg-min-order').value) || 0);
+        var storeStatus = document.getElementById('cfg-store-status').value === 'paused' ? 'paused' : 'open';
+        var pausedNotice = (document.getElementById('cfg-paused-notice').value || '').trim();
+
+        var newSettings = {
+          brandName: brandName || state.config.brandName,
+          whatsapp: whatsapp || state.config.whatsapp,
+          deliveryFee: deliveryFee,
+          minOrder: minOrder,
+          storeStatus: storeStatus,
+          pausedNotice: pausedNotice
+        };
+
+        var applyLocally = function () {
+          state.config.brandName = newSettings.brandName;
+          state.config.whatsapp = newSettings.whatsapp;
+          state.config.deliveryFee = newSettings.deliveryFee;
+          state.config.minOrder = newSettings.minOrder;
+          state.config.storeStatus = newSettings.storeStatus;
+          state.config.pausedNotice = newSettings.pausedNotice;
+          saveConfig();
+          renderStoreHeader();
+          renderCart();
+          showToast('Configurações da loja salvas!');
+        };
+
+        if (!state.cloudActive || location.protocol === 'file:') {
+          applyLocally();
+          return;
+        }
+
+        getOrPromptAdminPinHash()
+          .then(function (pinHash) {
+            return fetch('/api/store-settings', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ slug: state.tenantSlug, pinHash: pinHash, settings: newSettings })
+            }).then(function (res) {
+              return res.json().then(function (data) {
+                if (!res.ok) throw new Error((data && data.error) || 'Erro ao salvar.');
+                return data;
+              });
+            });
+          })
+          .then(function () {
+            applyLocally();
+          })
+          .catch(function (err) {
+            showToast(err && err.message ? err.message : 'Erro ao salvar configurações.');
+          });
+      });
+    }
+
+    var domainBtn = document.getElementById('request-domain-btn');
+    if (domainBtn) {
+      domainBtn.addEventListener('click', function () {
+        var domainInput = document.getElementById('cfg-custom-domain');
+        var feedback = document.getElementById('domain-request-feedback');
+        var domain = domainInput ? domainInput.value.trim().toLowerCase() : '';
+        if (!domain || domain.indexOf('.') === -1) {
+          if (feedback) {
+            feedback.textContent = 'Informe um domínio válido (ex.: www.sualoja.com.br).';
+            feedback.hidden = false;
+          }
+          return;
+        }
+
+        var finishDomainRequest = function () {
+          state.config.customDomain = domain;
+          if (feedback) {
+            feedback.innerHTML =
+              '✅ Solicitação registrada para <strong>' +
+              escapeHtml(domain) +
+              '</strong>! Aponte o CNAME <code>cname.vercel-dns.com</code> no Registro.br e a propagação ocorre automaticamente.';
+            feedback.hidden = false;
+          }
+          showToast('Domínio registrado!');
+        };
+
+        if (!state.cloudActive || location.protocol === 'file:') {
+          finishDomainRequest();
+          return;
+        }
+
+        getOrPromptAdminPinHash()
+          .then(function (pinHash) {
+            return fetch('/api/store-settings', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                slug: state.tenantSlug,
+                pinHash: pinHash,
+                settings: { customDomain: domain }
+              })
+            });
+          })
+          .then(finishDomainRequest)
+          .catch(function () {
+            finishDomainRequest();
+          });
+      });
+    }
+
+    // 5. Pedidos no Admin
+    var refreshOrdersBtn = document.getElementById('refresh-orders-btn');
+    if (refreshOrdersBtn) {
+      refreshOrdersBtn.addEventListener('click', function () {
+        loadAdminOrders();
+        showToast('Pedidos atualizados!');
+      });
+    }
+
+    var ordersListEl = document.getElementById('admin-orders-list');
+    if (ordersListEl) {
+      ordersListEl.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-order-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-order-action');
+        var orderId = btn.getAttribute('data-order-id');
+        if (action && orderId) {
+          updateOrderStatus(orderId, action);
+        }
+      });
+    }
+
+    // 6. Captura Silenciosa de Lead na Barra do /testar e /loja/demo-*
+    var previewWaBtn = document.getElementById('preview-whatsapp-btn');
+    var previewBackdrop = document.getElementById('preview-lead-backdrop');
+    var previewModal = document.getElementById('preview-lead-modal');
+    var closePreviewBtn = document.getElementById('close-preview-lead-btn');
+    var previewForm = document.getElementById('preview-lead-form');
+    var previewWhatsInput = document.getElementById('preview-lead-whats');
+    var previewError = document.getElementById('preview-lead-error');
+
+    function closePreviewLeadModal() {
+      if (previewBackdrop) previewBackdrop.hidden = true;
+      if (previewModal) previewModal.hidden = true;
+    }
+
+    if (previewWaBtn && previewModal && previewBackdrop) {
+      previewWaBtn.addEventListener('click', function () {
+        if (previewError) previewError.hidden = true;
+        if (previewWhatsInput && !previewWhatsInput.value) {
+          var urlWhats = new URLSearchParams(location.search).get('whats') || '';
+          if (urlWhats) previewWhatsInput.value = urlWhats;
+        }
+        previewBackdrop.hidden = false;
+        previewModal.hidden = false;
+        if (previewWhatsInput) previewWhatsInput.focus();
+      });
+    }
+    if (closePreviewBtn) closePreviewBtn.addEventListener('click', closePreviewLeadModal);
+    if (previewBackdrop) previewBackdrop.addEventListener('click', closePreviewLeadModal);
+
+    if (previewForm && previewWhatsInput) {
+      previewForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (previewError) previewError.hidden = true;
+        var digits = previewWhatsInput.value.replace(/\D/g, '');
+        if (digits.length >= 10 && digits.length <= 11 && digits.indexOf('55') !== 0) {
+          digits = '55' + digits;
+        }
+        if (digits.length < 12) {
+          if (previewError) {
+            previewError.textContent = 'Informe um WhatsApp válido com DDD.';
+            previewError.hidden = false;
+          }
+          return;
+        }
+
+        var seg = resolvePreviewSegment(state.tenantSlug);
+        var brandName = (state.config && state.config.brandName) || 'Minha Loja';
+        var slugSugerido =
+          brandName
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 48) || state.tenantSlug;
+
+        var previewUrl = location.href;
+        var waText =
+          'Olá! Salvei a prévia da minha loja *' +
+          brandName +
+          '* na Vitrine Express:\n' +
+          previewUrl +
+          '\n\nQuero testar ou ativar minha loja oficial!';
+
+        if (location.protocol !== 'file:') {
+          fetch('/api/save-preview-lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              slug: slugSugerido,
+              brandName: brandName,
+              niche: seg,
+              whatsapp: digits
+            })
+          }).catch(function () {
+            // non-blocking
+          });
+        }
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', {
+            event_category: 'preview_whatsapp',
+            event_label: slugSugerido
+          });
+        }
+
+        closePreviewLeadModal();
+        window.open('https://wa.me/' + digits + '?text=' + encodeURIComponent(waText), '_blank', 'noopener');
+      });
+    }
+  }
+
+  bindBloco3Events();
   init();
 })();

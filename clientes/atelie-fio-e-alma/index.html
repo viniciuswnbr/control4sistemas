@@ -69,13 +69,22 @@
       <span class="preview-mode-text">
         👀 <strong>Modo Prévia Gratuita</strong> — É assim que seus clientes vão pedir no seu WhatsApp.
       </span>
-      <a
-        id="preview-activate-cta"
-        href="/ativar"
-        class="preview-mode-cta"
-      >
-        🚀 Gostei! Ativar Minha Loja Oficial Agora
-      </a>
+      <div class="preview-mode-actions">
+        <button
+          type="button"
+          id="preview-whatsapp-btn"
+          class="preview-mode-wa-cta"
+        >
+          📲 Salvar e Enviar Prévia no WhatsApp
+        </button>
+        <a
+          id="preview-activate-cta"
+          href="/ativar"
+          class="preview-mode-cta"
+        >
+          🚀 Gostei! Ativar Minha Loja Oficial Agora
+        </a>
+      </div>
     </div>
   </div>
 
@@ -107,6 +116,38 @@
 
   <!-- Main Content -->
   <main class="container main-content">
+    <!-- Banner de Loja Pausada -->
+    <div id="store-paused-banner" class="store-paused-banner" hidden role="status">
+      <strong>⏸️ Loja temporariamente pausada</strong>
+      <span id="store-paused-notice-text">No momento não estamos recebendo novos pedidos. Volte em breve!</span>
+    </div>
+
+    <!-- Barra de Acompanhamento de Pedido (?pedido=CODIGO) -->
+    <section id="order-tracking-banner" class="order-tracking-banner" hidden aria-label="Acompanhamento do pedido">
+      <div class="order-tracking-header">
+        <div>
+          <span class="order-tracking-kicker">Acompanhamento em tempo real</span>
+          <h2 class="order-tracking-title">Pedido <code id="tracking-order-code"></code></h2>
+        </div>
+        <button type="button" id="tracking-refresh-btn" class="btn btn-outline btn-sm">🔄 Atualizar</button>
+      </div>
+      <div class="order-tracking-steps">
+        <div class="tracking-step" data-step="recebido">
+          <span class="tracking-dot">1</span>
+          <span class="tracking-label">Recebido</span>
+        </div>
+        <div class="tracking-step" data-step="em_preparo">
+          <span class="tracking-dot">2</span>
+          <span class="tracking-label">Em Preparo</span>
+        </div>
+        <div class="tracking-step" data-step="saiu_para_entrega">
+          <span class="tracking-dot">3</span>
+          <span class="tracking-label">Saiu para Entrega</span>
+        </div>
+      </div>
+      <p id="tracking-order-meta" class="order-tracking-meta"></p>
+    </section>
+
     <!-- Lead Time Banner & Filters -->
     <section class="catalog-controls" aria-label="Filtros do catálogo">
       <div class="lead-time-banner">
@@ -250,11 +291,16 @@
           <span>Prazo estimado do pedido</span>
           <strong id="cart-lead-time">até 12 dias úteis</strong>
         </div>
+        <div id="cart-delivery-row" class="total-row" hidden>
+          <span>Taxa fixa de entrega</span>
+          <strong id="cart-delivery-value">R$ 0,00</strong>
+        </div>
         <div class="total-row total-highlight">
           <span>Total estimado</span>
           <strong id="cart-total-value">R$ 0,00</strong>
         </div>
-        <p class="shipping-note">(Frete a combinar no WhatsApp)</p>
+        <p id="cart-min-order-warning" class="shipping-note min-order-warning" hidden></p>
+        <p id="cart-shipping-note" class="shipping-note">(Frete a combinar no WhatsApp)</p>
       </div>
 
       <a
@@ -301,7 +347,66 @@
     </div>
 
     <div class="modal-body">
-      <div class="admin-toolbar">
+      <!-- Tela de Bloqueio / Login por PIN -->
+      <div id="admin-pin-gate" class="admin-pin-gate" hidden>
+        <div class="admin-pin-card">
+          <div class="admin-pin-icon">🔐</div>
+          <h3 class="admin-pin-title">Acesso ao Painel Administrativo</h3>
+          <p class="admin-pin-subtitle">Digite o PIN de 4 dígitos definido na ativação da sua loja.</p>
+          <form id="admin-pin-form" class="admin-pin-form">
+            <input
+              type="password"
+              id="admin-pin-input"
+              class="form-input admin-pin-input"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="submit" id="admin-pin-submit-btn" class="btn btn-primary btn-block">
+              Entrar no Painel
+            </button>
+          </form>
+          <p id="admin-pin-error" class="admin-pin-feedback is-error" hidden></p>
+          <p id="admin-pin-success" class="admin-pin-feedback is-success" hidden></p>
+          <button type="button" id="forgot-pin-btn" class="admin-forgot-pin-btn">
+            Esqueci meu PIN
+          </button>
+        </div>
+      </div>
+
+      <!-- Conteúdo Principal do Painel Admin -->
+      <div id="admin-main-content">
+        <!-- Tour Inicial de 3 Passos -->
+        <div id="admin-tour-banner" class="admin-tour-banner" hidden>
+          <div class="admin-tour-header">
+            <strong>👋 Primeiros passos no seu Painel Admin</strong>
+            <button type="button" id="admin-tour-dismiss-btn" class="btn btn-subtle btn-sm">Entendi, começar</button>
+          </div>
+          <div class="admin-tour-steps">
+            <div class="admin-tour-step"><span>1</span> Adicione fotos e preços dos produtos</div>
+            <div class="admin-tour-step"><span>2</span> Configure seu WhatsApp e taxa de entrega</div>
+            <div class="admin-tour-step"><span>3</span> Compartilhe seu link ou baixe o Story</div>
+          </div>
+        </div>
+
+        <!-- Abas do Painel -->
+        <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+          <button type="button" class="admin-tab-btn is-active" data-admin-tab="products" role="tab" aria-selected="true">
+            📦 Produtos
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="orders" role="tab" aria-selected="false">
+            🧾 Pedidos <span id="admin-orders-badge" class="admin-tab-badge" hidden>0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="settings" role="tab" aria-selected="false">
+            ⚙️ Configurações da Loja
+          </button>
+        </div>
+
+        <!-- Aba Produtos -->
+        <div id="admin-tab-products" class="admin-tab-panel">
+          <div class="admin-toolbar">
         <button type="button" id="test-order-client-btn" class="btn btn-whatsapp btn-sm">
           🛒 Testar Pedido Como Cliente
         </button>
@@ -436,7 +541,139 @@
         <h3 class="admin-section-title">Peças cadastradas (<span id="admin-product-count">0</span>)</h3>
         <div id="admin-product-list" class="admin-product-list"></div>
       </div>
+        </div><!-- /admin-tab-products -->
+
+        <!-- Aba Pedidos -->
+        <div id="admin-tab-orders" class="admin-tab-panel" hidden>
+          <div class="admin-form-header">
+            <div>
+              <h3 class="admin-section-title">Pedidos Recebidos</h3>
+              <p class="bulk-import-help">Atualize o status do pedido para notificar o cliente no WhatsApp e na barra em tempo real.</p>
+            </div>
+            <button type="button" id="refresh-orders-btn" class="btn btn-outline btn-sm">🔄 Atualizar</button>
+          </div>
+          <div id="admin-orders-list" class="admin-orders-list"></div>
+        </div>
+
+        <!-- Aba Configurações da Loja -->
+        <div id="admin-tab-settings" class="admin-tab-panel" hidden>
+          <form id="admin-settings-form" class="admin-form">
+            <h3 class="admin-section-title">⚙️ Configurações da Loja</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cfg-brand-name" class="form-label">Nome da Loja *</label>
+                <input type="text" id="cfg-brand-name" class="form-input" required placeholder="Ex.: Ateliê Fio & Alma" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-whatsapp" class="form-label">WhatsApp de Pedidos (com DDD) *</label>
+                <input type="tel" id="cfg-whatsapp" class="form-input" required placeholder="(12) 99999-9999" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-delivery-fee" class="form-label">Taxa Fixa de Entrega (R$)</label>
+                <input type="number" id="cfg-delivery-fee" class="form-input" step="0.01" min="0" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-min-order" class="form-label">Pedido Mínimo (R$)</label>
+                <input type="number" id="cfg-min-order" class="form-input" step="0.01" min="0" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-store-status" class="form-label">Status da Loja</label>
+                <select id="cfg-store-status" class="form-input">
+                  <option value="open">🟢 Aberta (recebendo pedidos)</option>
+                  <option value="paused">⏸️ Pausada com aviso</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cfg-paused-notice" class="form-label">Aviso quando pausada (opcional)</label>
+                <input type="text" id="cfg-paused-notice" class="form-input" placeholder="Ex.: Voltamos segunda-feira às 09h!" />
+              </div>
+            </div>
+            <div class="admin-form-actions">
+              <button type="submit" id="save-settings-btn" class="btn btn-primary">💾 Salvar Configurações</button>
+            </div>
+          </form>
+
+          <!-- Card Self-Service Domínio Próprio -->
+          <div class="admin-domain-card">
+            <div class="admin-domain-badge">🌐 SELF-SERVICE</div>
+            <h4 class="admin-domain-title">Conectar Meu Domínio Próprio (.com.br)</h4>
+            <p class="admin-domain-desc">
+              Quer que sua loja abra em <strong>www.sualoja.com.br</strong>? Basta apontar um registro <code>CNAME</code> no Registro.br (ou provedor) para <code>cname.vercel-dns.com</code> e solicitar a ativação automática abaixo.
+            </p>
+            <div class="admin-domain-steps">
+              <span>1. No Registro.br, crie CNAME <code>www</code> → <code>cname.vercel-dns.com</code></span>
+              <span>2. Informe seu domínio abaixo e finalize a conexão</span>
+            </div>
+            <div class="admin-domain-form-row">
+              <input type="text" id="cfg-custom-domain" class="form-input" placeholder="www.sualoja.com.br" />
+              <button type="button" id="request-domain-btn" class="btn btn-outline btn-sm">
+                🚀 Solicitar Conexão de Domínio
+              </button>
+            </div>
+            <p id="domain-request-feedback" class="bulk-import-help" hidden></p>
+          </div>
+        </div>
+      </div><!-- /admin-main-content -->
+
+      <!-- Botão Flutuante & Gaveta de Ajuda Rápida -->
+      <button type="button" id="admin-help-fab" class="admin-help-fab" aria-expanded="false">
+        ? Ajuda Rápida
+      </button>
+      <div id="admin-help-drawer" class="admin-help-drawer" hidden role="region" aria-label="Ajuda rápida">
+        <div class="admin-help-drawer-header">
+          <strong>❓ Ajuda Rápida (4 Dúvidas Comuns)</strong>
+          <button type="button" id="close-admin-help-btn" class="icon-btn" aria-label="Fechar ajuda">&times;</button>
+        </div>
+        <div class="admin-help-items">
+          <details open class="admin-help-item">
+            <summary>1. Como cadastrar ou editar um produto?</summary>
+            <p>Na aba <strong>📦 Produtos</strong>, preencha nome, categoria, preço e escolha a foto do celular (já convertemos para WebP leve). Para editar, clique em <strong>Editar</strong> na lista abaixo.</p>
+          </details>
+          <details class="admin-help-item">
+            <summary>2. Como pausar um item ou a loja inteira?</summary>
+            <p>Para pausar a loja toda (ex.: feriado ou folga), vá em <strong>⚙️ Configurações da Loja</strong> e mude o status para <strong>Pausada com aviso</strong>. Para remover um item temporariamente, exclua-o na aba Produtos.</p>
+          </details>
+          <details class="admin-help-item">
+            <summary>3. Como configurar taxa de entrega e pedido mínimo?</summary>
+            <p>Acesse a aba <strong>⚙️ Configurações da Loja</strong>, preencha <strong>Taxa Fixa de Entrega (R$)</strong> e/ou <strong>Pedido Mínimo (R$)</strong> e clique em Salvar. O cálculo já aparece na sacola do cliente.</p>
+          </details>
+          <details class="admin-help-item">
+            <summary>4. Como baixar o Story de divulgação?</summary>
+            <p>Na aba <strong>📦 Produtos</strong>, clique no botão <strong>📲 Baixar Story de Divulgação</strong> no topo. Geramos na hora uma imagem 1080x1920 pronta com o QR Code da sua vitrine.</p>
+          </details>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- Modal de Captura de Lead da Prévia (/testar e /loja/demo-*) -->
+  <div id="preview-lead-backdrop" class="modal-backdrop" hidden></div>
+  <section id="preview-lead-modal" class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="preview-lead-title" hidden>
+    <div class="modal-header">
+      <div>
+        <h2 id="preview-lead-title" class="modal-title">📲 Enviar Prévia para o Meu WhatsApp</h2>
+        <p class="modal-subtitle">Salve o link completo desta prévia no seu WhatsApp para testar ou compartilhar.</p>
+      </div>
+      <button type="button" id="close-preview-lead-btn" class="icon-btn" aria-label="Fechar modal">&times;</button>
+    </div>
+    <form id="preview-lead-form" class="modal-body preview-lead-body">
+      <div class="form-group">
+        <label for="preview-lead-whats" class="form-label">Seu WhatsApp com DDD *</label>
+        <input
+          type="tel"
+          id="preview-lead-whats"
+          class="form-input"
+          inputmode="numeric"
+          maxlength="16"
+          required
+          placeholder="(12) 99999-9999"
+        />
+      </div>
+      <p id="preview-lead-error" class="admin-pin-feedback is-error" hidden></p>
+      <button type="submit" id="preview-lead-submit-btn" class="btn btn-whatsapp btn-block">
+        📲 Salvar e Abrir no WhatsApp
+      </button>
+    </form>
   </section>
 
   <!-- Image Lightbox -->

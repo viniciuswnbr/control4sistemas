@@ -24,6 +24,8 @@
 - [Link de Cobrança Pix com Valor Fixo](https://control4sistemas.com.br/pagar): Gerador gratuito de link de pagamento Pix travado no valor exato do serviço (EMV CRC16 campo 54) com QR Code e botão Copia-e-Cola.
 - [Auditoria Gratuita de Presença Digital & PageSpeed](https://control4sistemas.com.br/auditoria): Diagnóstico instantâneo com consulta ao Google PageSpeed Insights Mobile, nota comparativa e estimativa de receita perdida por ano.
 - [Gerador Gratuito de Placa Pix + QR Code](https://control4sistemas.com.br/placa-pix): Gerador público de placa de balcão com payload EMV Pix oficial (CRC16 válido), upload opcional de logo, download em PNG e impressão em PDF A4.
+- [Calculadora Gratuita de Preço de Venda](https://control4sistemas.com.br/calculadora-preco-venda): Calcule o preço ideal de venda e lucro líquido por unidade considerando custo, embalagem, taxa da maquininha e margem desejada.
+- [Gerador Gratuito de Link WhatsApp + QR Code](https://control4sistemas.com.br/gerador-link-whatsapp): Gere links wa.me personalizados com mensagem pronta e QR Code para copiar ou baixar em 1 clique.
 - [Onboarding Rápido (Começar Projeto)](https://control4sistemas.com.br/comecar): Fluxo guiado em 5 perguntas para estruturar sua Vitrine Express, Site Profissional ou Sistema Sob Medida.
 - [Testador Instantâneo de Loja (Prévia em 10s)](https://control4sistemas.com.br/testar): Gere uma prévia funcional da Vitrine Express com o nome da sua loja e seu WhatsApp sem cadastro prévio.
 - [Ativação Self-Service 24h](https://control4sistemas.com.br/ativar): Escolha seu endereço, defina seu PIN admin de 4 dígitos e ative sua loja com provisionamento automático via webhook.

@@ -21,6 +21,14 @@
       "destination": "/placa-pix.html"
     },
     {
+      "source": "/calculadora-preco-venda",
+      "destination": "/calculadora-preco-venda.html"
+    },
+    {
+      "source": "/gerador-link-whatsapp",
+      "destination": "/gerador-link-whatsapp.html"
+    },
+    {
       "source": "/comecar",
       "destination": "/comecar.html"
     },
