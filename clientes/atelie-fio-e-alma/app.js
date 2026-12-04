@@ -2268,7 +2268,16 @@
     return { title: title, description: description, tags: tags };
   }
 
-  var autofillCursor = 0;
+  function getExistingCategories() {
+    var products = (state.config && Array.isArray(state.config.products)) ? state.config.products : [];
+    var categories = [];
+    products.forEach(function (p) {
+      if (p && p.category && categories.indexOf(p.category) === -1) {
+        categories.push(p.category);
+      }
+    });
+    return categories;
+  }
 
   function fetchProductCopySuggestion(rawName, rawCategory, storeName) {
     if (location.protocol === 'file:') {
@@ -2288,6 +2297,29 @@
       });
   }
 
+  function fetchProductAnalysisFromPhoto(imageDataUrl, fallbackName, storeName) {
+    if (location.protocol === 'file:') {
+      if (fallbackName) {
+        return Promise.resolve(generateLocalAiFallback(fallbackName, '', storeName));
+      }
+      return Promise.resolve({ empty: true, message: 'Análise de foto requer servidor ativo.' });
+    }
+    return fetch('/api/generate-copy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        imageDataUrl: imageDataUrl,
+        name: fallbackName || '',
+        storeName: storeName,
+        existingCategories: getExistingCategories()
+      })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
+  }
+
   function inferProductNameFromFileName(fileName) {
     if (!fileName) return '';
     var base = String(fileName).replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
@@ -2300,46 +2332,6 @@
     return cleaned.replace(/\b\w/g, function (c) {
       return c.toUpperCase();
     });
-  }
-
-  function buildAutofillPreset() {
-    var products = (state.config && Array.isArray(state.config.products)) ? state.config.products : [];
-    var existingCategories = [];
-    var totalPrice = 0;
-    var priceCount = 0;
-
-    products.forEach(function (p) {
-      if (p && p.category && existingCategories.indexOf(p.category) === -1) {
-        existingCategories.push(p.category);
-      }
-      if (p && typeof p.price === 'number' && p.price > 0) {
-        totalPrice += p.price;
-        priceCount += 1;
-      }
-    });
-
-    var avgPrice = priceCount > 0 ? Math.round((totalPrice / priceCount) * 10) / 10 : 129.9;
-    var defaultLead = (state.config && state.config.defaultLeadTime) || '7 a 10 dias úteis';
-
-    var presets = [
-      { name: 'Bolsa Crochê Natural', category: existingCategories[0] || 'Bolsas', price: 189.9, leadTime: defaultLead },
-      { name: 'Sousplat Terracota', category: existingCategories[1] || existingCategories[0] || 'Mesa Posta', price: 65.0, leadTime: defaultLead },
-      { name: 'Cesto Organizador Fio de Malha', category: existingCategories[2] || existingCategories[0] || 'Decoração', price: 119.9, leadTime: defaultLead },
-      { name: 'Capa de Almofada Boho', category: existingCategories[0] || 'Decoração', price: 98.0, leadTime: defaultLead }
-    ];
-
-    var chosen = presets[autofillCursor % presets.length];
-    autofillCursor += 1;
-
-    var selectedFile = els.prodImageFile && els.prodImageFile.files && els.prodImageFile.files[0];
-    var fileBasedName = selectedFile ? inferProductNameFromFileName(selectedFile.name) : '';
-
-    return {
-      name: fileBasedName || chosen.name,
-      category: chosen.category,
-      price: (chosen.price || avgPrice).toFixed(2),
-      leadTime: chosen.leadTime
-    };
   }
 
   function exportStoreConfig() {
@@ -2626,42 +2618,79 @@
       });
     }
 
+    function autofillFormFromPhoto(forceOverwrite) {
+      var imageDataUrl = state.pendingWebpImage || '';
+      var isAnalyzableImage = /^data:image\/(webp|jpeg|jpg|png);base64,/i.test(imageDataUrl);
+      if (!isAnalyzableImage) {
+        showToast('Envie ou tire uma foto da peça primeiro para preencher os campos.');
+        if (els.prodImageFile) els.prodImageFile.click();
+        return;
+      }
+
+      var selectedFile = els.prodImageFile && els.prodImageFile.files && els.prodImageFile.files[0];
+      var fileBasedName = selectedFile ? inferProductNameFromFileName(selectedFile.name) : '';
+      var storeName = (state.config && state.config.brandName) || 'Loja';
+      var defaultLead = (state.config && state.config.defaultLeadTime) || '7 a 10 dias úteis';
+
+      if (els.adminAutofillBtn) {
+        els.adminAutofillBtn.disabled = true;
+        els.adminAutofillBtn.dataset.prevLabel = els.adminAutofillBtn.textContent;
+        els.adminAutofillBtn.textContent = '⚡ Analisando foto...';
+      }
+
+      fetchProductAnalysisFromPhoto(imageDataUrl, fileBasedName, storeName)
+        .then(function (result) {
+          if (!result || result.empty) {
+            showToast((result && result.message) || 'Não foi possível identificar a foto. Preencha os campos manualmente.');
+            return;
+          }
+
+          var resolvedName = (result.name || result.title || '').trim();
+          var resolvedCat = (result.category || '').trim();
+          var resolvedDesc = (result.description || '').trim();
+          var resolvedPrice = typeof result.suggestedPrice === 'number' && isFinite(result.suggestedPrice) && result.suggestedPrice > 0
+            ? result.suggestedPrice.toFixed(2)
+            : '';
+
+          if (resolvedName && els.prodName && (forceOverwrite || !els.prodName.value.trim())) {
+            els.prodName.value = resolvedName;
+          }
+          if (resolvedCat && els.prodCategory && (forceOverwrite || !els.prodCategory.value.trim())) {
+            els.prodCategory.value = resolvedCat;
+          }
+          if (resolvedPrice && els.prodPrice && (forceOverwrite || !els.prodPrice.value.trim())) {
+            els.prodPrice.value = resolvedPrice;
+          }
+          if (els.prodLeadTime && !els.prodLeadTime.value.trim()) {
+            els.prodLeadTime.value = defaultLead;
+          }
+          if (resolvedDesc && els.prodDescription && (forceOverwrite || !els.prodDescription.value.trim())) {
+            els.prodDescription.value = resolvedDesc;
+          }
+          if (Array.isArray(result.tags) && result.tags.length > 0 && els.prodTags && (forceOverwrite || !els.prodTags.value.trim())) {
+            els.prodTags.value = result.tags.join(', ');
+          }
+
+          showToast(
+            resolvedPrice
+              ? 'Campos preenchidos pela foto! Confira o preço sugerido antes de salvar.'
+              : 'Campos preenchidos com base na foto!'
+          );
+        })
+        .catch(function () {
+          showToast('Não foi possível analisar a foto agora. Preencha os campos manualmente.');
+        })
+        .finally(function () {
+          if (els.adminAutofillBtn) {
+            els.adminAutofillBtn.disabled = false;
+            els.adminAutofillBtn.textContent = els.adminAutofillBtn.dataset.prevLabel || '⚡ Preencher pela foto';
+          }
+        });
+    }
+
     if (els.adminAutofillBtn) {
       els.adminAutofillBtn.addEventListener('click', function () {
-        var preset = buildAutofillPreset();
-        var currentName = els.prodName ? els.prodName.value.trim() : '';
-        var currentCat = els.prodCategory ? els.prodCategory.value.trim() : '';
-        var currentPrice = els.prodPrice ? els.prodPrice.value.trim() : '';
-        var currentLead = els.prodLeadTime ? els.prodLeadTime.value.trim() : '';
-
-        var allCoreFilled = Boolean(currentName && currentCat && currentPrice);
-        var finalName = (!currentName || allCoreFilled) ? preset.name : currentName;
-        var finalCat = (!currentCat || allCoreFilled) ? preset.category : currentCat;
-        var finalPrice = (!currentPrice || allCoreFilled) ? preset.price : currentPrice;
-        var finalLead = (!currentLead || allCoreFilled) ? preset.leadTime : currentLead;
-
-        if (els.prodName) els.prodName.value = finalName;
-        if (els.prodCategory) els.prodCategory.value = finalCat;
-        if (els.prodPrice) els.prodPrice.value = finalPrice;
-        if (els.prodLeadTime) els.prodLeadTime.value = finalLead;
-
-        var storeName = (state.config && state.config.brandName) || 'Loja';
-        els.adminAutofillBtn.disabled = true;
-        var prevLabel = els.adminAutofillBtn.textContent;
-        els.adminAutofillBtn.textContent = '⚡ Preenchendo...';
-
-        fetchProductCopySuggestion(finalName, finalCat, storeName)
-          .then(function (result) {
-            if (result.description && els.prodDescription) els.prodDescription.value = result.description;
-            if (Array.isArray(result.tags) && els.prodTags) {
-              els.prodTags.value = result.tags.join(', ');
-            }
-            showToast('Campos preenchidos automaticamente!');
-          })
-          .finally(function () {
-            els.adminAutofillBtn.disabled = false;
-            els.adminAutofillBtn.textContent = prevLabel;
-          });
+        autofillFormFromPhoto(true);
       });
     }
 
@@ -2714,7 +2743,7 @@
       showToast('Catálogo restaurado para o padrão.');
     });
 
-    function handleAdminPhotoSelection() {
+    function handleAdminPhotoSelection(ev) {
       var file = els.prodImageFile.files && els.prodImageFile.files[0];
       if (!file) return;
       if (els.prodImageLabelText) {
@@ -2723,6 +2752,7 @@
       els.imageMeta.textContent = 'Processando imagem...';
       els.imagePreviewWrap.hidden = false;
       var aspect = els.prodImageAspect ? els.prodImageAspect.value : '1:1';
+      var isNewFileSelection = Boolean(ev && ev.target === els.prodImageFile);
       compressImageToWebp(file, 800, 0.80, aspect)
         .then(function (result) {
           state.pendingWebpImage = result.dataUrl;
@@ -2731,6 +2761,12 @@
           els.imageMeta.textContent =
             'WebP ' + result.width + 'x' + result.height + 'px (' + aspect + ') • ' + result.sizeKB + ' KB';
           els.imagePreviewWrap.hidden = false;
+
+          var isEditingExisting = Boolean(els.adminEditId && els.adminEditId.value.trim());
+          var hasNameAlready = Boolean(els.prodName && els.prodName.value.trim());
+          if (isNewFileSelection && (!isEditingExisting || !hasNameAlready)) {
+            autofillFormFromPhoto(false);
+          }
         })
         .catch(function (err) {
           els.imagePreviewWrap.hidden = true;

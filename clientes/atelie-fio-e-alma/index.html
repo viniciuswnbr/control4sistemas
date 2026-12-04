@@ -464,8 +464,34 @@
         <div class="admin-form-header">
           <h3 id="admin-form-heading" class="admin-section-title">Adicionar nova peça</h3>
           <button type="button" id="admin-autofill-btn" class="btn-ai-magic btn-autofill">
-            ⚡ Preencher automático
+            ⚡ Preencher pela foto
           </button>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-image-file" class="form-label">1. Foto da peça (envie primeiro para preencher os campos automaticamente)</label>
+          <div class="file-picker-wrap">
+            <input type="file" id="prod-image-file" class="file-picker-input" accept="image/*" />
+            <label for="prod-image-file" id="prod-image-label" class="file-picker-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <span id="prod-image-label-text">Escolher foto da galeria ou câmera</span>
+            </label>
+          </div>
+          <label for="prod-image-aspect" class="form-label" style="margin-top: 0.45rem;">Proporção do corte automático (máx. 800px em WebP)</label>
+          <select id="prod-image-aspect" class="form-input">
+            <option value="1:1" selected>Quadrado 1:1 (Padrão)</option>
+            <option value="4:5">Retrato 4:5 (Instagram)</option>
+          </select>
+          <p id="inapp-browser-warning" class="inapp-warning" hidden>
+            Se o botão de foto não abrir neste navegador interno, toque nos 3 pontinhos (⋮) ou em compartilhar e escolha <strong>Abrir no Chrome / Safari</strong>.
+          </p>
+          <div id="image-preview-wrap" class="image-preview-wrap" hidden>
+            <img id="image-preview" src="" alt="Prévia da peça em WebP" class="image-preview" />
+            <span id="image-meta" class="image-meta"></span>
+          </div>
         </div>
 
         <div class="form-grid">
@@ -503,32 +529,6 @@
         <div class="form-group">
           <label for="prod-tags" class="form-label">Tags de busca (opcional, separadas por vírgula)</label>
           <input type="text" id="prod-tags" class="form-input" placeholder="Ex.: artesanal, presente, sob-medida" />
-        </div>
-
-        <div class="form-group">
-          <label for="prod-image-aspect" class="form-label">Proporção do corte automático</label>
-          <select id="prod-image-aspect" class="form-input" style="margin-bottom: 0.5rem;">
-            <option value="1:1" selected>Quadrado 1:1 (Padrão)</option>
-            <option value="4:5">Retrato 4:5 (Instagram)</option>
-          </select>
-          <label for="prod-image-file" class="form-label">Foto da peça (corte centralizado + máx. 800px em WebP)</label>
-          <div class="file-picker-wrap">
-            <input type="file" id="prod-image-file" class="file-picker-input" accept="image/*" />
-            <label for="prod-image-file" id="prod-image-label" class="file-picker-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
-              <span id="prod-image-label-text">Escolher foto da galeria ou câmera</span>
-            </label>
-          </div>
-          <p id="inapp-browser-warning" class="inapp-warning" hidden>
-            Se o botão de foto não abrir neste navegador interno, toque nos 3 pontinhos (⋮) ou em compartilhar e escolha <strong>Abrir no Chrome / Safari</strong>.
-          </p>
-          <div id="image-preview-wrap" class="image-preview-wrap" hidden>
-            <img id="image-preview" src="" alt="Prévia da peça em WebP" class="image-preview" />
-            <span id="image-meta" class="image-meta"></span>
-          </div>
         </div>
 
         <div class="admin-form-actions">
