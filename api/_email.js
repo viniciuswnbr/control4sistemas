@@ -2,7 +2,7 @@
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 const RESEND_FROM_EMAIL =
-  process.env.RESEND_FROM_EMAIL || 'Control 4 Sistemas <contato@control4sistemas.com.br>';
+  process.env.RESEND_FROM_EMAIL || 'Control 4 Sistemas <contato@mail.control4sistemas.com.br>';
 const SITE_URL = process.env.SITE_URL || 'https://control4sistemas.com.br';
 
 function escapeHtml(str) {
