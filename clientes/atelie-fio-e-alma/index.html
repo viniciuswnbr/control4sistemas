@@ -302,7 +302,16 @@
 
     <div class="modal-body">
       <div class="admin-toolbar">
-        <button type="button" id="print-catalog-pdf-btn" class="btn btn-primary btn-sm">
+        <button type="button" id="test-order-client-btn" class="btn btn-whatsapp btn-sm">
+          🛒 Testar Pedido Como Cliente
+        </button>
+        <button type="button" id="toggle-bulk-import-btn" class="btn btn-outline btn-sm">
+          ⚡ Importar Lista Rápida
+        </button>
+        <button type="button" id="download-story-btn" class="btn btn-primary btn-sm">
+          📲 Baixar Story de Divulgação
+        </button>
+        <button type="button" id="print-catalog-pdf-btn" class="btn btn-outline btn-sm">
           🖨️ Gerar Catálogo PDF (Imprimir)
         </button>
         <button type="button" id="export-config-btn" class="btn btn-outline btn-sm">
@@ -311,6 +320,30 @@
         <button type="button" id="reset-config-btn" class="btn btn-outline btn-sm">
           Restaurar padrão
         </button>
+      </div>
+
+      <div id="admin-bulk-import-panel" class="admin-bulk-import-panel" hidden>
+        <div class="admin-form-header">
+          <div>
+            <h3 class="admin-section-title">⚡ Importar Lista Rápida</h3>
+            <p class="bulk-import-help">
+              Cole 1 produto por linha nos formatos: <code>Nome do Produto - 45,00</code> ou <code>Nome | Categoria | 45,00 | Descrição</code>
+            </p>
+          </div>
+          <button type="button" id="close-bulk-import-btn" class="btn btn-subtle btn-sm">Fechar</button>
+        </div>
+        <textarea
+          id="bulk-import-textarea"
+          class="form-textarea"
+          rows="5"
+          placeholder="Pizza Calabresa - 49,90&#10;Refrigerante 2L | Bebidas | 12,00 | Coca-Cola ou Guaraná&#10;Bolo de Pote Ninho - 15,00"
+        ></textarea>
+        <div id="bulk-import-preview" class="bulk-import-preview" hidden></div>
+        <div class="admin-form-actions">
+          <button type="button" id="bulk-import-submit-btn" class="btn btn-primary btn-sm" disabled>
+            ⚡ Importar (<span id="bulk-import-count">0</span>) Produtos
+          </button>
+        </div>
       </div>
 
       <div class="admin-widget-box">

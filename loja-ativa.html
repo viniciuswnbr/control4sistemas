@@ -59,7 +59,30 @@
         <p class="text-sm text-slate-300">
           Estamos confirmando o pagamento e criando seu banco de dados para <strong id="loading-slug" class="text-sky-400 font-mono"></strong>.
         </p>
+
+        <div class="inline-flex flex-col items-center rounded-2xl border border-slate-800 bg-slate-950/90 px-6 py-3">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Liberação estimada</span>
+          <div id="loading-countdown" class="text-3xl font-mono font-extrabold text-emerald-400 mt-0.5">00:30</div>
+        </div>
+
         <p id="loading-attempt" class="text-xs text-slate-400 font-mono">Verificando a cada 3 segundos...</p>
+
+        <div class="rounded-xl border border-sky-500/30 bg-sky-950/20 p-4 text-left space-y-2">
+          <p class="text-xs text-slate-300">
+            <strong class="text-sky-300">🔗 Link Mágico de Recuperação:</strong> Se precisar fechar esta aba, acesse o link abaixo a qualquer momento para recuperar seu painel imediatamente:
+          </p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <code id="magic-link-preview" class="text-[11px] font-mono text-sky-300 break-all bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800 flex-1"></code>
+            <button
+              type="button"
+              id="copy-magic-link-btn"
+              class="shrink-0 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 px-3 py-1.5 text-xs font-semibold text-sky-200 transition-colors cursor-pointer"
+            >
+              📋 Copiar Link Mágico
+            </button>
+          </div>
+        </div>
+
         <div class="pt-2">
           <button
             type="button"
@@ -114,6 +137,85 @@
             <p class="mt-2 text-xs text-slate-300">
               PIN de acesso escolhido: <strong id="ready-pin" class="font-mono text-white bg-slate-800 px-2 py-0.5 rounded">••••</strong>
             </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-700 bg-slate-950 p-4 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-white">🚀 Primeiros Passos (Coloque sua loja para vender hoje)</h2>
+              <p class="text-xs text-slate-400">Complete os 3 passos abaixo para ativar seu primeiro pedido.</p>
+            </div>
+            <span id="checklist-progress-label" class="text-xs font-mono font-bold text-emerald-400 shrink-0">0% (0/3)</span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Passo 1 -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                <input type="checkbox" id="chk-step-1" class="mt-1 h-4 w-4 rounded border-slate-600 accent-emerald-500 cursor-pointer" />
+                <div class="flex-1 min-w-0">
+                  <label for="chk-step-1" class="text-xs sm:text-sm font-bold text-white cursor-pointer">
+                    Passo 1: Copie o link oficial da sua loja e seu PIN de 4 dígitos
+                  </label>
+                  <p class="text-xs text-slate-400 mt-0.5">Guarde seu endereço e PIN para gerenciar produtos no painel admin.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pl-6">
+                <button type="button" id="step1-copy-link-btn" class="rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-300 cursor-pointer">
+                  📋 Copiar Link da Loja
+                </button>
+                <button type="button" id="step1-copy-pin-btn" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer">
+                  🔑 Copiar PIN
+                </button>
+              </div>
+            </div>
+
+            <!-- Passo 2 -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                <input type="checkbox" id="chk-step-2" class="mt-1 h-4 w-4 rounded border-slate-600 accent-emerald-500 cursor-pointer" />
+                <div class="flex-1 min-w-0">
+                  <label for="chk-step-2" class="text-xs sm:text-sm font-bold text-white cursor-pointer">
+                    Passo 2: Cole o link na Bio do Instagram
+                  </label>
+                  <p class="text-xs text-slate-400 mt-0.5">Use o texto sugerido abaixo para aumentar os cliques no seu catálogo:</p>
+                </div>
+              </div>
+              <div class="pl-6 space-y-2">
+                <textarea id="step2-bio-text" rows="3" readonly class="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-xs text-slate-300 font-mono focus:outline-none"></textarea>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="step2-copy-bio-btn" class="rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 px-3 py-1.5 text-xs font-semibold text-sky-300 cursor-pointer">
+                    📋 Copiar Texto da Bio
+                  </button>
+                  <a id="step2-open-instagram-btn" href="https://www.instagram.com/accounts/edit/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/40 px-3 py-1.5 text-xs font-semibold text-pink-200">
+                    📸 Abrir Instagram ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Passo 3 -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                <input type="checkbox" id="chk-step-3" class="mt-1 h-4 w-4 rounded border-slate-600 accent-emerald-500 cursor-pointer" />
+                <div class="flex-1 min-w-0">
+                  <label for="chk-step-3" class="text-xs sm:text-sm font-bold text-white cursor-pointer">
+                    Passo 3: Faça seu 1º Pedido Teste Real
+                  </label>
+                  <p class="text-xs text-slate-400 mt-0.5">Abra sua loja em modo simulação com o primeiro item já adicionado à sacola.</p>
+                </div>
+              </div>
+              <div class="pl-6">
+                <a id="step3-test-order-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3.5 py-2 text-xs font-extrabold">
+                  🛒 Fazer 1º Pedido Teste Real ↗
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 

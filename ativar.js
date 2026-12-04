@@ -16,6 +16,7 @@
   var pinInput = document.getElementById('act-pin');
   var emailInput = document.getElementById('act-email');
   var slugStatus = document.getElementById('slug-status');
+  var slugSuggestionsEl = document.getElementById('slug-suggestions');
   var errorEl = document.getElementById('act-error');
   var submitBtn = document.getElementById('act-submit-btn');
 
@@ -81,7 +82,98 @@
     }
   }
 
+  function clearSlugSuggestions() {
+    if (!slugSuggestionsEl) return;
+    slugSuggestionsEl.innerHTML = '';
+    slugSuggestionsEl.classList.add('hidden');
+  }
+
+  function renderSlugSuggestions(suggestions) {
+    if (!slugSuggestionsEl) return;
+    slugSuggestionsEl.innerHTML = '';
+    if (!Array.isArray(suggestions) || suggestions.length === 0) {
+      slugSuggestionsEl.classList.add('hidden');
+      return;
+    }
+
+    var label = document.createElement('span');
+    label.className = 'w-full text-[11px] font-medium text-slate-400';
+    label.textContent = 'Sugestões disponíveis (clique para usar):';
+    slugSuggestionsEl.appendChild(label);
+
+    suggestions.slice(0, 3).forEach(function (suggested) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-1 text-xs font-mono text-emerald-300 transition-colors cursor-pointer';
+      btn.textContent = suggested;
+      btn.addEventListener('click', function () {
+        if (slugInput) slugInput.value = suggested;
+        slugEditedManually = true;
+        slugAvailable = true;
+        clearSlugSuggestions();
+        setSlugStatus('✓ Endereço disponível! Sua loja ficará em /loja/' + suggested, 'ok');
+      });
+      slugSuggestionsEl.appendChild(btn);
+    });
+
+    slugSuggestionsEl.classList.remove('hidden');
+  }
+
+  function fetchFreeSlugSuggestions(slug) {
+    var base = String(slug || '')
+      .replace(/-(oficial|delivery|sp|online)$/i, '')
+      .slice(0, 38)
+      .replace(/-+$/g, '');
+    if (!base) return Promise.resolve([]);
+
+    var suffixes = ['oficial', 'delivery', 'sp', 'online'];
+    var candidates = suffixes
+      .map(function (suf) {
+        return (base + '-' + suf).slice(0, 48);
+      })
+      .filter(function (cand, idx, arr) {
+        return cand !== slug && arr.indexOf(cand) === idx;
+      });
+
+    if (candidates.length === 0) return Promise.resolve([]);
+
+    return fetch(
+      SUPABASE_URL +
+        '/rest/v1/store_tenants?select=slug&slug=in.(' +
+        candidates.map(encodeURIComponent).join(',') +
+        ')',
+      {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + SUPABASE_ANON_KEY
+        }
+      }
+    )
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (rows) {
+        var taken = {};
+        if (Array.isArray(rows)) {
+          rows.forEach(function (r) {
+            if (r && r.slug) taken[r.slug] = true;
+          });
+        }
+        return candidates
+          .filter(function (cand) {
+            return !taken[cand] && cand !== 'atelie-fio-e-alma' && cand.indexOf('demo-') !== 0;
+          })
+          .slice(0, 3);
+      })
+      .catch(function () {
+        return candidates.slice(0, 3);
+      });
+  }
+
   function checkSlugAvailability(slug) {
+    clearSlugSuggestions();
     if (!slug || slug.length < 3) {
       slugAvailable = false;
       setSlugStatus('Use pelo menos 3 caracteres (letras, números e hífen).', 'err');
@@ -90,7 +182,8 @@
 
     if (slug.indexOf('demo-') === 0 || slug === 'atelie-fio-e-alma') {
       slugAvailable = false;
-      setSlugStatus('Esse endereço é reservado. Escolha outro nome para sua loja.', 'err');
+      setSlugStatus('Esse endereço é reservado. Escolha outro nome ou clique em uma sugestão:', 'err');
+      fetchFreeSlugSuggestions(slug).then(renderSlugSuggestions);
       return Promise.resolve(false);
     }
 
@@ -115,10 +208,14 @@
       .then(function (rows) {
         if (Array.isArray(rows) && rows.length > 0) {
           slugAvailable = false;
-          setSlugStatus('Este endereço já está em uso. Tente outro nome.', 'err');
-          return false;
+          setSlugStatus('Este endereço já está em uso. Escolha uma variação livre abaixo:', 'err');
+          return fetchFreeSlugSuggestions(slug).then(function (freeList) {
+            renderSlugSuggestions(freeList);
+            return false;
+          });
         }
         slugAvailable = true;
+        clearSlugSuggestions();
         setSlugStatus('✓ Endereço disponível! Sua loja ficará em /loja/' + slug, 'ok');
         return true;
       })
@@ -326,18 +423,31 @@
             window.clarity('event', 'begin_checkout');
           }
 
-          var separator = CHECKOUT_URL.indexOf('?') !== -1 ? '&' : '?';
-          var checkoutTarget =
-            CHECKOUT_URL +
-            separator +
-            'email=' +
-            encodeURIComponent(email) +
-            '&name=' +
-            encodeURIComponent(nome) +
-            '&s1=' +
-            encodeURIComponent(slug) +
-            '&sck=' +
-            encodeURIComponent(slug);
+          var checkoutTarget;
+          if (typeof funnel.buildCheckoutUrl === 'function') {
+            checkoutTarget = funnel.buildCheckoutUrl({
+              name: nome,
+              email: email,
+              phone: whats,
+              slug: slug,
+              search: location.search
+            });
+          } else {
+            var phoneDigits = String(whats || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+            var checkoutParams = new URLSearchParams();
+            checkoutParams.set('name', nome);
+            checkoutParams.set('email', email);
+            if (phoneDigits) checkoutParams.set('phonenumber', phoneDigits);
+            checkoutParams.set('s1', slug);
+            checkoutParams.set('sck', slug);
+            var activeParams = new URLSearchParams(location.search);
+            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'xcod'].forEach(function (k) {
+              var v = activeParams.get(k);
+              if (v) checkoutParams.set(k, v);
+            });
+            var separator = CHECKOUT_URL.indexOf('?') !== -1 ? '&' : '?';
+            checkoutTarget = CHECKOUT_URL + separator + checkoutParams.toString();
+          }
 
           window.location.href = checkoutTarget;
         })

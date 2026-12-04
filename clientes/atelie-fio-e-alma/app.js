@@ -176,6 +176,15 @@
     closeAdminBtn: document.getElementById('close-admin-btn'),
     adminBackdrop: document.getElementById('admin-backdrop'),
     adminModal: document.getElementById('admin-modal'),
+    testOrderClientBtn: document.getElementById('test-order-client-btn'),
+    toggleBulkImportBtn: document.getElementById('toggle-bulk-import-btn'),
+    downloadStoryBtn: document.getElementById('download-story-btn'),
+    adminBulkImportPanel: document.getElementById('admin-bulk-import-panel'),
+    closeBulkImportBtn: document.getElementById('close-bulk-import-btn'),
+    bulkImportTextarea: document.getElementById('bulk-import-textarea'),
+    bulkImportPreview: document.getElementById('bulk-import-preview'),
+    bulkImportSubmitBtn: document.getElementById('bulk-import-submit-btn'),
+    bulkImportCount: document.getElementById('bulk-import-count'),
     printCatalogPdfBtn: document.getElementById('print-catalog-pdf-btn'),
     adminWidgetSnippet: document.getElementById('admin-widget-snippet'),
     copyWidgetSnippetBtn: document.getElementById('copy-widget-snippet-btn'),
@@ -2464,6 +2473,41 @@
     els.adminCancelEditBtn.addEventListener('click', resetAdminForm);
     els.exportConfigBtn.addEventListener('click', exportStoreConfig);
 
+    if (els.testOrderClientBtn) {
+      els.testOrderClientBtn.addEventListener('click', function () {
+        var testUrl = '/loja/' + encodeURIComponent(state.tenantSlug) + '?autoadd=1';
+        window.open(testUrl, '_blank', 'noopener');
+      });
+    }
+
+    if (els.toggleBulkImportBtn && els.adminBulkImportPanel) {
+      els.toggleBulkImportBtn.addEventListener('click', function () {
+        var willOpen = els.adminBulkImportPanel.hidden;
+        els.adminBulkImportPanel.hidden = !willOpen;
+        if (willOpen && els.bulkImportTextarea) {
+          els.bulkImportTextarea.focus();
+        }
+      });
+    }
+
+    if (els.closeBulkImportBtn && els.adminBulkImportPanel) {
+      els.closeBulkImportBtn.addEventListener('click', function () {
+        els.adminBulkImportPanel.hidden = true;
+      });
+    }
+
+    if (els.bulkImportTextarea) {
+      els.bulkImportTextarea.addEventListener('input', updateBulkImportPreview);
+    }
+
+    if (els.bulkImportSubmitBtn) {
+      els.bulkImportSubmitBtn.addEventListener('click', handleBulkImportSubmit);
+    }
+
+    if (els.downloadStoryBtn) {
+      els.downloadStoryBtn.addEventListener('click', generateAndDownloadStoryCanvas);
+    }
+
     if (els.printCatalogPdfBtn) {
       els.printCatalogPdfBtn.addEventListener('click', function () {
         renderPrintCatalogSheet();
@@ -2800,6 +2844,570 @@
     });
   }
 
+  function parseBRLPrice(raw) {
+    var cleaned = String(raw || '').replace(/R\$/gi, '').replace(/\s+/g, '').trim();
+    if (!cleaned) return NaN;
+    if (cleaned.indexOf(',') !== -1 && cleaned.indexOf('.') !== -1) {
+      cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+    } else if (cleaned.indexOf(',') !== -1) {
+      cleaned = cleaned.replace(',', '.');
+    }
+    var num = parseFloat(cleaned);
+    return isNaN(num) || num < 0 ? NaN : Math.round(num * 100) / 100;
+  }
+
+  function parseBulkProductLines(rawText) {
+    var lines = String(rawText || '').split(/\r?\n/);
+    var valid = [];
+    var invalidCount = 0;
+
+    lines.forEach(function (rawLine) {
+      var line = rawLine.trim();
+      if (!line) return;
+
+      if (line.indexOf('|') !== -1) {
+        var parts = line.split('|').map(function (p) {
+          return p.trim();
+        });
+        if (parts.length >= 3) {
+          var pName = parts[0];
+          var pCat = parts[1] || 'Geral';
+          var pPrice = parseBRLPrice(parts[2]);
+          var pDesc = parts.slice(3).join(' | ').trim();
+          if (pName && !isNaN(pPrice)) {
+            valid.push({ name: pName, category: pCat, price: pPrice, description: pDesc });
+            return;
+          }
+        } else if (parts.length === 2) {
+          var pName2 = parts[0];
+          var pPrice2 = parseBRLPrice(parts[1]);
+          if (pName2 && !isNaN(pPrice2)) {
+            valid.push({ name: pName2, category: 'Geral', price: pPrice2, description: '' });
+            return;
+          }
+        }
+        invalidCount += 1;
+        return;
+      }
+
+      var match = line.match(/^(.+?)\s*[-–—]\s*(?:R\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*$/i);
+      if (match) {
+        var dName = match[1].trim();
+        var dPrice = parseBRLPrice(match[2]);
+        if (dName && !isNaN(dPrice)) {
+          valid.push({ name: dName, category: 'Geral', price: dPrice, description: '' });
+          return;
+        }
+      }
+      invalidCount += 1;
+    });
+
+    return { valid: valid, invalidCount: invalidCount };
+  }
+
+  function updateBulkImportPreview() {
+    if (!els.bulkImportTextarea || !els.bulkImportPreview || !els.bulkImportSubmitBtn) return;
+    var parsed = parseBulkProductLines(els.bulkImportTextarea.value);
+    var count = parsed.valid.length;
+
+    if (els.bulkImportCount) {
+      els.bulkImportCount.textContent = String(count);
+    }
+    els.bulkImportSubmitBtn.disabled = count === 0;
+
+    if (count === 0 && parsed.invalidCount === 0) {
+      els.bulkImportPreview.hidden = true;
+      els.bulkImportPreview.innerHTML = '';
+      return;
+    }
+
+    var html = parsed.valid
+      .slice(0, 12)
+      .map(function (item) {
+        return (
+          '<div class="bulk-import-preview-item">' +
+          '<span><strong>' +
+          escapeHtml(item.name) +
+          '</strong> <small>(' +
+          escapeHtml(item.category) +
+          ')</small></span>' +
+          '<strong>' +
+          formatBRL(item.price) +
+          '</strong>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    if (parsed.valid.length > 12) {
+      html +=
+        '<div class="bulk-import-preview-warn">+ ' +
+        (parsed.valid.length - 12) +
+        ' itens adicionais detectados.</div>';
+    }
+    if (parsed.invalidCount > 0) {
+      html +=
+        '<div class="bulk-import-preview-warn">⚠️ ' +
+        parsed.invalidCount +
+        ' linha(s) ignorada(s) por formato inválido.</div>';
+    }
+
+    els.bulkImportPreview.innerHTML = html;
+    els.bulkImportPreview.hidden = false;
+  }
+
+  function handleBulkImportSubmit() {
+    if (!els.bulkImportTextarea || !els.bulkImportSubmitBtn) return;
+    var parsed = parseBulkProductLines(els.bulkImportTextarea.value);
+    if (parsed.valid.length === 0) {
+      showToast('Nenhum produto válido encontrado para importar.');
+      return;
+    }
+
+    els.bulkImportSubmitBtn.disabled = true;
+    var infra = getInfraConfig();
+    var defaultImg = FALLBACK_CONFIG.products[0].image;
+    var defaultLead = state.config.defaultLeadTime || 'Sob consulta';
+
+    var workPromise;
+    if (hasSupabaseConfig(infra) && navigator.onLine) {
+      workPromise = parsed.valid.reduce(function (chain, item, idx) {
+        return chain.then(function () {
+          return upsertProductInSupabase({
+            id: null,
+            name: item.name,
+            category: item.category,
+            price: item.price,
+            leadTime: defaultLead,
+            description: item.description,
+            image: defaultImg,
+            sortOrder: idx
+          }).then(function (savedRow) {
+            var mapped = mapSupabaseProduct(savedRow, FALLBACK_CONFIG.products);
+            state.config.products.unshift(mapped);
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        state.cloudActive = true;
+      });
+    } else {
+      workPromise = Promise.resolve().then(function () {
+        parsed.valid.forEach(function (item, idx) {
+          state.config.products.unshift({
+            id: slugify(item.name) + '-' + Date.now().toString(36).slice(-4) + '-' + idx,
+            name: item.name,
+            category: item.category,
+            price: item.price,
+            leadTime: defaultLead,
+            description: item.description,
+            tags: [],
+            image: defaultImg
+          });
+        });
+        saveConfigToLocalStorage();
+      });
+    }
+
+    workPromise
+      .then(function () {
+        renderCategories();
+        renderProducts();
+        renderCart();
+        renderAdminList();
+        els.bulkImportTextarea.value = '';
+        updateBulkImportPreview();
+        if (els.adminBulkImportPanel) els.adminBulkImportPanel.hidden = true;
+        showToast(parsed.valid.length + ' produtos importados com sucesso!');
+      })
+      .catch(function (err) {
+        showToast((err && err.message) || 'Erro ao importar lista.');
+      })
+      .finally(function () {
+        if (els.bulkImportSubmitBtn) els.bulkImportSubmitBtn.disabled = false;
+      });
+  }
+
+  /**
+   * Gerador de QR Code puro em JS (Byte mode, ECC Level L, Versões 1-6)
+   * Zero dependências externas para renderização direta em Canvas.
+   */
+  function generateQrMatrix(text) {
+    var bytes = [];
+    for (var i = 0; i < text.length; i++) {
+      var code = text.charCodeAt(i);
+      if (code < 128) bytes.push(code);
+      else if (code < 2048) {
+        bytes.push(192 | (code >> 6), 128 | (code & 63));
+      } else {
+        bytes.push(224 | (code >> 12), 128 | ((code >> 6) & 63), 128 | (code & 63));
+      }
+    }
+
+    // Versões 1-6 ECC-L: [totalCodewords, dataCodewords, ecPerBlock, alignPos[]]
+    var specs = [
+      null,
+      [26, 19, 7, []],
+      [44, 34, 10, [6, 18]],
+      [70, 55, 15, [6, 22]],
+      [100, 80, 20, [6, 26]],
+      [134, 108, 26, [6, 30]],
+      [172, 136, 18, [6, 34]]
+    ];
+    var ver = 1;
+    while (ver <= 6 && bytes.length + 2 > specs[ver][1]) ver++;
+    if (ver > 6) ver = 6;
+
+    var spec = specs[ver];
+    var size = ver * 4 + 17;
+    var dataCap = spec[1];
+
+    var bits = [];
+    function pushBits(val, len) {
+      for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
+    }
+    pushBits(4, 4); // Byte mode
+    pushBits(bytes.length, 8);
+    for (var j = 0; j < bytes.length && j < dataCap - 2; j++) pushBits(bytes[j], 8);
+    pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    var padBytes = [236, 17];
+    var padIdx = 0;
+    while (bits.length < dataCap * 8) {
+      pushBits(padBytes[padIdx % 2], 8);
+      padIdx++;
+    }
+
+    var dataWords = [];
+    for (var k = 0; k < bits.length; k += 8) {
+      var w = 0;
+      for (var b2 = 0; b2 < 8; b2++) w = (w << 1) | bits[k + b2];
+      dataWords.push(w);
+    }
+
+    var GF_EXP = new Array(512);
+    var GF_LOG = new Array(256);
+    var x = 1;
+    for (var g = 0; g < 255; g++) {
+      GF_EXP[g] = x;
+      GF_LOG[x] = g;
+      x <<= 1;
+      if (x & 256) x ^= 285;
+    }
+    for (var g2 = 255; g2 < 512; g2++) GF_EXP[g2] = GF_EXP[g2 - 255];
+
+    function gfMul(a, b) {
+      return a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+    }
+
+    function rsEncode(data, ecLen) {
+      var gen = [1];
+      for (var i2 = 0; i2 < ecLen; i2++) {
+        var next = new Array(gen.length + 1).fill(0);
+        var root = GF_EXP[i2];
+        for (var j2 = 0; j2 < gen.length; j2++) {
+          next[j2] ^= gen[j2];
+          next[j2 + 1] ^= gfMul(gen[j2], root);
+        }
+        gen = next;
+      }
+      var res = data.concat(new Array(ecLen).fill(0));
+      for (var i3 = 0; i3 < data.length; i3++) {
+        var coef = res[i3];
+        if (coef !== 0) {
+          for (var j3 = 0; j3 < gen.length; j3++) {
+            res[i3 + j3] ^= gfMul(gen[j3], coef);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    var blocks = ver === 6 ? 2 : 1;
+    var blockDataLen = Math.floor(dataWords.length / blocks);
+    var ecLen = spec[2];
+    var dataBlocks = [];
+    var ecBlocks = [];
+    for (var bIdx = 0; bIdx < blocks; bIdx++) {
+      var slice = dataWords.slice(bIdx * blockDataLen, (bIdx + 1) * blockDataLen);
+      dataBlocks.push(slice);
+      ecBlocks.push(rsEncode(slice, ecLen));
+    }
+    var codewords = [];
+    for (var c = 0; c < blockDataLen; c++) {
+      for (var b3 = 0; b3 < blocks; b3++) codewords.push(dataBlocks[b3][c]);
+    }
+    for (var c2 = 0; c2 < ecLen; c2++) {
+      for (var b4 = 0; b4 < blocks; b4++) codewords.push(ecBlocks[b4][c2]);
+    }
+
+    var mat = Array.from({ length: size }, function () {
+      return new Array(size).fill(null);
+    });
+    var isFunc = Array.from({ length: size }, function () {
+      return new Array(size).fill(false);
+    });
+
+    function setMod(r, c, val) {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mat[r][c] = val;
+        isFunc[r][c] = true;
+      }
+    }
+
+    function drawFinder(r, c) {
+      for (var dr = -1; dr <= 7; dr++) {
+        for (var dc = -1; dc <= 7; dc++) {
+          var inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          var dark =
+            inBox &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setMod(r + dr, c + dc, dark ? 1 : 0);
+        }
+      }
+    }
+
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (var t = 8; t < size - 8; t++) {
+      setMod(6, t, t % 2 === 0 ? 1 : 0);
+      setMod(t, 6, t % 2 === 0 ? 1 : 0);
+    }
+    setMod(size - 8, 8, 1);
+
+    var align = spec[3];
+    if (align.length >= 2) {
+      var pos = align[1];
+      for (var dr2 = -2; dr2 <= 2; dr2++) {
+        for (var dc2 = -2; dc2 <= 2; dc2++) {
+          var dark2 = Math.max(Math.abs(dr2), Math.abs(dc2)) !== 1;
+          setMod(pos + dr2, pos + dc2, dark2 ? 1 : 0);
+        }
+      }
+    }
+
+    // Reserve format info
+    for (var f = 0; f < 9; f++) {
+      if (f !== 6) {
+        isFunc[8][f] = true;
+        isFunc[f][8] = true;
+      }
+    }
+    for (var f2 = 0; f2 < 8; f2++) {
+      isFunc[8][size - 1 - f2] = true;
+      if (f2 < 7) isFunc[size - 1 - f2][8] = true;
+    }
+
+    // Place data bits + mask 0 ((r + c) % 2 === 0)
+    var cwBits = [];
+    codewords.forEach(function (cw) {
+      for (var b5 = 7; b5 >= 0; b5--) cwBits.push((cw >> b5) & 1);
+    });
+    var bitIdx = 0;
+    var up = true;
+    for (var col = size - 1; col >= 1; col -= 2) {
+      if (col === 6) col = 5;
+      for (var step = 0; step < size; step++) {
+        var row = up ? size - 1 - step : step;
+        for (var d = 0; d < 2; d++) {
+          var cc = col - d;
+          if (!isFunc[row][cc]) {
+            var bit = bitIdx < cwBits.length ? cwBits[bitIdx++] : 0;
+            mat[row][cc] = (row + cc) % 2 === 0 ? bit ^ 1 : bit;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Format info for ECC-L (01) + Mask 0 (000) -> 15-bit BCH masked = 0x77c4 (111011111000100)
+    var fmt = 0x77c4;
+    for (var fi = 0; fi < 15; fi++) {
+      var fBit = (fmt >> fi) & 1;
+      if (fi < 6) mat[8][fi] = fBit;
+      else if (fi < 8) mat[8][fi + 1] = fBit;
+      else mat[8][size - 15 + fi] = fBit;
+
+      if (fi < 8) mat[size - 1 - fi][8] = fBit;
+      else if (fi < 9) mat[7][8] = fBit;
+      else mat[14 - fi][8] = fBit;
+    }
+
+    return mat;
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    var words = String(text || '').split(/\s+/);
+    var lines = [];
+    var current = '';
+    words.forEach(function (w) {
+      var test = current ? current + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    });
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function generateAndDownloadStoryCanvas() {
+    var canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1920;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) {
+      showToast('Canvas não suportado neste navegador.');
+      return;
+    }
+
+    var theme = state.config.theme || {};
+    var accent = theme.accent || '#0EA5E9';
+    var brandName = state.config.brandName || 'Minha Vitrine Express';
+    var shortUrl = 'control4sistemas.com.br/loja/' + state.tenantSlug;
+    var fullUrl = 'https://' + shortUrl;
+
+    // Fundo elegante escuro com gradiente
+    var grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+    grad.addColorStop(0, '#0B1120');
+    grad.addColorStop(0.55, '#111C33');
+    grad.addColorStop(1, '#064E3B');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    // Brilhos decorativos sutis
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+    ctx.beginPath();
+    ctx.arc(920, 240, 320, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+    ctx.beginPath();
+    ctx.arc(160, 1660, 360, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Badge superior
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.6)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(270, 150, 540, 68, 34);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#6EE7B7';
+    ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('● LOJA ABERTA • ATENDIMENTO 24H', 540, 194);
+
+    // Nome da Loja
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 74px "Plus Jakarta Sans", sans-serif';
+    var nameLines = wrapCanvasText(ctx, brandName, 900).slice(0, 2);
+    var nameY = 340;
+    nameLines.forEach(function (ln) {
+      ctx.fillText(ln, 540, nameY);
+      nameY += 88;
+    });
+
+    // Chamada principal
+    ctx.fillStyle = '#34D399';
+    ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('PEDIDOS ONLINE ABERTOS', 540, nameY + 70);
+
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = '500 38px "Plus Jakarta Sans", sans-serif';
+    var subLines = wrapCanvasText(ctx, 'Peça direto pelo nosso catálogo sem fila', 860);
+    var subY = nameY + 145;
+    subLines.forEach(function (ln) {
+      ctx.fillText(ln, 540, subY);
+      subY += 50;
+    });
+
+    // Cartão branco do QR Code
+    var cardW = 540;
+    var cardH = 600;
+    var cardX = (1080 - cardW) / 2;
+    var cardY = 790;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 40);
+    ctx.fill();
+
+    // Renderizar QR Code em Canvas
+    var qrMatrix = generateQrMatrix(fullUrl);
+    var qrSizePx = 420;
+    var cell = qrSizePx / qrMatrix.length;
+    var qrStartX = cardX + (cardW - qrSizePx) / 2;
+    var qrStartY = cardY + 52;
+
+    ctx.fillStyle = '#0F172A';
+    for (var r = 0; r < qrMatrix.length; r++) {
+      for (var c = 0; c < qrMatrix.length; c++) {
+        if (qrMatrix[r][c] === 1) {
+          ctx.fillRect(
+            Math.floor(qrStartX + c * cell),
+            Math.floor(qrStartY + r * cell),
+            Math.ceil(cell),
+            Math.ceil(cell)
+          );
+        }
+      }
+    }
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Aponte a câmera e faça seu pedido', 540, cardY + 545);
+
+    // Pílula com link curto
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(90, 1500, 900, 108, 54);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 30px monospace';
+    ctx.fillText(shortUrl, 540, 1565);
+
+    // Rodapé discreto
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Catálogo Oficial • Pedido direto no WhatsApp', 540, 1740);
+
+    var fileName = 'story-' + slugify(state.tenantSlug || 'loja') + '.png';
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1500);
+        showToast('Story 1080x1920 baixado! Agora é só postar no Instagram.');
+      }, 'image/png');
+    } else {
+      var dataUrl = canvas.toDataURL('image/png');
+      var link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('Story 1080x1920 baixado!');
+    }
+  }
+
   function applySharedCartFromUrl(params) {
     var cartParam = params.get('cart');
     if (!cartParam) return false;
@@ -2913,6 +3521,15 @@
       if (loadedShared) {
         openCart();
         showToast('Carrinho compartilhado carregado!');
+      } else if (params.get('autoadd') === '1' && Array.isArray(state.config.products) && state.config.products.length > 0) {
+        var firstActive = state.config.products.find(function (p) {
+          return p && p.active !== false;
+        }) || state.config.products[0];
+        if (firstActive) {
+          addToCart(firstActive.id);
+          openCart();
+          showToast('Modo Simulação: 1º item adicionado! Teste o envio no WhatsApp.');
+        }
       }
 
       if (params.get('admin') === '1') {

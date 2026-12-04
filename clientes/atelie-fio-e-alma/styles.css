@@ -936,6 +936,61 @@ textarea {
   gap: 10px;
 }
 
+.admin-bulk-import-panel {
+  background: var(--surface);
+  border: 1px dashed var(--accent, #8b5e3c);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-bulk-import-panel[hidden] {
+  display: none;
+}
+
+.bulk-import-help {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.bulk-import-help code {
+  background: rgba(15, 23, 42, 0.06);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+}
+
+.bulk-import-preview {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.bulk-import-preview-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.bulk-import-preview-item:last-child {
+  border-bottom: none;
+}
+
+.bulk-import-preview-warn {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: #b45309;
+}
+
 .admin-form {
   background: var(--surface);
   border: 1px solid var(--border);
