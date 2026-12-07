@@ -56,15 +56,26 @@
   <main class="flex-1 flex items-center justify-center px-4 py-12">
     <div class="w-full max-w-2xl">
       <div class="mb-8 text-center">
-        <span class="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-semibold text-sky-300 mb-3">
+        <span id="act-product-badge" class="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-xs font-semibold text-sky-300 mb-3">
           🚀 Passo Final • Instalação Automática
         </span>
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        <h1 id="act-product-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight">
           Ative Sua Vitrine Express Oficial
         </h1>
-        <p class="text-sm text-slate-300 mt-2">
+        <p id="act-product-subtitle" class="text-sm text-slate-300 mt-2">
           Confirme os dados da sua loja, escolha o link exclusivo e o PIN de 4 dígitos do seu painel administrativo.
         </p>
+        <div id="act-product-price-box" class="mt-4 inline-flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs">
+          <span id="act-product-price" class="font-mono text-base font-extrabold text-emerald-300">R$ 397</span>
+          <span class="text-slate-400">•</span>
+          <span id="act-product-billing" class="text-slate-200 font-medium">Pagamento único • Sem taxa por venda</span>
+        </div>
+        <ul id="act-product-deliverables" class="mt-4 max-w-lg mx-auto text-left text-xs text-slate-300 space-y-1.5 bg-slate-900/60 border border-slate-800 rounded-xl p-3.5">
+          <li>✓ Loja publicada em control4sistemas.com.br/loja/sua-marca</li>
+          <li>✓ Painel Admin com PIN exclusivo + importador rápido de catálogo</li>
+          <li>✓ Pedidos estruturados direto no WhatsApp + QR Code Pix automático</li>
+          <li>✓ Garantia Hotmart 7 dias + zero comissão por venda</li>
+        </ul>
       </div>
 
       <form id="activate-form" class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 sm:p-8 shadow-2xl space-y-5" novalidate>
@@ -242,6 +253,8 @@
     </div>
   </main>
 
+  <script src="/config/products-registry.js"></script>
+  <script src="/js/referral-tracker.js"></script>
   <script src="/config/ct4-funnel.js"></script>
   <script src="/ativar.js"></script>
 </body>

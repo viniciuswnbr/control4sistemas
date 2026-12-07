@@ -2,9 +2,74 @@
   'use strict';
 
   var funnel = window.CT4_FUNNEL || {};
+  var registry = window.CT4_PRODUCTS_REGISTRY || null;
   var SUPABASE_URL = funnel.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
   var SUPABASE_ANON_KEY = funnel.SUPABASE_ANON_KEY || '';
-  var CHECKOUT_URL = funnel.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/T108789332B';
+  var WHATSAPP_SUPPORT = funnel.WHATSAPP_SUPPORT || '5512988600746';
+
+  var urlParams = new URLSearchParams(location.search || '');
+  var requestedProductCode = (urlParams.get('produto') || 'vitrine-express').trim().toLowerCase();
+  var selectedProduct = registry
+    ? registry.get(requestedProductCode)
+    : {
+        code: 'vitrine-express',
+        name: 'Vitrine Express',
+        badge: 'Consolidado',
+        priceFormatted: 'R$ 397',
+        billing: 'Pagamento único • Sem taxa por venda',
+        tagline: 'Confirme os dados da sua loja, escolha o link exclusivo e o PIN de 4 dígitos do seu painel administrativo.',
+        checkoutUrl: funnel.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/T108789332B',
+        ctaLabel: 'Ativar Vitrine Express',
+        isLabs: false,
+        deliverables: []
+      };
+  var CHECKOUT_URL = selectedProduct.checkoutUrl || '';
+
+  function renderSelectedProductUI() {
+    var badgeEl = document.getElementById('act-product-badge');
+    var titleEl = document.getElementById('act-product-title');
+    var subtitleEl = document.getElementById('act-product-subtitle');
+    var priceEl = document.getElementById('act-product-price');
+    var billingEl = document.getElementById('act-product-billing');
+    var delivEl = document.getElementById('act-product-deliverables');
+    var btnEl = document.getElementById('act-submit-btn');
+
+    if (badgeEl) {
+      badgeEl.textContent = selectedProduct.isLabs
+        ? '🧪 ' + selectedProduct.badge + ' • Vagas Limitadas'
+        : '🚀 ' + selectedProduct.badge + ' • Instalação Automática';
+      if (selectedProduct.isLabs) {
+        badgeEl.className =
+          'inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-400/30 px-3 py-1 text-xs font-semibold text-amber-300 mb-3';
+      }
+    }
+    if (titleEl) {
+      titleEl.textContent = selectedProduct.isLabs
+        ? 'Acesso Fundador: ' + selectedProduct.name
+        : 'Ative Sua ' + selectedProduct.name + ' Oficial';
+    }
+    if (subtitleEl && selectedProduct.tagline) {
+      subtitleEl.textContent = selectedProduct.tagline;
+    }
+    if (priceEl && selectedProduct.priceFormatted) {
+      priceEl.textContent = selectedProduct.priceFormatted;
+    }
+    if (billingEl && selectedProduct.billing) {
+      billingEl.textContent = selectedProduct.billing;
+    }
+    if (delivEl && Array.isArray(selectedProduct.deliverables) && selectedProduct.deliverables.length > 0) {
+      delivEl.innerHTML = selectedProduct.deliverables
+        .map(function (item) {
+          return '<li>✓ ' + item + '</li>';
+        })
+        .join('');
+    }
+    if (btnEl) {
+      btnEl.textContent = selectedProduct.checkoutUrl
+        ? '🔒 Ir para Pagamento Seguro & Ativar (' + selectedProduct.priceFormatted + ')'
+        : '🚀 Reservar Acesso Fundador (' + selectedProduct.priceFormatted + ')';
+    }
+  }
 
   var form = document.getElementById('activate-form');
   var nameInput = document.getElementById('act-name');
@@ -390,34 +455,56 @@
           return sha256Hex(pin);
         })
         .then(function (pinHash) {
+          var basePayload = {
+            slug: slug,
+            brand_name: nome,
+            niche: nicho,
+            whatsapp: whats,
+            email: email,
+            admin_pin_hash: pinHash,
+            status: selectedProduct.checkoutUrl ? 'pending_payment' : 'founder_prereserve'
+          };
+          var payloadWithProduct = Object.assign({}, basePayload, {
+            product_code: selectedProduct.code
+          });
+          var postHeaders = {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+            Prefer: 'return=minimal'
+          };
+
           return fetch(SUPABASE_URL + '/rest/v1/ct4_pending_stores', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
-              Prefer: 'return=minimal'
-            },
-            body: JSON.stringify({
-              slug: slug,
-              brand_name: nome,
-              niche: nicho,
-              whatsapp: whats,
-              email: email,
-              admin_pin_hash: pinHash,
-              status: 'pending_payment'
-            })
+            headers: postHeaders,
+            body: JSON.stringify(payloadWithProduct)
           }).then(function (res) {
-            if (!res.ok) {
-              throw new Error('Não foi possível registrar sua pré-ativação. Tente novamente.');
+            if (res.ok) return;
+            if (res.status === 400) {
+              return fetch(SUPABASE_URL + '/rest/v1/ct4_pending_stores', {
+                method: 'POST',
+                headers: postHeaders,
+                body: JSON.stringify(basePayload)
+              }).then(function (retryRes) {
+                if (!retryRes.ok) {
+                  throw new Error('Não foi possível registrar sua pré-ativação. Tente novamente.');
+                }
+              });
             }
+            throw new Error('Não foi possível registrar sua pré-ativação. Tente novamente.');
           });
         })
         .then(function () {
           try {
             localStorage.setItem(
               'ct4_pending_activation',
-              JSON.stringify({ slug: slug, brandName: nome, email: email, pin: pin })
+              JSON.stringify({
+                slug: slug,
+                brandName: nome,
+                email: email,
+                pin: pin,
+                productCode: selectedProduct.code
+              })
             );
           } catch (_err) {
             // ignore storage errors
@@ -425,22 +512,46 @@
 
           if (typeof window.gtag === 'function') {
             window.gtag('event', 'begin_checkout', {
-              event_category: 'vitrine_express',
+              event_category: selectedProduct.code,
               event_label: slug
             });
           }
           if (typeof window.clarity === 'function') {
             window.clarity('set', 'ativacao_slug', slug);
+            window.clarity('set', 'product_code', selectedProduct.code);
             window.clarity('event', 'begin_checkout');
           }
 
+          if (!selectedProduct.checkoutUrl) {
+            var founderMsg =
+              'Olá! Acabei de reservar o Acesso Fundador para *' +
+              selectedProduct.name +
+              '* (' +
+              selectedProduct.priceFormatted +
+              ').\n\nMarca/Empresa: ' +
+              nome +
+              '\nIdentificador: ' +
+              slug +
+              '\nE-mail: ' +
+              email;
+            window.location.href =
+              'https://wa.me/' + WHATSAPP_SUPPORT + '?text=' + encodeURIComponent(founderMsg);
+            return;
+          }
+
           var checkoutTarget;
+          var refCode =
+            window.CT4_REFERRAL && typeof window.CT4_REFERRAL.getRef === 'function'
+              ? window.CT4_REFERRAL.getRef()
+              : '';
           if (typeof funnel.buildCheckoutUrl === 'function') {
             checkoutTarget = funnel.buildCheckoutUrl({
+              checkoutUrl: selectedProduct.checkoutUrl,
               name: nome,
               email: email,
               phone: whats,
               slug: slug,
+              ref: refCode,
               search: location.search
             });
           } else {
@@ -450,7 +561,7 @@
             checkoutParams.set('email', email);
             if (phoneDigits) checkoutParams.set('phonenumber', phoneDigits);
             checkoutParams.set('s1', slug);
-            checkoutParams.set('sck', slug);
+            checkoutParams.set('sck', refCode ? 'ref_' + refCode : slug);
             var activeParams = new URLSearchParams(location.search);
             ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'xcod'].forEach(function (k) {
               var v = activeParams.get(k);
@@ -466,11 +577,14 @@
           showError(err && err.message ? err.message : 'Erro ao iniciar ativação.');
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = '🔒 Ir para Pagamento Seguro & Ativar Loja';
+            submitBtn.textContent = selectedProduct.checkoutUrl
+              ? '🔒 Ir para Pagamento Seguro & Ativar (' + selectedProduct.priceFormatted + ')'
+              : '🚀 Reservar Acesso Fundador (' + selectedProduct.priceFormatted + ')';
           }
         });
     });
   }
 
+  renderSelectedProductUI();
   prefillFromUrl();
 })();

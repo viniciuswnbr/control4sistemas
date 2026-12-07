@@ -6,6 +6,7 @@ const {
   buildAbandonedCartEmail,
   buildOnboardingDay1Email
 } = require('./_email');
+const { getProduct } = require('./_products');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
 const SUPABASE_SERVICE_KEY =
@@ -269,16 +270,30 @@ function parsePaymentApproval(payload, query) {
         ? 'mercadopago'
         : '';
 
+  const rawSck = String(
+    p.sck ||
+      (p.TrackingParameters && p.TrackingParameters.sck) ||
+      (p.tracking_parameters && p.tracking_parameters.sck) ||
+      (p.data && p.data.purchase && p.data.purchase.origin && p.data.purchase.origin.sck) ||
+      (query && query.sck) ||
+      ''
+  )
+    .trim()
+    .toLowerCase();
+
+  const referralCode = rawSck.startsWith('ref_') ? rawSck.slice(4) : '';
+  const sckAsSlug = rawSck && !rawSck.startsWith('ref_') ? rawSck : '';
+
   const slug = String(
     p.s1 ||
-      p.sck ||
+      (p.TrackingParameters && p.TrackingParameters.s1) ||
+      (p.tracking_parameters && p.tracking_parameters.s1) ||
+      sckAsSlug ||
       p.xcod ||
-      (p.TrackingParameters && (p.TrackingParameters.s1 || p.TrackingParameters.sck)) ||
-      (p.tracking_parameters && (p.tracking_parameters.s1 || p.tracking_parameters.sck)) ||
-      (p.data && p.data.purchase && p.data.purchase.origin && (p.data.purchase.origin.sck || p.data.purchase.origin.xcod)) ||
+      (p.data && p.data.purchase && p.data.purchase.origin && p.data.purchase.origin.xcod) ||
       (p.metadata && (p.metadata.s1 || p.metadata.slug)) ||
       p.external_reference ||
-      (query && (query.s1 || query.sck || query.slug)) ||
+      (query && (query.s1 || query.slug)) ||
       ''
   )
     .trim()
@@ -508,6 +523,7 @@ module.exports = async function handler(req, res) {
     }
 
     const pending = pendingRows[0];
+    const productMeta = getProduct(pending.product_code || 'vitrine-express');
     const presetKey = NICHE_ALIASES[pending.niche] || pending.niche;
     const preset = NICHE_PRESETS[presetKey] || NICHE_PRESETS.artesanato;
 
@@ -581,6 +597,7 @@ module.exports = async function handler(req, res) {
     res.status(200).json({
       ok: true,
       slug: pending.slug,
+      product_code: productMeta.code,
       status: 'provisioned',
       onboardingEmail
     });

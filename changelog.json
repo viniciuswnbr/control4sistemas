@@ -1,0 +1,35 @@
+[
+  {
+    "version": "v2.4",
+    "date": "07/12/2026",
+    "title": "Loop de Indicação (R$ 80) + Novidades & Sugestões",
+    "tag": "Novo",
+    "items": [
+      "Cartão 'Indique e Ganhe R$ 80' direto no painel admin com link exclusivo e envio via WhatsApp.",
+      "Botão '💡 Sugerir Melhoria' para você pedir novas funções ou votar nas próximas entregas.",
+      "Tour guiado interativo (Driver.js) na primeira abertura do painel."
+    ]
+  },
+  {
+    "version": "v2.3",
+    "date": "04/12/2026",
+    "title": "Zero Suporte Admin & Tracking de Pedidos",
+    "tag": "Melhoria",
+    "items": [
+      "Recuperação de PIN por e-mail e conexão de domínio próprio (.com.br) self-service.",
+      "Rastreamento de pedidos em tempo real pelo cliente (?pedido=CODIGO).",
+      "Gerador de Story 1080x1920 em Canvas com QR Code da sua vitrine."
+    ]
+  },
+  {
+    "version": "v2.2",
+    "date": "01/12/2026",
+    "title": "Vitrine Engine V2 & Importador Rápido",
+    "tag": "Produto",
+    "items": [
+      "Importação de catálogo em lote colando lista de texto.",
+      "Conversão automática de fotos para WebP leve direto no navegador.",
+      "Chave Pix automática e cálculo de taxa de entrega / pedido mínimo."
+    ]
+  }
+]

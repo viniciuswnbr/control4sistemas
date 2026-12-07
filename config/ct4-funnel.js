@@ -14,15 +14,20 @@
       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5aW5pbXlyeWNxYWFmdXBrYWFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzOTEzNjAsImV4cCI6MjExMDk2NzM2MH0.s8hXWZ7FEg8CF0gccz9_txft-2nui1bEX_NPosdHaZ4',
     buildCheckoutUrl: function (opts) {
       var data = opts || {};
-      var baseUrl = this.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/T108789332B';
+      var baseUrl = data.checkoutUrl || this.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/T108789332B';
       var params = new URLSearchParams();
       if (data.name) params.set('name', String(data.name).trim());
       if (data.email) params.set('email', String(data.email).trim().toLowerCase());
       var phoneDigits = String(data.phone || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
       if (phoneDigits) params.set('phonenumber', phoneDigits);
+      var refCode =
+        data.ref ||
+        (global.CT4_REFERRAL && typeof global.CT4_REFERRAL.getRef === 'function' ? global.CT4_REFERRAL.getRef() : '');
       if (data.slug) {
         params.set('s1', String(data.slug).trim());
-        params.set('sck', String(data.slug).trim());
+        params.set('sck', refCode ? 'ref_' + refCode : String(data.slug).trim());
+      } else if (refCode) {
+        params.set('sck', 'ref_' + refCode);
       }
       var utmSourceParams = new URLSearchParams(data.search || (global.location ? global.location.search : ''));
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'xcod'].forEach(function (key) {

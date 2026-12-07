@@ -61,6 +61,7 @@
       y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', 'zh9ji51ore');
   </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css" />
 </head>
 <body>
   <!-- Barra Fixa de Modo Prévia Gratuita (?preview=1) -->
@@ -188,7 +189,7 @@
         <strong id="footer-brand-name">Ateliê Fio &amp; Alma</strong> — <span id="footer-tagline">Encomendas artesanais via WhatsApp</span>
       </p>
       <div class="footer-actions">
-        <span class="footer-credit">Criado gratuitamente por <a href="https://control4sistemas.com.br/" target="_blank" rel="noopener">Control 4 Sistemas</a> — Tenha seu site ou catálogo sem taxas</span>
+        <span class="footer-credit"><a id="footer-powered-link" href="https://www.control4sistemas.com.br/" target="_blank" rel="noopener">⚡ Criado com Control 4 Sistemas — Crie o seu em 10s</a></span>
         <button type="button" id="open-admin-btn" class="admin-link-btn">Gerenciar catálogo</button>
       </div>
     </div>
@@ -378,17 +379,17 @@
 
       <!-- Conteúdo Principal do Painel Admin -->
       <div id="admin-main-content">
-        <!-- Tour Inicial de 3 Passos -->
-        <div id="admin-tour-banner" class="admin-tour-banner" hidden>
-          <div class="admin-tour-header">
-            <strong>👋 Primeiros passos no seu Painel Admin</strong>
-            <button type="button" id="admin-tour-dismiss-btn" class="btn btn-subtle btn-sm">Entendi, começar</button>
-          </div>
-          <div class="admin-tour-steps">
-            <div class="admin-tour-step"><span>1</span> Adicione fotos e preços dos produtos</div>
-            <div class="admin-tour-step"><span>2</span> Configure seu WhatsApp e taxa de entrega</div>
-            <div class="admin-tour-step"><span>3</span> Compartilhe seu link ou baixe o Story</div>
-          </div>
+        <!-- Barra Superior: Novidades, Sugerir Melhoria & Tour -->
+        <div class="admin-top-utility-bar">
+          <button type="button" id="admin-changelog-btn" class="btn btn-subtle btn-sm">
+            🆕 Novidades
+          </button>
+          <button type="button" id="admin-feedback-btn" class="btn btn-subtle btn-sm">
+            💡 Sugerir Melhoria
+          </button>
+          <button type="button" id="admin-replay-tour-btn" class="btn btn-subtle btn-sm">
+            🧭 Tour Guiado
+          </button>
         </div>
 
         <!-- Abas do Painel -->
@@ -457,6 +458,26 @@
           <button type="button" id="copy-widget-snippet-btn" class="btn btn-subtle btn-sm">📋 Copiar código</button>
         </div>
         <code id="admin-widget-snippet" class="admin-widget-code"></code>
+      </div>
+
+      <!-- Cartão Indique e Ganhe R$ 80 -->
+      <div id="admin-referral-card" class="admin-referral-card">
+        <div class="admin-referral-header">
+          <div>
+            <span class="admin-referral-badge">🎁 PROGRAMA DE INDICAÇÃO</span>
+            <h4 class="admin-referral-title">Indique e Ganhe R$ 80 via Pix</h4>
+            <p class="admin-referral-desc">
+              Compartilhe seu link exclusivo. A cada lojista que ativar uma Vitrine Express por ele, você ganha <strong>R$ 80</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="admin-referral-link-row">
+          <input type="text" id="admin-referral-link-input" class="form-input" readonly value="https://www.control4sistemas.com.br/" />
+          <button type="button" id="copy-referral-link-btn" class="btn btn-outline btn-sm">📋 Copiar Link</button>
+          <a id="share-referral-wa-btn" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            📲 Enviar no WhatsApp
+          </a>
+        </div>
       </div>
 
       <form id="admin-product-form" class="admin-form">
@@ -643,6 +664,47 @@
           </details>
         </div>
       </div>
+
+      <!-- Gaveta de Novidades (changelog.json) -->
+      <div id="admin-changelog-drawer" class="admin-help-drawer" hidden role="region" aria-label="Novidades da plataforma">
+        <div class="admin-help-drawer-header">
+          <strong>🆕 Novidades da Plataforma</strong>
+          <button type="button" id="close-admin-changelog-btn" class="icon-btn" aria-label="Fechar novidades">&times;</button>
+        </div>
+        <div id="admin-changelog-list" class="admin-help-items">
+          <p class="text-muted">Carregando novidades...</p>
+        </div>
+      </div>
+
+      <!-- Gaveta de Sugerir Melhoria (/api/feature-request) -->
+      <div id="admin-feedback-drawer" class="admin-help-drawer" hidden role="region" aria-label="Sugerir melhoria">
+        <div class="admin-help-drawer-header">
+          <strong>💡 Sugerir Melhoria ou Votar</strong>
+          <button type="button" id="close-admin-feedback-btn" class="icon-btn" aria-label="Fechar sugestões">&times;</button>
+        </div>
+        <form id="admin-feedback-form" class="admin-feedback-form">
+          <input
+            type="text"
+            id="admin-feedback-title"
+            class="form-input"
+            required
+            maxlength="140"
+            placeholder="Ex.: Cupom de desconto para clientes VIP"
+          />
+          <textarea
+            id="admin-feedback-desc"
+            class="form-textarea"
+            rows="2"
+            maxlength="400"
+            placeholder="Detalhes opcionais de como isso ajudaria sua loja..."
+          ></textarea>
+          <button type="submit" id="admin-feedback-submit-btn" class="btn btn-primary btn-sm btn-block">
+            🚀 Enviar Sugestão
+          </button>
+          <p id="admin-feedback-status" class="bulk-import-help" hidden></p>
+        </form>
+        <div id="admin-feedback-list" class="admin-help-items" style="margin-top: 10px;"></div>
+      </div>
     </div>
   </section>
 
@@ -691,6 +753,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
   <script src="app.js"></script>
   <script src="/widget.js" defer></script>
 </body>

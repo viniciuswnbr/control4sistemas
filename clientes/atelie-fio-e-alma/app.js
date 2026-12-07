@@ -4025,19 +4025,107 @@
     }
   }
 
-  function onAdminUnlocked() {
-    var tourBanner = document.getElementById('admin-tour-banner');
-    if (tourBanner) {
-      var tourDone = false;
-      try {
-        tourDone = localStorage.getItem(TOUR_DONE_KEY) === '1';
-      } catch (_err) {
-        tourDone = false;
-      }
-      tourBanner.hidden = tourDone;
+  function startAdminDriverTour(forceReplay) {
+    var tourDone = false;
+    try {
+      tourDone = localStorage.getItem(TOUR_DONE_KEY) === '1';
+    } catch (_err) {
+      tourDone = false;
     }
+    if (tourDone && !forceReplay) return;
+
+    var driverFactory = window.driver && window.driver.js && window.driver.js.driver;
+    if (typeof driverFactory !== 'function') return;
+
+    var steps = [
+      {
+        element: '#admin-product-form',
+        popover: {
+          title: '1. Cadastre suas peças ou serviços',
+          description: 'Envie a foto (já otimizamos para WebP leve), defina nome, categoria e preço em segundos.',
+          side: 'top',
+          align: 'start'
+        }
+      },
+      {
+        element: '[data-admin-tab="settings"]',
+        popover: {
+          title: '2. WhatsApp, Pix e Entrega',
+          description: 'Configure seu número de pedidos, chave Pix, taxa fixa de entrega e pedido mínimo.',
+          side: 'bottom',
+          align: 'center'
+        }
+      },
+      {
+        element: '#download-story-btn',
+        popover: {
+          title: '3. Divulgue com 1 clique',
+          description: 'Baixe seu Story 1080x1920 com QR Code ou compartilhe seu link exclusivo no WhatsApp.',
+          side: 'bottom',
+          align: 'start'
+        }
+      },
+      {
+        element: '#admin-referral-card',
+        popover: {
+          title: '4. Indique e Ganhe R$ 80',
+          description: 'Envie seu link exclusivo para outros lojistas e ganhe R$ 80 via Pix a cada ativação.',
+          side: 'top',
+          align: 'start'
+        }
+      }
+    ].filter(function (s) {
+      return Boolean(document.querySelector(s.element));
+    });
+
+    if (steps.length === 0) return;
+
+    try {
+      localStorage.setItem(TOUR_DONE_KEY, '1');
+    } catch (_err) {
+      // ignore
+    }
+
+    var driverObj = driverFactory({
+      showProgress: true,
+      nextBtnText: 'Próximo →',
+      prevBtnText: '← Voltar',
+      doneBtnText: 'Concluir',
+      steps: steps
+    });
+    driverObj.drive();
+  }
+
+  function updateReferralAndPoweredLinks() {
+    var slug = state.tenantSlug || TENANT_SLUG || 'vitrine';
+    var referralUrl = 'https://www.control4sistemas.com.br/?ref=' + encodeURIComponent(slug);
+
+    var footerLink = document.getElementById('footer-powered-link');
+    if (footerLink) {
+      footerLink.setAttribute('href', referralUrl);
+    }
+
+    var refInput = document.getElementById('admin-referral-link-input');
+    if (refInput) {
+      refInput.value = referralUrl;
+    }
+
+    var refWaBtn = document.getElementById('share-referral-wa-btn');
+    if (refWaBtn) {
+      var msg =
+        'Olha essa plataforma que uso para meu catálogo no WhatsApp sem pagar comissão por venda! Crie a sua em segundos por aqui: ' +
+        referralUrl;
+      refWaBtn.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(msg));
+    }
+  }
+
+  function onAdminUnlocked() {
+    updateReferralAndPoweredLinks();
     populateSettingsForm();
     loadAdminOrders();
+    setTimeout(function () {
+      startAdminDriverTour(false);
+    }, 250);
   }
 
   function bindBloco3Events() {
@@ -4143,17 +4231,230 @@
       });
     });
 
-    // 3. Tour & Ajuda Rápida
-    var tourDismissBtn = document.getElementById('admin-tour-dismiss-btn');
-    if (tourDismissBtn) {
-      tourDismissBtn.addEventListener('click', function () {
-        var tourBanner = document.getElementById('admin-tour-banner');
-        if (tourBanner) tourBanner.hidden = true;
-        try {
-          localStorage.setItem(TOUR_DONE_KEY, '1');
-        } catch (_err) {
-          // ignore
+    updateReferralAndPoweredLinks();
+
+    // 3. Tour Driver.js, Indique e Ganhe, Novidades, Sugestões & Ajuda Rápida
+    var replayTourBtn = document.getElementById('admin-replay-tour-btn');
+    if (replayTourBtn) {
+      replayTourBtn.addEventListener('click', function () {
+        startAdminDriverTour(true);
+      });
+    }
+
+    var copyRefBtn = document.getElementById('copy-referral-link-btn');
+    var refInputEl = document.getElementById('admin-referral-link-input');
+    if (copyRefBtn && refInputEl) {
+      copyRefBtn.addEventListener('click', function () {
+        var val = refInputEl.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(function () {});
+        } else {
+          refInputEl.select();
+          try {
+            document.execCommand('copy');
+          } catch (_err) {
+            // ignore
+          }
         }
+        var prev = copyRefBtn.textContent;
+        copyRefBtn.textContent = '✓ Copiado!';
+        setTimeout(function () {
+          copyRefBtn.textContent = prev;
+        }, 1800);
+      });
+    }
+
+    var changelogBtn = document.getElementById('admin-changelog-btn');
+    var changelogDrawer = document.getElementById('admin-changelog-drawer');
+    var closeChangelogBtn = document.getElementById('close-admin-changelog-btn');
+    var changelogList = document.getElementById('admin-changelog-list');
+    var changelogLoaded = false;
+
+    function loadChangelog() {
+      if (changelogLoaded || !changelogList) return;
+      changelogLoaded = true;
+      fetch('/changelog.json')
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (items) {
+          if (!Array.isArray(items) || items.length === 0) {
+            changelogList.innerHTML = '<p class="text-muted">Nenhuma novidade publicada ainda.</p>';
+            return;
+          }
+          changelogList.innerHTML = items
+            .map(function (entry) {
+              var bullets = Array.isArray(entry.items)
+                ? '<ul>' +
+                  entry.items
+                    .map(function (li) {
+                      return '<li>' + escapeHtml(li) + '</li>';
+                    })
+                    .join('') +
+                  '</ul>'
+                : '';
+              return (
+                '<div class="admin-changelog-card">' +
+                '<div class="admin-changelog-meta">' +
+                '<span><strong>' +
+                escapeHtml(entry.version || '') +
+                '</strong> • ' +
+                escapeHtml(entry.date || '') +
+                '</span>' +
+                '<span class="admin-changelog-tag">' +
+                escapeHtml(entry.tag || 'Novo') +
+                '</span>' +
+                '</div>' +
+                '<strong>' +
+                escapeHtml(entry.title || '') +
+                '</strong>' +
+                bullets +
+                '</div>'
+              );
+            })
+            .join('');
+        })
+        .catch(function () {
+          changelogList.innerHTML = '<p class="text-muted">Não foi possível carregar as novidades agora.</p>';
+        });
+    }
+
+    if (changelogBtn && changelogDrawer) {
+      changelogBtn.addEventListener('click', function () {
+        var willOpen = changelogDrawer.hidden;
+        changelogDrawer.hidden = !willOpen;
+        if (willOpen) loadChangelog();
+      });
+    }
+    if (closeChangelogBtn && changelogDrawer) {
+      closeChangelogBtn.addEventListener('click', function () {
+        changelogDrawer.hidden = true;
+      });
+    }
+
+    var feedbackBtn = document.getElementById('admin-feedback-btn');
+    var feedbackDrawer = document.getElementById('admin-feedback-drawer');
+    var closeFeedbackBtn = document.getElementById('close-admin-feedback-btn');
+    var feedbackForm = document.getElementById('admin-feedback-form');
+    var feedbackTitle = document.getElementById('admin-feedback-title');
+    var feedbackDesc = document.getElementById('admin-feedback-desc');
+    var feedbackStatus = document.getElementById('admin-feedback-status');
+    var feedbackList = document.getElementById('admin-feedback-list');
+
+    function renderFeatureIdeas(items) {
+      if (!feedbackList) return;
+      if (!Array.isArray(items) || items.length === 0) {
+        feedbackList.innerHTML = '';
+        return;
+      }
+      feedbackList.innerHTML = items
+        .slice(0, 6)
+        .map(function (idea) {
+          return (
+            '<div class="admin-idea-row">' +
+            '<span>' +
+            escapeHtml(idea.title || '') +
+            '</span>' +
+            '<button type="button" class="admin-idea-vote-btn" data-vote-id="' +
+            escapeHtml(String(idea.id || '')) +
+            '">▲ ' +
+            Number(idea.votes || 0) +
+            '</button>' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    function loadFeatureIdeas() {
+      fetch('/api/feature-request')
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (data) {
+          if (data && Array.isArray(data.items)) {
+            renderFeatureIdeas(data.items);
+          }
+        })
+        .catch(function () {
+          // silent
+        });
+    }
+
+    if (feedbackBtn && feedbackDrawer) {
+      feedbackBtn.addEventListener('click', function () {
+        var willOpen = feedbackDrawer.hidden;
+        feedbackDrawer.hidden = !willOpen;
+        if (willOpen) loadFeatureIdeas();
+      });
+    }
+    if (closeFeedbackBtn && feedbackDrawer) {
+      closeFeedbackBtn.addEventListener('click', function () {
+        feedbackDrawer.hidden = true;
+      });
+    }
+    if (feedbackList) {
+      feedbackList.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-vote-id]') : null;
+        if (!btn) return;
+        var id = btn.getAttribute('data-vote-id');
+        btn.disabled = true;
+        fetch('/api/feature-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'vote', id: id })
+        })
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (data) {
+            if (data && data.item && typeof data.item.votes !== 'undefined') {
+              btn.textContent = '▲ ' + Number(data.item.votes);
+            } else {
+              var cur = parseInt(btn.textContent.replace(/\D/g, ''), 10) || 0;
+              btn.textContent = '▲ ' + (cur + 1);
+            }
+          })
+          .catch(function () {
+            btn.disabled = false;
+          });
+      });
+    }
+    if (feedbackForm && feedbackTitle) {
+      feedbackForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var title = feedbackTitle.value.trim();
+        var description = feedbackDesc ? feedbackDesc.value.trim() : '';
+        if (title.length < 3) return;
+        if (feedbackStatus) {
+          feedbackStatus.hidden = false;
+          feedbackStatus.textContent = 'Enviando sugestão...';
+        }
+        fetch('/api/feature-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            store_slug: state.tenantSlug || TENANT_SLUG,
+            title: title,
+            description: description
+          })
+        })
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function () {
+            feedbackTitle.value = '';
+            if (feedbackDesc) feedbackDesc.value = '';
+            if (feedbackStatus) {
+              feedbackStatus.textContent = '✅ Sugestão registrada! Obrigado por ajudar a evoluir a Control 4.';
+            }
+            loadFeatureIdeas();
+          })
+          .catch(function () {
+            if (feedbackStatus) {
+              feedbackStatus.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+            }
+          });
       });
     }
 
