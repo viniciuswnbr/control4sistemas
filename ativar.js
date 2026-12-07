@@ -455,6 +455,10 @@
           return sha256Hex(pin);
         })
         .then(function (pinHash) {
+          var refCodeForStore =
+            window.CT4_REFERRAL && typeof window.CT4_REFERRAL.getRef === 'function'
+              ? window.CT4_REFERRAL.getRef()
+              : '';
           var basePayload = {
             slug: slug,
             brand_name: nome,
@@ -467,6 +471,9 @@
           var payloadWithProduct = Object.assign({}, basePayload, {
             product_code: selectedProduct.code
           });
+          if (refCodeForStore) {
+            payloadWithProduct.ref_code = refCodeForStore;
+          }
           var postHeaders = {
             'Content-Type': 'application/json',
             apikey: SUPABASE_ANON_KEY,

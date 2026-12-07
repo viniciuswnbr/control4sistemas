@@ -168,6 +168,14 @@
     {
       "source": "/estamparia/:slug",
       "destination": "/estamparia/index.html"
+    },
+    {
+      "source": "/demo-crm-estamparia",
+      "destination": "/demo-crm-estamparia.html"
+    },
+    {
+      "source": "/demo-controle-revendas",
+      "destination": "/demo-controle-revendas.html"
     }
   ],
   "headers": [

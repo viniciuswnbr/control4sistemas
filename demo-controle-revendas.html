@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Controle de Revendas &amp; Consignado | Control 4 Labs</title>
+  <meta
+    name="description"
+    content="Simulador interativo de Controle de Revendas e Consignado. Lance pedidos com múltiplos itens, frete separado e veja o lucro líquido automático sem cadastro."
+  />
+  <link rel="canonical" href="https://control4sistemas.com.br/demo-controle-revendas" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <!-- Barra Superior Acesso Fundador -->
+  <header class="sticky top-0 z-40 border-b border-amber-500/30 bg-slate-900/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+          &larr; Voltar
+        </a>
+        <span class="h-4 w-px bg-slate-700"></span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-amber-300">
+          🧪 Labs • Simulador Local
+        </span>
+        <strong class="text-sm sm:text-base text-white">Controle de Revendas &amp; Consignado</strong>
+      </div>
+      <a
+        href="/ativar?produto=controle-revendas"
+        class="inline-flex items-center justify-center rounded-lg bg-amber-400 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-300 transition-colors shadow-lg shadow-amber-500/10"
+      >
+        🚀 Garantir Acesso Fundador (R$ 197 único)
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <!-- Intro + KPIs -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Simulador de Pedidos Multi-Itens &amp; Lucro Real
+          </h1>
+          <p class="mt-1 text-sm text-slate-400">
+            Lance pedidos com vários produtos, informe o frete separado e veja o lucro líquido automático na hora. Tudo salvo no seu navegador.
+          </p>
+        </div>
+        <button
+          id="btn-reset-demo"
+          type="button"
+          class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-500 hover:text-white transition-colors"
+        >
+          Restaurar Exemplos
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-xs text-slate-400">Faturamento Produtos</div>
+          <div id="kpi-gross" class="mt-1 text-2xl font-extrabold text-white">R$ 0,00</div>
+          <div id="kpi-orders-count" class="mt-1 text-xs text-slate-400">0 pedidos lançados</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-xs text-slate-400">Custo dos Produtos</div>
+          <div id="kpi-cost" class="mt-1 text-2xl font-extrabold text-rose-400">R$ 0,00</div>
+          <div class="mt-1 text-xs text-slate-400">Reposição / atacado</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-xs text-slate-400">Frete Separado (Líquido)</div>
+          <div id="kpi-shipping" class="mt-1 text-2xl font-extrabold text-sky-400">R$ 0,00</div>
+          <div id="kpi-shipping-detail" class="mt-1 text-xs text-slate-400">Cobrado vs. Custo envio</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="text-xs text-slate-400">Lucro Líquido Real</div>
+          <div id="kpi-profit" class="mt-1 text-2xl font-extrabold text-emerald-400">R$ 0,00</div>
+          <div id="kpi-margin" class="mt-1 text-xs text-emerald-300/80">Margem real: 0%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Principal: Lançamento Multi-Itens + Lista de Pedidos -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Formulário Pedido Multi-Itens -->
+      <section class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4">
+        <h2 class="text-base font-bold text-white">Lançar Pedido com Múltiplos Itens</h2>
+        <form id="revenda-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="f-customer" class="block text-xs font-semibold text-slate-300 mb-1">Cliente / Sacola</label>
+              <input
+                id="f-customer"
+                type="text"
+                required
+                placeholder="Ex: Mariana Silva"
+                class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="f-status" class="block text-xs font-semibold text-slate-300 mb-1">Situação</label>
+              <select
+                id="f-status"
+                class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
+              >
+                <option value="sacola">Em Sacola / Aberto</option>
+                <option value="acerto">Acerto Fechado</option>
+                <option value="pago">Pago</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Lista dinâmica de itens -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300">Itens do Pedido</span>
+              <button
+                id="btn-add-item"
+                type="button"
+                class="rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20"
+              >
+                + Adicionar Item
+              </button>
+            </div>
+            <div id="draft-items" class="space-y-2"></div>
+          </div>
+
+          <!-- Frete Separado -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-2">
+            <div class="text-xs font-semibold text-sky-300">Frete Separado (não distorce margem dos produtos)</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="f-ship-charged" class="block text-[11px] text-slate-400 mb-1">Frete Cobrado (R$)</label>
+                <input
+                  id="f-ship-charged"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="18"
+                  class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="f-ship-cost" class="block text-[11px] text-slate-400 mb-1">Custo Envio/Motoboy (R$)</label>
+                <input
+                  id="f-ship-cost"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="15"
+                  class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumo Automático -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Total Itens (Venda):</span>
+              <strong id="prev-items-total" class="text-white">R$ 0,00</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Custo Itens:</span>
+              <strong id="prev-items-cost" class="text-rose-400">R$ 0,00</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Total Cobrado do Cliente (c/ Frete):</span>
+              <strong id="prev-grand-total" class="text-sky-300">R$ 0,00</strong>
+            </div>
+            <div class="flex justify-between pt-1.5 border-t border-slate-800">
+              <span class="text-slate-300 font-semibold">Lucro Líquido Automático:</span>
+              <strong id="prev-net-profit" class="text-emerald-400">R$ 0,00 (0%)</strong>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+          >
+            + Salvar Pedido no Controle
+          </button>
+        </form>
+      </section>
+
+      <!-- Pedidos Lançados -->
+      <section class="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-white">Pedidos &amp; Lucro Líquido por Venda</h2>
+          <span class="text-xs text-slate-400">Clique no status para avançar</span>
+        </div>
+        <div id="orders-list" class="space-y-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/referral-tracker.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'ct4_demo_controle_revendas_v1';
+      var STATUS_MAP = {
+        sacola: { label: 'Em Sacola', next: 'acerto', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+        acerto: { label: 'Acerto Fechado', next: 'pago', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+        pago: { label: 'Pago', next: 'sacola', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
+      };
+
+      var SAMPLE_ORDERS = [
+        {
+          id: 'rev-1',
+          customer: 'Camila Andrade (Sacola #14)',
+          status: 'pago',
+          shippingCharged: 15,
+          shippingCost: 15,
+          items: [
+            { name: 'Hidratante Corporal 200ml', qty: 2, salePrice: 68, costPrice: 38 },
+            { name: 'Body Splash Floral', qty: 1, salePrice: 89, costPrice: 51 }
+          ]
+        },
+        {
+          id: 'rev-2',
+          customer: 'Juliana Costa (Consignado)',
+          status: 'acerto',
+          shippingCharged: 20,
+          shippingCost: 14,
+          items: [
+            { name: 'Conjunto Semijoia Banho Ouro', qty: 1, salePrice: 149, costPrice: 72 },
+            { name: 'Brinco Argola Cravejada', qty: 2, salePrice: 59, costPrice: 26 }
+          ]
+        }
+      ];
+
+      var draftItems = [
+        { name: 'Perfume Deo Colônia 100ml', qty: 1, salePrice: 129.9, costPrice: 74.0 },
+        { name: 'Creme Mãos 75g', qty: 2, salePrice: 34.9, costPrice: 18.5 }
+      ];
+
+      var orders = loadOrders();
+
+      function loadOrders() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return SAMPLE_ORDERS.slice();
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : SAMPLE_ORDERS.slice();
+        } catch (_e) {
+          return SAMPLE_ORDERS.slice();
+        }
+      }
+
+      function saveOrders() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+        } catch (_e) {}
+      }
+
+      function formatBRL(v) {
+        return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function calcOrderMetrics(order) {
+        var itemsRevenue = 0;
+        var itemsCost = 0;
+        var items = Array.isArray(order.items) ? order.items : [];
+        for (var i = 0; i < items.length; i++) {
+          var qty = Math.max(1, Number(items[i].qty) || 1);
+          itemsRevenue += qty * (Number(items[i].salePrice) || 0);
+          itemsCost += qty * (Number(items[i].costPrice) || 0);
+        }
+        var shipCharged = Number(order.shippingCharged) || 0;
+        var shipCost = Number(order.shippingCost) || 0;
+        var grandTotal = itemsRevenue + shipCharged;
+        var netProfit = (itemsRevenue - itemsCost) + (shipCharged - shipCost);
+        var margin = grandTotal > 0 ? Math.round((netProfit / grandTotal) * 100) : 0;
+        return {
+          itemsRevenue: itemsRevenue,
+          itemsCost: itemsCost,
+          shipCharged: shipCharged,
+          shipCost: shipCost,
+          shipNet: shipCharged - shipCost,
+          grandTotal: grandTotal,
+          netProfit: netProfit,
+          margin: margin
+        };
+      }
+
+      function renderDraftItems() {
+        var container = document.getElementById('draft-items');
+        container.innerHTML = draftItems.map(function (it, idx) {
+          return (
+            '<div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5 space-y-2">' +
+              '<div class="flex items-center gap-2">' +
+                '<input type="text" data-idx="' + idx + '" data-field="name" value="' + escapeHtml(it.name) + '" placeholder="Produto" required class="flex-1 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white focus:border-amber-400 focus:outline-none" />' +
+                (draftItems.length > 1
+                  ? '<button type="button" data-remove-idx="' + idx + '" class="text-xs text-slate-400 hover:text-rose-400 px-1.5">✕</button>'
+                  : '') +
+              '</div>' +
+              '<div class="grid grid-cols-3 gap-2">' +
+                '<div>' +
+                  '<label class="block text-[10px] text-slate-400">Qtd</label>' +
+                  '<input type="number" min="1" data-idx="' + idx + '" data-field="qty" value="' + it.qty + '" class="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white focus:border-amber-400 focus:outline-none" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="block text-[10px] text-slate-400">Venda Unit.</label>' +
+                  '<input type="number" min="0" step="0.01" data-idx="' + idx + '" data-field="salePrice" value="' + it.salePrice + '" class="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white focus:border-amber-400 focus:outline-none" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="block text-[10px] text-slate-400">Custo Unit.</label>' +
+                  '<input type="number" min="0" step="0.01" data-idx="' + idx + '" data-field="costPrice" value="' + it.costPrice + '" class="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white focus:border-amber-400 focus:outline-none" />' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        updateDraftPreview();
+      }
+
+      function updateDraftPreview() {
+        var shipCharged = Number(document.getElementById('f-ship-charged').value) || 0;
+        var shipCost = Number(document.getElementById('f-ship-cost').value) || 0;
+        var metrics = calcOrderMetrics({
+          items: draftItems,
+          shippingCharged: shipCharged,
+          shippingCost: shipCost
+        });
+        document.getElementById('prev-items-total').textContent = formatBRL(metrics.itemsRevenue);
+        document.getElementById('prev-items-cost').textContent = formatBRL(metrics.itemsCost);
+        document.getElementById('prev-grand-total').textContent = formatBRL(metrics.grandTotal);
+        var profitEl = document.getElementById('prev-net-profit');
+        profitEl.textContent = formatBRL(metrics.netProfit) + ' (' + metrics.margin + '%)';
+        profitEl.className = metrics.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400';
+      }
+
+      function renderOrders() {
+        var totalGross = 0;
+        var totalCost = 0;
+        var totalShipCharged = 0;
+        var totalShipCost = 0;
+        var totalProfit = 0;
+
+        for (var i = 0; i < orders.length; i++) {
+          var m = calcOrderMetrics(orders[i]);
+          totalGross += m.itemsRevenue;
+          totalCost += m.itemsCost;
+          totalShipCharged += m.shipCharged;
+          totalShipCost += m.shipCost;
+          totalProfit += m.netProfit;
+        }
+
+        var shipNet = totalShipCharged - totalShipCost;
+        var totalBase = totalGross + totalShipCharged;
+        var avgMargin = totalBase > 0 ? Math.round((totalProfit / totalBase) * 100) : 0;
+
+        document.getElementById('kpi-gross').textContent = formatBRL(totalGross);
+        document.getElementById('kpi-orders-count').textContent = orders.length + ' pedido(s) lançado(s)';
+        document.getElementById('kpi-cost').textContent = formatBRL(totalCost);
+        document.getElementById('kpi-shipping').textContent = formatBRL(shipNet);
+        document.getElementById('kpi-shipping-detail').textContent =
+          'Cobrado: ' + formatBRL(totalShipCharged) + ' • Pago: ' + formatBRL(totalShipCost);
+        document.getElementById('kpi-profit').textContent = formatBRL(totalProfit);
+        document.getElementById('kpi-margin').textContent = 'Margem real: ' + avgMargin + '%';
+
+        var listEl = document.getElementById('orders-list');
+        if (orders.length === 0) {
+          listEl.innerHTML = '<div class="rounded-xl border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">Nenhum pedido lançado ainda.</div>';
+          return;
+        }
+
+        listEl.innerHTML = orders.map(function (order) {
+          var m = calcOrderMetrics(order);
+          var st = STATUS_MAP[order.status] || STATUS_MAP.sacola;
+          var itemsHtml = order.items.map(function (it) {
+            var lineTotal = (Number(it.qty) || 1) * (Number(it.salePrice) || 0);
+            var lineCost = (Number(it.qty) || 1) * (Number(it.costPrice) || 0);
+            return (
+              '<li class="flex justify-between text-xs text-slate-300">' +
+                '<span>' + escapeHtml(it.qty + 'x ' + it.name) + '</span>' +
+                '<span class="font-mono text-slate-400">' + formatBRL(lineTotal) + ' <span class="text-slate-500">(custo ' + formatBRL(lineCost) + ')</span></span>' +
+              '</li>'
+            );
+          }).join('');
+
+          return (
+            '<div class="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-3">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
+                  '<strong class="text-sm text-white">' + escapeHtml(order.customer) + '</strong>' +
+                  '<button type="button" data-action="cycle" data-id="' + order.id + '" class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ' + st.badge + '">' + st.label + '</button>' +
+                '</div>' +
+                '<button type="button" data-action="delete" data-id="' + order.id + '" class="rounded-lg border border-slate-800 px-2 py-1 text-[11px] text-slate-400 hover:text-rose-400 hover:border-rose-500/40">Excluir</button>' +
+              '</div>' +
+              '<ul class="space-y-1 border-y border-slate-800/80 py-2">' + itemsHtml + '</ul>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 text-xs">' +
+                '<div class="text-slate-400">' +
+                  'Frete separado: <strong class="text-sky-300">' + formatBRL(m.shipCharged) + '</strong> (custo ' + formatBRL(m.shipCost) + ')' +
+                  ' • Total cliente: <strong class="text-white">' + formatBRL(m.grandTotal) + '</strong>' +
+                '</div>' +
+                '<div class="font-bold ' + (m.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' +
+                  'Lucro Líquido: ' + formatBRL(m.netProfit) + ' (' + m.margin + '%)' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('btn-add-item').addEventListener('click', function () {
+        draftItems.push({ name: '', qty: 1, salePrice: 49.9, costPrice: 25.0 });
+        renderDraftItems();
+      });
+
+      document.getElementById('draft-items').addEventListener('input', function (ev) {
+        var target = ev.target;
+        var idx = Number(target.getAttribute('data-idx'));
+        var field = target.getAttribute('data-field');
+        if (isNaN(idx) || !field || !draftItems[idx]) return;
+        draftItems[idx][field] = field === 'name' ? target.value : Number(target.value) || 0;
+        updateDraftPreview();
+      });
+
+      document.getElementById('draft-items').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-remove-idx]');
+        if (!btn) return;
+        var idx = Number(btn.getAttribute('data-remove-idx'));
+        if (draftItems.length > 1) {
+          draftItems.splice(idx, 1);
+          renderDraftItems();
+        }
+      });
+
+      ['f-ship-charged', 'f-ship-cost'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateDraftPreview);
+      });
+
+      document.getElementById('revenda-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var customer = document.getElementById('f-customer').value.trim();
+        var status = document.getElementById('f-status').value;
+        var shipCharged = Math.max(0, Number(document.getElementById('f-ship-charged').value) || 0);
+        var shipCost = Math.max(0, Number(document.getElementById('f-ship-cost').value) || 0);
+
+        orders.unshift({
+          id: 'rev-' + Date.now(),
+          customer: customer,
+          status: status,
+          shippingCharged: shipCharged,
+          shippingCost: shipCost,
+          items: draftItems.map(function (it) {
+            return {
+              name: String(it.name || 'Produto').trim(),
+              qty: Math.max(1, Number(it.qty) || 1),
+              salePrice: Math.max(0, Number(it.salePrice) || 0),
+              costPrice: Math.max(0, Number(it.costPrice) || 0)
+            };
+          })
+        });
+        saveOrders();
+        renderOrders();
+        document.getElementById('f-customer').value = '';
+        draftItems = [{ name: 'Produto Avulso', qty: 1, salePrice: 59.9, costPrice: 30.0 }];
+        renderDraftItems();
+      });
+
+      document.getElementById('orders-list').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+
+        if (action === 'delete') {
+          orders = orders.filter(function (o) { return o.id !== id; });
+        } else if (action === 'cycle') {
+          orders = orders.map(function (o) {
+            if (o.id !== id) return o;
+            var st = STATUS_MAP[o.status] || STATUS_MAP.sacola;
+            return Object.assign({}, o, { status: st.next });
+          });
+        }
+        saveOrders();
+        renderOrders();
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', function () {
+        orders = SAMPLE_ORDERS.slice();
+        saveOrders();
+        renderOrders();
+      });
+
+      renderDraftItems();
+      renderOrders();
+    })();
+  </script>
+</body>
+</html>
