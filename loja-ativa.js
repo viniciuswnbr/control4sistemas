@@ -227,7 +227,9 @@
     if (stateReady) stateReady.classList.remove('hidden');
 
     var publicUrl = SITE_URL + '/loja/' + encodeURIComponent(tenant.slug);
-    var adminUrl = publicUrl + '?admin=1';
+    var adminUrl = info.pin
+      ? publicUrl + '?slug=' + encodeURIComponent(tenant.slug) + '&pin=' + encodeURIComponent(info.pin)
+      : publicUrl + '?admin=1';
 
     if (readyTitleEl && tenant.brand_name) {
       readyTitleEl.textContent = tenant.brand_name + ' está no ar!';

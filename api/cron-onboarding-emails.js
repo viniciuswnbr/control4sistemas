@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const {
   sendResendEmail,
+  buildAbandonedCartEmail,
   buildOnboardingDay2Email,
   buildOnboardingDay7Email
 } = require('./_email');
@@ -116,7 +117,7 @@ module.exports = async function handler(req, res) {
     );
 
     const sentEvents = await supabaseFetch(
-      'sales_events?select=store_slug,event_name&provider=eq.resend&event_name=in.(ONBOARDING_EMAIL_DAY2,ONBOARDING_EMAIL_DAY7)',
+      'sales_events?select=store_slug,event_name&provider=eq.resend&event_name=in.(ONBOARDING_EMAIL_DAY2,ONBOARDING_EMAIL_DAY7,ABANDON_RECOVERY_2H)',
       { method: 'GET' }
     );
 
@@ -127,7 +128,66 @@ module.exports = async function handler(req, res) {
     const nowMs = Date.now();
     let sentDay2 = 0;
     let sentDay7 = 0;
+    let sentAbandon2h = 0;
     let errors = 0;
+
+    // Recuperação automática de abandono (2h < idade < 24h)
+    let pendingStores = [];
+    let hasAbandonColumn = true;
+    try {
+      pendingStores = await supabaseFetch(
+        'ct4_pending_stores?select=id,slug,brand_name,niche,whatsapp,email,product_code,created_at,abandon_email_sent&status=in.(pending,pending_payment)&abandon_email_sent=is.false&order=created_at.desc&limit=200',
+        { method: 'GET' }
+      );
+    } catch (_colErr) {
+      hasAbandonColumn = false;
+      pendingStores = await supabaseFetch(
+        'ct4_pending_stores?select=id,slug,brand_name,niche,whatsapp,email,product_code,created_at&status=in.(pending,pending_payment)&order=created_at.desc&limit=200',
+        { method: 'GET' }
+      );
+    }
+
+    for (const pStore of Array.isArray(pendingStores) ? pendingStores : []) {
+      if (!pStore || !pStore.slug || !pStore.email || !pStore.created_at) continue;
+      if (pStore.abandon_email_sent === true) continue;
+      if (sentSet.has(`${pStore.slug}:ABANDON_RECOVERY_2H`)) continue;
+
+      const createdMs = Date.parse(pStore.created_at);
+      if (!Number.isFinite(createdMs)) continue;
+      const pendingAgeHours = (nowMs - createdMs) / 3600000;
+      if (pendingAgeHours < 2 || pendingAgeHours >= 24) continue;
+
+      const abandonRes = await sendResendEmail({
+        to: pStore.email,
+        ...buildAbandonedCartEmail({
+          slug: pStore.slug,
+          email: pStore.email,
+          brandName: pStore.brand_name,
+          niche: pStore.niche,
+          whatsapp: pStore.whatsapp,
+          productCode: pStore.product_code
+        })
+      });
+
+      if (abandonRes.sent) {
+        sentAbandon2h += 1;
+        sentSet.add(`${pStore.slug}:ABANDON_RECOVERY_2H`);
+        await recordOnboardingEmailSent(pStore, 'ABANDON_RECOVERY_2H', abandonRes.id);
+        if (hasAbandonColumn && pStore.id) {
+          try {
+            await supabaseFetch(`ct4_pending_stores?id=eq.${encodeURIComponent(pStore.id)}`, {
+              method: 'PATCH',
+              headers: { Prefer: 'return=minimal' },
+              body: JSON.stringify({ abandon_email_sent: true })
+            });
+          } catch (_patchErr) {
+            // non-blocking
+          }
+        }
+      } else if (!abandonRes.skipped) {
+        errors += 1;
+      }
+    }
 
     for (const store of Array.isArray(stores) ? stores : []) {
       if (!store || !store.slug || !store.email || !store.provisioned_at) continue;
@@ -172,6 +232,8 @@ module.exports = async function handler(req, res) {
     res.status(200).json({
       ok: true,
       checked: Array.isArray(stores) ? stores.length : 0,
+      checkedPending: Array.isArray(pendingStores) ? pendingStores.length : 0,
+      sentAbandon2h,
       sentDay2,
       sentDay7,
       errors

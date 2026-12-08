@@ -189,11 +189,29 @@
         <strong id="footer-brand-name">Ateliê Fio &amp; Alma</strong> — <span id="footer-tagline">Encomendas artesanais via WhatsApp</span>
       </p>
       <div class="footer-actions">
+        <button type="button" id="open-verified-seal-btn" class="admin-link-btn" style="color:#10b981;font-weight:600;">🛡️ Loja Verificada Control 4</button>
         <span class="footer-credit"><a id="footer-powered-link" href="https://www.control4sistemas.com.br/" target="_blank" rel="noopener">⚡ Criado com Control 4 Sistemas — Crie o seu em 10s</a></span>
         <button type="button" id="open-admin-btn" class="admin-link-btn">Gerenciar catálogo</button>
       </div>
     </div>
   </footer>
+
+  <!-- Modal Selo Loja Verificada Control 4 -->
+  <div id="verified-seal-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="verified-seal-title" style="max-width:420px;padding:24px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+      <h3 id="verified-seal-title" style="margin:0;font-size:17px;font-weight:800;color:#0f172a;">🛡️ Loja Verificada Control 4</h3>
+      <button type="button" id="close-verified-seal-btn" class="btn-icon" aria-label="Fechar">✕</button>
+    </div>
+    <p style="font-size:14px;line-height:1.55;color:#475569;margin:0 0 14px;">
+      Esta vitrine oficial opera com tecnologia <strong>Control 4 Sistemas</strong>: pedido direto no WhatsApp do lojista, sem intermediários e sem taxas escondidas.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px;">
+      <span style="font-size:12px;color:#166534;font-weight:600;">Quer uma vitrine oficial para o seu negócio?</span>
+      <a id="verified-seal-cta" href="https://www.control4sistemas.com.br/testar" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+        ⚡ Testar Grátis
+      </a>
+    </div>
+  </div>
 
   <!-- Floating Mobile Cart Bar -->
   <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
@@ -288,9 +306,21 @@
       </div>
 
       <div class="cart-totals">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="cart-coupon-input" class="form-label" style="font-size:12px;">Cupom promocional (opcional)</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="cart-coupon-input" class="form-input form-input-sm" placeholder="Ex.: BEMVINDO10" style="text-transform:uppercase;flex:1;" />
+            <button type="button" id="cart-apply-coupon-btn" class="btn btn-outline btn-sm">Aplicar</button>
+          </div>
+          <p id="cart-coupon-feedback" class="shipping-note" hidden style="margin-top:4px;"></p>
+        </div>
         <div class="total-row">
           <span>Prazo estimado do pedido</span>
           <strong id="cart-lead-time">até 12 dias úteis</strong>
+        </div>
+        <div id="cart-discount-row" class="total-row" hidden style="color:#059669;">
+          <span>Desconto cupom (<span id="cart-discount-label"></span>)</span>
+          <strong id="cart-discount-value">- R$ 0,00</strong>
         </div>
         <div id="cart-delivery-row" class="total-row" hidden>
           <span>Taxa fixa de entrega</span>
@@ -407,6 +437,33 @@
 
         <!-- Aba Produtos -->
         <div id="admin-tab-products" class="admin-tab-panel">
+          <!-- Checklist Gamificado: Recupere seu Investimento -->
+          <div id="admin-roi-checklist" style="background:linear-gradient(135deg,#ecfdf5 0%,#f0f9ff 100%);border:1px solid #a7f3d0;border-radius:14px;padding:14px 16px;margin-bottom:14px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <div>
+                <strong style="font-size:13px;color:#065f46;">🎯 Checklist: Recupere seu Investimento (Meta: R$ 397 na 1ª semana)</strong>
+              </div>
+              <span id="roi-checklist-pct" style="font-size:12px;font-weight:700;color:#047857;">0% (0/3)</span>
+            </div>
+            <div style="height:6px;background:#d1fae5;border-radius:999px;overflow:hidden;margin-bottom:10px;">
+              <div id="roi-checklist-bar" style="height:100%;width:0%;background:#10b981;transition:width 0.25s ease;"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:12px;color:#1e293b;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">
+                <input type="checkbox" id="roi-chk-1" />
+                <span>1. Editar 1º produto</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">
+                <input type="checkbox" id="roi-chk-2" />
+                <span>2. Compartilhar no Status/WhatsApp</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">
+                <input type="checkbox" id="roi-chk-3" />
+                <span>3. Receber 1º pedido</span>
+              </label>
+            </div>
+          </div>
+
           <div class="admin-toolbar">
         <button type="button" id="test-order-client-btn" class="btn btn-whatsapp btn-sm">
           🛒 Testar Pedido Como Cliente
@@ -415,7 +472,13 @@
           ⚡ Importar Lista Rápida
         </button>
         <button type="button" id="download-story-btn" class="btn btn-primary btn-sm">
-          📲 Baixar Story de Divulgação
+          📲 Baixar Story (1080x1920)
+        </button>
+        <button type="button" id="download-status-square-btn" class="btn btn-primary btn-sm">
+          🟩 Status Quadrado (1080x1080)
+        </button>
+        <button type="button" id="download-qr-card-btn" class="btn btn-outline btn-sm">
+          🪪 Cartão QR Imprimível
         </button>
         <button type="button" id="print-catalog-pdf-btn" class="btn btn-outline btn-sm">
           🖨️ Gerar Catálogo PDF (Imprimir)
@@ -607,6 +670,14 @@
               <div class="form-group">
                 <label for="cfg-paused-notice" class="form-label">Aviso quando pausada (opcional)</label>
                 <input type="text" id="cfg-paused-notice" class="form-input" placeholder="Ex.: Voltamos segunda-feira às 09h!" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-coupon-code" class="form-label">Cupom Promocional (ex.: BEMVINDO10)</label>
+                <input type="text" id="cfg-coupon-code" class="form-input" maxlength="24" placeholder="Ex.: BEMVINDO10" style="text-transform:uppercase;" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-coupon-discount" class="form-label">Desconto do Cupom (%)</label>
+                <input type="number" id="cfg-coupon-discount" class="form-input" min="0" max="90" step="1" placeholder="10" />
               </div>
             </div>
             <div class="admin-form-actions">

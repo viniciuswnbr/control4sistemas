@@ -51,12 +51,13 @@
           &larr; Voltar
         </a>
         <span class="h-4 w-px bg-slate-700"></span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-amber-300">
+        <span id="labs-mode-badge" class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-amber-300">
           🧪 Labs • Simulador Local
         </span>
         <strong class="text-sm sm:text-base text-white">Controle de Revendas &amp; Consignado</strong>
       </div>
       <a
+        id="labs-cta-btn"
         href="/ativar?produto=controle-revendas"
         class="inline-flex items-center justify-center rounded-lg bg-amber-400 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-300 transition-colors shadow-lg shadow-amber-500/10"
       >
@@ -225,6 +226,7 @@
   </main>
 
   <script src="/js/referral-tracker.js"></script>
+  <script src="/js/labs-cloud-auth.js"></script>
   <script>
     (function () {
       'use strict';
@@ -478,7 +480,7 @@
         var shipCharged = Math.max(0, Number(document.getElementById('f-ship-charged').value) || 0);
         var shipCost = Math.max(0, Number(document.getElementById('f-ship-cost').value) || 0);
 
-        orders.unshift({
+        var newOrder = {
           id: 'rev-' + Date.now(),
           customer: customer,
           status: status,
@@ -492,7 +494,15 @@
               costPrice: Math.max(0, Number(it.costPrice) || 0)
             };
           })
-        });
+        };
+        orders.unshift(newOrder);
+        if (cloudClient) {
+          cloudClient.createRecord('order', newOrder).then(function (res) {
+            if (res && res.item && res.item.id) {
+              newOrder._cloudId = res.item.id;
+            }
+          });
+        }
         saveOrders();
         renderOrders();
         document.getElementById('f-customer').value = '';
@@ -507,12 +517,20 @@
         var id = btn.getAttribute('data-id');
 
         if (action === 'delete') {
+          var toDelete = orders.find(function (o) { return o.id === id; });
           orders = orders.filter(function (o) { return o.id !== id; });
+          if (cloudClient && toDelete && toDelete._cloudId) {
+            cloudClient.deleteRecord(toDelete._cloudId);
+          }
         } else if (action === 'cycle') {
           orders = orders.map(function (o) {
             if (o.id !== id) return o;
             var st = STATUS_MAP[o.status] || STATUS_MAP.sacola;
-            return Object.assign({}, o, { status: st.next });
+            var updated = Object.assign({}, o, { status: st.next });
+            if (cloudClient && updated._cloudId) {
+              cloudClient.patchRecord(updated._cloudId, updated);
+            }
+            return updated;
           });
         }
         saveOrders();
@@ -525,8 +543,29 @@
         renderOrders();
       });
 
+      var cloudClient = null;
       renderDraftItems();
       renderOrders();
+
+      if (window.CT4_LABS_CLOUD) {
+        window.CT4_LABS_CLOUD.init({
+          productCode: 'controle-revendas',
+          badgeEl: document.getElementById('labs-mode-badge'),
+          ctaEl: document.getElementById('labs-cta-btn'),
+          onAuthenticated: function (client) {
+            cloudClient = client;
+            client.fetchRecords().then(function (items) {
+              if (Array.isArray(items) && items.length > 0) {
+                orders = items.map(function (row) {
+                  var p = row.payload || {};
+                  return Object.assign({}, p, { id: p.id || row.id, _cloudId: row.id });
+                });
+                renderOrders();
+              }
+            });
+          }
+        });
+      }
     })();
   </script>
 </body>

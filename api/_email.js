@@ -60,12 +60,17 @@ async function sendResendEmail({ to, subject, html, text }) {
   }
 }
 
-function buildAbandonedCartEmail({ slug, email, brandName }) {
+function buildAbandonedCartEmail({ slug, email, brandName, niche, whatsapp, productCode }) {
   const safeSlug = encodeURIComponent(slug || '');
   const safeEmail = encodeURIComponent(email || '');
-  const resumeUrl = slug
-    ? `https://www.control4sistemas.com.br/ativar?slug=${safeSlug}&email=${safeEmail}`
-    : `https://www.control4sistemas.com.br/ativar?email=${safeEmail}`;
+  const resumeParams = new URLSearchParams();
+  if (slug) resumeParams.set('slug', slug);
+  if (email) resumeParams.set('email', email);
+  if (brandName) resumeParams.set('nome', brandName);
+  if (niche) resumeParams.set('nicho', niche);
+  if (whatsapp) resumeParams.set('whats', whatsapp);
+  if (productCode) resumeParams.set('produto', productCode);
+  const resumeUrl = `https://www.control4sistemas.com.br/ativar?${resumeParams.toString()}`;
   const checkoutUrl = slug
     ? `https://pay.hotmart.com/T108789332B?sck=${safeSlug}&s1=${safeSlug}&email=${safeEmail}`
     : `https://pay.hotmart.com/T108789332B?email=${safeEmail}`;
@@ -99,11 +104,13 @@ function buildAbandonedCartEmail({ slug, email, brandName }) {
   return { subject, html, text };
 }
 
-function buildOnboardingDay1Email({ slug, email, brandName }) {
+function buildOnboardingDay1Email({ slug, email, brandName, pin }) {
   const safeSlug = encodeURIComponent(slug || '');
   const safeEmail = encodeURIComponent(email || '');
   const storeUrl = `${SITE_URL}/loja/${slug}`;
-  const adminUrl = `${SITE_URL}/loja/${slug}?admin=1`;
+  const adminUrl = pin
+    ? `${SITE_URL}/loja/${safeSlug}?slug=${safeSlug}&pin=${encodeURIComponent(pin)}`
+    : `${SITE_URL}/loja/${safeSlug}?admin=1`;
   const magicUrl = `${SITE_URL}/loja-ativa?slug=${safeSlug}&email=${safeEmail}`;
 
   const subject = `✅ Sua loja ${brandName || slug} está no ar! Links + Painel Admin`;

@@ -884,9 +884,69 @@
     const urlParams = new URLSearchParams(window.location.search);
     const origemParam = (urlParams.get('origem') || '').trim().toLowerCase();
     const nomeUrlParam = (urlParams.get('nome') || '').trim();
+    const nichoParam = (urlParams.get('nicho') || '').trim().toLowerCase();
+    const autoseedParam = urlParams.get('autoseed') === '1';
 
     if (nomeUrlParam && nameInput && !nameInput.value) {
       nameInput.value = nomeUrlParam;
+    }
+
+    if (nichoParam && segmentInput) {
+      const hasOption = Array.from(segmentInput.options).some((opt) => opt.value === nichoParam);
+      if (hasOption) {
+        segmentInput.value = nichoParam;
+      }
+    }
+
+    const nicheSeeds = window.CT4_NICHE_SEEDS || {};
+    const activeSeed = nichoParam && nicheSeeds[nichoParam] ? nicheSeeds[nichoParam] : null;
+    if (autoseedParam && activeSeed && Array.isArray(activeSeed.products)) {
+      const autoseedCard = document.getElementById('autoseed-preview-card');
+      const autoseedTitle = document.getElementById('autoseed-preview-title');
+      const autoseedGrid = document.getElementById('autoseed-items-grid');
+      const autoseedDemoBtn = document.getElementById('autoseed-open-demo-btn');
+
+      try {
+        const seededForImport = activeSeed.products.map((p) => ({
+          nome: p.name,
+          categoria: p.category,
+          preco: p.price,
+          prazo: p.lead_time,
+          descricao: p.description
+        }));
+        localStorage.setItem('ct4_imported_items', JSON.stringify(seededForImport));
+      } catch (_err) {
+        // ignore storage errors
+      }
+
+      if (autoseedTitle) {
+        autoseedTitle.textContent = `3 itens modelo de "${nichoParam}" carregados na sua prévia`;
+      }
+      if (autoseedDemoBtn) {
+        autoseedDemoBtn.href = `/loja/demo-${encodeURIComponent(nichoParam)}?preview=1&autoseed=1`;
+      }
+      if (autoseedGrid) {
+        autoseedGrid.innerHTML = activeSeed.products
+          .map((p) => {
+            const priceStr = Number(p.price || 0).toLocaleString('pt-BR', {
+              style: 'currency',
+              currency: 'BRL'
+            });
+            return (
+              '<div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 text-xs">' +
+              `<div class="text-[11px] font-mono text-emerald-300 mb-1">${p.category}</div>` +
+              `<div class="font-bold text-white leading-snug">${p.name}</div>` +
+              `<div class="mt-2 flex items-center justify-between text-slate-300">` +
+              `<span class="font-extrabold text-emerald-400">${priceStr}</span>` +
+              `<span class="text-[11px] text-slate-400">${p.lead_time || ''}</span>` +
+              '</div></div>'
+            );
+          })
+          .join('');
+      }
+      if (autoseedCard) {
+        autoseedCard.classList.remove('hidden');
+      }
     }
 
     let importedItemsCount = 0;

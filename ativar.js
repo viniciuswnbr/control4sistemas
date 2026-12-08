@@ -592,6 +592,22 @@
     });
   }
 
+  function renderReferralBanner() {
+    var bannerEl = document.getElementById('referral-bonus-banner');
+    if (!bannerEl) return;
+    var refSlug =
+      window.CT4_REFERRAL && typeof window.CT4_REFERRAL.getRef === 'function'
+        ? window.CT4_REFERRAL.getRef()
+        : '';
+    if (!refSlug) return;
+    bannerEl.textContent =
+      '🎁 Indicação ativa de @' +
+      refSlug +
+      ': você garantiu bônus exclusivo + suporte prioritário na ativação!';
+    bannerEl.classList.remove('hidden');
+  }
+
   renderSelectedProductUI();
+  renderReferralBanner();
   prefillFromUrl();
 })();

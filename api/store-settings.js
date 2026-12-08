@@ -93,6 +93,12 @@ module.exports = async function handler(req, res) {
     const storeStatus = settings.storeStatus === 'paused' ? 'paused' : 'open';
     const pausedNotice = String(settings.pausedNotice || '').trim().slice(0, 220);
     const customDomain = String(settings.customDomain || '').trim().toLowerCase().slice(0, 120);
+    const couponCode = String(settings.couponCode || '')
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9_-]/g, '')
+      .slice(0, 24);
+    const couponDiscount = Math.min(90, Math.max(0, Number(settings.couponDiscount) || 0));
 
     const existingTheme = tenant.theme_json && typeof tenant.theme_json === 'object' ? tenant.theme_json : {};
     const nextTheme = {
@@ -101,6 +107,8 @@ module.exports = async function handler(req, res) {
       minOrder,
       storeStatus,
       pausedNotice,
+      couponCode,
+      couponDiscount,
       ...(customDomain ? { customDomain } : {})
     };
 

@@ -162,6 +162,27 @@
         </div>
       </form>
 
+      <div id="autoseed-preview-card" class="hidden mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-semibold">
+              ✨ Modelo Clonado em 1 Clique
+            </span>
+            <h2 id="autoseed-preview-title" class="text-base sm:text-lg font-bold text-white mt-0.5">
+              3 itens modelo prontos para sua loja
+            </h2>
+          </div>
+          <a
+            id="autoseed-open-demo-btn"
+            href="/loja/demo-pizzaria?preview=1"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 transition-colors"
+          >
+            👀 Ver Loja Populada Agora &rarr;
+          </a>
+        </div>
+        <div id="autoseed-items-grid" class="grid sm:grid-cols-3 gap-3"></div>
+      </div>
+
       <div class="mt-8 grid sm:grid-cols-3 gap-4 text-xs text-slate-300">
         <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
           <strong class="block text-white mb-1">1. Prévia instantânea</strong>
@@ -199,6 +220,7 @@
     </div>
   </footer>
 
+  <script src="/js/niche-seeds.js"></script>
   <script src="/app.js"></script>
 <script src="/js/referral-tracker.js"></script>
 </body>

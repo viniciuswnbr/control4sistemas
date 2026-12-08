@@ -132,7 +132,8 @@
     searchQuery: '',
     pendingWebpImage: '',
     pendingWebpBlob: null,
-    cloudActive: false
+    cloudActive: false,
+    appliedCoupon: ''
   };
 
   var els = {
@@ -395,6 +396,8 @@
         storeStatus: themeObj.storeStatus === 'paused' ? 'paused' : 'open',
         pausedNotice: themeObj.pausedNotice || '',
         customDomain: themeObj.customDomain || '',
+        couponCode: String(themeObj.couponCode || '').trim().toUpperCase(),
+        couponDiscount: Math.min(90, Math.max(0, Number(themeObj.couponDiscount) || 0)),
         theme: Object.assign({}, baseConfig.theme || {}, themeObj),
         supabase: baseConfig.supabase,
         cloudinary: baseConfig.cloudinary,
@@ -1707,7 +1710,11 @@
     var deliveryPref = els.customerDeliveryPref ? els.customerDeliveryPref.value : '';
     var generalNotes = els.customerNotes ? els.customerNotes.value.trim() : '';
     var shareUrl = buildShareCartUrl(items);
-    var finalTotal = totalValue + (deliveryPref === 'Retirada no local' ? 0 : deliveryFee);
+    var configuredCoupon = String((state.config && state.config.couponCode) || '').trim().toUpperCase();
+    var configuredPct = Math.min(90, Math.max(0, Number(state.config && state.config.couponDiscount) || 0));
+    var hasCoupon = Boolean(state.appliedCoupon && configuredCoupon && state.appliedCoupon === configuredCoupon && configuredPct > 0);
+    var discountAmount = hasCoupon ? Number(((totalValue * configuredPct) / 100).toFixed(2)) : 0;
+    var finalTotal = Math.max(0, totalValue - discountAmount) + (deliveryPref === 'Retirada no local' ? 0 : deliveryFee);
     var trackingUrl =
       (location.protocol === 'file:' ? 'https://control4sistemas.com.br' : location.origin) +
       '/loja/' +
@@ -1716,6 +1723,9 @@
       encodeURIComponent(orderCode);
 
     lines.push('');
+    if (discountAmount > 0) {
+      lines.push('🏷️ *Cupom (' + configuredCoupon + ' -' + configuredPct + '%):* -' + formatBRL(discountAmount));
+    }
     if (deliveryFee > 0 && deliveryPref !== 'Retirada no local') {
       lines.push('🚚 *Taxa fixa de entrega:* ' + formatBRL(deliveryFee));
       lines.push('💰 *Total do pedido:* ' + formatBRL(finalTotal));
@@ -1835,7 +1845,20 @@
     var isPaused = state.config.storeStatus === 'paused';
     var deliveryPref = els.customerDeliveryPref ? els.customerDeliveryPref.value : 'Entrega';
     var appliedFee = totalQty > 0 && deliveryPref !== 'Retirada no local' ? deliveryFee : 0;
-    var finalTotal = totalValue + appliedFee;
+    var configuredCoupon = String((state.config && state.config.couponCode) || '').trim().toUpperCase();
+    var configuredPct = Math.min(90, Math.max(0, Number(state.config && state.config.couponDiscount) || 0));
+    var hasCoupon = Boolean(totalQty > 0 && state.appliedCoupon && configuredCoupon && state.appliedCoupon === configuredCoupon && configuredPct > 0);
+    var discountAmount = hasCoupon ? Number(((totalValue * configuredPct) / 100).toFixed(2)) : 0;
+    var finalTotal = Math.max(0, totalValue - discountAmount) + appliedFee;
+
+    var discountRow = document.getElementById('cart-discount-row');
+    var discountLabelEl = document.getElementById('cart-discount-label');
+    var discountValEl = document.getElementById('cart-discount-value');
+    if (discountRow && discountValEl) {
+      discountRow.hidden = !(discountAmount > 0);
+      if (discountLabelEl) discountLabelEl.textContent = configuredCoupon + ' -' + configuredPct + '%';
+      discountValEl.textContent = '- ' + formatBRL(discountAmount);
+    }
 
     els.cartCount.textContent = String(totalQty);
     els.cartTotalValue.textContent = formatBRL(finalTotal);
@@ -3542,6 +3565,180 @@
     }
   }
 
+  function downloadCanvasPng(canvas, fileName, toastMsg) {
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1500);
+        if (toastMsg) showToast(toastMsg);
+      }, 'image/png');
+    } else {
+      var dataUrl = canvas.toDataURL('image/png');
+      var link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      if (toastMsg) showToast(toastMsg);
+    }
+  }
+
+  function drawQrMatrixOnCanvas(ctx, fullUrl, startX, startY, qrSizePx, color) {
+    var qrMatrix = generateQrMatrix(fullUrl);
+    var cell = qrSizePx / qrMatrix.length;
+    ctx.fillStyle = color || '#0F172A';
+    for (var r = 0; r < qrMatrix.length; r++) {
+      for (var c = 0; c < qrMatrix.length; c++) {
+        if (qrMatrix[r][c] === 1) {
+          ctx.fillRect(
+            Math.floor(startX + c * cell),
+            Math.floor(startY + r * cell),
+            Math.ceil(cell),
+            Math.ceil(cell)
+          );
+        }
+      }
+    }
+  }
+
+  function generateAndDownloadSquareStatusCanvas() {
+    var canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1080;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var brandName = state.config.brandName || 'Minha Vitrine Express';
+    var shortUrl = 'control4sistemas.com.br/loja/' + state.tenantSlug;
+    var fullUrl = 'https://' + shortUrl;
+
+    var grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+    grad.addColorStop(0, '#0F172A');
+    grad.addColorStop(1, '#064E3B');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1080, 1080);
+
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.7)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(290, 72, 500, 56, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#6EE7B7';
+    ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('● CATÁLOGO ONLINE • PEÇA AGORA', 540, 108);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 58px "Plus Jakarta Sans", sans-serif';
+    var nameLines = wrapCanvasText(ctx, brandName, 900).slice(0, 2);
+    var nameY = 205;
+    nameLines.forEach(function (ln) {
+      ctx.fillText(ln, 540, nameY);
+      nameY += 70;
+    });
+
+    var cardW = 460;
+    var cardH = 500;
+    var cardX = (1080 - cardW) / 2;
+    var cardY = 360;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 32);
+    ctx.fill();
+
+    drawQrMatrixOnCanvas(ctx, fullUrl, cardX + 55, cardY + 38, 350, '#0F172A');
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Aponte a câmera e peça no WhatsApp', 540, cardY + 455);
+
+    ctx.fillStyle = '#34D399';
+    ctx.font = 'bold 28px monospace';
+    ctx.fillText(shortUrl, 540, 965);
+
+    downloadCanvasPng(
+      canvas,
+      'status-whatsapp-' + slugify(state.tenantSlug || 'loja') + '.png',
+      'Imagem quadrada 1080x1080 baixada! Poste no Status do WhatsApp.'
+    );
+  }
+
+  function generateAndDownloadQrCardCanvas() {
+    var canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1350;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var brandName = state.config.brandName || 'Minha Vitrine Express';
+    var shortUrl = 'control4sistemas.com.br/loja/' + state.tenantSlug;
+    var fullUrl = 'https://' + shortUrl;
+    var pixKey = String(state.config.pixKey || '').trim();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    ctx.strokeStyle = '#10B981';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(36, 36, 1008, 1278);
+
+    ctx.fillStyle = '#065F46';
+    ctx.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('CARTÃO DIGITAL & PIX', 540, 125);
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 62px "Plus Jakarta Sans", sans-serif';
+    var nameLines = wrapCanvasText(ctx, brandName, 880).slice(0, 2);
+    var nameY = 215;
+    nameLines.forEach(function (ln) {
+      ctx.fillText(ln, 540, nameY);
+      nameY += 74;
+    });
+
+    drawQrMatrixOnCanvas(ctx, fullUrl, 290, 390, 500, '#0F172A');
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Escaneie para ver o catálogo completo', 540, 965);
+
+    ctx.fillStyle = '#0284C7';
+    ctx.font = 'bold 28px monospace';
+    ctx.fillText(shortUrl, 540, 1030);
+
+    if (pixKey) {
+      ctx.fillStyle = '#ECFDF5';
+      ctx.beginPath();
+      ctx.roundRect(120, 1095, 840, 130, 20);
+      ctx.fill();
+      ctx.fillStyle = '#065F46';
+      ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Chave Pix para Pagamento:', 540, 1145);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 30px monospace';
+      ctx.fillText(pixKey.slice(0, 40), 540, 1195);
+    }
+
+    downloadCanvasPng(
+      canvas,
+      'cartao-qr-' + slugify(state.tenantSlug || 'loja') + '.png',
+      'Cartão QR imprimível baixado!'
+    );
+  }
+
   function applySharedCartFromUrl(params) {
     var cartParam = params.get('cart');
     if (!cartParam) return false;
@@ -3718,7 +3915,43 @@
         initOrderTracking(params.get('pedido'));
       }
 
-      if (params.get('admin') === '1') {
+      var magicPin = (params.get('pin') || '').trim();
+      var magicSlug = (params.get('slug') || '').trim().toLowerCase();
+      var slugMatches = !magicSlug || magicSlug === String(state.tenantSlug || '').toLowerCase();
+
+      if (magicPin && slugMatches) {
+        try {
+          var cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete('pin');
+          window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+        } catch (_err) {
+          // ignore history errors
+        }
+
+        if (state.cloudActive) {
+          sha256Hex(magicPin)
+            .then(function (hash) {
+              return fetch('/api/store-settings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ slug: state.tenantSlug, pinHash: hash, verifyOnly: true })
+              }).then(function (res) {
+                if (!res.ok) throw new Error('PIN inválido');
+                return hash;
+              });
+            })
+            .then(function (validHash) {
+              sessionStorage.setItem(PIN_SESSION_KEY, validHash);
+              openAdmin();
+              showToast('🔓 Acesso liberado via Magic Link!');
+            })
+            .catch(function () {
+              openAdmin();
+            });
+        } else {
+          openAdmin();
+        }
+      } else if (params.get('admin') === '1') {
         openAdmin();
       }
     });
@@ -3894,6 +4127,8 @@
     var statusSelect = document.getElementById('cfg-store-status');
     var noticeInput = document.getElementById('cfg-paused-notice');
     var domainInput = document.getElementById('cfg-custom-domain');
+    var couponCodeInput = document.getElementById('cfg-coupon-code');
+    var couponDiscountInput = document.getElementById('cfg-coupon-discount');
 
     if (brandInput) brandInput.value = cfg.brandName || '';
     if (whatsInput) whatsInput.value = cfg.whatsapp || '';
@@ -3902,6 +4137,8 @@
     if (statusSelect) statusSelect.value = cfg.storeStatus === 'paused' ? 'paused' : 'open';
     if (noticeInput) noticeInput.value = cfg.pausedNotice || '';
     if (domainInput) domainInput.value = cfg.customDomain || '';
+    if (couponCodeInput) couponCodeInput.value = cfg.couponCode || '';
+    if (couponDiscountInput) couponDiscountInput.value = cfg.couponDiscount ? String(cfg.couponDiscount) : '';
   }
 
   function renderAdminOrders(orders) {
@@ -4526,6 +4763,12 @@
         var minOrder = Math.max(0, Number(document.getElementById('cfg-min-order').value) || 0);
         var storeStatus = document.getElementById('cfg-store-status').value === 'paused' ? 'paused' : 'open';
         var pausedNotice = (document.getElementById('cfg-paused-notice').value || '').trim();
+        var couponCode = ((document.getElementById('cfg-coupon-code') && document.getElementById('cfg-coupon-code').value) || '')
+          .trim()
+          .toUpperCase()
+          .replace(/[^A-Z0-9_-]/g, '')
+          .slice(0, 24);
+        var couponDiscount = Math.min(90, Math.max(0, Number(document.getElementById('cfg-coupon-discount') && document.getElementById('cfg-coupon-discount').value) || 0));
 
         var newSettings = {
           brandName: brandName || state.config.brandName,
@@ -4533,7 +4776,9 @@
           deliveryFee: deliveryFee,
           minOrder: minOrder,
           storeStatus: storeStatus,
-          pausedNotice: pausedNotice
+          pausedNotice: pausedNotice,
+          couponCode: couponCode,
+          couponDiscount: couponDiscount
         };
 
         var applyLocally = function () {
@@ -4543,6 +4788,8 @@
           state.config.minOrder = newSettings.minOrder;
           state.config.storeStatus = newSettings.storeStatus;
           state.config.pausedNotice = newSettings.pausedNotice;
+          state.config.couponCode = newSettings.couponCode;
+          state.config.couponDiscount = newSettings.couponDiscount;
           saveConfig();
           renderStoreHeader();
           renderCart();
@@ -4740,6 +4987,126 @@
     }
   }
 
+  function bindBloco6Events() {
+    var openSealBtn = document.getElementById('open-verified-seal-btn');
+    var closeSealBtn = document.getElementById('close-verified-seal-btn');
+    var sealModal = document.getElementById('verified-seal-modal');
+    var sealCta = document.getElementById('verified-seal-cta');
+    if (sealCta) {
+      sealCta.href = 'https://www.control4sistemas.com.br/testar?ref=' + encodeURIComponent(state.tenantSlug || '');
+    }
+    if (openSealBtn && sealModal) {
+      openSealBtn.addEventListener('click', function () {
+        sealModal.hidden = false;
+      });
+    }
+    if (closeSealBtn && sealModal) {
+      closeSealBtn.addEventListener('click', function () {
+        sealModal.hidden = true;
+      });
+    }
+
+    var couponInput = document.getElementById('cart-coupon-input');
+    var couponBtn = document.getElementById('cart-apply-coupon-btn');
+    var couponFeedback = document.getElementById('cart-coupon-feedback');
+    if (couponBtn && couponInput) {
+      couponBtn.addEventListener('click', function () {
+        var code = (couponInput.value || '').trim().toUpperCase();
+        var configured = String((state.config && state.config.couponCode) || '').trim().toUpperCase();
+        var pct = Math.min(90, Math.max(0, Number(state.config && state.config.couponDiscount) || 0));
+        if (!code) {
+          state.appliedCoupon = '';
+          if (couponFeedback) couponFeedback.hidden = true;
+          renderCart();
+          return;
+        }
+        if (configured && code === configured && pct > 0) {
+          state.appliedCoupon = code;
+          if (couponFeedback) {
+            couponFeedback.textContent = '✓ Cupom ' + code + ' aplicado (-' + pct + '%)!';
+            couponFeedback.style.color = '#059669';
+            couponFeedback.hidden = false;
+          }
+        } else {
+          state.appliedCoupon = '';
+          if (couponFeedback) {
+            couponFeedback.textContent = 'Cupom inválido ou expirado.';
+            couponFeedback.style.color = '#e11d48';
+            couponFeedback.hidden = false;
+          }
+        }
+        renderCart();
+      });
+    }
+
+    var squareBtn = document.getElementById('download-status-square-btn');
+    var qrCardBtn = document.getElementById('download-qr-card-btn');
+    if (squareBtn) {
+      squareBtn.addEventListener('click', function () {
+        generateAndDownloadSquareStatusCanvas();
+        markRoiStep('step2');
+      });
+    }
+    if (qrCardBtn) {
+      qrCardBtn.addEventListener('click', function () {
+        generateAndDownloadQrCardCanvas();
+        markRoiStep('step2');
+      });
+    }
+    if (els.downloadStoryBtn) {
+      els.downloadStoryBtn.addEventListener('click', function () {
+        markRoiStep('step2');
+      });
+    }
+
+    var roiStorageKey = 'ct4_roi_checklist:' + (state.tenantSlug || 'default');
+    var roiState = { step1: false, step2: false, step3: false };
+    try {
+      var savedRoi = JSON.parse(localStorage.getItem(roiStorageKey) || '{}');
+      if (savedRoi && typeof savedRoi === 'object') {
+        roiState.step1 = Boolean(savedRoi.step1);
+        roiState.step2 = Boolean(savedRoi.step2);
+        roiState.step3 = Boolean(savedRoi.step3);
+      }
+    } catch (_err) {}
+
+    var chk1 = document.getElementById('roi-chk-1');
+    var chk2 = document.getElementById('roi-chk-2');
+    var chk3 = document.getElementById('roi-chk-3');
+    var barEl = document.getElementById('roi-checklist-bar');
+    var pctEl = document.getElementById('roi-checklist-pct');
+
+    function renderRoiChecklist() {
+      try {
+        localStorage.setItem(roiStorageKey, JSON.stringify(roiState));
+      } catch (_err) {}
+      if (chk1) chk1.checked = roiState.step1;
+      if (chk2) chk2.checked = roiState.step2;
+      if (chk3) chk3.checked = roiState.step3;
+      var done = (roiState.step1 ? 1 : 0) + (roiState.step2 ? 1 : 0) + (roiState.step3 ? 1 : 0);
+      var pct = [0, 33, 66, 100][done];
+      if (barEl) barEl.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct === 100 ? '100% Meta R$ 397! 🎉' : pct + '% (' + done + '/3)';
+    }
+
+    function markRoiStep(key) {
+      roiState[key] = true;
+      renderRoiChecklist();
+    }
+
+    if (chk1) chk1.addEventListener('change', function () { roiState.step1 = chk1.checked; renderRoiChecklist(); });
+    if (chk2) chk2.addEventListener('change', function () { roiState.step2 = chk2.checked; renderRoiChecklist(); });
+    if (chk3) chk3.addEventListener('change', function () { roiState.step3 = chk3.checked; renderRoiChecklist(); });
+    if (els.adminForm) {
+      els.adminForm.addEventListener('submit', function () { markRoiStep('step1'); });
+    }
+    if (loadLocalOrders().length > 0) {
+      roiState.step3 = true;
+    }
+    renderRoiChecklist();
+  }
+
+  bindBloco6Events();
   bindBloco3Events();
   init();
 })();
