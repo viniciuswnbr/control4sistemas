@@ -9,6 +9,7 @@
     content="Catálogo de peças em crochê feitas à mão sob encomenda. Escolha seus modelos, personalize cores e tamanhos e envie seu pedido direto no WhatsApp."
   />
   <meta name="theme-color" content="#FAF6F0" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="canonical" href="https://control4sistemas.com.br/clientes/atelie-fio-e-alma" />
 
   <!-- Garante resolução correta de assets relativos em URLs limpas sem barra final (Vercel cleanUrls) -->
@@ -484,7 +485,13 @@
           🖨️ Gerar Catálogo PDF (Imprimir)
         </button>
         <button type="button" id="export-config-btn" class="btn btn-outline btn-sm">
-          Exportar store-config.json
+          ⬇️ Exportar Backup (JSON)
+        </button>
+        <button type="button" id="export-backup-csv-btn" class="btn btn-outline btn-sm">
+          ⬇️ Exportar Backup (CSV)
+        </button>
+        <button type="button" id="open-embed-modal-btn" class="btn btn-outline btn-sm">
+          🔗 Incorporar no Meu Site / Bio
         </button>
         <button type="button" id="reset-config-btn" class="btn btn-outline btn-sm">
           Restaurar padrão
@@ -499,8 +506,13 @@
               Cole 1 produto por linha nos formatos: <code>Nome do Produto - 45,00</code> ou <code>Nome | Categoria | 45,00 | Descrição</code>
             </p>
           </div>
-          <button type="button" id="close-bulk-import-btn" class="btn btn-subtle btn-sm">Fechar</button>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="ocr-catalog-btn" class="btn btn-primary btn-sm">📷 Importar de Foto/Print</button>
+            <input type="file" id="ocr-catalog-input" accept="image/*" hidden />
+            <button type="button" id="close-bulk-import-btn" class="btn btn-subtle btn-sm">Fechar</button>
+          </div>
         </div>
+        <p id="ocr-catalog-status" class="bulk-import-help" style="margin-bottom:8px;" hidden></p>
         <textarea
           id="bulk-import-textarea"
           class="form-textarea"
@@ -825,6 +837,31 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+  <!-- Modal Incorporar no Site / Bio -->
+  <div id="embed-modal-backdrop" class="modal-backdrop" hidden></div>
+  <section id="embed-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title" hidden style="max-width:540px;">
+    <div class="modal-header">
+      <h2 id="embed-modal-title" class="modal-title">🔗 Incorporar no Meu Site / Bio</h2>
+      <button type="button" id="close-embed-modal-btn" class="icon-btn" aria-label="Fechar">&times;</button>
+    </div>
+    <div style="padding:16px;display:grid;gap:14px;">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Link Direto para Bio do Instagram / WhatsApp</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="embed-direct-link" class="form-input" readonly style="flex:1;font-family:monospace;font-size:12px;" />
+          <button type="button" id="copy-embed-direct-btn" class="btn btn-primary btn-sm">Copiar</button>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Código &lt;iframe&gt; para Incorporar no Seu Site</label>
+        <textarea id="embed-iframe-code" class="form-textarea" rows="3" readonly style="font-family:monospace;font-size:12px;"></textarea>
+        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+          <button type="button" id="copy-embed-iframe-btn" class="btn btn-outline btn-sm">📋 Copiar Código &lt;iframe&gt;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script src="app.js"></script>
   <script src="/widget.js" defer></script>
 </body>

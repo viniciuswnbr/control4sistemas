@@ -22,6 +22,7 @@
   var copyPublicBtn = document.getElementById('copy-public-btn');
   var adminLinkEl = document.getElementById('admin-store-link');
   var openAdminBtn = document.getElementById('open-admin-btn');
+  var openMagicSystemBtn = document.getElementById('open-magic-system-btn');
   var readyPinEl = document.getElementById('ready-pin');
   var vipWhatsappBtn = document.getElementById('vip-whatsapp-btn');
 
@@ -56,7 +57,7 @@
 
   var info = resolveActivationInfo();
   var attempts = 0;
-  var maxAttempts = 40;
+  var maxAttempts = 120;
   var pollTimer = null;
   var countdownSeconds = 30;
   var countdownTimer = null;
@@ -226,10 +227,18 @@
     if (stateLoading) stateLoading.classList.add('hidden');
     if (stateReady) stateReady.classList.remove('hidden');
 
-    var publicUrl = SITE_URL + '/loja/' + encodeURIComponent(tenant.slug);
-    var adminUrl = info.pin
-      ? publicUrl + '?slug=' + encodeURIComponent(tenant.slug) + '&pin=' + encodeURIComponent(info.pin)
-      : publicUrl + '?admin=1';
+    var productCode = (tenant.product_code || 'vitrine-express').toLowerCase();
+    var isVitrine = productCode === 'vitrine-express';
+    var publicUrl = isVitrine
+      ? SITE_URL + '/loja/' + encodeURIComponent(tenant.slug)
+      : SITE_URL + '/app/' + encodeURIComponent(productCode) + '?slug=' + encodeURIComponent(tenant.slug);
+    var adminUrl = isVitrine
+      ? (info.pin
+          ? publicUrl + '?slug=' + encodeURIComponent(tenant.slug) + '&pin=' + encodeURIComponent(info.pin)
+          : publicUrl + '?admin=1')
+      : (info.pin
+          ? SITE_URL + '/app/' + encodeURIComponent(productCode) + '?slug=' + encodeURIComponent(tenant.slug) + '&pin=' + encodeURIComponent(info.pin)
+          : publicUrl);
 
     if (readyTitleEl && tenant.brand_name) {
       readyTitleEl.textContent = tenant.brand_name + ' está no ar!';
@@ -244,6 +253,7 @@
       adminLinkEl.href = adminUrl;
     }
     if (openAdminBtn) openAdminBtn.href = adminUrl;
+    if (openMagicSystemBtn) openMagicSystemBtn.href = adminUrl;
     if (readyPinEl) {
       readyPinEl.textContent = info.pin ? info.pin : 'O PIN de 4 dígitos escolhido na ativação';
     }
@@ -272,42 +282,34 @@
   }
 
   function checkStoreActive() {
-    if (!info.slug) {
+    if (!info.slug && !info.email) {
       if (loadingAttemptEl) {
-        loadingAttemptEl.textContent = 'Slug não informado na URL. Fale com o suporte VIP se já pagou.';
+        loadingAttemptEl.textContent = 'Slug ou e-mail não informado na URL. Fale com o suporte VIP se já pagou.';
       }
       return;
     }
 
     attempts += 1;
     if (loadingAttemptEl) {
-      loadingAttemptEl.textContent = 'Verificando ativação (tentativa ' + attempts + ')...';
+      loadingAttemptEl.textContent = 'Verificando ativação automática (' + attempts + '/' + maxAttempts + ')...';
     }
 
-    fetch(
-      SUPABASE_URL +
-        '/rest/v1/store_tenants?select=slug,brand_name,whatsapp,active&slug=eq.' +
-        encodeURIComponent(info.slug) +
-        '&active=eq.true&limit=1',
-      {
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: 'Bearer ' + SUPABASE_ANON_KEY
-        },
-        cache: 'no-store'
-      }
-    )
+    var query = [];
+    if (info.slug) query.push('slug=' + encodeURIComponent(info.slug));
+    if (info.email) query.push('email=' + encodeURIComponent(info.email));
+
+    fetch('/api/check-activation?' + query.join('&'), { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
-      .then(function (rows) {
-        if (Array.isArray(rows) && rows[0]) {
-          showReady(rows[0]);
+      .then(function (data) {
+        if (data && data.status === 'provisioned' && data.slug) {
+          showReady(data);
           return;
         }
         if (attempts < maxAttempts) {
-          pollTimer = setTimeout(checkStoreActive, 3000);
+          pollTimer = setTimeout(checkStoreActive, 5000);
         } else if (loadingAttemptEl) {
           loadingAttemptEl.textContent =
             'Aguardando confirmação do gateway de pagamento. Clique em "Verificar Agora" em instantes.';
@@ -315,7 +317,7 @@
       })
       .catch(function () {
         if (attempts < maxAttempts) {
-          pollTimer = setTimeout(checkStoreActive, 3000);
+          pollTimer = setTimeout(checkStoreActive, 5000);
         }
       });
   }

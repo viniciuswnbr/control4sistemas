@@ -875,11 +875,175 @@
     if (!form) return;
 
     const nameInput = document.getElementById('preview-store-name');
+    const slugInput = document.getElementById('preview-store-slug');
+    const slugStatusEl = document.getElementById('preview-slug-status');
+    const slugSuggestionsEl = document.getElementById('preview-slug-suggestions');
     const segmentInput = document.getElementById('preview-store-segment');
     const whatsInput = document.getElementById('preview-store-whats');
     const errorEl = document.getElementById('instant-preview-error');
     const importBannerEl = document.getElementById('preview-import-banner');
     const importBannerTextEl = document.getElementById('preview-import-banner-text');
+
+    const step1El = document.getElementById('preview-step-1');
+    const step2El = document.getElementById('preview-step-2');
+    const step3El = document.getElementById('preview-step-3');
+    const nextStep1Btn = document.getElementById('preview-next-step1-btn');
+    const backStep2Btn = document.getElementById('preview-back-step2-btn');
+    const isMultiStep = Boolean(step1El && step2El && step3El);
+
+    const funnel = window.CT4_FUNNEL || {};
+    const SUPABASE_URL = funnel.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
+    const SUPABASE_ANON_KEY = funnel.SUPABASE_ANON_KEY || '';
+    let slugEditedManually = false;
+    let slugAvailable = true;
+    let slugCheckTimer = null;
+
+    function slugify(text) {
+      return String(text || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48);
+    }
+
+    function setPreviewSlugStatus(msg, tone) {
+      if (!slugStatusEl) return;
+      slugStatusEl.textContent = msg;
+      slugStatusEl.className = 'mt-1.5 text-xs';
+      if (tone === 'ok') slugStatusEl.classList.add('text-emerald-400');
+      else if (tone === 'err') slugStatusEl.classList.add('text-rose-400');
+      else slugStatusEl.classList.add('text-slate-400');
+    }
+
+    function checkPreviewSlug(slug) {
+      if (slugSuggestionsEl) {
+        slugSuggestionsEl.innerHTML = '';
+        slugSuggestionsEl.classList.add('hidden');
+      }
+      if (!slug || slug.length < 3) {
+        slugAvailable = false;
+        setPreviewSlugStatus('Use pelo menos 3 caracteres (letras, números e hífen).', 'err');
+        return Promise.resolve(false);
+      }
+      if (slug.indexOf('demo-') === 0 || slug === 'atelie-fio-e-alma') {
+        slugAvailable = false;
+        setPreviewSlugStatus('Esse endereço é reservado. Escolha outro nome.', 'err');
+        return Promise.resolve(false);
+      }
+      if (!SUPABASE_ANON_KEY) {
+        slugAvailable = true;
+        setPreviewSlugStatus('✓ Link pronto: /loja/' + slug, 'ok');
+        return Promise.resolve(true);
+      }
+      setPreviewSlugStatus('Verificando disponibilidade...', 'muted');
+      return fetch(
+        `${SUPABASE_URL}/rest/v1/store_tenants?select=slug&slug=eq.${encodeURIComponent(slug)}&limit=1`,
+        { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } }
+      )
+        .then((r) => (r.ok ? r.json() : []))
+        .then((rows) => {
+          if (Array.isArray(rows) && rows.length > 0) {
+            slugAvailable = false;
+            setPreviewSlugStatus('Este endereço já está em uso. Tente outra variação:', 'err');
+            if (slugSuggestionsEl) {
+              ['oficial', 'delivery', 'online'].forEach((suf) => {
+                const cand = `${slug.slice(0, 38)}-${suf}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-1 text-xs font-mono text-emerald-300 cursor-pointer';
+                btn.textContent = cand;
+                btn.addEventListener('click', () => {
+                  if (slugInput) slugInput.value = cand;
+                  slugEditedManually = true;
+                  checkPreviewSlug(cand);
+                });
+                slugSuggestionsEl.appendChild(btn);
+              });
+              slugSuggestionsEl.classList.remove('hidden');
+            }
+            return false;
+          }
+          slugAvailable = true;
+          setPreviewSlugStatus('✓ Endereço disponível! Sua loja ficará em /loja/' + slug, 'ok');
+          return true;
+        })
+        .catch(() => {
+          slugAvailable = true;
+          setPreviewSlugStatus('Endereço pronto: /loja/' + slug, 'muted');
+          return true;
+        });
+    }
+
+    function setStep(stepNum) {
+      if (!isMultiStep) return;
+      [step1El, step2El, step3El].forEach((el, idx) => {
+        if (el) el.classList.toggle('hidden', idx + 1 !== stepNum);
+      });
+      [1, 2, 3].forEach((n) => {
+        const pill = document.getElementById(`step-pill-${n}`);
+        const label = document.getElementById(`step-label-${n}`);
+        if (pill) {
+          pill.className = n <= stepNum
+            ? 'inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500 text-slate-950 text-xs font-extrabold'
+            : 'inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-slate-400 text-xs font-extrabold';
+        }
+        if (label) {
+          label.className = n <= stepNum ? 'text-xs font-semibold text-white' : 'text-xs font-semibold text-slate-400';
+        }
+      });
+      if (errorEl) errorEl.classList.add('hidden');
+    }
+
+    if (nameInput && slugInput) {
+      nameInput.addEventListener('input', () => {
+        if (!slugEditedManually) {
+          const generated = slugify(nameInput.value);
+          slugInput.value = generated;
+          if (slugCheckTimer) clearTimeout(slugCheckTimer);
+          slugCheckTimer = setTimeout(() => checkPreviewSlug(generated), 320);
+        }
+      });
+      slugInput.addEventListener('input', () => {
+        slugEditedManually = true;
+        const clean = slugify(slugInput.value);
+        slugInput.value = clean;
+        if (slugCheckTimer) clearTimeout(slugCheckTimer);
+        slugCheckTimer = setTimeout(() => checkPreviewSlug(clean), 320);
+      });
+    }
+
+    if (nextStep1Btn) {
+      nextStep1Btn.addEventListener('click', async () => {
+        const nome = (nameInput ? nameInput.value : '').trim();
+        const slugVal = slugify((slugInput ? slugInput.value : '') || nome);
+        if (slugInput && !slugInput.value) slugInput.value = slugVal;
+        if (errorEl) errorEl.classList.add('hidden');
+        if (nome.length < 2) {
+          if (errorEl) {
+            errorEl.textContent = 'Informe o nome da sua loja para continuar.';
+            errorEl.classList.remove('hidden');
+          }
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        const ok = await checkPreviewSlug(slugVal);
+        if (!ok) {
+          if (errorEl) {
+            errorEl.textContent = 'Escolha um link disponível para sua loja antes de continuar.';
+            errorEl.classList.remove('hidden');
+          }
+          return;
+        }
+        setStep(2);
+        if (whatsInput) whatsInput.focus();
+      });
+    }
+
+    if (backStep2Btn) {
+      backStep2Btn.addEventListener('click', () => setStep(1));
+    }
 
     const urlParams = new URLSearchParams(window.location.search);
     const origemParam = (urlParams.get('origem') || '').trim().toLowerCase();
@@ -985,6 +1149,7 @@
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();
       const nome = (nameInput ? nameInput.value : '').trim();
+      const slugVal = slugify((slugInput ? slugInput.value : '') || nome);
       const segmento = (segmentInput ? segmentInput.value : 'pizzaria').trim() || 'pizzaria';
       let whatsDigits = (whatsInput ? whatsInput.value : '').replace(/\D/g, '');
 
@@ -1012,6 +1177,23 @@
         whatsDigits = `55${whatsDigits}`;
       }
 
+      // Salva o lead antes de abrir prévia ou Hotmart (recuperação de abandono)
+      try {
+        fetch('/api/save-preview-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            slug: slugVal || 'preview',
+            brandName: nome,
+            niche: segmento,
+            whatsapp: whatsDigits
+          })
+        }).catch(() => {});
+      } catch (_err) {
+        // non-blocking
+      }
+
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'instant_preview_generate', {
           event_category: 'vitrine_express',
@@ -1024,8 +1206,23 @@
       }
 
       const origemQuery = origemParam ? `&origem=${encodeURIComponent(origemParam)}` : '';
-      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&preview=1${origemQuery}`;
-      window.location.href = targetUrl;
+      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}&preview=1${origemQuery}`;
+
+      if (isMultiStep) {
+        const readyTitle = document.getElementById('preview-ready-title');
+        const readySlug = document.getElementById('preview-ready-slug');
+        const openLiveBtn = document.getElementById('preview-open-live-btn');
+        const activateOfficialBtn = document.getElementById('preview-activate-official-btn');
+        if (readyTitle) readyTitle.textContent = `${nome} está pronta para testar!`;
+        if (readySlug) readySlug.textContent = `/loja/${slugVal}`;
+        if (openLiveBtn) openLiveBtn.href = targetUrl;
+        if (activateOfficialBtn) {
+          activateOfficialBtn.href = `/ativar?nome=${encodeURIComponent(nome)}&nicho=${encodeURIComponent(segmento)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}`;
+        }
+        setStep(3);
+      } else {
+        window.location.href = targetUrl;
+      }
     });
   })();
 })();

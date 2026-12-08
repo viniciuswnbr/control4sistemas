@@ -5,7 +5,8 @@ const {
   sendResendEmail,
   buildAbandonedCartEmail,
   buildOnboardingDay2Email,
-  buildOnboardingDay7Email
+  buildOnboardingDay7Email,
+  buildOnboardingNoEdit72hEmail
 } = require('./_email');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
@@ -111,13 +112,23 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const stores = await supabaseFetch(
-      'ct4_pending_stores?select=id,slug,brand_name,email,provisioned_at&status=eq.provisioned&provisioned_at=not.is.null&order=provisioned_at.desc&limit=200',
-      { method: 'GET' }
-    );
+    let stores = [];
+    let hasFirstEditColumn = true;
+    try {
+      stores = await supabaseFetch(
+        'ct4_pending_stores?select=id,slug,brand_name,email,product_code,provisioned_at,first_edit_at&status=eq.provisioned&provisioned_at=not.is.null&order=provisioned_at.desc&limit=200',
+        { method: 'GET' }
+      );
+    } catch (_colErr) {
+      hasFirstEditColumn = false;
+      stores = await supabaseFetch(
+        'ct4_pending_stores?select=id,slug,brand_name,email,provisioned_at&status=eq.provisioned&provisioned_at=not.is.null&order=provisioned_at.desc&limit=200',
+        { method: 'GET' }
+      );
+    }
 
     const sentEvents = await supabaseFetch(
-      'sales_events?select=store_slug,event_name&provider=eq.resend&event_name=in.(ONBOARDING_EMAIL_DAY2,ONBOARDING_EMAIL_DAY7,ABANDON_RECOVERY_2H)',
+      'sales_events?select=store_slug,event_name&provider=eq.resend&event_name=in.(ONBOARDING_EMAIL_DAY2,ONBOARDING_EMAIL_DAY7,ABANDON_RECOVERY_2H,ONBOARDING_NO_EDIT_72H)',
       { method: 'GET' }
     );
 
@@ -129,6 +140,7 @@ module.exports = async function handler(req, res) {
     let sentDay2 = 0;
     let sentDay7 = 0;
     let sentAbandon2h = 0;
+    let sentNoEdit72h = 0;
     let errors = 0;
 
     // Recuperação automática de abandono (2h < idade < 24h)
@@ -196,6 +208,28 @@ module.exports = async function handler(req, res) {
 
       const ageHours = (nowMs - provisionedMs) / 3600000;
 
+      if (ageHours >= 72 && ageHours < 240 && !sentSet.has(`${store.slug}:ONBOARDING_NO_EDIT_72H`)) {
+        const noEditDetected = !hasFirstEditColumn || store.first_edit_at == null;
+        if (noEditDetected) {
+          const noEditRes = await sendResendEmail({
+            to: store.email,
+            ...buildOnboardingNoEdit72hEmail({
+              slug: store.slug,
+              email: store.email,
+              brandName: store.brand_name,
+              productCode: store.product_code
+            })
+          });
+          if (noEditRes.sent) {
+            sentNoEdit72h += 1;
+            sentSet.add(`${store.slug}:ONBOARDING_NO_EDIT_72H`);
+            await recordOnboardingEmailSent(store, 'ONBOARDING_NO_EDIT_72H', noEditRes.id);
+          } else if (!noEditRes.skipped) {
+            errors += 1;
+          }
+        }
+      }
+
       if (ageHours >= 48 && ageHours < 168 && !sentSet.has(`${store.slug}:ONBOARDING_EMAIL_DAY2`)) {
         const result = await sendResendEmail({
           to: store.email,
@@ -234,6 +268,7 @@ module.exports = async function handler(req, res) {
       checked: Array.isArray(stores) ? stores.length : 0,
       checkedPending: Array.isArray(pendingStores) ? pendingStores.length : 0,
       sentAbandon2h,
+      sentNoEdit72h,
       sentDay2,
       sentDay7,
       errors

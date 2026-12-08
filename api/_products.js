@@ -111,6 +111,87 @@ const PRODUCTS = {
     checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=l07vdpwo',
     hotmartOfferCode: 'l07vdpwo',
     isLabs: true
+  },
+  'imob-express': {
+    code: 'imob-express',
+    name: 'Vitrine de Imóveis & Corretores',
+    badge: 'Labs • Acesso Fundador',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+    hotmartOfferCode: '9wdm2ev8',
+    isLabs: true
+  },
+  'auto-vitrine': {
+    code: 'auto-vitrine',
+    name: 'Catálogo de Veículos & Seminovos',
+    badge: 'Labs • Acesso Fundador',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+    hotmartOfferCode: '9wdm2ev8',
+    isLabs: true
+  },
+  'marmita-express': {
+    code: 'marmita-express',
+    name: 'Cardápio & Combos Marmitaria',
+    badge: 'Labs • Acesso Fundador',
+    price: 197,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    hotmartOfferCode: 'a4hxo75s',
+    isLabs: true
+  },
+  'mensalidade-express': {
+    code: 'mensalidade-express',
+    name: 'Controle de Mensalidades & Alunos',
+    badge: 'Labs • Acesso Fundador',
+    price: 197,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    hotmartOfferCode: 'a4hxo75s',
+    isLabs: true
+  },
+  'os-express': {
+    code: 'os-express',
+    name: 'Ordem de Serviço & Assistência Técnica',
+    badge: 'Labs • Acesso Fundador',
+    price: 197,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    hotmartOfferCode: 'a4hxo75s',
+    isLabs: true
+  },
+  'obra-express': {
+    code: 'obra-express',
+    name: 'Controle de Obras & Reformas',
+    badge: 'Labs • Acesso Fundador',
+    price: 197,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    hotmartOfferCode: 'a4hxo75s',
+    isLabs: true
+  },
+  'estetica-agenda': {
+    code: 'estetica-agenda',
+    name: 'Agenda & Pacotes para Estética',
+    badge: 'Labs • Acesso Fundador',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+    hotmartOfferCode: '9wdm2ev8',
+    isLabs: true
+  },
+  'locacao-express': {
+    code: 'locacao-express',
+    name: 'Aluguel de Trajes, Festas & Equipamentos',
+    badge: 'Labs • Acesso Fundador',
+    price: 197,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    hotmartOfferCode: 'a4hxo75s',
+    isLabs: true
+  },
+  'financas-casal': {
+    code: 'financas-casal',
+    name: 'Kit Financeiro Casal & Família',
+    badge: 'Labs • Acesso Fundador',
+    price: 67,
+    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9sf8dtw1',
+    hotmartOfferCode: '9sf8dtw1',
+    isLabs: true
   }
 };
 
@@ -118,12 +199,22 @@ const HOTMART_PRODUCT_ID = '9146140';
 
 const HOTMART_OFFER_TO_PRODUCTS = {
   l07vdpwo: ['cofre-whatsapp'],
-  '9sf8dtw1': ['calc-pro'],
+  '9sf8dtw1': ['calc-pro', 'financas-casal'],
   pfnco99l: ['kit-balcao'],
   '37n8ytlf': ['contratos-express'],
   '7reglh9l': ['orcamento-express'],
-  a4hxo75s: ['controle-revendas', 'cardapio-qr', 'encomendas-express', 'consignado-express'],
-  '9wdm2ev8': ['crm-estamparia', 'agenda-express'],
+  a4hxo75s: [
+    'controle-revendas',
+    'cardapio-qr',
+    'encomendas-express',
+    'consignado-express',
+    'marmita-express',
+    'mensalidade-express',
+    'os-express',
+    'obra-express',
+    'locacao-express'
+  ],
+  '9wdm2ev8': ['crm-estamparia', 'agenda-express', 'imob-express', 'auto-vitrine', 'estetica-agenda'],
   iz12wh6q: ['vitrine-express'],
   t108789332b: ['vitrine-express']
 };

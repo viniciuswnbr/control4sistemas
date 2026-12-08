@@ -5106,7 +5106,131 @@
     renderRoiChecklist();
   }
 
+  function bindBloco7Events() {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    }
+
+    var ocrBtn = document.getElementById('ocr-catalog-btn');
+    var ocrInput = document.getElementById('ocr-catalog-input');
+    var ocrStatus = document.getElementById('ocr-catalog-status');
+
+    if (ocrBtn && ocrInput) {
+      ocrBtn.addEventListener('click', function () {
+        ocrInput.click();
+      });
+      ocrInput.addEventListener('change', function () {
+        var file = ocrInput.files && ocrInput.files[0];
+        if (!file) return;
+        if (ocrStatus) {
+          ocrStatus.hidden = false;
+          ocrStatus.textContent = '⏳ Lendo cardápio/lista da imagem...';
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          fetch('/api/ocr-catalog', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageBase64: reader.result, mimeType: file.type || 'image/jpeg' })
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (data && data.ok && data.rawText) {
+                if (els.bulkImportTextarea) {
+                  els.bulkImportTextarea.value = data.rawText;
+                  updateBulkImportPreview();
+                }
+                if (ocrStatus) {
+                  ocrStatus.textContent = '✅ ' + (data.items ? data.items.length : 0) + ' itens extraídos! Revise abaixo e clique em Importar.';
+                }
+              } else {
+                if (ocrStatus) {
+                  ocrStatus.textContent = (data && data.message) || 'Não foi possível ler a imagem. Cole os itens manualmente abaixo.';
+                }
+              }
+            })
+            .catch(function () {
+              if (ocrStatus) {
+                ocrStatus.textContent = 'OCR indisponível no momento. Cole os itens manualmente no formato "Nome - Preço".';
+              }
+            });
+        };
+        reader.readAsDataURL(file);
+        ocrInput.value = '';
+      });
+    }
+
+    var exportCsvBtn = document.getElementById('export-backup-csv-btn');
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener('click', function () {
+        var products = (state.config && Array.isArray(state.config.products)) ? state.config.products : [];
+        var rows = [['Nome', 'Categoria', 'Preco', 'Prazo', 'Descricao']];
+        products.forEach(function (p) {
+          rows.push([
+            String(p.name || '').replace(/"/g, '""'),
+            String(p.category || '').replace(/"/g, '""'),
+            String(p.price != null ? p.price : ''),
+            String(p.lead_time || '').replace(/"/g, '""'),
+            String(p.description || '').replace(/"/g, '""')
+          ]);
+        });
+        var csvContent = '\uFEFF' + rows.map(function (r) {
+          return r.map(function (c) { return '"' + c + '"'; }).join(';');
+        }).join('\n');
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'backup-catalogo-' + (state.tenantSlug || 'vitrine') + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup CSV baixado!');
+      });
+    }
+
+    var openEmbedBtn = document.getElementById('open-embed-modal-btn');
+    var embedModal = document.getElementById('embed-modal');
+    var embedBackdrop = document.getElementById('embed-modal-backdrop');
+    var closeEmbedBtn = document.getElementById('close-embed-modal-btn');
+    var embedDirectInput = document.getElementById('embed-direct-link');
+    var embedIframeArea = document.getElementById('embed-iframe-code');
+    var copyDirectBtn = document.getElementById('copy-embed-direct-btn');
+    var copyIframeBtn = document.getElementById('copy-embed-iframe-btn');
+
+    function closeEmbedModal() {
+      if (embedModal) embedModal.hidden = true;
+      if (embedBackdrop) embedBackdrop.hidden = true;
+    }
+
+    if (openEmbedBtn && embedModal) {
+      openEmbedBtn.addEventListener('click', function () {
+        var storeUrl = 'https://control4sistemas.com.br/loja/' + encodeURIComponent(state.tenantSlug || 'sua-loja');
+        if (embedDirectInput) embedDirectInput.value = storeUrl;
+        if (embedIframeArea) {
+          embedIframeArea.value = '<iframe src="' + storeUrl + '" width="100%" height="680" style="border:0;border-radius:16px;" loading="lazy" title="' + ((state.config && state.config.brand && state.config.brand.name) || 'Catálogo Digital') + '"></iframe>';
+        }
+        if (embedBackdrop) embedBackdrop.hidden = false;
+        embedModal.hidden = false;
+      });
+    }
+    if (closeEmbedBtn) closeEmbedBtn.addEventListener('click', closeEmbedModal);
+    if (embedBackdrop) embedBackdrop.addEventListener('click', closeEmbedModal);
+    if (copyDirectBtn && embedDirectInput) {
+      copyDirectBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(embedDirectInput.value).then(function () { showToast('Link direto copiado!'); });
+      });
+    }
+    if (copyIframeBtn && embedIframeArea) {
+      copyIframeBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(embedIframeArea.value).then(function () { showToast('Código <iframe> copiado!'); });
+      });
+    }
+  }
+
   bindBloco6Events();
   bindBloco3Events();
+  bindBloco7Events();
   init();
 })();

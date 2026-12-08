@@ -53,6 +53,8 @@ module.exports = async function handler(req, res) {
   const slug = String(body.slug || 'preview').trim().toLowerCase().slice(0, 64);
   const brandName = String(body.brandName || 'Minha Loja').trim().slice(0, 120);
   const niche = String(body.niche || 'geral').trim().toLowerCase().slice(0, 40);
+  const rawEmail = String(body.email || '').trim().toLowerCase().slice(0, 160);
+  const email = rawEmail && rawEmail.includes('@') ? rawEmail : 'preview-whatsapp@control4sistemas.com.br';
   const rawWhats = String(body.whatsapp || '').replace(/\D/g, '');
   const whatsapp =
     rawWhats.length >= 10 && rawWhats.length <= 11 && rawWhats.indexOf('55') !== 0
@@ -69,9 +71,9 @@ module.exports = async function handler(req, res) {
     brand_name: brandName,
     niche,
     whatsapp,
-    email: 'preview-whatsapp@control4sistemas.com.br',
+    email,
     admin_pin_hash: 'preview_whatsapp',
-    status: 'preview_saved'
+    status: body.intent === 'checkout' ? 'pending' : 'preview_saved'
   };
 
   try {

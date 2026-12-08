@@ -222,6 +222,42 @@
       "destination": "/app.html"
     },
     {
+      "source": "/imob-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/auto-vitrine",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/marmita-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/mensalidade-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/os-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/obra-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/estetica-agenda",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/locacao-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/financas-casal",
+      "destination": "/app.html"
+    },
+    {
       "source": "/ecosystem-state.txt",
       "destination": "https://control4-hq.vercel.app/ecosystem-state.txt"
     }

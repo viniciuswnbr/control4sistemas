@@ -282,6 +282,213 @@
         'Padronização da comunicação da equipe inteira sem perder o tom humano',
         'Sincronização na nuvem para acessar de qualquer celular ou computador'
       ]
+    },
+    'imob-express': {
+      code: 'imob-express',
+      name: 'Vitrine de Imóveis & Corretores',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Portfólio rápido de imóveis para venda e locação com filtro de bairro, valor e agendamento de visita no WhatsApp.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      testUrl: '/imob-express',
+      activateUrl: '/ativar?produto=imob-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Ficha completa por imóvel (quartos, metragem, bairro, valor e condomínio)',
+        'Envio de ficha pronta para o cliente no WhatsApp em 1 clique',
+        'Simulação rápida de entrada e parcela estimada',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'auto-vitrine': {
+      code: 'auto-vitrine',
+      name: 'Catálogo de Veículos & Seminovos',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Estoque digital de veículos seminovos com ano, km, câmbio, valor e proposta direta no WhatsApp.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      testUrl: '/auto-vitrine',
+      activateUrl: '/ativar?produto=auto-vitrine',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Cadastro ágil de veículos com marca, modelo, ano, km e preço',
+        'Comparativo de estoque e status (Disponível / Reservado / Vendido)',
+        'Ficha pronta para enviar ao comprador no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'marmita-express': {
+      code: 'marmita-express',
+      name: 'Cardápio & Combos Marmitaria',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Gerencie marmitas do dia, combos semanais e pacotes fitness com pedido rápido e taxa de entrega.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      testUrl: '/marmita-express',
+      activateUrl: '/ativar?produto=marmita-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Cardápio do dia e combos semanais com preços P / M / G',
+        'Resumo automático de pedidos para cozinha e entrega',
+        'Envio direto no WhatsApp com chave Pix',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'mensalidade-express': {
+      code: 'mensalidade-express',
+      name: 'Controle de Mensalidades & Alunos',
+      category: 'gestao',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Controle vencimentos de alunos, personal, aulas e planos mensais com lembrete Pix em 1 clique.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      testUrl: '/mensalidade-express',
+      activateUrl: '/ativar?produto=mensalidade-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Lista de alunos ativos, vencimento e status (Em dia / A vencer / Atrasado)',
+        'Cobrança amigável com chave Pix pronta para WhatsApp',
+        'Resumo mensal de receita prevista e recebida',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'os-express': {
+      code: 'os-express',
+      name: 'Ordem de Serviço & Assistência Técnica',
+      category: 'gestao',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Registre aparelhos, defeito relatado, orçamento, status de bancada e envie a OS pronta no WhatsApp.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      testUrl: '/os-express',
+      activateUrl: '/ativar?produto=os-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Abertura de OS com cliente, equipamento, defeito e valor estimado',
+        'Status em tempo real (Em Análise / Aprovado / Pronto)',
+        'Impressão limpa para balcão e envio no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'obra-express': {
+      code: 'obra-express',
+      name: 'Controle de Obras & Reformas',
+      category: 'gestao',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Acompanhe etapas da obra, materiais, diárias e pagamentos por cliente sem planilhas travadas.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      testUrl: '/obra-express',
+      activateUrl: '/ativar?produto=obra-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Controle por etapa/ambiente com orçamento previsto vs. realizado',
+        'Registro de materiais, mão de obra e saldo restante',
+        'Relatório pronto para enviar ao cliente no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'estetica-agenda': {
+      code: 'estetica-agenda',
+      name: 'Agenda & Pacotes para Estética',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Controle sessões de pacotes fechados, retornos e confirmação automática de horário no WhatsApp.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      testUrl: '/estetica-agenda',
+      activateUrl: '/ativar?produto=estetica-agenda',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Controle de sessões realizadas vs. restantes por paciente',
+        'Lembrete de retorno e confirmação de horário em 1 clique',
+        'Resumo financeiro de pacotes e procedimentos',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'locacao-express': {
+      code: 'locacao-express',
+      name: 'Aluguel de Trajes, Festas & Equipamentos',
+      category: 'gestao',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Gerencie reservas, datas de retirada e devolução, caução e saldo a receber sem conflito de agenda.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      testUrl: '/locacao-express',
+      activateUrl: '/ativar?produto=locacao-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Controle de retirada, devolução, caução e saldo da reserva',
+        'Comprovante de locação pronto para imprimir ou enviar no WhatsApp',
+        'Visão rápida de itens reservados e devoluções pendentes',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'financas-casal': {
+      code: 'financas-casal',
+      name: 'Kit Financeiro Casal & Família',
+      category: 'documentos',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 67,
+      priceFormatted: 'R$ 67',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize despesas compartilhadas, metas da casa, divisão proporcional e saldo mensal sem brigas.',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9sf8dtw1',
+      hotmartOfferCode: '9sf8dtw1',
+      testUrl: '/financas-casal',
+      activateUrl: '/ativar?produto=financas-casal',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Lançamento simples de despesas da casa, mercado, contas e metas',
+        'Resumo automático do total mensal e divisão por responsável',
+        'Exportação JSON/CSV e resumo pronto para compartilhar no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
     }
   };
 

@@ -857,6 +857,569 @@
       formatWhatsApp: function (r) {
         return String(r.message || r.title || '');
       }
+    },
+    'imob-express': {
+      code: 'imob-express',
+      name: 'Vitrine de Imóveis & Corretores',
+      shortName: 'Imob Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Portfólio rápido de imóveis para venda e locação com filtro de bairro, valor e agendamento de visita no WhatsApp.',
+      route: '/imob-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      recordType: 'imovel',
+      primaryLabel: 'Cadastrar Imóvel',
+      deliverables: [
+        'Ficha completa por imóvel (quartos, metragem, bairro, valor e condomínio)',
+        'Envio de ficha pronta para o cliente no WhatsApp em 1 clique',
+        'Simulação rápida de entrada e parcela estimada',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'title', label: 'Título do Imóvel', type: 'text', placeholder: 'Ex: Apartamento 2 Quartos Centro', required: true },
+        { id: 'neighborhood', label: 'Bairro / Cidade', type: 'text', placeholder: 'Ex: Vila Ema • São José dos Campos', required: true },
+        { id: 'dealType', label: 'Finalidade', type: 'select', options: ['Venda', 'Locação'], defaultValue: 'Venda' },
+        { id: 'price', label: 'Valor (R$)', type: 'number', defaultValue: 380000, step: '100', required: true },
+        { id: 'areaM2', label: 'Área (m²)', type: 'number', defaultValue: 68, step: '1' },
+        { id: 'specs', label: 'Detalhes (Quartos / Vagas)', type: 'text', placeholder: 'Ex: 2 quartos, 1 suíte, 1 vaga' }
+      ],
+      sampleRecords: [
+        { id: 'sample-imob-1', title: 'Apartamento Varanda Gourmet', neighborhood: 'Jardim Aquarius', dealType: 'Venda', price: 540000, areaM2: 78, specs: '2 dorms (1 suíte), 2 vagas' },
+        { id: 'sample-imob-2', title: 'Casa Térrea Quintal Amplo', neighborhood: 'Urbanova', dealType: 'Locação', price: 3200, areaM2: 145, specs: '3 dorms, área gourmet, 2 vagas' }
+      ],
+      computeRecord: function (r) {
+        var price = Math.max(0, toNum(r.price));
+        var area = Math.max(1, toNum(r.areaM2 || 1));
+        return {
+          price: price,
+          badgeText: (r.dealType || 'Venda') + ' • ' + area + ' m²',
+          headline: r.title || 'Imóvel sem título',
+          subline: (r.neighborhood || '-') + (r.specs ? ' • ' + r.specs : ''),
+          highlightValue: brl(price),
+          detailLine: 'Valor por m²: ' + brl(price / area)
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        for (var i = 0; i < records.length; i += 1) total += toNum(records[i].price);
+        return [
+          { label: 'Imóveis em Carteira', value: String(records.length), tone: 'sky' },
+          { label: 'VGV / Volume', value: brl(total), tone: 'emerald' },
+          { label: 'Canal', value: 'Ficha WhatsApp 1-Clique', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*IMÓVEL DISPONÍVEL*', '*' + (r.title || '-') + '*', 'Finalidade: ' + (r.dealType || 'Venda'), 'Bairro: ' + (r.neighborhood || '-'), 'Área: ' + (r.areaM2 || '-') + ' m²', 'Valor: *' + brl(r.price) + '*', r.specs ? 'Detalhes: ' + r.specs : ''].filter(Boolean).join('\n');
+      }
+    },
+    'auto-vitrine': {
+      code: 'auto-vitrine',
+      name: 'Catálogo de Veículos & Seminovos',
+      shortName: 'Auto Vitrine',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Estoque digital de veículos seminovos com ano, km, câmbio, valor e proposta direta no WhatsApp.',
+      route: '/auto-vitrine',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      recordType: 'veiculo',
+      primaryLabel: 'Cadastrar Veículo',
+      deliverables: [
+        'Cadastro ágil de veículos com marca, modelo, ano, km e preço',
+        'Comparativo de estoque e status (Disponível / Reservado / Vendido)',
+        'Ficha pronta para enviar ao comprador no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'model', label: 'Marca / Modelo / Versão', type: 'text', placeholder: 'Ex: Honda HR-V EXL 1.8 Flex', required: true },
+        { id: 'year', label: 'Ano / Modelo', type: 'text', placeholder: 'Ex: 2021/2022', required: true },
+        { id: 'km', label: 'Quilometragem (km)', type: 'number', defaultValue: 42000, step: '500' },
+        { id: 'price', label: 'Valor de Venda (R$)', type: 'number', defaultValue: 112900, step: '100', required: true },
+        { id: 'status', label: 'Status', type: 'select', options: ['Disponível', 'Reservado', 'Vendido'], defaultValue: 'Disponível' },
+        { id: 'notes', label: 'Destaques / Opcionais', type: 'text', placeholder: 'Ex: Automático, único dono, manual e chave reserva' }
+      ],
+      sampleRecords: [
+        { id: 'sample-auto-1', model: 'Toyota Corolla XEi 2.0', year: '2022/2022', km: 35000, price: 129900, status: 'Disponível', notes: 'Automático, revisões em concessionária' },
+        { id: 'sample-auto-2', model: 'Hyundai HB20 Comfort 1.0', year: '2023/2023', km: 19500, price: 71900, status: 'Disponível', notes: 'Completo, multimídia, laudo cautelar aprovado' }
+      ],
+      computeRecord: function (r) {
+        var price = Math.max(0, toNum(r.price));
+        return {
+          price: price,
+          badgeText: (r.status || 'Disponível') + ' • ' + (r.year || '-'),
+          headline: r.model || 'Veículo sem modelo',
+          subline: toNum(r.km).toLocaleString('pt-BR') + ' km' + (r.notes ? ' • ' + r.notes : ''),
+          highlightValue: brl(price),
+          detailLine: 'Entrada sugerida (30%): ' + brl(price * 0.3)
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        var avail = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          total += toNum(records[i].price);
+          if ((records[i].status || 'Disponível') === 'Disponível') avail += 1;
+        }
+        return [
+          { label: 'Veículos no Estoque', value: String(records.length), tone: 'sky' },
+          { label: 'Disponíveis', value: String(avail), tone: 'emerald' },
+          { label: 'Valor em Pátio', value: brl(total), tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*FICHA DO VEÍCULO*', '*' + (r.model || '-') + '*', 'Ano: ' + (r.year || '-'), 'KM: ' + toNum(r.km).toLocaleString('pt-BR') + ' km', 'Valor: *' + brl(r.price) + '*', r.notes ? 'Destaques: ' + r.notes : ''].filter(Boolean).join('\n');
+      }
+    },
+    'marmita-express': {
+      code: 'marmita-express',
+      name: 'Cardápio & Combos Marmitaria',
+      shortName: 'Marmita Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Gerencie marmitas do dia, combos semanais e pacotes fitness com pedido rápido e taxa de entrega.',
+      route: '/marmita-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      recordType: 'marmita',
+      primaryLabel: 'Adicionar Marmita / Combo',
+      deliverables: [
+        'Cardápio do dia e combos semanais com preços P / M / G',
+        'Resumo automático de pedidos para cozinha e entrega',
+        'Envio direto no WhatsApp com chave Pix',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'name', label: 'Nome da Marmita / Combo', type: 'text', placeholder: 'Ex: Executiva Frango Grelhado + Salada', required: true },
+        { id: 'size', label: 'Tamanho / Pacote', type: 'select', options: ['P (400g)', 'M (550g)', 'G (750g)', 'Combo 5 unid', 'Combo 10 unid'], defaultValue: 'M (550g)' },
+        { id: 'price', label: 'Preço (R$)', type: 'number', defaultValue: 24, step: '0.50', required: true },
+        { id: 'deliveryFee', label: 'Taxa Entrega (R$)', type: 'number', defaultValue: 5, step: '0.50' },
+        { id: 'notes', label: 'Acompanhamentos', type: 'text', placeholder: 'Ex: Arroz integral, feijão carioca e legumes' }
+      ],
+      sampleRecords: [
+        { id: 'sample-mar-1', name: 'Bife Acebolado Tradicional', size: 'M (550g)', price: 25, deliveryFee: 5, notes: 'Arroz, feijão, farofa e batata sauté' },
+        { id: 'sample-mar-2', name: 'Kit Semana Fit (5 Marmitas)', size: 'Combo 5 unid', price: 110, deliveryFee: 0, notes: 'Frango, patinho moído e tilápia' }
+      ],
+      computeRecord: function (r) {
+        var price = Math.max(0, toNum(r.price));
+        var fee = Math.max(0, toNum(r.deliveryFee));
+        return {
+          total: price + fee,
+          badgeText: r.size || 'M',
+          headline: r.name || 'Marmita',
+          subline: r.notes || 'Cardápio do dia',
+          highlightValue: brl(price),
+          detailLine: fee > 0 ? 'Com entrega: ' + brl(price + fee) : 'Entrega grátis'
+        };
+      },
+      computeSummary: function (records) {
+        var sum = 0;
+        for (var i = 0; i < records.length; i += 1) sum += toNum(records[i].price);
+        var avg = records.length ? sum / records.length : 0;
+        return [
+          { label: 'Opções Ativas', value: String(records.length), tone: 'sky' },
+          { label: 'Ticket Médio', value: brl(avg), tone: 'emerald' },
+          { label: 'Pedido', value: 'Direto no WhatsApp', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*CARDÁPIO DE HOJE*', '*' + (r.name || '-') + '* (' + (r.size || 'M') + ')', 'Valor: *' + brl(r.price) + '*', r.notes ? 'Acompanha: ' + r.notes : ''].filter(Boolean).join('\n');
+      }
+    },
+    'mensalidade-express': {
+      code: 'mensalidade-express',
+      name: 'Controle de Mensalidades & Alunos',
+      shortName: 'Mensalidades',
+      category: 'gestao',
+      categoryLabel: 'Gestão & Produção',
+      badge: 'Labs • Acesso Fundador',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Controle vencimentos de alunos, personal, aulas e planos mensais com lembrete Pix em 1 clique.',
+      route: '/mensalidade-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      recordType: 'mensalidade',
+      primaryLabel: 'Cadastrar Aluno / Plano',
+      deliverables: [
+        'Lista de alunos ativos, vencimento e status (Em dia / A vencer / Atrasado)',
+        'Cobrança amigável com chave Pix pronta para WhatsApp',
+        'Resumo mensal de receita prevista e recebida',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'student', label: 'Nome do Aluno / Cliente', type: 'text', placeholder: 'Ex: Mariana Costa', required: true },
+        { id: 'plan', label: 'Plano / Modalidade', type: 'text', placeholder: 'Ex: Pilates 2x/semana', required: true },
+        { id: 'amount', label: 'Mensalidade (R$)', type: 'number', defaultValue: 220, step: '1', required: true },
+        { id: 'dueDay', label: 'Dia de Vencimento', type: 'number', defaultValue: 10, step: '1' },
+        { id: 'status', label: 'Status do Mês', type: 'select', options: ['Pago', 'A Vencer', 'Atrasado'], defaultValue: 'A Vencer' },
+        { id: 'pixKey', label: 'Sua Chave Pix', type: 'text', placeholder: 'Ex: studio@gmail.com' }
+      ],
+      sampleRecords: [
+        { id: 'sample-men-1', student: 'Carlos Eduardo', plan: 'Personal 3x/semana', amount: 480, dueDay: 10, status: 'Pago', pixKey: '12999998888' },
+        { id: 'sample-men-2', student: 'Fernanda Lima', plan: 'Aulas de Inglês', amount: 260, dueDay: 15, status: 'A Vencer', pixKey: '12999998888' }
+      ],
+      computeRecord: function (r) {
+        var amount = Math.max(0, toNum(r.amount));
+        return {
+          amount: amount,
+          badgeText: (r.status || 'A Vencer') + ' • Dia ' + (r.dueDay || 10),
+          headline: r.student || 'Aluno',
+          subline: r.plan || 'Plano Mensal',
+          highlightValue: brl(amount),
+          detailLine: r.pixKey ? 'Pix: ' + r.pixKey : 'Lembrete pronto para WhatsApp'
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        var paid = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          var v = toNum(records[i].amount);
+          total += v;
+          if (records[i].status === 'Pago') paid += v;
+        }
+        return [
+          { label: 'Alunos Ativos', value: String(records.length), tone: 'sky' },
+          { label: 'Recebido no Mês', value: brl(paid), tone: 'emerald' },
+          { label: 'Previsão Total', value: brl(total), tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['Olá ' + (r.student || '') + '! Tudo bem?', 'Lembrete amigável da sua mensalidade (' + (r.plan || 'Plano') + ') com vencimento dia ' + (r.dueDay || 10) + '.', 'Valor: *' + brl(r.amount) + '*', r.pixKey ? 'Chave Pix: `' + r.pixKey + '`' : ''].filter(Boolean).join('\n');
+      }
+    },
+    'os-express': {
+      code: 'os-express',
+      name: 'Ordem de Serviço & Assistência Técnica',
+      shortName: 'OS Express',
+      category: 'gestao',
+      categoryLabel: 'Gestão & Produção',
+      badge: 'Labs • Acesso Fundador',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Registre aparelhos, defeito relatado, orçamento, status de bancada e envie a OS pronta no WhatsApp.',
+      route: '/os-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      recordType: 'os',
+      primaryLabel: 'Nova Ordem de Serviço',
+      deliverables: [
+        'Abertura de OS com cliente, equipamento, defeito e valor estimado',
+        'Status em tempo real (Em Análise / Aprovado / Pronto)',
+        'Impressão limpa para balcão e envio no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'client', label: 'Cliente', type: 'text', placeholder: 'Ex: João Pedro', required: true },
+        { id: 'device', label: 'Equipamento / Modelo', type: 'text', placeholder: 'Ex: iPhone 13 128GB / Notebook Dell', required: true },
+        { id: 'issue', label: 'Defeito / Serviço Solicitado', type: 'text', placeholder: 'Ex: Troca de tela + limpeza interna', required: true },
+        { id: 'price', label: 'Valor do Serviço (R$)', type: 'number', defaultValue: 350, step: '10', required: true },
+        { id: 'status', label: 'Status na Bancada', type: 'select', options: ['Em Análise', 'Aguardando Aprovação', 'Em Reparo', 'Pronto para Retirada'], defaultValue: 'Em Análise' }
+      ],
+      sampleRecords: [
+        { id: 'sample-os-1', client: 'Rafael Mendes', device: 'Notebook Lenovo IdeaPad', issue: 'Troca de SSD + formatação', price: 390, status: 'Em Reparo' },
+        { id: 'sample-os-2', client: 'Paula Souza', device: 'Samsung Galaxy S22', issue: 'Troca de conector de carga', price: 220, status: 'Pronto para Retirada' }
+      ],
+      computeRecord: function (r) {
+        var price = Math.max(0, toNum(r.price));
+        return {
+          price: price,
+          badgeText: r.status || 'Em Análise',
+          headline: (r.client || 'Cliente') + ' • ' + (r.device || 'Equipamento'),
+          subline: r.issue || '-',
+          highlightValue: brl(price),
+          detailLine: 'Status: ' + (r.status || 'Em Análise')
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        var ready = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          total += toNum(records[i].price);
+          if (records[i].status === 'Pronto para Retirada') ready += 1;
+        }
+        return [
+          { label: 'OS Abertas', value: String(records.length), tone: 'sky' },
+          { label: 'Prontas p/ Retirada', value: String(ready), tone: 'emerald' },
+          { label: 'Valor em Bancada', value: brl(total), tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*ORDEM DE SERVIÇO*', 'Cliente: ' + (r.client || '-'), 'Equipamento: ' + (r.device || '-'), 'Serviço: ' + (r.issue || '-'), 'Status: *' + (r.status || 'Em Análise') + '*', 'Valor: *' + brl(r.price) + '*'].join('\n');
+      }
+    },
+    'obra-express': {
+      code: 'obra-express',
+      name: 'Controle de Obras & Reformas',
+      shortName: 'Obra Express',
+      category: 'gestao',
+      categoryLabel: 'Gestão & Produção',
+      badge: 'Labs • Acesso Fundador',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Acompanhe etapas da obra, materiais, diárias e pagamentos por cliente sem planilhas travadas.',
+      route: '/obra-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      recordType: 'obra',
+      primaryLabel: 'Lançar Etapa / Gasto',
+      deliverables: [
+        'Controle por etapa/ambiente com orçamento previsto vs. realizado',
+        'Registro de materiais, mão de obra e saldo restante',
+        'Relatório pronto para enviar ao cliente no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'project', label: 'Obra / Cliente', type: 'text', placeholder: 'Ex: Reforma Ap. 402 - Sr. Marcos', required: true },
+        { id: 'stage', label: 'Etapa / Ambiente', type: 'text', placeholder: 'Ex: Elétrica + Gesso Sala', required: true },
+        { id: 'budget', label: 'Orçado (R$)', type: 'number', defaultValue: 4500, step: '50', required: true },
+        { id: 'spent', label: 'Gasto / Pago até agora (R$)', type: 'number', defaultValue: 2200, step: '50' },
+        { id: 'status', label: 'Andamento', type: 'select', options: ['Não Iniciada', 'Em Execução', 'Concluída'], defaultValue: 'Em Execução' }
+      ],
+      sampleRecords: [
+        { id: 'sample-obra-1', project: 'Casa Condomínio Floradas', stage: 'Pintura Interna Completa', budget: 6800, spent: 3400, status: 'Em Execução' },
+        { id: 'sample-obra-2', project: 'Loja Centro', stage: 'Piso Porcelanato', budget: 5200, spent: 5200, status: 'Concluída' }
+      ],
+      computeRecord: function (r) {
+        var budget = Math.max(0, toNum(r.budget));
+        var spent = Math.max(0, toNum(r.spent));
+        var balance = budget - spent;
+        return {
+          budget: budget,
+          spent: spent,
+          badgeText: r.status || 'Em Execução',
+          headline: r.project || 'Obra',
+          subline: r.stage || 'Etapa',
+          highlightValue: brl(budget),
+          detailLine: 'Realizado: ' + brl(spent) + ' • Saldo: ' + brl(balance)
+        };
+      },
+      computeSummary: function (records) {
+        var b = 0;
+        var s = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          b += toNum(records[i].budget);
+          s += toNum(records[i].spent);
+        }
+        return [
+          { label: 'Etapas / Obras', value: String(records.length), tone: 'sky' },
+          { label: 'Total Orçado', value: brl(b), tone: 'emerald' },
+          { label: 'Saldo Restante', value: brl(b - s), tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        var bal = toNum(r.budget) - toNum(r.spent);
+        return ['*RELATÓRIO DE OBRA*', 'Projeto: ' + (r.project || '-'), 'Etapa: ' + (r.stage || '-'), 'Status: ' + (r.status || '-'), 'Orçado: ' + brl(r.budget) + ' | Pago: ' + brl(r.spent), 'Saldo: *' + brl(bal) + '*'].join('\n');
+      }
+    },
+    'estetica-agenda': {
+      code: 'estetica-agenda',
+      name: 'Agenda & Pacotes para Estética',
+      shortName: 'Estética Agenda',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Controle sessões de pacotes fechados, retornos e confirmação automática de horário no WhatsApp.',
+      route: '/estetica-agenda',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      recordType: 'sessao',
+      primaryLabel: 'Novo Pacote / Sessão',
+      deliverables: [
+        'Controle de sessões realizadas vs. restantes por paciente',
+        'Lembrete de retorno e confirmação de horário em 1 clique',
+        'Resumo financeiro de pacotes e procedimentos',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'client', label: 'Paciente / Cliente', type: 'text', placeholder: 'Ex: Juliana Almeida', required: true },
+        { id: 'procedure', label: 'Procedimento / Pacote', type: 'text', placeholder: 'Ex: Drenagem Linfática (10 sessões)', required: true },
+        { id: 'totalSessions', label: 'Total de Sessões', type: 'number', defaultValue: 10, step: '1', required: true },
+        { id: 'doneSessions', label: 'Sessões Realizadas', type: 'number', defaultValue: 3, step: '1' },
+        { id: 'nextDate', label: 'Próximo Horário', type: 'text', placeholder: 'Ex: Quinta 15:00' },
+        { id: 'price', label: 'Valor do Pacote (R$)', type: 'number', defaultValue: 950, step: '10' }
+      ],
+      sampleRecords: [
+        { id: 'sample-est-1', client: 'Camila Ferreira', procedure: 'Limpeza de Pele + Peeling', totalSessions: 4, doneSessions: 1, nextDate: 'Sexta 14:30', price: 680 },
+        { id: 'sample-est-2', client: 'Beatriz Rocha', procedure: 'Criolipólise + Radiofrequência', totalSessions: 6, doneSessions: 4, nextDate: 'Segunda 10:00', price: 1490 }
+      ],
+      computeRecord: function (r) {
+        var total = Math.max(1, toNum(r.totalSessions || 1));
+        var done = Math.min(total, Math.max(0, toNum(r.doneSessions)));
+        var left = Math.max(0, total - done);
+        return {
+          price: toNum(r.price),
+          badgeText: done + '/' + total + ' sessões',
+          headline: r.client || 'Paciente',
+          subline: (r.procedure || '-') + (r.nextDate ? ' • Próx: ' + r.nextDate : ''),
+          highlightValue: brl(r.price),
+          detailLine: left + (left === 1 ? ' sessão restante' : ' sessões restantes')
+        };
+      },
+      computeSummary: function (records) {
+        var totalVal = 0;
+        var remaining = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          totalVal += toNum(records[i].price);
+          remaining += Math.max(0, toNum(records[i].totalSessions || 1) - toNum(records[i].doneSessions));
+        }
+        return [
+          { label: 'Pacotes Ativos', value: String(records.length), tone: 'sky' },
+          { label: 'Sessões a Realizar', value: String(remaining), tone: 'emerald' },
+          { label: 'Valor em Pacotes', value: brl(totalVal), tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        var left = Math.max(0, toNum(r.totalSessions || 1) - toNum(r.doneSessions));
+        return ['Olá ' + (r.client || '') + '! ✨', 'Passando para confirmar sua próxima sessão de *' + (r.procedure || 'Estética') + '*:', 'Horário: *' + (r.nextDate || 'A confirmar') + '*', 'Sessões restantes no pacote: ' + left].join('\n');
+      }
+    },
+    'locacao-express': {
+      code: 'locacao-express',
+      name: 'Aluguel de Trajes, Festas & Equipamentos',
+      shortName: 'Locação Express',
+      category: 'gestao',
+      categoryLabel: 'Gestão & Produção',
+      badge: 'Labs • Acesso Fundador',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Gerencie reservas, datas de retirada e devolução, caução e saldo a receber sem conflito de agenda.',
+      route: '/locacao-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      recordType: 'locacao',
+      primaryLabel: 'Nova Reserva',
+      deliverables: [
+        'Controle de retirada, devolução, caução e saldo da reserva',
+        'Comprovante de locação pronto para imprimir ou enviar no WhatsApp',
+        'Visão rápida de itens reservados e devoluções pendentes',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'client', label: 'Cliente', type: 'text', placeholder: 'Ex: Lucas Martins', required: true },
+        { id: 'item', label: 'Item / Traje / Kit', type: 'text', placeholder: 'Ex: Terno Slim Azul + Sapato 41', required: true },
+        { id: 'pickupDate', label: 'Retirada', type: 'text', placeholder: 'Ex: 12/12 às 14h', required: true },
+        { id: 'returnDate', label: 'Devolução', type: 'text', placeholder: 'Ex: 15/12 até 12h' },
+        { id: 'price', label: 'Valor Locação (R$)', type: 'number', defaultValue: 280, step: '10', required: true },
+        { id: 'deposit', label: 'Sinal / Caução Pago (R$)', type: 'number', defaultValue: 140, step: '10' }
+      ],
+      sampleRecords: [
+        { id: 'sample-loc-1', client: 'Mariana Alves', item: 'Kit Pegue e Monte Provençal', pickupDate: 'Sábado 09:00', returnDate: 'Segunda 11:00', price: 240, deposit: 120 },
+        { id: 'sample-loc-2', client: 'Eduardo Silva', item: 'Betoneira 400L + Andaime', pickupDate: '10/12', returnDate: '14/12', price: 420, deposit: 200 }
+      ],
+      computeRecord: function (r) {
+        var price = Math.max(0, toNum(r.price));
+        var dep = Math.max(0, toNum(r.deposit));
+        var rest = Math.max(0, price - dep);
+        return {
+          price: price,
+          rest: rest,
+          badgeText: 'Retirada: ' + (r.pickupDate || '-'),
+          headline: (r.client || 'Cliente') + ' • ' + (r.item || 'Item'),
+          subline: 'Devolução: ' + (r.returnDate || 'A combinar'),
+          highlightValue: brl(price),
+          detailLine: 'Pago: ' + brl(dep) + ' • Falta: ' + brl(rest)
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        var toReceive = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          var p = toNum(records[i].price);
+          var d = toNum(records[i].deposit);
+          total += p;
+          toReceive += Math.max(0, p - d);
+        }
+        return [
+          { label: 'Reservas Ativas', value: String(records.length), tone: 'sky' },
+          { label: 'Total Contratado', value: brl(total), tone: 'emerald' },
+          { label: 'Saldo na Retirada', value: brl(toReceive), tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        var rest = Math.max(0, toNum(r.price) - toNum(r.deposit));
+        return ['*COMPROVANTE DE RESERVA*', 'Cliente: ' + (r.client || '-'), 'Item: *' + (r.item || '-') + '*', 'Retirada: ' + (r.pickupDate || '-') + ' | Devolução: ' + (r.returnDate || '-'), 'Total: ' + brl(r.price) + ' | Saldo restante: *' + brl(rest) + '*'].join('\n');
+      }
+    },
+    'financas-casal': {
+      code: 'financas-casal',
+      name: 'Kit Financeiro Casal & Família',
+      shortName: 'Finanças Casal',
+      category: 'documentos',
+      categoryLabel: 'Documentos & Balcão',
+      badge: 'Labs • Acesso Fundador',
+      price: 67,
+      priceFormatted: 'R$ 67',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize despesas compartilhadas, metas da casa, divisão proporcional e saldo mensal sem brigas.',
+      route: '/financas-casal',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9sf8dtw1',
+      hotmartOfferCode: '9sf8dtw1',
+      recordType: 'despesa',
+      primaryLabel: 'Lançar Despesa / Meta',
+      deliverables: [
+        'Lançamento simples de despesas da casa, mercado, contas e metas',
+        'Resumo automático do total mensal e divisão por responsável',
+        'Exportação JSON/CSV e resumo pronto para compartilhar no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'item', label: 'Descrição da Conta / Meta', type: 'text', placeholder: 'Ex: Supermercado do Mês / Aluguel', required: true },
+        { id: 'category', label: 'Categoria', type: 'select', options: ['Casa & Contas', 'Mercado', 'Lazer', 'Meta / Reserva', 'Transporte'], defaultValue: 'Casa & Contas' },
+        { id: 'amount', label: 'Valor (R$)', type: 'number', defaultValue: 450, step: '1', required: true },
+        { id: 'payer', label: 'Quem Pagou / Responsável', type: 'select', options: ['Dividido 50/50', 'Parceiro(a) A', 'Parceiro(a) B'], defaultValue: 'Dividido 50/50' }
+      ],
+      sampleRecords: [
+        { id: 'sample-fin-1', item: 'Aluguel + Condomínio', category: 'Casa & Contas', amount: 2200, payer: 'Dividido 50/50' },
+        { id: 'sample-fin-2', item: 'Reserva Viagem Férias', category: 'Meta / Reserva', amount: 600, payer: 'Dividido 50/50' }
+      ],
+      computeRecord: function (r) {
+        var amount = Math.max(0, toNum(r.amount));
+        return {
+          amount: amount,
+          badgeText: r.category || 'Casa',
+          headline: r.item || 'Despesa',
+          subline: 'Divisão: ' + (r.payer || 'Dividido 50/50'),
+          highlightValue: brl(amount),
+          detailLine: r.payer === 'Dividido 50/50' ? 'Cada um: ' + brl(amount / 2) : 'Lançado para ' + r.payer
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        var half = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          var v = toNum(records[i].amount);
+          total += v;
+          if ((records[i].payer || 'Dividido 50/50') === 'Dividido 50/50') half += v / 2;
+        }
+        return [
+          { label: 'Lançamentos', value: String(records.length), tone: 'sky' },
+          { label: 'Total do Mês', value: brl(total), tone: 'emerald' },
+          { label: 'Cota 50/50 (cada)', value: brl(half), tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*RESUMO FINANCEIRO CASA*', (r.item || '-') + ' (' + (r.category || 'Casa') + ')', 'Valor: *' + brl(r.amount) + '*', 'Divisão: ' + (r.payer || 'Dividido 50/50')].join('\n');
+      }
     }
   };
 

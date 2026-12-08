@@ -200,10 +200,43 @@ function buildOnboardingDay7Email({ slug, brandName }) {
   return { subject, html, text };
 }
 
+function buildOnboardingNoEdit72hEmail({ slug, email, brandName, productCode }) {
+  const safeSlug = encodeURIComponent(slug || '');
+  const safeEmail = encodeURIComponent(email || '');
+  const isVitrine = !productCode || productCode === 'vitrine-express';
+  const magicUrl = isVitrine
+    ? `${SITE_URL}/loja-ativa?slug=${safeSlug}&email=${safeEmail}`
+    : `${SITE_URL}/app/${encodeURIComponent(productCode)}?slug=${safeSlug}`;
+
+  const subject = `⚡ Falta só 1 clique para ${brandName || 'seu sistema'} começar a vender hoje`;
+  const html = `
+    <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#0f172a;background:#ffffff;">
+      <p style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#f59e0b;text-transform:uppercase;margin:0 0 12px;">LEMBRETE RÁPIDO • 72H</p>
+      <h1 style="font-size:21px;margin:0 0 12px;color:#0f172a;">Sua loja ${escapeHtml(brandName || slug)} ainda está com os itens modelo</h1>
+      <p style="font-size:15px;line-height:1.6;color:#334155;">
+        Percebemos que você ativou seu sistema há 3 dias, mas ainda não personalizou os primeiros itens.
+        Leva menos de 2 minutos: você pode editar o primeiro produto ou importar seu cardápio por foto/texto direto no painel.
+      </p>
+      <div style="margin:24px 0;">
+        <a href="${magicUrl}" style="display:inline-block;background:#10b981;color:#022c22;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:10px;font-size:15px;">
+          🚀 Abrir Meu Sistema Agora (Link Mágico)
+        </a>
+      </div>
+      <p style="font-size:13px;color:#64748b;">
+        Precisa de ajuda? Responda este e-mail ou chame no WhatsApp: <a href="https://wa.me/5512988600746" style="color:#0284c7;">(12) 98860-0746</a>.
+      </p>
+    </div>
+  `;
+  const text = `Sua loja ${brandName || slug} ainda está com os itens modelo. Acesse direto pelo Link Mágico: ${magicUrl}`;
+
+  return { subject, html, text };
+}
+
 module.exports = {
   sendResendEmail,
   buildAbandonedCartEmail,
   buildOnboardingDay1Email,
   buildOnboardingDay2Email,
-  buildOnboardingDay7Email
+  buildOnboardingDay7Email,
+  buildOnboardingNoEdit72hEmail
 };
