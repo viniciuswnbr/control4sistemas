@@ -878,6 +878,36 @@
     const segmentInput = document.getElementById('preview-store-segment');
     const whatsInput = document.getElementById('preview-store-whats');
     const errorEl = document.getElementById('instant-preview-error');
+    const importBannerEl = document.getElementById('preview-import-banner');
+    const importBannerTextEl = document.getElementById('preview-import-banner-text');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const origemParam = (urlParams.get('origem') || '').trim().toLowerCase();
+    const nomeUrlParam = (urlParams.get('nome') || '').trim();
+
+    if (nomeUrlParam && nameInput && !nameInput.value) {
+      nameInput.value = nomeUrlParam;
+    }
+
+    let importedItemsCount = 0;
+    try {
+      const parsedItems = JSON.parse(localStorage.getItem('ct4_imported_items') || '[]');
+      if (Array.isArray(parsedItems)) {
+        importedItemsCount = parsedItems.filter((it) => it && it.nome).length;
+      }
+    } catch (_err) {
+      importedItemsCount = 0;
+    }
+
+    if (importBannerEl && importBannerTextEl) {
+      if (origemParam === 'calculadora' && importedItemsCount > 0) {
+        importBannerTextEl.textContent = `🧮 ${importedItemsCount} ${importedItemsCount === 1 ? 'item calculado pronto' : 'itens calculados prontos'} para entrar automaticamente na sua prévia!`;
+        importBannerEl.classList.remove('hidden');
+      } else if (origemParam === 'placa-pix' && nomeUrlParam) {
+        importBannerTextEl.textContent = `⚡ Dados da sua Placa Pix ("${nomeUrlParam}") importados! Informe seu WhatsApp para ver sua vitrine ao vivo.`;
+        importBannerEl.classList.remove('hidden');
+      }
+    }
 
     if (whatsInput) {
       whatsInput.addEventListener('input', () => {
@@ -933,7 +963,8 @@
         window.clarity('event', 'instant_preview_generate');
       }
 
-      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&preview=1`;
+      const origemQuery = origemParam ? `&origem=${encodeURIComponent(origemParam)}` : '';
+      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&preview=1${origemQuery}`;
       window.location.href = targetUrl;
     });
   })();

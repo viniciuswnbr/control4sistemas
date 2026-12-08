@@ -7,189 +7,12 @@ const {
   buildOnboardingDay1Email
 } = require('./_email');
 const { getProduct } = require('./_products');
+const { getNichePreset } = require('./_niche-seeds');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
 const SUPABASE_SERVICE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || '';
 const WEBHOOK_SECRET_TOKEN = process.env.WEBHOOK_SECRET_TOKEN || '';
-
-const NICHE_PRESETS = {
-  pizzaria: {
-    tagline: 'Massa artesanal e pedidos rápidos direto no WhatsApp',
-    defaultLeadTime: 'Entrega rápida: 30 a 45 minutos',
-    theme: {
-      background: '#FFFBF5',
-      surface: '#FFFFFF',
-      primary: '#DC2626',
-      primaryDark: '#B91C1C',
-      text: '#1C1917',
-      muted: '#57534E',
-      border: '#F3E8E2',
-      badgeBg: '#FEE2E2',
-      badgeText: '#991B1B'
-    },
-    products: [
-      {
-        name: 'Pizza Margherita Artesanal (G)',
-        category: 'Pizzas Clássicas',
-        price: 58.9,
-        lead_time: '30 a 40 min',
-        description: 'Molho de tomate italiano, mozzarella fresca, manjericão e azeite extravirgem.',
-        sort_order: 1
-      },
-      {
-        name: 'Pizza Calabresa & Cebola Roxa (G)',
-        category: 'Pizzas Clássicas',
-        price: 54.9,
-        lead_time: '30 a 40 min',
-        description: 'Calabresa defumada fatiada fina, cebola roxa e borda crocante.',
-        sort_order: 2
-      },
-      {
-        name: 'Combo Família (2 Pizzas G + Refri 2L)',
-        category: 'Combos',
-        price: 109.9,
-        lead_time: '35 a 45 min',
-        description: 'Escolha 2 sabores tradicionais tamanho grande + refrigerante 2 litros.',
-        sort_order: 3
-      }
-    ]
-  },
-  moda: {
-    tagline: 'Curadoria exclusiva com pedidos diretos no WhatsApp',
-    defaultLeadTime: 'Envio em até 24h úteis ou retirada na loja',
-    theme: {
-      background: '#FDF8FA',
-      surface: '#FFFFFF',
-      primary: '#BE185D',
-      primaryDark: '#9D174D',
-      text: '#1F2937',
-      muted: '#6B7280',
-      border: '#F3E8EE',
-      badgeBg: '#FCE7F3',
-      badgeText: '#9D174D'
-    },
-    products: [
-      {
-        name: 'Conjunto Alfaiataria Linho',
-        category: 'Conjuntos',
-        price: 229.9,
-        lead_time: 'Envio em 24h',
-        description: 'Peça estruturada em linho misto com caimento leve e acabamento premium.',
-        sort_order: 1
-      },
-      {
-        name: 'Vestido Midi Fluido',
-        category: 'Vestidos',
-        price: 189.0,
-        lead_time: 'Envio em 24h',
-        description: 'Tecido viscose premium com alças reguláveis e modelagem confortável.',
-        sort_order: 2
-      },
-      {
-        name: 'Bolsa Baguete Couro Ecológico',
-        category: 'Acessórios',
-        price: 139.9,
-        lead_time: 'Envio em 24h',
-        description: 'Acabamento sofisticado com ferragens douradas e alça dupla removível.',
-        sort_order: 3
-      }
-    ]
-  },
-  estetica: {
-    tagline: 'Protocolos, bem-estar e agendamento direto no WhatsApp',
-    defaultLeadTime: 'Atendimento com hora marcada (Seg a Sáb)',
-    theme: {
-      background: '#F6FBF9',
-      surface: '#FFFFFF',
-      primary: '#0F766E',
-      primaryDark: '#115E59',
-      text: '#0F172A',
-      muted: '#475569',
-      border: '#D1FAE5',
-      badgeBg: '#CCFBF1',
-      badgeText: '#0F766E'
-    },
-    products: [
-      {
-        name: 'Limpeza de Pele Profunda',
-        category: 'Facial',
-        price: 149.0,
-        lead_time: 'Sessão 60 min',
-        description: 'Extração suave com vapor de ozônio, peeling e máscara calmante.',
-        sort_order: 1
-      },
-      {
-        name: 'Massagem Relaxante Pedras Quentes',
-        category: 'Corporal',
-        price: 165.0,
-        lead_time: 'Sessão 60 min',
-        description: 'Alívio de tensões musculares com óleos essenciais e pedras vulcânicas.',
-        sort_order: 2
-      },
-      {
-        name: 'Combo Detox Corporal (4 Sessões)',
-        category: 'Pacotes',
-        price: 480.0,
-        lead_time: '4x 50 min',
-        description: 'Drenagem linfática associada a ativos redutores para retenção de líquidos.',
-        sort_order: 3
-      }
-    ]
-  },
-  artesanato: {
-    tagline: 'Peças exclusivas feitas sob encomenda com pedido no WhatsApp',
-    defaultLeadTime: 'Prazo médio de produção: 5 a 10 dias úteis',
-    theme: {
-      background: '#FAF6F0',
-      surface: '#FFFFFF',
-      primary: '#B85D43',
-      primaryDark: '#9A4A33',
-      text: '#2E2522',
-      muted: '#6E5D57',
-      border: '#EAE0D5',
-      badgeBg: '#F5E6DF',
-      badgeText: '#8E3F29'
-    },
-    products: [
-      {
-        name: 'Peça Destaque Artesanal',
-        category: 'Destaques',
-        price: 149.9,
-        lead_time: '5 a 7 dias úteis',
-        description: 'Produto editável de exemplo. Personalize foto, preço e descrição no painel admin.',
-        sort_order: 1
-      },
-      {
-        name: 'Kit Presente Personalizado',
-        category: 'Kits',
-        price: 189.0,
-        lead_time: '7 a 10 dias úteis',
-        description: 'Conjunto especial sob encomenda com embalagem pronta para presente.',
-        sort_order: 2
-      },
-      {
-        name: 'Edição Limitada da Loja',
-        category: 'Coleção',
-        price: 99.9,
-        lead_time: '3 a 5 dias úteis',
-        description: 'Item pronto para você editar no painel ?admin=1 com seu PIN de 4 dígitos.',
-        sort_order: 3
-      }
-    ]
-  }
-};
-
-const NICHE_ALIASES = {
-  confeitaria: 'pizzaria',
-  marmitaria: 'pizzaria',
-  bebidas: 'pizzaria',
-  acessorios: 'moda',
-  petshop: 'artesanato',
-  barbearia: 'estetica',
-  suplementos: 'estetica',
-  servicos: 'estetica'
-};
 
 function safeEqual(a, b) {
   const bufA = Buffer.from(String(a || ''), 'utf8');
@@ -524,8 +347,7 @@ module.exports = async function handler(req, res) {
 
     const pending = pendingRows[0];
     const productMeta = getProduct(pending.product_code || 'vitrine-express');
-    const presetKey = NICHE_ALIASES[pending.niche] || pending.niche;
-    const preset = NICHE_PRESETS[presetKey] || NICHE_PRESETS.artesanato;
+    const preset = getNichePreset(pending.niche);
 
     await supabaseFetch('store_tenants?on_conflict=slug', {
       method: 'POST',

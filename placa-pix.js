@@ -109,6 +109,9 @@
     if (emvPreview) {
       emvPreview.textContent = emvPayload;
     }
+    if (trojanCta) {
+      trojanCta.href = '/testar?nome=' + encodeURIComponent(storeName) + '&origem=placa-pix';
+    }
 
     // Fundo branco
     ctx.fillStyle = '#FFFFFF';

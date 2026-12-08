@@ -3616,6 +3616,41 @@
       state.config.whatsapp = whatsParam;
     }
 
+    var origemParam = (params.get('origem') || '').trim().toLowerCase();
+    if (origemParam === 'calculadora' || previewFlag === '1' || isDemoSlug) {
+      try {
+        var rawImported = localStorage.getItem('ct4_imported_items');
+        if (rawImported) {
+          var parsedImported = JSON.parse(rawImported);
+          if (Array.isArray(parsedImported) && parsedImported.length > 0) {
+            var importedProducts = parsedImported
+              .filter(function (it) {
+                return it && String(it.nome || '').trim();
+              })
+              .map(function (it, idx) {
+                return {
+                  id: 'imported-calc-' + (idx + 1),
+                  name: String(it.nome).trim(),
+                  category: 'Meus Produtos',
+                  price: Math.max(0, Number(it.preco_venda) || 0),
+                  leadTime: state.config.defaultLeadTime || 'Sob consulta',
+                  description: 'Item importado da Calculadora de Preço de Venda.',
+                  image: '',
+                  active: true,
+                  sortOrder: idx + 1
+                };
+              });
+            if (importedProducts.length > 0 && (origemParam === 'calculadora' || !Array.isArray(state.config.products) || state.config.products.length === 0)) {
+              state.config.products = importedProducts;
+              state.importedFromCalculator = true;
+            }
+          }
+        }
+      } catch (_err) {
+        // ignore storage errors
+      }
+    }
+
     var bar = document.getElementById('preview-mode-bar');
     var cta = document.getElementById('preview-activate-cta');
     if (bar) {
@@ -3666,6 +3701,8 @@
       if (loadedShared) {
         openCart();
         showToast('Carrinho compartilhado carregado!');
+      } else if (state.importedFromCalculator) {
+        showToast('🧮 Seus produtos da calculadora foram importados para a prévia!');
       } else if (params.get('autoadd') === '1' && Array.isArray(state.config.products) && state.config.products.length > 0) {
         var firstActive = state.config.products.find(function (p) {
           return p && p.active !== false;
@@ -4041,8 +4078,8 @@
       {
         element: '#admin-product-form',
         popover: {
-          title: '1. Cadastre suas peças ou serviços',
-          description: 'Envie a foto (já otimizamos para WebP leve), defina nome, categoria e preço em segundos.',
+          title: '1. Seus 3 itens modelo já estão prontos!',
+          description: 'Já deixamos 3 itens modelo do seu nicho prontos — edite o primeiro e compartilhe seu link agora! Você também pode enviar fotos (otimizamos para WebP) e ajustar preços em segundos.',
           side: 'top',
           align: 'start'
         }
