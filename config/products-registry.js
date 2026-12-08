@@ -10,6 +10,7 @@
     'vitrine-express': {
       code: 'vitrine-express',
       name: 'Vitrine Express',
+      category: 'vendas',
       badge: 'Consolidado',
       badgeTone: 'emerald',
       price: 397,
@@ -32,6 +33,7 @@
     'crm-estamparia': {
       code: 'crm-estamparia',
       name: 'CRM & Produção Estamparia',
+      category: 'gestao',
       badge: 'Labs • Acesso Fundador',
       badgeTone: 'amber',
       price: 247,
@@ -54,6 +56,7 @@
     'controle-revendas': {
       code: 'controle-revendas',
       name: 'Controle de Revendas & Consignado',
+      category: 'gestao',
       badge: 'Labs • Acesso Fundador',
       badgeTone: 'amber',
       price: 197,
@@ -71,6 +74,213 @@
         'Cálculo automático de comissão e saldo a receber',
         'Resumo pronto para enviar no WhatsApp da revendedora',
         'Acesso Fundador com atualizações prioritárias incluídas'
+      ]
+    },
+    'orcamento-express': {
+      code: 'orcamento-express',
+      name: 'Orçamento Express PDF + Pix',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Gere orçamentos profissionais com cálculo automático, sinal Pix 50%, PDF limpo e envio em 1 clique no WhatsApp.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/orcamento-express',
+      activateUrl: '/ativar?produto=orcamento-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Cálculo automático de subtotal, desconto e sinal de 50% no Pix',
+        'Impressão / PDF profissional pronto para enviar ao cliente',
+        'Mensagem formatada para fechar o pedido no WhatsApp em 1 clique',
+        'Sincronização na nuvem (Modo Cliente) + Acesso Fundador vitalício'
+      ]
+    },
+    'cardapio-qr': {
+      code: 'cardapio-qr',
+      name: 'Cardápio QR Code de Mesa & Balcão',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Monte seu cardápio digital de mesa e balcão com preços promocionais, impressão de QR/lista e pedidos no WhatsApp.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/cardapio-qr',
+      activateUrl: '/ativar?produto=cardapio-qr',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Cadastro rápido de pratos, bebidas e combos com preço promocional',
+        'Visualização limpa para imprimir placa de mesa ou cardápio do dia',
+        'Cálculo automático de ticket médio e economia em promoções',
+        'Envio do cardápio do dia formatado no WhatsApp em 1 clique'
+      ]
+    },
+    'agenda-express': {
+      code: 'agenda-express',
+      name: 'Agenda Rápida de Serviços',
+      category: 'gestao',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize horários de atendimento, valor do serviço, confirmação no WhatsApp e previsão de faturamento do dia.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/agenda-express',
+      activateUrl: '/ativar?produto=agenda-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Controle de data, horário, cliente e status do atendimento',
+        'Previsão automática de faturamento confirmado vs. pendente',
+        'Lembrete e confirmação pronta para WhatsApp em 1 clique',
+        'Impressão da agenda do dia para recepção ou equipe'
+      ]
+    },
+    'encomendas-express': {
+      code: 'encomendas-express',
+      name: 'Controle de Encomendas & Prazos',
+      category: 'gestao',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Gerencie encomendas sob medida, sinal pago, saldo restante na entrega e status de produção sem perder prazos.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/encomendas-express',
+      activateUrl: '/ativar?produto=encomendas-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Cálculo automático de saldo restante (Total menos Sinal)',
+        'Controle de etapa: Recebido → Em Produção → Pronto → Entregue',
+        'Aviso de entrega pronto para enviar no WhatsApp do cliente',
+        'Resumo financeiro do que já entrou e do que falta receber'
+      ]
+    },
+    'consignado-express': {
+      code: 'consignado-express',
+      name: 'Painel de Comissões & Consignado',
+      category: 'gestao',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Calcule acertos de sacolas consignadas, devoluções, comissão automática da revendedora e saldo líquido a receber.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/consignado-express',
+      activateUrl: '/ativar?produto=consignado-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Cálculo instantâneo de peças vendidas, devolvidas e comissão (%)',
+        'Valor líquido exato a receber da revendedora sem erros de planilha',
+        'Prestação de contas pronta para enviar no WhatsApp em 1 clique',
+        'Impressão de comprovante de acerto de sacola consignada'
+      ]
+    },
+    'contratos-express': {
+      code: 'contratos-express',
+      name: 'Gerador de Contratos & Recibos',
+      category: 'documentos',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 127,
+      priceFormatted: 'R$ 127',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Emita recibos de pagamento, contratos simples de prestação de serviço e termos de garantia prontos para imprimir ou enviar.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/contratos-express',
+      activateUrl: '/ativar?produto=contratos-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Modelos prontos: Recibo, Contrato de Serviço e Termo de Garantia',
+        'Layout limpo A4 para imprimir ou salvar em PDF no navegador',
+        'Resumo formal pronto para enviar no WhatsApp do cliente',
+        'Histórico organizado de todos os recibos e termos emitidos'
+      ]
+    },
+    'calc-pro': {
+      code: 'calc-pro',
+      name: 'Calculadora Pro de Marketplace & Precificação',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 67,
+      priceFormatted: 'R$ 67',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Descubra o preço de venda ideal para Mercado Livre, Shopee, iFood ou loja própria considerando taxas, frete, imposto e lucro real.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/calc-pro',
+      activateUrl: '/ativar?produto=calc-pro',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Precificação exata por markup reverso (sem perder margem nas taxas)',
+        'Simulação de comissão de marketplace, imposto e embalagem/frete',
+        'Lucro líquido em reais (R$) e margem real (%) por unidade vendida',
+        'Comparativo salvo para consultar sua tabela de preços a qualquer hora'
+      ]
+    },
+    'kit-balcao': {
+      code: 'kit-balcao',
+      name: 'Kit Operação Balcão Digital',
+      category: 'documentos',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Registre abertura/fechamento de caixa, Pix, cartão, dinheiro, sangrias e recados de turno em segundos.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/kit-balcao',
+      activateUrl: '/ativar?produto=kit-balcao',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Fechamento rápido de caixa (Dinheiro + Pix/Cartão - Saídas)',
+        'Registro de sangrias, despesas de balcão e recados de turno',
+        'Relatório de fechamento em 1 clique para enviar no WhatsApp do dono',
+        'Comprovante de turno pronto para imprimir'
+      ]
+    },
+    'cofre-whatsapp': {
+      code: 'cofre-whatsapp',
+      name: 'Cofre de Scripts & Respostas WhatsApp',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 37,
+      priceFormatted: 'R$ 37',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize suas melhores mensagens de atendimento, follow-up, cobrança Pix e pós-venda para copiar ou abrir no WhatsApp em 1 clique.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/cofre-whatsapp',
+      activateUrl: '/ativar?produto=cofre-whatsapp',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Biblioteca organizada por etapa: Primeiro Contato, Follow-up, Pix e Pós-venda',
+        'Envio direto para o WhatsApp ou cópia rápida para agilizar o atendimento',
+        'Padronização da comunicação da equipe inteira sem perder o tom humano',
+        'Sincronização na nuvem para acessar de qualquer celular ou computador'
       ]
     }
   };

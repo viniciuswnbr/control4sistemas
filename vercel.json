@@ -178,6 +178,50 @@
       "destination": "/demo-controle-revendas.html"
     },
     {
+      "source": "/app",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/:code",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/orcamento-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/cardapio-qr",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/agenda-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/encomendas-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/consignado-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/contratos-express",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/calc-pro",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/kit-balcao",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/cofre-whatsapp",
+      "destination": "/app.html"
+    },
+    {
       "source": "/ecosystem-state.txt",
       "destination": "https://control4-hq.vercel.app/ecosystem-state.txt"
     }

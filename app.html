@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control 4 Labs | Micro-SaaS Express</title>
+  <meta
+    name="description"
+    content="Teste gratuitamente os Micro-SaaS do Control 4 Labs no navegador ou ative sua versão na nuvem com pagamento único."
+  />
+  <link rel="canonical" href="https://control4sistemas.com.br/app" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-muted { color: #475569 !important; }
+      .print-strong { color: #0f172a !important; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <!-- Barra Superior Acesso Fundador / Modo Cliente -->
+  <header class="no-print sticky top-0 z-40 border-b border-amber-500/30 bg-slate-900/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/#ecossistema-labs" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors shrink-0">
+          &larr; Catálogo
+        </a>
+        <span class="h-4 w-px bg-slate-700 shrink-0"></span>
+        <span id="labs-mode-badge" class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-amber-300 shrink-0">
+          🧪 Labs • Simulador Local
+        </span>
+        <strong id="header-app-name" class="text-sm sm:text-base text-white truncate">Control 4 Labs</strong>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          type="button"
+          id="btn-tour"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-sky-400 hover:text-white transition-colors"
+        >
+          🎯 Tour
+        </button>
+        <button
+          type="button"
+          id="btn-open-feedback"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-amber-400 hover:text-white transition-colors"
+        >
+          💡 Sugerir Melhoria
+        </button>
+        <a
+          id="labs-cta-btn"
+          href="/ativar?produto=orcamento-express"
+          class="inline-flex items-center justify-center rounded-lg bg-amber-400 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-300 transition-colors shadow-lg shadow-amber-500/20"
+        >
+          🚀 Garantir Acesso Fundador
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <!-- Cabeçalho de Impressão -->
+    <div class="print-only border-b border-slate-300 pb-4 mb-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-slate-500">Control 4 Sistemas • Documento Gerado</p>
+          <h2 id="print-app-title" class="text-2xl font-bold text-slate-900">Control 4 Labs</h2>
+        </div>
+        <p id="print-date" class="text-xs font-mono text-slate-600"></p>
+      </div>
+    </div>
+
+    <!-- Hero do Micro-SaaS -->
+    <section class="no-print rounded-2xl border border-slate-800 bg-slate-900/80 p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="app-category-pill" class="inline-flex items-center rounded-full bg-sky-500/15 border border-sky-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-sky-300">
+            Control 4 Labs
+          </span>
+          <span id="app-price-pill" class="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300">
+            Acesso Fundador
+          </span>
+        </div>
+        <h1 id="app-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Carregando Micro-SaaS...
+        </h1>
+        <p id="app-tagline" class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button
+          type="button"
+          id="btn-print-pdf"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 hover:border-sky-400 transition-colors"
+        >
+          🖨️ Imprimir / Salvar PDF
+        </button>
+        <button
+          type="button"
+          id="btn-share-summary-wpp"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+        >
+          💬 Resumo no WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- KPIs em Tempo Real -->
+    <section id="tour-kpis" class="grid sm:grid-cols-3 gap-4"></section>
+
+    <!-- Workspace Principal: Formulário + Lista Operacional -->
+    <section class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Formulário Declarativo -->
+      <div id="tour-form" class="no-print lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 id="form-heading" class="text-lg font-bold text-white">Novo Registro</h2>
+          <button
+            type="button"
+            id="btn-reset-samples"
+            class="text-[11px] font-mono text-slate-400 hover:text-amber-300 transition-colors"
+          >
+            Restaurar exemplos
+          </button>
+        </div>
+        <form id="app-form" class="space-y-3.5"></form>
+      </div>
+
+      <!-- Lista de Registros & Ações -->
+      <div id="tour-records" class="lg:col-span-7 space-y-4">
+        <div class="no-print flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-lg font-bold text-white">
+            Registros &amp; Cálculos <span id="records-count" class="text-xs font-mono text-slate-400"></span>
+          </h2>
+          <input
+            type="search"
+            id="records-search"
+            placeholder="Filtrar registros..."
+            class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+          />
+        </div>
+        <div id="records-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Entregáveis + Cartão Indique e Ganhe -->
+    <section class="no-print grid md:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+        <h3 class="text-base font-bold text-white mb-3">✅ O que está incluído no Acesso Fundador</h3>
+        <ul id="app-deliverables" class="space-y-2 text-sm text-slate-300"></ul>
+      </div>
+
+      <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 to-emerald-950/30 p-6 flex flex-col justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300">
+            💸 Programa Parceiro Control 4
+          </span>
+          <h3 class="mt-2 text-lg font-bold text-white">Indique e Ganhe R$ 80 via Pix</h3>
+          <p class="mt-1 text-sm text-slate-300">
+            Indique este sistema para outro empreendedor. A cada ativação confirmada pelo seu link, você recebe R$ 80 direto no Pix.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="text"
+            id="referral-link-input"
+            readonly
+            class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono text-emerald-300"
+          />
+          <button
+            type="button"
+            id="btn-copy-referral"
+            class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors shrink-0"
+          >
+            Copiar Link
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegador Rápido entre os 9 Sistemas Labs -->
+    <section class="no-print rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+      <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+        Explorar outros Micro-SaaS do Control 4 Labs
+      </p>
+      <div id="apps-switcher" class="flex flex-wrap gap-2"></div>
+    </section>
+  </main>
+
+  <!-- Modal Sugerir Melhoria (/api/feature-request) -->
+  <div id="feedback-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">💡 Sugerir Melhoria</h3>
+        <button type="button" id="btn-close-feedback" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+      <form id="feedback-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" for="fb-title">O que facilitaria seu dia?</label>
+          <input id="fb-title" required type="text" placeholder="Ex: Exportar lista em CSV ou campo de CPF" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" for="fb-desc">Detalhes (opcional)</label>
+          <textarea id="fb-desc" rows="3" placeholder="Conte como você usa no seu negócio..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"></textarea>
+        </div>
+        <p id="fb-status" class="text-xs text-slate-400 min-h-[1rem]"></p>
+        <button type="submit" class="w-full rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-300 transition-colors">
+          Enviar Sugestão para o Labs
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/config/apps-catalog.js"></script>
+  <script src="/js/referral-tracker.js"></script>
+  <script src="/js/labs-cloud-auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var catalog = window.CT4_APPS_CATALOG;
+      if (!catalog) return;
+
+      function resolveAppCode() {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = (params.get('code') || params.get('produto') || '').trim().toLowerCase();
+        if (fromQuery && catalog.has(fromQuery)) return fromQuery;
+
+        var cleanPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+        var segments = cleanPath.split('/').filter(Boolean);
+        var lastSeg = segments[segments.length - 1] || '';
+        if (lastSeg && lastSeg !== 'app' && lastSeg !== 'app.html' && catalog.has(lastSeg)) {
+          return lastSeg;
+        }
+        return 'orcamento-express';
+      }
+
+      var appCode = resolveAppCode();
+      var app = catalog.get(appCode);
+      var STORAGE_KEY = 'ct4_app_demo_' + app.code + '_v1';
+      var cloudClient = null;
+      var records = loadLocalRecords();
+      var searchTerm = '';
+
+      // Atualizar SEO e cabeçalhos dinamicamente
+      document.title = app.name + ' | Control 4 Labs';
+      var metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', app.tagline);
+      var canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (canonicalEl) canonicalEl.setAttribute('href', 'https://control4sistemas.com.br' + app.route);
+
+      document.getElementById('header-app-name').textContent = app.shortName;
+      document.getElementById('print-app-title').textContent = app.name;
+      document.getElementById('print-date').textContent = 'Emitido em ' + new Date().toLocaleDateString('pt-BR');
+      document.getElementById('app-category-pill').textContent = 'Control 4 Labs • ' + app.categoryLabel;
+      document.getElementById('app-price-pill').textContent = app.priceFormatted + ' único • Acesso Fundador';
+      document.getElementById('app-title').textContent = app.name;
+      document.getElementById('app-tagline').textContent = app.tagline;
+      document.getElementById('form-heading').textContent = app.primaryLabel;
+
+      var ctaBtn = document.getElementById('labs-cta-btn');
+      ctaBtn.href = '/ativar?produto=' + encodeURIComponent(app.code);
+      ctaBtn.textContent = '🚀 Garantir Acesso Fundador (' + app.priceFormatted + ' único)';
+
+      // Entregáveis
+      var delivEl = document.getElementById('app-deliverables');
+      delivEl.innerHTML = app.deliverables
+        .map(function (d) {
+          return '<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>' + escapeHtml(d) + '</span></li>';
+        })
+        .join('');
+
+      // Switcher de Apps
+      var switcherEl = document.getElementById('apps-switcher');
+      switcherEl.innerHTML = catalog
+        .list('all')
+        .map(function (item) {
+          var active = item.code === app.code;
+          return (
+            '<a href="' +
+            item.route +
+            '" class="rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ' +
+            (active
+              ? 'bg-amber-400 text-slate-950 border-amber-400'
+              : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white') +
+            '">' +
+            escapeHtml(item.shortName) +
+            ' (' +
+            escapeHtml(item.priceFormatted) +
+            ')</a>'
+          );
+        })
+        .join('');
+
+      // Link de Indicação
+      var urlParams = new URLSearchParams(window.location.search);
+      var currentSlug = (urlParams.get('slug') || 'fundador').trim().toLowerCase();
+      var refInput = document.getElementById('referral-link-input');
+      refInput.value = 'https://control4sistemas.com.br/ativar?produto=' + encodeURIComponent(app.code) + '&ref=' + encodeURIComponent(currentSlug);
+
+      document.getElementById('btn-copy-referral').addEventListener('click', function () {
+        navigator.clipboard.writeText(refInput.value).then(function () {
+          var btn = document.getElementById('btn-copy-referral');
+          btn.textContent = '✓ Copiado!';
+          setTimeout(function () { btn.textContent = 'Copiar Link'; }, 2000);
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function loadLocalRecords() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return (app.sampleRecords || []).map(function (r) { return Object.assign({}, r); });
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_err) {
+          return (app.sampleRecords || []).map(function (r) { return Object.assign({}, r); });
+        }
+      }
+
+      function saveLocalRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (_err) {}
+      }
+
+      function renderForm() {
+        var formEl = document.getElementById('app-form');
+        var today = new Date().toISOString().slice(0, 10);
+        var fieldsHtml = app.fields
+          .map(function (f) {
+            var val = f.defaultValue !== undefined ? f.defaultValue : f.type === 'date' ? today : '';
+            var req = f.required ? 'required' : '';
+            var label = '<label class="block text-xs font-semibold text-slate-300 mb-1" for="field-' + f.id + '">' + escapeHtml(f.label) + '</label>';
+
+            if (f.type === 'select') {
+              var opts = (f.options || [])
+                .map(function (o) {
+                  return '<option value="' + escapeHtml(o) + '"' + (o === val ? ' selected' : '') + '>' + escapeHtml(o) + '</option>';
+                })
+                .join('');
+              return '<div>' + label + '<select id="field-' + f.id + '" name="' + f.id + '" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">' + opts + '</select></div>';
+            }
+
+            if (f.type === 'textarea') {
+              return '<div>' + label + '<textarea id="field-' + f.id + '" name="' + f.id + '" rows="2" placeholder="' + escapeHtml(f.placeholder || '') + '" ' + req + ' class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">' + escapeHtml(val) + '</textarea></div>';
+            }
+
+            return (
+              '<div>' +
+              label +
+              '<input id="field-' +
+              f.id +
+              '" name="' +
+              f.id +
+              '" type="' +
+              escapeHtml(f.type || 'text') +
+              '" value="' +
+              escapeHtml(val) +
+              '" placeholder="' +
+              escapeHtml(f.placeholder || '') +
+              '" ' +
+              (f.step ? 'step="' + escapeHtml(f.step) + '" ' : '') +
+              req +
+              ' class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        formEl.innerHTML =
+          fieldsHtml +
+          '<button type="submit" class="w-full rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300 transition-colors mt-2">+ ' +
+          escapeHtml(app.primaryLabel) +
+          '</button>';
+      }
+
+      function renderSummary() {
+        var kpis = app.computeSummary(records);
+        var container = document.getElementById('tour-kpis');
+        var toneMap = {
+          sky: 'text-sky-300 border-sky-500/30 bg-sky-500/10',
+          emerald: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10',
+          amber: 'text-amber-300 border-amber-500/30 bg-amber-500/10'
+        };
+        container.innerHTML = kpis
+          .map(function (k) {
+            var cls = toneMap[k.tone] || toneMap.sky;
+            return (
+              '<div class="print-card rounded-2xl border p-4 ' +
+              cls +
+              '">' +
+              '<p class="print-muted text-[11px] font-mono uppercase tracking-wider opacity-80">' +
+              escapeHtml(k.label) +
+              '</p>' +
+              '<p class="print-strong mt-1 text-2xl font-extrabold font-mono">' +
+              escapeHtml(k.value) +
+              '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      function renderRecords() {
+        var listEl = document.getElementById('records-list');
+        var countEl = document.getElementById('records-count');
+        var filtered = records.filter(function (r) {
+          if (!searchTerm) return true;
+          return JSON.stringify(r).toLowerCase().indexOf(searchTerm) !== -1;
+        });
+
+        countEl.textContent = '(' + filtered.length + ')';
+
+        if (!filtered.length) {
+          listEl.innerHTML =
+            '<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">Nenhum registro encontrado. Preencha o formulário ao lado para criar o primeiro.</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map(function (r) {
+            var c = app.computeRecord(r);
+            var wppText = app.formatWhatsApp(r);
+            var wppUrl = 'https://wa.me/?text=' + encodeURIComponent(wppText);
+            return (
+              '<article class="print-card rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-3" data-record-id="' +
+              escapeHtml(r.id) +
+              '">' +
+              '<div class="flex flex-wrap items-start justify-between gap-3">' +
+              '<div class="min-w-0">' +
+              '<span class="inline-flex items-center rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] font-mono text-slate-300">' +
+              escapeHtml(c.badgeText) +
+              '</span>' +
+              '<h3 class="print-strong mt-2 text-base font-bold text-white">' +
+              escapeHtml(c.headline) +
+              '</h3>' +
+              '<p class="print-muted text-sm text-slate-300">' +
+              escapeHtml(c.subline) +
+              '</p>' +
+              '</div>' +
+              '<div class="text-right shrink-0">' +
+              '<p class="print-strong text-xl font-extrabold font-mono text-emerald-400">' +
+              escapeHtml(c.highlightValue) +
+              '</p>' +
+              '</div>' +
+              '</div>' +
+              '<p class="print-muted text-xs font-mono text-slate-400 border-t border-slate-800 pt-2.5">' +
+              escapeHtml(c.detailLine) +
+              '</p>' +
+              '<div class="no-print flex flex-wrap items-center justify-between gap-2 pt-1">' +
+              '<div class="flex flex-wrap gap-2">' +
+              '<a href="' +
+              wppUrl +
+              '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition-colors">💬 Enviar WhatsApp</a>' +
+              '<button type="button" data-action="copy" data-id="' +
+              escapeHtml(r.id) +
+              '" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-sky-400 transition-colors">📋 Copiar Texto</button>' +
+              '</div>' +
+              '<button type="button" data-action="delete" data-id="' +
+              escapeHtml(r.id) +
+              '" class="text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors">Excluir</button>' +
+              '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderRecords();
+      }
+
+      // Submit do formulário
+      document.getElementById('app-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(e.target);
+        var payload = { id: 'rec-' + Date.now() };
+        app.fields.forEach(function (f) {
+          var raw = fd.get(f.id);
+          payload[f.id] = f.type === 'number' ? Number(raw || 0) : String(raw || '').trim();
+        });
+
+        if (cloudClient) {
+          cloudClient
+            .createRecord(app.recordType, payload)
+            .then(function (res) {
+              var created = res && res.item;
+              if (created && created.id) {
+                records.unshift(Object.assign({}, payload, { id: created.id }));
+              } else {
+                records.unshift(payload);
+              }
+              renderAll();
+              e.target.reset();
+            })
+            .catch(function () {
+              records.unshift(payload);
+              saveLocalRecords();
+              renderAll();
+            });
+        } else {
+          records.unshift(payload);
+          saveLocalRecords();
+          renderAll();
+          e.target.reset();
+        }
+      });
+
+      // Ações nos cards (Copiar / Excluir)
+      document.getElementById('records-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+        var target = records.find(function (r) { return String(r.id) === String(id); });
+        if (!target) return;
+
+        if (action === 'copy') {
+          navigator.clipboard.writeText(app.formatWhatsApp(target)).then(function () {
+            btn.textContent = '✓ Copiado!';
+            setTimeout(function () { btn.textContent = '📋 Copiar Texto'; }, 1800);
+          });
+        } else if (action === 'delete') {
+          records = records.filter(function (r) { return String(r.id) !== String(id); });
+          if (cloudClient) {
+            cloudClient.deleteRecord(id).catch(function () {});
+          } else {
+            saveLocalRecords();
+          }
+          renderAll();
+        }
+      });
+
+      document.getElementById('records-search').addEventListener('input', function (e) {
+        searchTerm = String(e.target.value || '').trim().toLowerCase();
+        renderRecords();
+      });
+
+      document.getElementById('btn-reset-samples').addEventListener('click', function () {
+        records = (app.sampleRecords || []).map(function (r) { return Object.assign({}, r); });
+        if (!cloudClient) saveLocalRecords();
+        renderAll();
+      });
+
+      document.getElementById('btn-print-pdf').addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('btn-share-summary-wpp').addEventListener('click', function () {
+        var summaryLines = app.computeSummary(records).map(function (k) {
+          return '• ' + k.label + ': *' + k.value + '*';
+        });
+        var text = '*' + app.name + '*\n' + summaryLines.join('\n') + '\n\nGerado em control4sistemas.com.br' + app.route;
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      });
+
+      // Tour Driver.js
+      document.getElementById('btn-tour').addEventListener('click', function () {
+        if (!window.driver || !window.driver.js) return;
+        var d = window.driver.js.driver({
+          showProgress: true,
+          nextBtnText: 'Próximo →',
+          prevBtnText: '← Voltar',
+          doneBtnText: 'Concluir',
+          steps: [
+            {
+              element: '#tour-kpis',
+              popover: { title: 'Indicadores em Tempo Real', description: 'Todos os cálculos do ' + app.shortName + ' atualizam automaticamente aqui.' }
+            },
+            {
+              element: '#tour-form',
+              popover: { title: 'Cadastro Rápido', description: 'Preencha os campos para simular ou salvar um novo registro.' }
+            },
+            {
+              element: '#tour-records',
+              popover: { title: 'WhatsApp & PDF em 1 Clique', description: 'Envie o resumo pronto para o WhatsApp ou clique em Imprimir / Salvar PDF.' }
+            }
+          ]
+        });
+        d.drive();
+      });
+
+      // Modal Sugerir Melhoria
+      var modal = document.getElementById('feedback-modal');
+      document.getElementById('btn-open-feedback').addEventListener('click', function () {
+        modal.classList.remove('hidden');
+      });
+      document.getElementById('btn-close-feedback').addEventListener('click', function () {
+        modal.classList.add('hidden');
+      });
+      document.getElementById('feedback-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var statusEl = document.getElementById('fb-status');
+        var title = document.getElementById('fb-title').value.trim();
+        var desc = document.getElementById('fb-desc').value.trim();
+        statusEl.textContent = 'Enviando...';
+        fetch('/api/feature-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            store_slug: currentSlug,
+            title: '[' + app.code + '] ' + title,
+            description: desc,
+            category: app.category
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function () {
+            statusEl.textContent = '✓ Sugestão registrada no Control 4 Labs!';
+            e.target.reset();
+            setTimeout(function () {
+              modal.classList.add('hidden');
+              statusEl.textContent = '';
+            }, 1400);
+          })
+          .catch(function () {
+            statusEl.textContent = 'Não foi possível enviar agora. Tente novamente.';
+          });
+      });
+
+      // Modo Cliente Ativo via labs-cloud-auth.js
+      if (window.CT4_LABS_CLOUD) {
+        window.CT4_LABS_CLOUD.init({
+          productCode: app.code,
+          badgeEl: document.getElementById('labs-mode-badge'),
+          ctaEl: ctaBtn,
+          onAuthenticated: function (client) {
+            cloudClient = client;
+            client
+              .fetchRecords()
+              .then(function (items) {
+                records = items.map(function (item) {
+                  return Object.assign({}, item.payload || {}, { id: item.id });
+                });
+                renderAll();
+              })
+              .catch(function () {});
+          }
+        });
+      }
+
+      renderForm();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
