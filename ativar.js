@@ -18,7 +18,7 @@
         priceFormatted: 'R$ 397',
         billing: 'Pagamento único • Sem taxa por venda',
         tagline: 'Confirme os dados da sua loja, escolha o link exclusivo e o PIN de 4 dígitos do seu painel administrativo.',
-        checkoutUrl: funnel.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/T108789332B',
+        checkoutUrl: funnel.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/H105485337L?off=iz12wh6q',
         ctaLabel: 'Ativar Vitrine Express',
         isLabs: false,
         deliverables: []

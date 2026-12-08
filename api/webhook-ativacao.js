@@ -6,7 +6,7 @@ const {
   buildAbandonedCartEmail,
   buildOnboardingDay1Email
 } = require('./_email');
-const { getProduct } = require('./_products');
+const { getProduct, getProductByOfferCode } = require('./_products');
 const { getNichePreset } = require('./_niche-seeds');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
@@ -140,6 +140,18 @@ function parsePaymentApproval(payload, query) {
       ''
   ).trim();
 
+  const offerCode = String(
+    (p.data && p.data.purchase && p.data.purchase.offer && p.data.purchase.offer.code) ||
+      (p.data && p.data.offer && p.data.offer.code) ||
+      (p.offer && typeof p.offer === 'object' ? p.offer.code : p.offer) ||
+      p.offer_code ||
+      p.off ||
+      (query && query.off) ||
+      ''
+  )
+    .trim()
+    .toLowerCase();
+
   const productName = String(
     (p.data && p.data.product && p.data.product.name) ||
       p.prod_name ||
@@ -174,6 +186,7 @@ function parsePaymentApproval(payload, query) {
     slug,
     email,
     productId,
+    offerCode,
     productName,
     amount,
     currency,
@@ -332,12 +345,15 @@ module.exports = async function handler(req, res) {
     }
 
     if (!Array.isArray(pendingRows) || pendingRows.length === 0) {
-      if (!parsed.slug && parsed.productId) {
+      if (!parsed.slug && (parsed.productId || parsed.offerCode)) {
+        const fallbackProduct = getProductByOfferCode(parsed.offerCode);
         res.status(200).json({
           ok: true,
           recorded: true,
           provisioned: false,
-          productId: parsed.productId
+          productId: parsed.productId || null,
+          offer_code: parsed.offerCode || null,
+          product_code: fallbackProduct.code
         });
         return;
       }
@@ -346,7 +362,7 @@ module.exports = async function handler(req, res) {
     }
 
     const pending = pendingRows[0];
-    const productMeta = getProduct(pending.product_code || 'vitrine-express');
+    const productMeta = getProductByOfferCode(parsed.offerCode, pending.product_code);
     const preset = getNichePreset(pending.niche);
 
     await supabaseFetch('store_tenants?on_conflict=slug', {
@@ -398,6 +414,7 @@ module.exports = async function handler(req, res) {
       headers: { Prefer: 'return=minimal' },
       body: JSON.stringify({
         status: 'provisioned',
+        product_code: productMeta.code,
         checkout_provider: parsed.provider,
         checkout_payload: payload,
         provisioned_at: new Date().toISOString()

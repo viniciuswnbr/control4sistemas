@@ -6,7 +6,7 @@
    * Substitua CHECKOUT_VITRINE_URL pelo link oficial do checkout (Kiwify / Hotmart / Mercado Pago).
    */
   global.CT4_FUNNEL = {
-    CHECKOUT_VITRINE_URL: 'https://pay.hotmart.com/T108789332B',
+    CHECKOUT_VITRINE_URL: 'https://pay.hotmart.com/H105485337L?off=iz12wh6q',
     WHATSAPP_SUPPORT: '5512988600746',
     SITE_URL: 'https://control4sistemas.com.br',
     SUPABASE_URL: 'https://eyinimyrycqaafupkaaa.supabase.co',
@@ -14,7 +14,7 @@
       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5aW5pbXlyeWNxYWFmdXBrYWFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzOTEzNjAsImV4cCI6MjExMDk2NzM2MH0.s8hXWZ7FEg8CF0gccz9_txft-2nui1bEX_NPosdHaZ4',
     buildCheckoutUrl: function (opts) {
       var data = opts || {};
-      var baseUrl = data.checkoutUrl || this.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/T108789332B';
+      var baseUrl = data.checkoutUrl || this.CHECKOUT_VITRINE_URL || 'https://pay.hotmart.com/H105485337L?off=iz12wh6q';
       var params = new URLSearchParams();
       if (data.name) params.set('name', String(data.name).trim());
       if (data.email) params.set('email', String(data.email).trim().toLowerCase());

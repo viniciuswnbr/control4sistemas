@@ -34,6 +34,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Gere orçamentos profissionais com cálculo automático, sinal Pix 50%, PDF limpo e envio em 1 clique no WhatsApp.',
       route: '/orcamento-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
       recordType: 'orcamento',
       primaryLabel: 'Novo Orçamento',
       deliverables: [
@@ -140,6 +142,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Monte seu cardápio digital de mesa e balcão com preços promocionais, impressão de QR/lista e pedidos no WhatsApp.',
       route: '/cardapio-qr',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
       recordType: 'cardapio_item',
       primaryLabel: 'Adicionar Item ao Cardápio',
       deliverables: [
@@ -233,6 +237,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Organize horários de atendimento, valor do serviço, confirmação no WhatsApp e previsão de faturamento do dia.',
       route: '/agenda-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
       recordType: 'agendamento',
       primaryLabel: 'Novo Agendamento',
       deliverables: [
@@ -324,6 +330,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Gerencie encomendas sob medida, sinal pago, saldo restante na entrega e status de produção sem perder prazos.',
       route: '/encomendas-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
       recordType: 'encomenda',
       primaryLabel: 'Nova Encomenda',
       deliverables: [
@@ -421,6 +429,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Calcule acertos de sacolas consignadas, devoluções, comissão automática da revendedora e saldo líquido a receber.',
       route: '/consignado-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
       recordType: 'consignado',
       primaryLabel: 'Registrar Acerto',
       deliverables: [
@@ -524,6 +534,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Emita recibos de pagamento, contratos simples de prestação de serviço e termos de garantia prontos para imprimir ou enviar.',
       route: '/contratos-express',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=37n8ytlf',
+      hotmartOfferCode: '37n8ytlf',
       recordType: 'documento',
       primaryLabel: 'Emitir Documento',
       deliverables: [
@@ -601,6 +613,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Descubra o preço de venda ideal para Mercado Livre, Shopee, iFood ou loja própria considerando taxas, frete, imposto e lucro real.',
       route: '/calc-pro',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9sf8dtw1',
+      hotmartOfferCode: '9sf8dtw1',
       recordType: 'precificacao',
       primaryLabel: 'Calcular & Salvar Produto',
       deliverables: [
@@ -698,6 +712,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Registre abertura/fechamento de caixa, Pix, cartão, dinheiro, sangrias e recados de turno em segundos.',
       route: '/kit-balcao',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
       recordType: 'caixa_turno',
       primaryLabel: 'Registrar Movimento / Turno',
       deliverables: [
@@ -783,6 +799,8 @@
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Organize suas melhores mensagens de atendimento, follow-up, cobrança Pix e pós-venda para copiar ou abrir no WhatsApp em 1 clique.',
       route: '/cofre-whatsapp',
+      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=l07vdpwo',
+      hotmartOfferCode: 'l07vdpwo',
       recordType: 'script_whatsapp',
       primaryLabel: 'Salvar Script',
       deliverables: [
