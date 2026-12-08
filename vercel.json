@@ -176,9 +176,20 @@
     {
       "source": "/demo-controle-revendas",
       "destination": "/demo-controle-revendas.html"
+    },
+    {
+      "source": "/ecosystem-state.txt",
+      "destination": "https://control4-hq.vercel.app/ecosystem-state.txt"
     }
   ],
   "headers": [
+    {
+      "source": "/ecosystem-state.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    },
     {
       "source": "/llms.txt",
       "headers": [
