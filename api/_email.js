@@ -71,9 +71,12 @@ function buildAbandonedCartEmail({ slug, email, brandName, niche, whatsapp, prod
   if (whatsapp) resumeParams.set('whats', whatsapp);
   if (productCode) resumeParams.set('produto', productCode);
   const resumeUrl = `https://www.control4sistemas.com.br/ativar?${resumeParams.toString()}`;
-  const checkoutUrl = slug
-    ? `https://pay.hotmart.com/T108789332B?sck=${safeSlug}&s1=${safeSlug}&email=${safeEmail}`
-    : `https://pay.hotmart.com/T108789332B?email=${safeEmail}`;
+  const { buildCheckoutUrl } = require('./_products');
+  const checkoutUrl = buildCheckoutUrl(productCode || 'vitrine-express', {
+    sck: slug || undefined,
+    s1: slug || undefined,
+    email: email || undefined
+  });
 
   const storeLabel = brandName ? ` para <strong>${escapeHtml(brandName)}</strong>` : '';
   const subject = 'Sua Vitrine Express está quase pronta — retome sua ativação';

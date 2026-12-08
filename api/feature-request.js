@@ -31,6 +31,25 @@ const FALLBACK_IDEAS = [
   }
 ];
 
+function classifyFeatureRequest(title, description, rawCategory) {
+  const explicit = String(rawCategory || '').trim().toLowerCase();
+  if (explicit === 'bug' || explicit === 'melhoria' || explicit === 'novo_nicho') {
+    return explicit;
+  }
+  const text = `${title || ''} ${description || ''}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  if (/\b(erro|bug|quebr|nao funciona|trav|falha|404|500|branco|sumiu|carrega|lento|corromp)\b/.test(text)) {
+    return 'bug';
+  }
+  if (/\b(nicho|segmento|ramo|template|modelo|barbearia|pizzaria|petshop|clinica|imobili|restaurante|oficina|otica|estetica|manicure|eletricista|corretor)\b/.test(text)) {
+    return 'novo_nicho';
+  }
+  return 'melhoria';
+}
+
 function getHeaders(useServiceKey) {
   const key = (useServiceKey && SUPABASE_SERVICE_KEY) || SUPABASE_ANON_KEY;
   return {
@@ -121,7 +140,7 @@ module.exports = async function handler(req, res) {
   const storeSlug = String(body.store_slug || body.slug || 'loja-desconhecida').trim().slice(0, 64);
   const title = String(body.title || '').trim().slice(0, 140);
   const description = String(body.description || '').trim().slice(0, 800);
-  const category = String(body.category || 'melhoria').trim().slice(0, 32);
+  const category = classifyFeatureRequest(title, description, body.category);
 
   if (title.length < 3) {
     res.status(400).json({ error: 'Descreva sua sugestão com pelo menos 3 caracteres.' });

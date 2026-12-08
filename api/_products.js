@@ -9,7 +9,7 @@ const PRODUCTS = {
     name: 'Vitrine Express',
     badge: 'Consolidado',
     price: 397,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=iz12wh6q',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=iz12wh6q',
     hotmartOfferCode: 'iz12wh6q',
     isLabs: false
   },
@@ -18,7 +18,7 @@ const PRODUCTS = {
     name: 'CRM & Produção Estamparia',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
     hotmartOfferCode: '9wdm2ev8',
     isLabs: true
   },
@@ -27,7 +27,7 @@ const PRODUCTS = {
     name: 'Controle de Revendas & Consignado',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -36,7 +36,7 @@ const PRODUCTS = {
     name: 'Orçamento Express PDF + Pix',
     badge: 'Labs • Acesso Fundador',
     price: 147,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=7reglh9l',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
     hotmartOfferCode: '7reglh9l',
     isLabs: true
   },
@@ -45,7 +45,7 @@ const PRODUCTS = {
     name: 'Cardápio QR Code de Mesa & Balcão',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -54,7 +54,7 @@ const PRODUCTS = {
     name: 'Agenda Rápida de Serviços',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
     hotmartOfferCode: '9wdm2ev8',
     isLabs: true
   },
@@ -63,7 +63,7 @@ const PRODUCTS = {
     name: 'Controle de Encomendas & Prazos',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -72,7 +72,7 @@ const PRODUCTS = {
     name: 'Painel de Comissões & Consignado',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -81,7 +81,7 @@ const PRODUCTS = {
     name: 'Gerador de Contratos & Recibos',
     badge: 'Labs • Acesso Fundador',
     price: 127,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=37n8ytlf',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=37n8ytlf',
     hotmartOfferCode: '37n8ytlf',
     isLabs: true
   },
@@ -90,7 +90,7 @@ const PRODUCTS = {
     name: 'Calculadora Pro de Marketplace & Precificação',
     badge: 'Labs • Acesso Fundador',
     price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9sf8dtw1',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
     hotmartOfferCode: '9sf8dtw1',
     isLabs: true
   },
@@ -99,7 +99,7 @@ const PRODUCTS = {
     name: 'Kit Operação Balcão Digital',
     badge: 'Labs • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
     hotmartOfferCode: 'pfnco99l',
     isLabs: true
   },
@@ -108,7 +108,7 @@ const PRODUCTS = {
     name: 'Cofre de Scripts & Respostas WhatsApp',
     badge: 'Labs • Acesso Fundador',
     price: 37,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=l07vdpwo',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=l07vdpwo',
     hotmartOfferCode: 'l07vdpwo',
     isLabs: true
   },
@@ -117,7 +117,7 @@ const PRODUCTS = {
     name: 'Vitrine de Imóveis & Corretores',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
     hotmartOfferCode: '9wdm2ev8',
     isLabs: true
   },
@@ -126,7 +126,7 @@ const PRODUCTS = {
     name: 'Catálogo de Veículos & Seminovos',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
     hotmartOfferCode: '9wdm2ev8',
     isLabs: true
   },
@@ -135,7 +135,7 @@ const PRODUCTS = {
     name: 'Cardápio & Combos Marmitaria',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -144,7 +144,7 @@ const PRODUCTS = {
     name: 'Controle de Mensalidades & Alunos',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -153,7 +153,7 @@ const PRODUCTS = {
     name: 'Ordem de Serviço & Assistência Técnica',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -162,7 +162,7 @@ const PRODUCTS = {
     name: 'Controle de Obras & Reformas',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -171,7 +171,7 @@ const PRODUCTS = {
     name: 'Agenda & Pacotes para Estética',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
     hotmartOfferCode: '9wdm2ev8',
     isLabs: true
   },
@@ -180,7 +180,7 @@ const PRODUCTS = {
     name: 'Aluguel de Trajes, Festas & Equipamentos',
     badge: 'Labs • Acesso Fundador',
     price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
     hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   },
@@ -189,13 +189,14 @@ const PRODUCTS = {
     name: 'Kit Financeiro Casal & Família',
     badge: 'Labs • Acesso Fundador',
     price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9sf8dtw1',
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
     hotmartOfferCode: '9sf8dtw1',
     isLabs: true
   }
 };
 
 const HOTMART_PRODUCT_ID = '9146140';
+const HOTMART_CHECKOUT_BASE = 'https://pay.hotmart.com/T108789332B?checkoutMode=10';
 
 const HOTMART_OFFER_TO_PRODUCTS = {
   l07vdpwo: ['cofre-whatsapp'],
@@ -243,12 +244,33 @@ function listProducts() {
   return Object.values(PRODUCTS);
 }
 
+function buildCheckoutUrl(code, opts = {}) {
+  const product = getProduct(code);
+  const url = new URL(HOTMART_CHECKOUT_BASE);
+  if (product.hotmartOfferCode) {
+    url.searchParams.set('off', product.hotmartOfferCode);
+  }
+  if (opts.sck) url.searchParams.set('sck', String(opts.sck).trim());
+  if (opts.s1) url.searchParams.set('s1', String(opts.s1).trim());
+  if (opts.name) url.searchParams.set('name', String(opts.name).trim());
+  if (opts.email) url.searchParams.set('email', String(opts.email).trim().toLowerCase());
+  const rawPhone = opts.phone || opts.phonenumber || '';
+  const phoneDigits = String(rawPhone).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+  if (phoneDigits) {
+    url.searchParams.set('phonenumber', phoneDigits);
+    url.searchParams.set('phone', phoneDigits);
+  }
+  return url.toString();
+}
+
 module.exports = {
   PRODUCTS,
   DEFAULT_CODE: 'vitrine-express',
   HOTMART_PRODUCT_ID,
+  HOTMART_CHECKOUT_BASE,
   HOTMART_OFFER_TO_PRODUCTS,
   getProduct,
   getProductByOfferCode,
-  listProducts
+  listProducts,
+  buildCheckoutUrl
 };

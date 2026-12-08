@@ -17,7 +17,7 @@
       priceFormatted: 'R$ 397',
       billing: 'Pagamento único • Sem taxa por venda',
       tagline: 'Catálogo digital com pedidos no WhatsApp, Pix automático e painel próprio em 24h.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=iz12wh6q',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=iz12wh6q',
       hotmartOfferCode: 'iz12wh6q',
       testUrl: '/testar',
       activateUrl: '/ativar?produto=vitrine-express',
@@ -40,7 +40,7 @@
       priceFormatted: 'R$ 247',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Orçamentos, aprovação de arte, kanban de produção e controle de prazos para estamparias e personalizados.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
       hotmartOfferCode: '9wdm2ev8',
       testUrl: '/demo-crm-estamparia',
       activateUrl: '/ativar?produto=crm-estamparia',
@@ -63,7 +63,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Controle de sacolas consignadas, estoque por revendedora, acertos e comissões sem planilhas.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/demo-controle-revendas',
       activateUrl: '/ativar?produto=controle-revendas',
@@ -86,7 +86,7 @@
       priceFormatted: 'R$ 147',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Gere orçamentos profissionais com cálculo automático, sinal Pix 50%, PDF limpo e envio em 1 clique no WhatsApp.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=7reglh9l',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
       hotmartOfferCode: '7reglh9l',
       testUrl: '/orcamento-express',
       activateUrl: '/ativar?produto=orcamento-express',
@@ -109,7 +109,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Monte seu cardápio digital de mesa e balcão com preços promocionais, impressão de QR/lista e pedidos no WhatsApp.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/cardapio-qr',
       activateUrl: '/ativar?produto=cardapio-qr',
@@ -132,7 +132,7 @@
       priceFormatted: 'R$ 247',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Organize horários de atendimento, valor do serviço, confirmação no WhatsApp e previsão de faturamento do dia.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
       hotmartOfferCode: '9wdm2ev8',
       testUrl: '/agenda-express',
       activateUrl: '/ativar?produto=agenda-express',
@@ -155,7 +155,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Gerencie encomendas sob medida, sinal pago, saldo restante na entrega e status de produção sem perder prazos.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/encomendas-express',
       activateUrl: '/ativar?produto=encomendas-express',
@@ -178,7 +178,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Calcule acertos de sacolas consignadas, devoluções, comissão automática da revendedora e saldo líquido a receber.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/consignado-express',
       activateUrl: '/ativar?produto=consignado-express',
@@ -201,7 +201,7 @@
       priceFormatted: 'R$ 127',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Emita recibos de pagamento, contratos simples de prestação de serviço e termos de garantia prontos para imprimir ou enviar.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=37n8ytlf',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=37n8ytlf',
       hotmartOfferCode: '37n8ytlf',
       testUrl: '/contratos-express',
       activateUrl: '/ativar?produto=contratos-express',
@@ -224,7 +224,7 @@
       priceFormatted: 'R$ 67',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Descubra o preço de venda ideal para Mercado Livre, Shopee, iFood ou loja própria considerando taxas, frete, imposto e lucro real.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9sf8dtw1',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
       hotmartOfferCode: '9sf8dtw1',
       testUrl: '/calc-pro',
       activateUrl: '/ativar?produto=calc-pro',
@@ -247,7 +247,7 @@
       priceFormatted: 'R$ 97',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Registre abertura/fechamento de caixa, Pix, cartão, dinheiro, sangrias e recados de turno em segundos.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=pfnco99l',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
       hotmartOfferCode: 'pfnco99l',
       testUrl: '/kit-balcao',
       activateUrl: '/ativar?produto=kit-balcao',
@@ -270,7 +270,7 @@
       priceFormatted: 'R$ 37',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Organize suas melhores mensagens de atendimento, follow-up, cobrança Pix e pós-venda para copiar ou abrir no WhatsApp em 1 clique.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=l07vdpwo',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=l07vdpwo',
       hotmartOfferCode: 'l07vdpwo',
       testUrl: '/cofre-whatsapp',
       activateUrl: '/ativar?produto=cofre-whatsapp',
@@ -293,7 +293,7 @@
       priceFormatted: 'R$ 247',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Portfólio rápido de imóveis para venda e locação com filtro de bairro, valor e agendamento de visita no WhatsApp.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
       hotmartOfferCode: '9wdm2ev8',
       testUrl: '/imob-express',
       activateUrl: '/ativar?produto=imob-express',
@@ -316,7 +316,7 @@
       priceFormatted: 'R$ 247',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Estoque digital de veículos seminovos com ano, km, câmbio, valor e proposta direta no WhatsApp.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
       hotmartOfferCode: '9wdm2ev8',
       testUrl: '/auto-vitrine',
       activateUrl: '/ativar?produto=auto-vitrine',
@@ -339,7 +339,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Gerencie marmitas do dia, combos semanais e pacotes fitness com pedido rápido e taxa de entrega.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/marmita-express',
       activateUrl: '/ativar?produto=marmita-express',
@@ -362,7 +362,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Controle vencimentos de alunos, personal, aulas e planos mensais com lembrete Pix em 1 clique.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/mensalidade-express',
       activateUrl: '/ativar?produto=mensalidade-express',
@@ -385,7 +385,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Registre aparelhos, defeito relatado, orçamento, status de bancada e envie a OS pronta no WhatsApp.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/os-express',
       activateUrl: '/ativar?produto=os-express',
@@ -408,7 +408,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Acompanhe etapas da obra, materiais, diárias e pagamentos por cliente sem planilhas travadas.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/obra-express',
       activateUrl: '/ativar?produto=obra-express',
@@ -431,7 +431,7 @@
       priceFormatted: 'R$ 247',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Controle sessões de pacotes fechados, retornos e confirmação automática de horário no WhatsApp.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9wdm2ev8',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
       hotmartOfferCode: '9wdm2ev8',
       testUrl: '/estetica-agenda',
       activateUrl: '/ativar?produto=estetica-agenda',
@@ -454,7 +454,7 @@
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Gerencie reservas, datas de retirada e devolução, caução e saldo a receber sem conflito de agenda.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
       testUrl: '/locacao-express',
       activateUrl: '/ativar?produto=locacao-express',
@@ -477,7 +477,7 @@
       priceFormatted: 'R$ 67',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Organize despesas compartilhadas, metas da casa, divisão proporcional e saldo mensal sem brigas.',
-      checkoutUrl: 'https://pay.hotmart.com/H105485337L?off=9sf8dtw1',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
       hotmartOfferCode: '9sf8dtw1',
       testUrl: '/financas-casal',
       activateUrl: '/ativar?produto=financas-casal',
@@ -503,10 +503,34 @@
     });
   }
 
+  var HOTMART_CHECKOUT_BASE = 'https://pay.hotmart.com/T108789332B?checkoutMode=10';
+
+  function buildCheckoutUrl(code, opts) {
+    var data = opts || {};
+    var product = getProduct(code);
+    var url = new URL(HOTMART_CHECKOUT_BASE);
+    if (product && product.hotmartOfferCode) {
+      url.searchParams.set('off', product.hotmartOfferCode);
+    }
+    if (data.sck) url.searchParams.set('sck', String(data.sck).trim());
+    if (data.s1) url.searchParams.set('s1', String(data.s1).trim());
+    if (data.name) url.searchParams.set('name', String(data.name).trim());
+    if (data.email) url.searchParams.set('email', String(data.email).trim().toLowerCase());
+    var rawPhone = data.phone || data.phonenumber || '';
+    var phoneDigits = String(rawPhone).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+    if (phoneDigits) {
+      url.searchParams.set('phonenumber', phoneDigits);
+      url.searchParams.set('phone', phoneDigits);
+    }
+    return url.toString();
+  }
+
   global.CT4_PRODUCTS_REGISTRY = {
     PRODUCTS: PRODUCTS,
     DEFAULT_CODE: 'vitrine-express',
+    HOTMART_CHECKOUT_BASE: HOTMART_CHECKOUT_BASE,
     get: getProduct,
-    list: listProducts
+    list: listProducts,
+    buildCheckoutUrl: buildCheckoutUrl
   };
 })(window);
