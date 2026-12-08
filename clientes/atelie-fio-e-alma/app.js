@@ -3634,7 +3634,7 @@
           .replace(/^-+|-+$/g, '')
           .slice(0, 48) || '';
       cta.href =
-        '/ativar?nome=' +
+        '/ativar?produto=vitrine-express&nome=' +
         encodeURIComponent(finalNome) +
         '&nicho=' +
         encodeURIComponent(seg) +
