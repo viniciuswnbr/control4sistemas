@@ -12,6 +12,50 @@ export interface BrindeItem {
 
 export type StatusPedido = 'orcamento' | 'producao' | 'pronto' | 'entregue';
 
+export type TecidoTipo = 'PV' | 'PF' | '30.1 fio' | 'Piquet' | 'Dry' | 'Crepp' | 'Moletom';
+
+export type GolaTipo = 'Careca' | 'V' | 'Viés' | 'Polo';
+
+export type TipoEstampa = 'Silkscreen' | 'Sublimação' | 'DTF' | 'Bordado';
+
+export type LocalEstampa = 'Frente' | 'Costa' | 'Frente e Costa' | 'Manga';
+
+export type FormaPagamento = 'Dinheiro' | 'Pix' | 'Cartão';
+
+export interface CoresPeca {
+  corpo: string;
+  manga: string;
+  gola: string;
+}
+
+export interface ItemPedidoOS {
+  id: string;
+  quantidade: number;
+  produto_grade: string;
+  valor_unitario: number;
+  subtotal: number;
+}
+
+export interface ChecklistProducao {
+  tecido: boolean;
+  arte: boolean;
+  costureira: boolean;
+  estampa: boolean;
+  embalada: boolean;
+}
+
+export interface InsumosConfig {
+  malha_base_unit: number;
+  dtf_metro_valor: number;
+  dtf_largura_rolo_cm: number;
+  dtf_margem_corte_cm: number;
+  custo_silkscreen_unit: number;
+  custo_sublimacao_unit: number;
+  custo_bordado_unit: number;
+}
+
+export type DtfPresetId = 'peito_10x10' | 'frente_a4' | 'costas_a3' | 'personalizado';
+
 export interface EstampariaTenant {
   id: string;
   slug: string;
@@ -26,6 +70,7 @@ export interface EstampariaPedido {
   cliente_nome: string;
   cliente_whatsapp: string | null;
   status: StatusPedido;
+  data_pedido: string;
   data_entrega: string | null;
   grade: GradeCamisetas;
   brindes: Omit<BrindeItem, 'id'>[];
@@ -35,6 +80,24 @@ export interface EstampariaPedido {
   valor_venda_total: number;
   valor_pago: number;
   created_at: string;
+  // Campos operacionais da OS Digital (Espelho do Talão Físico)
+  tecido: TecidoTipo;
+  gola: GolaTipo;
+  cores_peca: CoresPeca;
+  tipo_estampa: TipoEstampa;
+  local_estampa: LocalEstampa;
+  cores_estampa: string[];
+  obs_costura: string;
+  itens: ItemPedidoOS[];
+  forma_pagamento: FormaPagamento;
+  checklist_producao: ChecklistProducao;
+  custo_malha_unit_estimado?: number;
+  custo_estampa_unit_estimado?: number;
+  dtf_dimensao_cm?: {
+    largura: number;
+    altura: number;
+    presetLabel?: string;
+  } | null;
 }
 
 export type TipoLancamento = 'entrada' | 'saida';

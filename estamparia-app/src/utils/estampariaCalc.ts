@@ -1,19 +1,259 @@
-import type { BrindeItem, GradeCamisetas } from '../types/estamparia';
+import type {
+  BrindeItem,
+  DtfPresetId,
+  EstampariaPedido,
+  GradeCamisetas,
+  InsumosConfig,
+  ItemPedidoOS,
+  LocalEstampa,
+  TipoEstampa,
+} from '../types/estamparia';
 
 export const FATOR_PLUS_SIZE = 1.3;
 export const MARGEM_SUGERIDA_PADRAO = 0.4; // 40% sobre venda
 
+export const CLAUSULA_LEGAL_SINAL =
+  'Obs: Em caso de desistência o valor de sinal pago não será devolvido. Para repor prejuízos com material.';
+
+export const DEFAULT_INSUMOS_CONFIG: InsumosConfig = {
+  malha_base_unit: 14.0,
+  dtf_metro_valor: 45.0,
+  dtf_largura_rolo_cm: 57,
+  dtf_margem_corte_cm: 1,
+  custo_silkscreen_unit: 4.5,
+  custo_sublimacao_unit: 5.0,
+  custo_bordado_unit: 12.0,
+};
+
+export const DTF_PRESETS: Array<{
+  id: DtfPresetId;
+  label: string;
+  sublabel: string;
+  largura: number;
+  altura: number;
+}> = [
+  { id: 'peito_10x10', label: 'Logo Peito', sublabel: '10 × 10 cm', largura: 10, altura: 10 },
+  { id: 'frente_a4', label: 'Frente A4', sublabel: '21 × 30 cm', largura: 21, altura: 30 },
+  { id: 'costas_a3', label: 'Costas A3', sublabel: '30 × 40 cm', largura: 30, altura: 40 },
+  { id: 'personalizado', label: 'Personalizado', sublabel: 'L × A cm', largura: 15, altura: 15 },
+];
+
 export type NivelMargem = 'verde' | 'amarelo' | 'vermelho';
 
+const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
+const round3 = (n: number): number => Math.round((n + Number.EPSILON) * 1000) / 1000;
+
+export function classificarMargem(margemPercentual: number): NivelMargem {
+  if (margemPercentual >= 35) return 'verde';
+  if (margemPercentual >= 20) return 'amarelo';
+  return 'vermelho';
+}
+
+export interface DtfCalculoResultado {
+  largura_cm: number;
+  altura_cm: number;
+  largura_rolo_cm: number;
+  margem_corte_cm: number;
+  artes_por_fileira: number;
+  fileiras_por_metro: number;
+  artes_por_metro: number;
+  rotacionado: boolean;
+  aproveitamento_pct: number;
+  custo_unitario: number;
+  area_utilizada_cm2: number;
+  area_rolo_metro_cm2: number;
+  valido: boolean;
+  erro?: string;
+}
+
+export function calcularDtf57cm(params: {
+  larguraCm: number;
+  alturaCm: number;
+  valorMetro: number;
+  larguraRoloCm?: number;
+  margemCorteCm?: number;
+}): DtfCalculoResultado {
+  const larguraRolo = Math.max(10, params.larguraRoloCm ?? 57);
+  const margem = Math.max(0, params.margemCorteCm ?? 1);
+  const valorMetro = Math.max(0, params.valorMetro || 0);
+  const w = Math.max(0, params.larguraCm || 0);
+  const h = Math.max(0, params.alturaCm || 0);
+  const areaRoloMetro = larguraRolo * 100;
+
+  if (w <= 0 || h <= 0) {
+    return {
+      largura_cm: w,
+      altura_cm: h,
+      largura_rolo_cm: larguraRolo,
+      margem_corte_cm: margem,
+      artes_por_fileira: 0,
+      fileiras_por_metro: 0,
+      artes_por_metro: 0,
+      rotacionado: false,
+      aproveitamento_pct: 0,
+      custo_unitario: 0,
+      area_utilizada_cm2: 0,
+      area_rolo_metro_cm2: areaRoloMetro,
+      valido: false,
+      erro: 'Informe largura e altura maiores que zero.',
+    };
+  }
+
+  const avaliarOrientacao = (larg: number, alt: number) => {
+    if (larg > larguraRolo) return null;
+    const artesPorFileira = Math.max(
+      1,
+      Math.floor((larguraRolo + margem) / (larg + margem))
+    );
+    const alturaFileiraCm = alt + margem;
+    const fileirasPorMetro = Math.floor((100 + margem) / alturaFileiraCm);
+    const custoFileira = valorMetro * (alturaFileiraCm / 100);
+    const custoUnitario = round2(custoFileira / artesPorFileira);
+    const aproveitamentoPct = round2(
+      Math.min(100, ((artesPorFileira * larg * alt) / (larguraRolo * alturaFileiraCm)) * 100)
+    );
+    return {
+      artesPorFileira,
+      fileirasPorMetro,
+      artesPorMetro: artesPorFileira * fileirasPorMetro,
+      custoUnitario,
+      aproveitamentoPct,
+    };
+  };
+
+  const normal = avaliarOrientacao(w, h);
+  const rotacionada = avaliarOrientacao(h, w);
+
+  if (!normal && !rotacionada) {
+    return {
+      largura_cm: w,
+      altura_cm: h,
+      largura_rolo_cm: larguraRolo,
+      margem_corte_cm: margem,
+      artes_por_fileira: 0,
+      fileiras_por_metro: 0,
+      artes_por_metro: 0,
+      rotacionado: false,
+      aproveitamento_pct: 0,
+      custo_unitario: 0,
+      area_utilizada_cm2: 0,
+      area_rolo_metro_cm2: areaRoloMetro,
+      valido: false,
+      erro: `Dimensão excede a largura útil do rolo (${larguraRolo} cm).`,
+    };
+  }
+
+  let escolhida = normal;
+  let usouRotacao = false;
+
+  if (!normal && rotacionada) {
+    escolhida = rotacionada;
+    usouRotacao = true;
+  } else if (normal && rotacionada && rotacionada.custoUnitario < normal.custoUnitario) {
+    escolhida = rotacionada;
+    usouRotacao = true;
+  }
+
+  return {
+    largura_cm: w,
+    altura_cm: h,
+    largura_rolo_cm: larguraRolo,
+    margem_corte_cm: margem,
+    artes_por_fileira: escolhida!.artesPorFileira,
+    fileiras_por_metro: escolhida!.fileirasPorMetro,
+    artes_por_metro: escolhida!.artesPorMetro,
+    rotacionado: usouRotacao,
+    aproveitamento_pct: escolhida!.aproveitamentoPct,
+    custo_unitario: escolhida!.custoUnitario,
+    area_utilizada_cm2: round2(w * h),
+    area_rolo_metro_cm2: areaRoloMetro,
+    valido: true,
+  };
+}
+
+export function obterCustoEstampaUnitario(params: {
+  tipoEstampa: TipoEstampa;
+  localEstampa: LocalEstampa;
+  insumos: InsumosConfig;
+  custoDtfUnitario: number;
+}): { unitarioBase: number; multiplicador: number; totalPorPeca: number } {
+  const { tipoEstampa, localEstampa, insumos, custoDtfUnitario } = params;
+  let unitarioBase = 0;
+  if (tipoEstampa === 'DTF') {
+    unitarioBase = custoDtfUnitario;
+  } else if (tipoEstampa === 'Silkscreen') {
+    unitarioBase = insumos.custo_silkscreen_unit;
+  } else if (tipoEstampa === 'Sublimação') {
+    unitarioBase = insumos.custo_sublimacao_unit;
+  } else if (tipoEstampa === 'Bordado') {
+    unitarioBase = insumos.custo_bordado_unit;
+  }
+  const multiplicador = localEstampa === 'Frente e Costa' ? 2 : 1;
+  return {
+    unitarioBase: round2(unitarioBase),
+    multiplicador,
+    totalPorPeca: round2(unitarioBase * multiplicador),
+  };
+}
+
+export interface MargemPedidoResultado {
+  total_pecas: number;
+  custo_pecas_total: number;
+  custo_estampa_total: number;
+  custo_total_estimado: number;
+  valor_total_venda: number;
+  lucro_liquido_real: number;
+  margem_percentual: number;
+  nivel_margem: NivelMargem;
+}
+
+export function calcularMargemPedidoOS(params: {
+  itens: Pick<ItemPedidoOS, 'quantidade' | 'valor_unitario'>[];
+  custoPecaUnit: number;
+  custoEstampaPorPeca: number;
+}): MargemPedidoResultado {
+  const total_pecas = params.itens.reduce(
+    (acc, item) => acc + Math.max(0, Number(item.quantidade) || 0),
+    0
+  );
+  const valor_total_venda = round2(
+    params.itens.reduce(
+      (acc, item) =>
+        acc +
+        Math.max(0, Number(item.quantidade) || 0) *
+          Math.max(0, Number(item.valor_unitario) || 0),
+      0
+    )
+  );
+  const custo_pecas_total = round2(total_pecas * Math.max(0, params.custoPecaUnit || 0));
+  const custo_estampa_total = round2(
+    total_pecas * Math.max(0, params.custoEstampaPorPeca || 0)
+  );
+  const custo_total_estimado = round2(custo_pecas_total + custo_estampa_total);
+  const lucro_liquido_real = round2(valor_total_venda - custo_total_estimado);
+  const margem_percentual =
+    valor_total_venda > 0 ? round2((lucro_liquido_real / valor_total_venda) * 100) : 0;
+
+  return {
+    total_pecas,
+    custo_pecas_total,
+    custo_estampa_total,
+    custo_total_estimado,
+    valor_total_venda,
+    lucro_liquido_real,
+    margem_percentual,
+    nivel_margem: classificarMargem(margem_percentual),
+  };
+}
+
+// Mantido para compatibilidade com cálculos de grade/brindes legados
 export interface CalculoOrcamentoInput {
   grade: GradeCamisetas;
   custo_malha_kg: number;
   rendimento_kg: number;
   custo_estampa_costura_unit: number;
   brindes: Pick<BrindeItem, 'nome' | 'qtd' | 'custo_unit' | 'preco_unit'>[];
-  /** Opcional: valor de venda fechado manualmente; se omitido, usa o sugerido */
   valor_venda_informado?: number | null;
-  /** Margem alvo sobre o preço de venda (padrão 0.40 = 40%) */
   margem_alvo?: number;
 }
 
@@ -38,15 +278,6 @@ export interface CalculoOrcamentoResultado {
   lucro_liquido: number;
   margem_percentual: number;
   nivel_margem: NivelMargem;
-}
-
-const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
-const round3 = (n: number): number => Math.round((n + Number.EPSILON) * 1000) / 1000;
-
-export function classificarMargem(margemPercentual: number): NivelMargem {
-  if (margemPercentual >= 35) return 'verde';
-  if (margemPercentual >= 20) return 'amarelo';
-  return 'vermelho';
 }
 
 export function calcularOrcamentoEstamparia(
@@ -76,9 +307,7 @@ export function calcularOrcamentoEstamparia(
   const custoKgSeguro = Math.max(0, custo_malha_kg || 0);
   const custoEstampaUnitSeguro = Math.max(0, custo_estampa_costura_unit || 0);
 
-  // Rendimento Base (P, M, G): 1 / rendimento_kg
   const consumo_base_kg = 1 / rendimentoSeguro;
-  // Trava Plus Size (GG e G1): +30% de malha
   const consumo_plus_kg = consumo_base_kg * FATOR_PLUS_SIZE;
 
   const peso_total_kg = round3(
@@ -106,7 +335,6 @@ export function calcularOrcamentoEstamparia(
     custo_malha_total + custo_estampa_costura_total + custo_brindes_total
   );
 
-  // Custos unitários separados para P-G e Plus (GG/G1)
   const custo_unit_pg = round2(
     consumo_base_kg * custoKgSeguro + custoEstampaUnitSeguro
   );
@@ -168,59 +396,60 @@ export function formatBRL(value: number): string {
   });
 }
 
+export function formatDataBR(iso: string | null | undefined): string {
+  if (!iso) return 'A combinar';
+  const parts = iso.split('-');
+  if (parts.length !== 3) return iso;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
 export function gerarResumoGrade(grade: GradeCamisetas): string {
   const pg = (grade.P || 0) + (grade.M || 0) + (grade.G || 0);
   const plus = (grade.GG || 0) + (grade.G1 || 0);
   const partes: string[] = [];
   if (pg > 0) partes.push(`${pg}x P-G`);
   if (plus > 0) partes.push(`${plus}x GG/G1`);
-  return partes.length > 0 ? partes.join(' | ') : 'Sem camisetas';
+  return partes.length > 0 ? partes.join(' | ') : 'Sob medida';
 }
 
-export function gerarMensagemWhatsApp(params: {
-  nomeEmpresa: string;
-  clienteNome: string;
-  grade: GradeCamisetas;
-  brindes: Pick<BrindeItem, 'nome' | 'qtd' | 'preco_unit'>[];
-  calc: CalculoOrcamentoResultado;
-}): string {
-  const { nomeEmpresa, clienteNome, grade, brindes, calc } = params;
-  const linhasGrade = (['P', 'M', 'G', 'GG', 'G1'] as const)
-    .filter((tam) => (grade[tam] || 0) > 0)
-    .map((tam) => `${tam}: ${grade[tam]}`)
-    .join(' | ');
+export function gerarComprovanteWhatsAppOS(
+  pedido: EstampariaPedido,
+  nomeEmpresa: string
+): string {
+  const faltaPagar = Math.max(
+    0,
+    Number(pedido.valor_venda_total) - Number(pedido.valor_pago)
+  );
 
   const linhas: string[] = [
-    `*ORÇAMENTO — ${nomeEmpresa.toUpperCase()}*`,
-    clienteNome ? `Cliente: *${clienteNome}*` : '',
+    `*COMPROVANTE DE PEDIDO — ${nomeEmpresa.toUpperCase()}*`,
+    `*OS Nº #${pedido.numero_os}* | Data: ${formatDataBR(pedido.data_pedido)}`,
+    `Cliente: *${pedido.cliente_nome}*`,
+    pedido.cliente_whatsapp ? `WhatsApp: ${pedido.cliente_whatsapp}` : '',
     '',
-  ].filter((l, idx) => l !== '' || idx === 2);
+    `*Especificação:*`,
+    `• Tecido: ${pedido.tecido} | Gola: ${pedido.gola}`,
+    `• Cores Peça: Corpo ${pedido.cores_peca.corpo || '-'} | Manga ${pedido.cores_peca.manga || '-'} | Gola ${pedido.cores_peca.gola || '-'}`,
+    `• Estampa: ${pedido.tipo_estampa} (${pedido.local_estampa})${
+      pedido.cores_estampa.length > 0 ? ` — Cores: ${pedido.cores_estampa.join(', ')}` : ''
+    }`,
+    '',
+    `*Itens do Pedido:*`,
+  ].filter(Boolean);
 
-  if (calc.total_pecas > 0) {
-    linhas.push(`*Camisetas (${calc.total_pecas} un):*`);
-    linhas.push(`Grade: ${linhasGrade}`);
-    if (calc.qtd_pg > 0) {
-      linhas.push(`• P ao G (${calc.qtd_pg}x): ${formatBRL(calc.preco_sugerido_pg)}/un`);
-    }
-    if (calc.qtd_plus > 0) {
-      linhas.push(`• Plus GG/G1 (${calc.qtd_plus}x): ${formatBRL(calc.preco_sugerido_plus)}/un`);
-    }
-  }
-
-  const brindesAtivos = brindes.filter((b) => b.qtd > 0);
-  if (brindesAtivos.length > 0) {
-    linhas.push('');
-    linhas.push('*Brindes Personalizados:*');
-    for (const b of brindesAtivos) {
-      linhas.push(`• ${b.qtd}x ${b.nome}: ${formatBRL(b.preco_unit)}/un`);
-    }
+  for (const item of pedido.itens) {
+    linhas.push(
+      `• ${item.quantidade}x ${item.produto_grade} — ${formatBRL(item.valor_unitario)}/un = *${formatBRL(item.subtotal)}*`
+    );
   }
 
   linhas.push('');
-  linhas.push(`*Total do Pedido: ${formatBRL(calc.valor_venda_final)}*`);
-  linhas.push(`Sinal para produção (50%): ${formatBRL(calc.valor_venda_final * 0.5)}`);
+  linhas.push(`*Total Geral: ${formatBRL(pedido.valor_venda_total)}*`);
+  linhas.push(`Entrada / Sinal: ${formatBRL(pedido.valor_pago)} (${pedido.forma_pagamento})`);
+  linhas.push(`*Falta Pagar: ${formatBRL(faltaPagar)}*`);
+  linhas.push(`Previsão de Entrega: *${formatDataBR(pedido.data_entrega)}*`);
   linhas.push('');
-  linhas.push('Fico à disposição para fechar a arte e iniciar a produção!');
+  linhas.push(`_${CLAUSULA_LEGAL_SINAL}_`);
 
   return linhas.join('\n');
 }

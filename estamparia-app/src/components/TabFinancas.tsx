@@ -116,34 +116,34 @@ export function TabFinancas({
 
   return (
     <div className="space-y-4 pb-6">
-      {/* 3 CARDS NO TOPO */}
+      {/* 2 CARDS DE RESUMO */}
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="rounded-2xl bg-[#0f172a] border border-slate-800/80 p-3.5">
-          <span className="text-[11px] font-medium text-slate-400 block">
+        <div className="rounded-2xl bg-white border border-slate-200 shadow-xs p-3.5">
+          <span className="text-[11px] font-semibold text-slate-500 block">
             Entradas (Recebido)
           </span>
-          <span className="text-lg font-extrabold text-[#10b981]">
+          <span className="text-lg font-extrabold text-emerald-600">
             {formatBRL(resumo.entradas)}
           </span>
         </div>
-        <div className="rounded-2xl bg-[#0f172a] border border-slate-800/80 p-3.5">
-          <span className="text-[11px] font-medium text-slate-400 block">
+        <div className="rounded-2xl bg-white border border-slate-200 shadow-xs p-3.5">
+          <span className="text-[11px] font-semibold text-slate-500 block">
             Gastos & Custos
           </span>
-          <span className="text-lg font-extrabold text-[#ef4444]">
+          <span className="text-lg font-extrabold text-red-600">
             {formatBRL(resumo.saidas)}
           </span>
         </div>
       </div>
 
-      <div className="rounded-2xl bg-[#0f172a] border border-[#0284c7]/40 p-4 flex items-center justify-between">
+      <div className="rounded-2xl bg-[#082F49] text-white p-4 flex items-center justify-between shadow-sm">
         <div>
-          <span className="text-xs font-medium text-slate-400 block">
-            Lucro Real no Bolso
+          <span className="text-xs font-medium text-sky-200 block">
+            Saldo Líquido em Caixa
           </span>
           <span
             className={`text-2xl font-extrabold ${
-              resumo.lucro >= 0 ? 'text-[#10b981]' : 'text-[#ef4444]'
+              resumo.lucro >= 0 ? 'text-emerald-300' : 'text-red-300'
             }`}
           >
             {formatBRL(resumo.lucro)}
@@ -152,16 +152,16 @@ export function TabFinancas({
         <button
           type="button"
           onClick={() => setModalAberto(true)}
-          className="rounded-xl bg-[#ef4444] hover:bg-red-600 active:scale-[0.98] px-3.5 py-2.5 text-xs font-bold text-white flex items-center gap-1.5 transition"
+          className="rounded-xl bg-[#0284C7] hover:bg-[#0369a1] active:scale-[0.98] px-3.5 py-2.5 text-xs font-bold text-white flex items-center gap-1.5 transition"
         >
           <Plus className="w-4 h-4" />
-          Lançar Gasto / Custo
+          Lançar Gasto
         </button>
       </div>
 
-      {/* GRÁFICO DE BARRAS SIMPLES (CSS PURO) */}
-      <section className="rounded-2xl bg-[#0f172a] border border-slate-800/80 p-4 space-y-3">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+      {/* GRÁFICO DE BARRAS SIMPLES */}
+      <section className="rounded-2xl bg-white border border-slate-200 shadow-xs p-4 space-y-3">
+        <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#082F49]">
           Gastos por Categoria
         </h2>
         <div className="space-y-2.5">
@@ -170,14 +170,14 @@ export function TabFinancas({
             return (
               <div key={item.cat} className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-slate-300">{item.cat}</span>
-                  <span className="font-semibold text-slate-200">
+                  <span className="text-slate-600 font-medium">{item.cat}</span>
+                  <span className="font-bold text-[#082F49]">
                     {formatBRL(item.total)}
                   </span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-900 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#ef4444]/80 transition-all duration-300"
+                    className="h-full rounded-full bg-[#0284C7] transition-all duration-300"
                     style={{ width: `${item.total > 0 ? Math.max(4, pct) : 0}%` }}
                   />
                 </div>
@@ -187,20 +187,20 @@ export function TabFinancas({
         </div>
       </section>
 
-      {/* EXTRATO CRONOLÓGICO LIMPO */}
-      <section className="rounded-2xl bg-[#0f172a] border border-slate-800/80 p-4 space-y-3">
+      {/* EXTRATO CRONOLÓGICO */}
+      <section className="rounded-2xl bg-white border border-slate-200 shadow-xs p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-100">Extrato</h2>
+          <h2 className="text-sm font-extrabold text-[#082F49]">Extrato</h2>
           <div className="flex gap-1.5">
             {(['todos', 'entrada', 'saida'] as const).map((f) => (
               <button
                 key={f}
                 type="button"
                 onClick={() => setFiltro(f)}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
                   filtro === f
-                    ? 'bg-[#0284c7] text-white'
-                    : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#082F49] text-white'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
                 {f === 'todos' ? 'Todos' : f === 'entrada' ? 'Entradas' : 'Gastos'}
@@ -209,26 +209,26 @@ export function TabFinancas({
           </div>
         </div>
 
-        <div className="divide-y divide-slate-800/80">
+        <div className="divide-y divide-slate-100">
           {extratoFiltrado.length === 0 ? (
-            <p className="py-4 text-center text-xs text-slate-500">
+            <p className="py-4 text-center text-xs text-slate-400">
               Nenhum lançamento encontrado.
             </p>
           ) : (
             extratoFiltrado.map((l) => (
               <div key={l.id} className="py-2.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-100 truncate">
+                  <p className="text-sm font-semibold text-slate-900 truncate">
                     {l.descricao}
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-500">
                     {formatData(l.data_lancamento)} • {l.categoria}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <span
-                    className={`text-sm font-bold ${
-                      l.tipo === 'entrada' ? 'text-[#10b981]' : 'text-[#ef4444]'
+                    className={`text-sm font-extrabold ${
+                      l.tipo === 'entrada' ? 'text-emerald-600' : 'text-red-600'
                     }`}
                   >
                     {l.tipo === 'entrada' ? '+' : '-'} {formatBRL(Number(l.valor))}
@@ -237,7 +237,7 @@ export function TabFinancas({
                     type="button"
                     aria-label="Excluir lançamento"
                     onClick={() => onExcluirLancamento(l.id)}
-                    className="p-1 text-slate-500 hover:text-[#ef4444]"
+                    className="p-1 text-slate-400 hover:text-red-600"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -248,17 +248,17 @@ export function TabFinancas({
         </div>
       </section>
 
-      {/* GAVETA DISCRETA: FORNECEDORES & PREÇOS DE REFERÊNCIA */}
-      <section className="rounded-2xl bg-[#0f172a] border border-slate-800/80 overflow-hidden">
+      {/* FORNECEDORES */}
+      <section className="rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
         <button
           type="button"
           onClick={() => setFornecedoresAberto((v) => !v)}
           className="w-full px-4 py-3.5 flex items-center justify-between text-left"
         >
           <div className="flex items-center gap-2">
-            <Store className="w-4 h-4 text-[#0284c7]" />
-            <span className="text-sm font-semibold text-slate-200">
-              Fornecedores & Preços de Referência ({fornecedores.length})
+            <Store className="w-4 h-4 text-[#0284C7]" />
+            <span className="text-sm font-bold text-[#082F49]">
+              Fornecedores & Referências ({fornecedores.length})
             </span>
           </div>
           {fornecedoresAberto ? (
@@ -269,23 +269,23 @@ export function TabFinancas({
         </button>
 
         {fornecedoresAberto && (
-          <div className="px-4 pb-4 space-y-2.5 border-t border-slate-800/80 pt-3">
+          <div className="px-4 pb-4 space-y-2.5 border-t border-slate-100 pt-3">
             {fornecedores.map((f) => (
               <div
                 key={f.id}
-                className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex items-center justify-between gap-3"
+                className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-white truncate">
+                    <span className="text-sm font-bold text-[#082F49] truncate">
                       {f.nome}
                     </span>
-                    <span className="text-[10px] rounded-full bg-slate-800 px-2 py-0.5 text-slate-300">
+                    <span className="text-[10px] rounded-full bg-white border border-slate-200 px-2 py-0.5 text-slate-600 font-semibold">
                       {f.categoria}
                     </span>
                   </div>
                   {f.observacao_curta && (
-                    <p className="text-xs text-slate-400 truncate mt-0.5">
+                    <p className="text-xs text-slate-500 truncate mt-0.5">
                       {f.observacao_curta}
                     </p>
                   )}
@@ -296,17 +296,17 @@ export function TabFinancas({
                         className={`w-3 h-3 ${
                           n <= f.nota_qualidade
                             ? 'text-amber-400 fill-amber-400'
-                            : 'text-slate-700'
+                            : 'text-slate-300'
                         }`}
                       />
                     ))}
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-sm font-extrabold text-[#10b981] block">
+                  <span className="text-sm font-extrabold text-emerald-700 block">
                     {formatBRL(Number(f.preco_ref))}
                   </span>
-                  <span className="text-[11px] text-slate-400">por {f.unidade}</span>
+                  <span className="text-[11px] text-slate-500">por {f.unidade}</span>
                 </div>
               </div>
             ))}
@@ -314,19 +314,21 @@ export function TabFinancas({
         )}
       </section>
 
-      {/* MODAL RÁPIDO PARA LANÇAR GASTO */}
+      {/* MODAL LANÇAR GASTO */}
       {modalAberto && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
           <form
             onSubmit={handleSalvarGasto}
-            className="w-full max-w-md rounded-2xl bg-[#0f172a] border border-slate-700 p-5 space-y-4"
+            className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-xl p-5 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-white">Lançar Gasto / Custo</h3>
+              <h3 className="text-base font-extrabold text-[#082F49]">
+                Lançar Gasto / Custo
+              </h3>
               <button
                 type="button"
                 onClick={() => setModalAberto(false)}
-                className="p-1 text-slate-400 hover:text-white"
+                className="p-1 text-slate-400 hover:text-slate-700"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -334,7 +336,7 @@ export function TabFinancas({
 
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
-                <span className="text-xs text-slate-400">Valor (R$)</span>
+                <span className="text-xs font-semibold text-slate-600">Valor (R$)</span>
                 <input
                   type="number"
                   step="0.01"
@@ -344,27 +346,27 @@ export function TabFinancas({
                   value={valorInput}
                   onChange={(e) => setValorInput(e.target.value)}
                   placeholder="0,00"
-                  className="mt-1 w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2.5 text-base font-bold text-white focus:border-[#0284c7] focus:outline-none"
+                  className="mt-1 w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 text-base font-bold text-[#082F49] focus:border-[#0284C7] focus:bg-white focus:outline-none"
                 />
               </label>
               <label className="block">
-                <span className="text-xs text-slate-400">Data</span>
+                <span className="text-xs font-semibold text-slate-600">Data</span>
                 <input
                   type="date"
                   required
                   value={dataLancamento}
                   onChange={(e) => setDataLancamento(e.target.value)}
-                  className="mt-1 w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2.5 text-sm text-white focus:border-[#0284c7] focus:outline-none"
+                  className="mt-1 w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 text-sm font-semibold text-[#082F49] focus:border-[#0284C7] focus:bg-white focus:outline-none"
                 />
               </label>
             </div>
 
             <label className="block">
-              <span className="text-xs text-slate-400">Categoria</span>
+              <span className="text-xs font-semibold text-slate-600">Categoria</span>
               <select
                 value={categoria}
                 onChange={(e) => setCategoria(e.target.value as CategoriaFinanceira)}
-                className="mt-1 w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2.5 text-sm text-white focus:border-[#0284c7] focus:outline-none"
+                className="mt-1 w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 text-sm font-semibold text-[#082F49] focus:border-[#0284C7] focus:bg-white focus:outline-none"
               >
                 {CATEGORIAS_GASTO.map((cat) => (
                   <option key={cat} value={cat}>
@@ -375,21 +377,21 @@ export function TabFinancas({
             </label>
 
             <label className="block">
-              <span className="text-xs text-slate-400">Descrição curta</span>
+              <span className="text-xs font-semibold text-slate-600">Descrição curta</span>
               <input
                 type="text"
                 required
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
-                placeholder="Ex: Rolo 15kg PV Brás"
-                className="mt-1 w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#0284c7] focus:outline-none"
+                placeholder="Ex: Rolo DTF 57cm x 5m"
+                className="mt-1 w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 text-sm font-semibold text-[#082F49] placeholder:text-slate-400 focus:border-[#0284C7] focus:bg-white focus:outline-none"
               />
             </label>
 
             <button
               type="submit"
               disabled={salvando}
-              className="w-full rounded-xl bg-[#ef4444] hover:bg-red-600 py-3 text-sm font-bold text-white transition"
+              className="w-full rounded-xl bg-[#0284C7] hover:bg-[#0369a1] py-3 text-sm font-extrabold text-white transition"
             >
               {salvando ? 'Salvando...' : 'Confirmar Gasto'}
             </button>

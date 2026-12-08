@@ -1,12 +1,27 @@
 import { useState } from 'react';
-import { ArrowRight, Calendar, CheckCircle2 } from 'lucide-react';
-import type { EstampariaPedido, StatusPedido } from '../types/estamparia';
-import { formatBRL, gerarResumoGrade } from '../utils/estampariaCalc';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  CheckSquare,
+  FileText,
+  Scissors,
+  Square,
+} from 'lucide-react';
+import type {
+  ChecklistProducao,
+  EstampariaPedido,
+  StatusPedido,
+} from '../types/estamparia';
+import { formatBRL, formatDataBR } from '../utils/estampariaCalc';
 
 interface TabPedidosProps {
   pedidos: EstampariaPedido[];
   onAvancarEtapa: (pedido: EstampariaPedido, proximoStatus: StatusPedido) => Promise<void>;
   onQuitarSaldo: (pedido: EstampariaPedido) => Promise<void>;
+  onToggleChecklist: (pedidoId: string, checklist: ChecklistProducao) => Promise<void>;
+  onAbrirSaidaOS: (pedido: EstampariaPedido, aba: 'cliente' | 'producao') => void;
 }
 
 const FILTROS: Array<{ id: StatusPedido; label: string }> = [
@@ -26,25 +41,32 @@ const PROXIMO_STATUS: Record<StatusPedido, StatusPedido | null> = {
 const LABEL_AVANCAR: Record<StatusPedido, string> = {
   orcamento: 'Iniciar Produção',
   producao: 'Marcar Pronto',
-  pronto: 'Entregar',
+  pronto: 'Entregar Pedido',
   entregue: 'Concluído',
 };
+
+const ETAPAS_PREPARACAO: Array<{ key: keyof ChecklistProducao; label: string }> = [
+  { key: 'tecido', label: 'Tecido' },
+  { key: 'arte', label: 'Arte' },
+];
+
+const ETAPAS_CONFERENCIA: Array<{ key: keyof ChecklistProducao; label: string }> = [
+  { key: 'costureira', label: 'Costureira' },
+  { key: 'estampa', label: 'Estampa' },
+  { key: 'embalada', label: 'Embalada' },
+];
 
 export function TabPedidos({
   pedidos,
   onAvancarEtapa,
   onQuitarSaldo,
+  onToggleChecklist,
+  onAbrirSaidaOS,
 }: TabPedidosProps) {
   const [statusAtivo, setStatusAtivo] = useState<StatusPedido>('producao');
   const [processandoId, setProcessandoId] = useState<string | null>(null);
 
   const filtrados = pedidos.filter((p) => p.status === statusAtivo);
-
-  const formatData = (iso: string | null) => {
-    if (!iso) return 'Sem prazo';
-    const [ano, mes, dia] = iso.split('-');
-    return `${dia}/${mes}/${ano?.slice(2)}`;
-  };
 
   return (
     <div className="space-y-4 pb-6">
@@ -58,10 +80,10 @@ export function TabPedidos({
               key={f.id}
               type="button"
               onClick={() => setStatusAtivo(f.id)}
-              className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold border transition ${
+              className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold border transition ${
                 ativo
-                  ? 'bg-[#0284c7] border-[#0284c7] text-white'
-                  : 'bg-[#0f172a] border-slate-800 text-slate-300 hover:border-slate-700'
+                  ? 'bg-[#082F49] border-[#082F49] text-white shadow-xs'
+                  : 'bg-white border-slate-200 text-slate-600 hover:border-[#0284C7]'
               }`}
             >
               {f.label} ({count})
@@ -71,37 +93,67 @@ export function TabPedidos({
       </div>
 
       {filtrados.length === 0 ? (
-        <div className="rounded-2xl bg-[#0f172a] border border-slate-800/80 p-8 text-center">
-          <p className="text-sm text-slate-400">
-            Nenhum pedido em <span className="text-slate-200 font-medium">{FILTROS.find((f) => f.id === statusAtivo)?.label}</span>.
+        <div className="rounded-2xl bg-slate-50 border border-slate-200 p-8 text-center">
+          <p className="text-sm text-slate-500">
+            Nenhuma OS em{' '}
+            <span className="text-[#082F49] font-bold">
+              {FILTROS.find((f) => f.id === statusAtivo)?.label}
+            </span>
+            .
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {filtrados.map((pedido) => {
-            const saldo = Math.max(0, Number(pedido.valor_venda_total) - Number(pedido.valor_pago));
+            const saldo = Math.max(
+              0,
+              Number(pedido.valor_venda_total) - Number(pedido.valor_pago)
+            );
             const proximo = PROXIMO_STATUS[pedido.status];
             const quitado = saldo <= 0.01;
+            const totalPecas =
+              pedido.itens?.reduce((acc, it) => acc + it.quantidade, 0) ||
+              (pedido.grade?.P || 0) +
+                (pedido.grade?.M || 0) +
+                (pedido.grade?.G || 0) +
+                (pedido.grade?.GG || 0) +
+                (pedido.grade?.G1 || 0);
+
+            const checklist = pedido.checklist_producao || {
+              tecido: false,
+              arte: false,
+              costureira: false,
+              estampa: false,
+              embalada: false,
+            };
 
             return (
               <article
                 key={pedido.id}
-                className="rounded-2xl bg-[#0f172a] border border-slate-800/80 p-4 space-y-3"
+                className="rounded-2xl bg-white border border-slate-200 shadow-xs p-4 space-y-3"
               >
+                {/* TOPO DA OS */}
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-xs font-bold text-[#38bdf8]">
-                      OS #{pedido.numero_os}
-                    </span>
-                    <h3 className="text-base font-bold text-white leading-tight">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-extrabold text-[#0284C7]">
+                        OS #{pedido.numero_os}
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-400">
+                        • {totalPecas} pçs
+                      </span>
+                    </div>
+                    <h3 className="text-base font-extrabold text-[#082F49] leading-tight">
                       {pedido.cliente_nome}
                     </h3>
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] text-slate-400 block">Saldo a Receber</span>
+                    <span className="text-[10px] font-semibold text-slate-500 block">
+                      Falta Pagar
+                    </span>
                     <span
                       className={`text-sm font-extrabold ${
-                        quitado ? 'text-[#10b981]' : 'text-amber-400'
+                        quitado ? 'text-emerald-600' : 'text-amber-600'
                       }`}
                     >
                       {quitado ? 'Quitado' : formatBRL(saldo)}
@@ -109,18 +161,126 @@ export function TabPedidos({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-slate-300">
-                  <span className="rounded-lg bg-slate-900 border border-slate-800 px-2.5 py-1 font-medium">
-                    {gerarResumoGrade(pedido.grade)}
-                    {pedido.brindes?.length > 0 && ` + ${pedido.brindes.length} brinde(s)`}
-                  </span>
-                  <span className="flex items-center gap-1 text-slate-400">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {formatData(pedido.data_entrega)}
+                {/* RESUMO TÉCNICO RÁPIDO */}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="rounded-lg bg-slate-100 border border-slate-200 px-2 py-0.5 font-bold text-[#082F49]">
+                      {pedido.tecido} • {pedido.gola}
+                    </span>
+                    <span className="rounded-lg bg-sky-50 border border-sky-200 px-2 py-0.5 font-bold text-[#0284C7]">
+                      {pedido.tipo_estampa} ({pedido.local_estampa})
+                    </span>
+                  </div>
+                  <span className="flex items-center gap-1 text-slate-500 font-semibold">
+                    <Calendar className="w-3.5 h-3.5 text-[#0284C7]" />
+                    {formatDataBR(pedido.data_entrega)}
                   </span>
                 </div>
 
-                {/* 1 Botão de Ação Rápida: Quitar Saldo se pendente, ou Avançar Etapa */}
+                {/* ALERTA DE COSTURA SE HOUVER */}
+                {pedido.obs_costura && pedido.obs_costura.trim() !== '' && (
+                  <div className="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 flex items-start gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                    <p className="text-[11px] font-semibold text-amber-950 leading-snug">
+                      {pedido.obs_costura}
+                    </p>
+                  </div>
+                )}
+
+                {/* CHECKLIST CHÃO DE FÁBRICA */}
+                <div className="rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                      Preparação
+                    </span>
+                    <div className="flex gap-1.5">
+                      {ETAPAS_PREPARACAO.map((e) => {
+                        const ok = checklist[e.key];
+                        return (
+                          <button
+                            key={e.key}
+                            type="button"
+                            onClick={() =>
+                              onToggleChecklist(pedido.id, {
+                                ...checklist,
+                                [e.key]: !ok,
+                              })
+                            }
+                            className={`rounded-lg px-2 py-1 text-[11px] font-bold flex items-center gap-1 border transition ${
+                              ok
+                                ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                                : 'bg-white border-slate-200 text-slate-600'
+                            }`}
+                          >
+                            {ok ? (
+                              <CheckSquare className="w-3 h-3 text-emerald-600" />
+                            ) : (
+                              <Square className="w-3 h-3 text-slate-400" />
+                            )}
+                            {e.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                      Conferência
+                    </span>
+                    <div className="flex flex-wrap justify-end gap-1.5">
+                      {ETAPAS_CONFERENCIA.map((e) => {
+                        const ok = checklist[e.key];
+                        return (
+                          <button
+                            key={e.key}
+                            type="button"
+                            onClick={() =>
+                              onToggleChecklist(pedido.id, {
+                                ...checklist,
+                                [e.key]: !ok,
+                              })
+                            }
+                            className={`rounded-lg px-2 py-1 text-[11px] font-bold flex items-center gap-1 border transition ${
+                              ok
+                                ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                                : 'bg-white border-slate-200 text-slate-600'
+                            }`}
+                          >
+                            {ok ? (
+                              <CheckSquare className="w-3 h-3 text-emerald-600" />
+                            ) : (
+                              <Square className="w-3 h-3 text-slate-400" />
+                            )}
+                            {e.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                {/* BOTÕES DUPLA SAÍDA (COMPROVANTE CLIENTE + FICHA TÉCNICA) */}
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onAbrirSaidaOS(pedido, 'cliente')}
+                    className="rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 py-2 px-2.5 text-xs font-bold text-[#082F49] flex items-center justify-center gap-1.5 transition"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-[#0284C7]" />
+                    Comprovante
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onAbrirSaidaOS(pedido, 'producao')}
+                    className="rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 py-2 px-2.5 text-xs font-bold text-[#082F49] flex items-center justify-center gap-1.5 transition"
+                  >
+                    <Scissors className="w-3.5 h-3.5 text-[#082F49]" />
+                    Ficha Técnica
+                  </button>
+                </div>
+
+                {/* AÇÃO RÁPIDA: QUITAR SALDO OU AVANÇAR ETAPA */}
                 {!quitado ? (
                   <button
                     type="button"
@@ -133,9 +293,9 @@ export function TabPedidos({
                         setProcessandoId(null);
                       }
                     }}
-                    className="w-full rounded-xl bg-[#10b981]/15 hover:bg-[#10b981]/25 border border-[#10b981]/30 py-2.5 px-3 text-xs font-bold text-[#10b981] flex items-center justify-center gap-1.5 transition"
+                    className="w-full rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 py-2.5 px-3 text-xs font-extrabold text-emerald-800 flex items-center justify-center gap-1.5 transition"
                   >
-                    <CheckCircle2 className="w-4 h-4" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     Quitar Saldo ({formatBRL(saldo)})
                   </button>
                 ) : proximo ? (
@@ -150,7 +310,7 @@ export function TabPedidos({
                         setProcessandoId(null);
                       }
                     }}
-                    className="w-full rounded-xl bg-[#0284c7] hover:bg-[#0369a1] py-2.5 px-3 text-xs font-bold text-white flex items-center justify-center gap-1.5 transition"
+                    className="w-full rounded-xl bg-[#0284C7] hover:bg-[#0369a1] py-2.5 px-3 text-xs font-extrabold text-white flex items-center justify-center gap-1.5 transition"
                   >
                     {LABEL_AVANCAR[pedido.status]}
                     <ArrowRight className="w-4 h-4" />

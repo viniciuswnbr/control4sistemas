@@ -1,11 +1,14 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
+  ChecklistProducao,
   EstampariaFornecedor,
   EstampariaLancamento,
   EstampariaPedido,
   EstampariaTenant,
+  InsumosConfig,
   StatusPedido,
 } from '../types/estamparia';
+import { DEFAULT_INSUMOS_CONFIG } from '../utils/estampariaCalc';
 
 const SUPABASE_URL =
   import.meta.env.VITE_SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
@@ -49,6 +52,65 @@ interface LocalSnapshot {
   nextOs: number;
 }
 
+type PedidoMetaExt = Pick<
+  EstampariaPedido,
+  | 'data_pedido'
+  | 'tecido'
+  | 'gola'
+  | 'cores_peca'
+  | 'tipo_estampa'
+  | 'local_estampa'
+  | 'cores_estampa'
+  | 'obs_costura'
+  | 'itens'
+  | 'forma_pagamento'
+  | 'checklist_producao'
+  | 'custo_malha_unit_estimado'
+  | 'custo_estampa_unit_estimado'
+  | 'dtf_dimensao_cm'
+>;
+
+function buildDefaultMeta(pedido: Partial<EstampariaPedido>): PedidoMetaExt {
+  const totalPecas =
+    (pedido.grade?.P || 0) +
+    (pedido.grade?.M || 0) +
+    (pedido.grade?.G || 0) +
+    (pedido.grade?.GG || 0) +
+    (pedido.grade?.G1 || 0);
+  const valorVenda = Number(pedido.valor_venda_total || 0);
+  const unit = totalPecas > 0 ? Math.round((valorVenda / totalPecas) * 100) / 100 : valorVenda;
+  return {
+    data_pedido: pedido.created_at ? pedido.created_at.slice(0, 10) : formatDateOffset(0),
+    tecido: 'PV',
+    gola: 'Careca',
+    cores_peca: { corpo: 'Preto', manga: 'Preto', gola: 'Preto' },
+    tipo_estampa: 'DTF',
+    local_estampa: 'Frente',
+    cores_estampa: ['Branco', 'Azul Royal'],
+    obs_costura: '',
+    itens:
+      totalPecas > 0
+        ? [
+            {
+              id: 'item-1',
+              quantidade: totalPecas,
+              produto_grade: 'Camiseta Personalizada (Grade)',
+              valor_unitario: unit,
+              subtotal: valorVenda,
+            },
+          ]
+        : [],
+    forma_pagamento: 'Pix',
+    checklist_producao: {
+      tecido: pedido.status !== 'orcamento',
+      arte: pedido.status !== 'orcamento',
+      costureira: pedido.status === 'pronto' || pedido.status === 'entregue',
+      estampa: pedido.status === 'pronto' || pedido.status === 'entregue',
+      embalada: pedido.status === 'entregue',
+    },
+  };
+}
+
 function buildSeedSnapshot(slug: string): LocalSnapshot {
   const tenantId = `local-tenant-${slug}`;
   const nomeEmpresa =
@@ -74,34 +136,103 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         cliente_nome: 'Atlética Engenharia Vale',
         cliente_whatsapp: '5512988112233',
         status: 'producao',
-        data_entrega: formatDateOffset(5),
-        grade: { P: 4, M: 8, G: 8, GG: 3, G1: 2 },
-        brindes: [
-          { nome: 'Caneca Porcelana 325ml', qtd: 10, preco_unit: 28, custo_unit: 8.2 },
-        ],
+        data_pedido: formatDateOffset(-2),
+        data_entrega: formatDateOffset(4),
+        grade: { P: 4, M: 10, G: 10, GG: 4, G1: 2 },
+        brindes: [],
         custo_malha_kg: 43.09,
         rendimento_kg: 4.5,
-        custo_producao_total: 542.85,
-        valor_venda_total: 900,
-        valor_pago: 450,
+        custo_producao_total: 629.4,
+        valor_venda_total: 1260.0,
+        valor_pago: 630.0,
         created_at: new Date().toISOString(),
+        tecido: 'PV',
+        gola: 'V',
+        cores_peca: {
+          corpo: 'Azul Marinho',
+          manga: 'Branca',
+          gola: 'Branca c/ friso Marinho',
+        },
+        tipo_estampa: 'DTF',
+        local_estampa: 'Frente e Costa',
+        cores_estampa: ['Dourado', 'Branco', 'Azul Celeste'],
+        obs_costura: 'Gola V mais fechada (padrão atletica) e aumentar 2 dedos no comprimento da barra.',
+        itens: [
+          {
+            id: 'seed-item-1',
+            quantidade: 24,
+            produto_grade: 'Camiseta Raglan PV (P ao G)',
+            valor_unitario: 40.0,
+            subtotal: 960.0,
+          },
+          {
+            id: 'seed-item-2',
+            quantidade: 6,
+            produto_grade: 'Camiseta Raglan PV (GG / G1)',
+            valor_unitario: 50.0,
+            subtotal: 300.0,
+          },
+        ],
+        forma_pagamento: 'Pix',
+        checklist_producao: {
+          tecido: true,
+          arte: true,
+          costureira: true,
+          estampa: false,
+          embalada: false,
+        },
+        custo_malha_unit_estimado: 14.0,
+        custo_estampa_unit_estimado: 6.98,
+        dtf_dimensao_cm: { largura: 21, altura: 30, presetLabel: 'Frente A4 (21x30cm)' },
       },
       {
         id: pedido2Id,
         tenant_id: tenantId,
         numero_os: 102,
-        cliente_nome: 'CrossFit Taubaté',
+        cliente_nome: 'CrossFit Taubaté Box',
         cliente_whatsapp: '5512977445566',
         status: 'pronto',
+        data_pedido: formatDateOffset(-5),
         data_entrega: formatDateOffset(1),
-        grade: { P: 2, M: 6, G: 6, GG: 4, G1: 0 },
+        grade: { P: 3, M: 7, G: 6, GG: 4, G1: 0 },
         brindes: [],
         custo_malha_kg: 43.09,
         rendimento_kg: 4.5,
-        custo_producao_total: 310.4,
-        valor_venda_total: 630,
-        valor_pago: 315,
+        custo_producao_total: 370.0,
+        valor_venda_total: 840.0,
+        valor_pago: 420.0,
         created_at: new Date().toISOString(),
+        tecido: 'Dry',
+        gola: 'Careca',
+        cores_peca: {
+          corpo: 'Preto Grafite',
+          manga: 'Preto Grafite',
+          gola: 'Preto Grafite',
+        },
+        tipo_estampa: 'Silkscreen',
+        local_estampa: 'Frente',
+        cores_estampa: ['Laranja Neon', 'Branco'],
+        obs_costura: 'Manga corte reto tradicional. Conferir costura reforçada no ombro.',
+        itens: [
+          {
+            id: 'seed-item-3',
+            quantidade: 20,
+            produto_grade: 'Camiseta Dry Fit Treino (P ao GG)',
+            valor_unitario: 42.0,
+            subtotal: 840.0,
+          },
+        ],
+        forma_pagamento: 'Cartão',
+        checklist_producao: {
+          tecido: true,
+          arte: true,
+          costureira: true,
+          estampa: true,
+          embalada: false,
+        },
+        custo_malha_unit_estimado: 14.0,
+        custo_estampa_unit_estimado: 4.5,
+        dtf_dimensao_cm: null,
       },
     ],
     lancamentos: [
@@ -111,9 +242,9 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         pedido_id: null,
         tipo: 'saida',
         categoria: 'Malha / Tecido',
-        descricao: 'Rolo 15kg PV Brás',
+        descricao: 'Rolo 15kg PV + Dry Brás',
         valor: 646.35,
-        data_lancamento: formatDateOffset(-3),
+        data_lancamento: formatDateOffset(-4),
         created_at: new Date().toISOString(),
       },
       {
@@ -121,10 +252,10 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         tenant_id: tenantId,
         pedido_id: null,
         tipo: 'saida',
-        categoria: 'Canecas / Brindes',
-        descricao: 'Caixa 36 Canecas Resinadas',
-        valor: 295.2,
-        data_lancamento: formatDateOffset(-2),
+        categoria: 'Tinta / DTF / Insumos',
+        descricao: 'Rolo DTF 57cm x 5m',
+        valor: 225.0,
+        data_lancamento: formatDateOffset(-3),
         created_at: new Date().toISOString(),
       },
       {
@@ -133,9 +264,20 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         pedido_id: pedido1Id,
         tipo: 'entrada',
         categoria: 'Venda Pedido',
-        descricao: 'Sinal 50% Atlética Engenharia Vale',
-        valor: 450,
-        data_lancamento: formatDateOffset(-1),
+        descricao: 'Sinal OS #101 — Atlética Engenharia Vale',
+        valor: 630.0,
+        data_lancamento: formatDateOffset(-2),
+        created_at: new Date().toISOString(),
+      },
+      {
+        id: 'seed-fin-4',
+        tenant_id: tenantId,
+        pedido_id: pedido2Id,
+        tipo: 'entrada',
+        categoria: 'Venda Pedido',
+        descricao: 'Sinal OS #102 — CrossFit Taubaté Box',
+        valor: 420.0,
+        data_lancamento: formatDateOffset(-5),
         created_at: new Date().toISOString(),
       },
     ],
@@ -144,23 +286,23 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         id: 'seed-forn-1',
         tenant_id: tenantId,
         nome: 'Malharia Brás Sul',
-        categoria: 'Malha Rolo',
+        categoria: 'Camiseta Lisa',
         contato_whatsapp: '5511988881111',
-        preco_ref: 43.09,
-        unidade: 'kg',
+        preco_ref: 14.0,
+        unidade: 'un',
         nota_qualidade: 5,
-        observacao_curta: 'PV 67/33 anti-pilling, rolo 15kg',
+        observacao_curta: 'Camiseta lisa PV / 30.1 pronta entrega',
       },
       {
         id: 'seed-forn-2',
         tenant_id: tenantId,
-        nome: 'ImportaBrindes SP',
-        categoria: 'Brindes',
+        nome: 'DTF Express SP',
+        categoria: 'DTF / Insumos',
         contato_whatsapp: '5511977772222',
-        preco_ref: 8.2,
-        unidade: 'un',
-        nota_qualidade: 4,
-        observacao_curta: 'Caixa fechada 36 canecas AAA',
+        preco_ref: 45.0,
+        unidade: 'm',
+        nota_qualidade: 5,
+        observacao_curta: 'Rolo DTF 57cm alta cobertura, corte 1cm',
       },
     ],
     nextOs: 103,
@@ -168,7 +310,55 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
 }
 
 function getStorageKey(slug: string): string {
-  return `ct4_estamparia_v1:${slug}`;
+  return `ct4_estamparia_v2:${slug}`;
+}
+
+function getInsumosKey(slug: string): string {
+  return `ct4_estamparia_insumos_v1:${slug}`;
+}
+
+function getOsMetaKey(slug: string): string {
+  return `ct4_estamparia_os_meta_v1:${slug}`;
+}
+
+export function carregarInsumosConfig(slug: string): InsumosConfig {
+  try {
+    const raw = localStorage.getItem(getInsumosKey(slug));
+    if (raw) {
+      return { ...DEFAULT_INSUMOS_CONFIG, ...(JSON.parse(raw) as Partial<InsumosConfig>) };
+    }
+  } catch {
+    // ignore
+  }
+  return { ...DEFAULT_INSUMOS_CONFIG };
+}
+
+export function salvarInsumosConfig(slug: string, config: InsumosConfig): void {
+  try {
+    localStorage.setItem(getInsumosKey(slug), JSON.stringify(config));
+  } catch {
+    // ignore
+  }
+}
+
+function readOsMetaMap(slug: string): Record<string, PedidoMetaExt> {
+  try {
+    const raw = localStorage.getItem(getOsMetaKey(slug));
+    if (raw) return JSON.parse(raw) as Record<string, PedidoMetaExt>;
+  } catch {
+    // ignore
+  }
+  return {};
+}
+
+function writeOsMeta(slug: string, pedidoId: string, meta: PedidoMetaExt): void {
+  const map = readOsMetaMap(slug);
+  map[pedidoId] = meta;
+  try {
+    localStorage.setItem(getOsMetaKey(slug), JSON.stringify(map));
+  } catch {
+    // ignore
+  }
 }
 
 function readLocal(slug: string): LocalSnapshot {
@@ -238,9 +428,20 @@ export async function carregarDadosEstamparia(slug: string): Promise<EstampariaD
       throw pedidosRes.error || finRes.error || fornRes.error;
     }
 
+    const metaMap = readOsMetaMap(slug);
+    const pedidosMesclados = ((pedidosRes.data || []) as Partial<EstampariaPedido>[]).map(
+      (p) => {
+        const meta = (p.id && metaMap[p.id]) || buildDefaultMeta(p);
+        return {
+          ...meta,
+          ...p,
+        } as EstampariaPedido;
+      }
+    );
+
     return {
       tenant: tenantData as EstampariaTenant,
-      pedidos: (pedidosRes.data || []) as EstampariaPedido[],
+      pedidos: pedidosMesclados,
       lancamentos: (finRes.data || []) as EstampariaLancamento[],
       fornecedores: (fornRes.data || []) as EstampariaFornecedor[],
       source: 'supabase',
@@ -264,16 +465,52 @@ export async function criarPedido(
   payload: Omit<EstampariaPedido, 'id' | 'tenant_id' | 'numero_os' | 'created_at'>,
   lancarSinalNoCaixa: boolean
 ): Promise<{ pedido: EstampariaPedido; lancamento?: EstampariaLancamento }> {
+  const {
+    data_pedido,
+    tecido,
+    gola,
+    cores_peca,
+    tipo_estampa,
+    local_estampa,
+    cores_estampa,
+    obs_costura,
+    itens,
+    forma_pagamento,
+    checklist_producao,
+    custo_malha_unit_estimado,
+    custo_estampa_unit_estimado,
+    dtf_dimensao_cm,
+    ...corePayload
+  } = payload;
+
+  const metaExt: PedidoMetaExt = {
+    data_pedido,
+    tecido,
+    gola,
+    cores_peca,
+    tipo_estampa,
+    local_estampa,
+    cores_estampa,
+    obs_costura,
+    itens,
+    forma_pagamento,
+    checklist_producao,
+    custo_malha_unit_estimado,
+    custo_estampa_unit_estimado,
+    dtf_dimensao_cm,
+  };
+
   if (source === 'supabase') {
     const client = createTenantClient(slug);
     const { data, error } = await client
       .from('estamparia_pedidos')
-      .insert({ ...payload, tenant_id: tenantId })
+      .insert({ ...corePayload, tenant_id: tenantId })
       .select()
       .single();
 
     if (!error && data) {
-      const pedido = data as EstampariaPedido;
+      const pedido = { ...data, ...metaExt } as EstampariaPedido;
+      writeOsMeta(slug, pedido.id, metaExt);
       let lancamento: EstampariaLancamento | undefined;
       if (lancarSinalNoCaixa && payload.valor_pago > 0) {
         const { data: finData } = await client
@@ -283,7 +520,7 @@ export async function criarPedido(
             pedido_id: pedido.id,
             tipo: 'entrada',
             categoria: 'Venda Pedido',
-            descricao: `Sinal OS #${pedido.numero_os} — ${pedido.cliente_nome}`,
+            descricao: `Sinal OS #${pedido.numero_os} — ${pedido.cliente_nome} (${forma_pagamento})`,
             valor: payload.valor_pago,
             data_lancamento: new Date().toISOString().slice(0, 10),
           })
@@ -313,7 +550,7 @@ export async function criarPedido(
       pedido_id: pedido.id,
       tipo: 'entrada',
       categoria: 'Venda Pedido',
-      descricao: `Sinal OS #${pedido.numero_os} — ${pedido.cliente_nome}`,
+      descricao: `Sinal OS #${pedido.numero_os} — ${pedido.cliente_nome} (${forma_pagamento})`,
       valor: payload.valor_pago,
       data_lancamento: new Date().toISOString().slice(0, 10),
       created_at: new Date().toISOString(),
@@ -342,6 +579,28 @@ export async function avancarStatusPedido(
   const local = readLocal(slug);
   local.pedidos = local.pedidos.map((p) =>
     p.id === pedidoId ? { ...p, status: novoStatus } : p
+  );
+  writeLocal(slug, local);
+}
+
+export async function atualizarChecklistPedido(
+  slug: string,
+  source: 'supabase' | 'local',
+  pedidoId: string,
+  checklist: ChecklistProducao
+): Promise<void> {
+  if (source === 'supabase') {
+    const map = readOsMetaMap(slug);
+    if (map[pedidoId]) {
+      map[pedidoId] = { ...map[pedidoId], checklist_producao: checklist };
+      writeOsMeta(slug, pedidoId, map[pedidoId]);
+    }
+    return;
+  }
+
+  const local = readLocal(slug);
+  local.pedidos = local.pedidos.map((p) =>
+    p.id === pedidoId ? { ...p, checklist_producao: checklist } : p
   );
   writeLocal(slug, local);
 }
