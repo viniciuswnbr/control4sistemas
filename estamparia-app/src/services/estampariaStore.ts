@@ -62,6 +62,7 @@ type PedidoMetaExt = Pick<
   | 'local_estampa'
   | 'cores_estampa'
   | 'obs_costura'
+  | 'costureira'
   | 'itens'
   | 'forma_pagamento'
   | 'checklist_producao'
@@ -157,6 +158,7 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         local_estampa: 'Frente e Costa',
         cores_estampa: ['Dourado', 'Branco', 'Azul Celeste'],
         obs_costura: 'Gola V mais fechada (padrão atletica) e aumentar 2 dedos no comprimento da barra.',
+        costureira: 'Dona Sônia',
         itens: [
           {
             id: 'seed-item-1',
@@ -213,6 +215,7 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         local_estampa: 'Frente',
         cores_estampa: ['Laranja Neon', 'Branco'],
         obs_costura: 'Manga corte reto tradicional. Conferir costura reforçada no ombro.',
+        costureira: 'Dona Maria',
         itens: [
           {
             id: 'seed-item-3',
@@ -474,6 +477,7 @@ export async function criarPedido(
     local_estampa,
     cores_estampa,
     obs_costura,
+    costureira,
     itens,
     forma_pagamento,
     checklist_producao,
@@ -492,6 +496,7 @@ export async function criarPedido(
     local_estampa,
     cores_estampa,
     obs_costura,
+    costureira,
     itens,
     forma_pagamento,
     checklist_producao,

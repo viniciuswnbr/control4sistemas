@@ -97,8 +97,9 @@ export function TabOrdemServico({
     }
   }, [dtfExterno]);
 
-  // Observações de Costura
+  // Observações de Costura & Costureira
   const [obsCostura, setObsCostura] = useState<string>('');
+  const [costureira, setCostureira] = useState<string>('');
 
   // Tabela dinâmica de itens
   const [itens, setItens] = useState<ItemPedidoOS[]>([
@@ -266,6 +267,7 @@ export function TabOrdemServico({
           local_estampa: localEstampa,
           cores_estampa: coresEstampa,
           obs_costura: obsCostura.trim(),
+          costureira: costureira.trim() || undefined,
           itens,
           forma_pagamento: formaPagamento,
           checklist_producao: checklistInicial,
@@ -287,6 +289,7 @@ export function TabOrdemServico({
       setClienteNome('');
       setClienteWhatsapp('');
       setObsCostura('');
+      setCostureira('');
       onAbrirSaidaOS(pedidoSalvo);
     } finally {
       setSalvando(false);
@@ -629,14 +632,26 @@ export function TabOrdemServico({
         </div>
       </section>
 
-      {/* 4. OBSERVAÇÕES DE COSTURA (DESTAQUE CRÍTICO ÂMBAR) */}
-      <section className="rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 space-y-2">
+      {/* 4. OBSERVAÇÕES DE COSTURA & COSTUREIRA (DESTAQUE CRÍTICO ÂMBAR) */}
+      <section className="rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 space-y-2.5">
         <div className="flex items-center gap-2 text-amber-900">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
           <h3 className="text-xs font-extrabold uppercase tracking-wider">
-            Observações de Costura (Alerta Fábrica)
+            Costura & Observações (Alerta Fábrica)
           </h3>
         </div>
+        <label className="block">
+          <span className="text-[11px] font-bold text-amber-900">
+            Costureira Responsável
+          </span>
+          <input
+            type="text"
+            value={costureira}
+            onChange={(e) => setCostureira(e.target.value)}
+            placeholder="Ex: Dona Sônia, Dona Maria..."
+            className="mt-1 w-full rounded-xl bg-white border border-amber-300 px-3 py-2 text-xs font-semibold text-amber-950 placeholder:text-amber-700/50 focus:border-amber-600 focus:outline-none"
+          />
+        </label>
         <textarea
           rows={2}
           value={obsCostura}

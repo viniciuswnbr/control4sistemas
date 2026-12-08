@@ -88,6 +88,7 @@ export interface EstampariaPedido {
   local_estampa: LocalEstampa;
   cores_estampa: string[];
   obs_costura: string;
+  costureira?: string;
   itens: ItemPedidoOS[];
   forma_pagamento: FormaPagamento;
   checklist_producao: ChecklistProducao;

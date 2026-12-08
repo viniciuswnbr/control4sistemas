@@ -373,11 +373,18 @@ export function ModalSaidaOS({
 
                 {/* OBSERVAÇÕES DE COSTURA (DESTAQUE ÂMBAR CRÍTICO) */}
                 <div className="rounded-xl bg-amber-50 border-2 border-amber-400 p-3 space-y-1">
-                  <div className="flex items-center gap-1.5 text-amber-800">
-                    <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
-                    <span className="text-xs font-extrabold uppercase tracking-wide">
-                      Observações de Costura (Sob Medida)
-                    </span>
+                  <div className="flex items-center justify-between gap-2 text-amber-800">
+                    <div className="flex items-center gap-1.5">
+                      <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+                      <span className="text-xs font-extrabold uppercase tracking-wide">
+                        Observações de Costura
+                      </span>
+                    </div>
+                    {pedido.costureira && (
+                      <span className="rounded-md bg-amber-200/70 px-2 py-0.5 text-[11px] font-extrabold text-amber-950">
+                        Costureira: {pedido.costureira}
+                      </span>
+                    )}
                   </div>
                   <p className="text-xs font-semibold text-amber-950 leading-relaxed">
                     {pedido.obs_costura.trim()
