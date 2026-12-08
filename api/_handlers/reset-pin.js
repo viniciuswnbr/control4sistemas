@@ -1,7 +1,7 @@
 'use strict';
 
 const crypto = require('crypto');
-const { sendResendEmail } = require('./_email');
+const { sendResendEmail } = require('../_email');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
 const SUPABASE_SERVICE_KEY =

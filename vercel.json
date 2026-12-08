@@ -13,6 +13,34 @@
   ],
   "rewrites": [
     {
+      "source": "/api/health-links",
+      "destination": "/api/ops?fn=health-links"
+    },
+    {
+      "source": "/api/save-preview-lead",
+      "destination": "/api/ops?fn=save-preview-lead"
+    },
+    {
+      "source": "/api/check-activation",
+      "destination": "/api/ops?fn=check-activation"
+    },
+    {
+      "source": "/api/ocr-catalog",
+      "destination": "/api/ops?fn=ocr-catalog"
+    },
+    {
+      "source": "/api/feature-request",
+      "destination": "/api/ops?fn=feature-request"
+    },
+    {
+      "source": "/api/reset-pin",
+      "destination": "/api/ops?fn=reset-pin"
+    },
+    {
+      "source": "/api/generate-copy",
+      "destination": "/api/ops?fn=generate-copy"
+    },
+    {
       "source": "/kit-parceiro",
       "destination": "/kit-parceiro.html"
     },
