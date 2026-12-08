@@ -13,6 +13,15 @@ const PRODUCTS = {
     hotmartOfferCode: 'iz12wh6q',
     isLabs: false
   },
+  'sistema-por-audio': {
+    code: 'sistema-por-audio',
+    name: 'Sistema Sob Medida por Áudio',
+    badge: 'Implantação Assistida',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+    hotmartOfferCode: '9wdm2ev8',
+    isLabs: false
+  },
   'crm-estamparia': {
     code: 'crm-estamparia',
     name: 'CRM & Produção Estamparia',
@@ -215,7 +224,7 @@ const HOTMART_OFFER_TO_PRODUCTS = {
     'obra-express',
     'locacao-express'
   ],
-  '9wdm2ev8': ['crm-estamparia', 'agenda-express', 'imob-express', 'auto-vitrine', 'estetica-agenda'],
+  '9wdm2ev8': ['crm-estamparia', 'agenda-express', 'imob-express', 'auto-vitrine', 'estetica-agenda', 'sistema-por-audio'],
   iz12wh6q: ['vitrine-express'],
   t108789332b: ['vitrine-express']
 };

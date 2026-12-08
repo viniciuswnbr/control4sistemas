@@ -53,6 +53,10 @@
       "destination": "/loja-ativa.html"
     },
     {
+      "source": "/sistema-por-audio",
+      "destination": "/sistema-por-audio.html"
+    },
+    {
       "source": "/duvidas",
       "destination": "/duvidas.html"
     },

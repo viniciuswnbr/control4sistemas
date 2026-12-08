@@ -30,6 +30,29 @@
         'Garantia Hotmart 7 dias + zero comissão por venda'
       ]
     },
+    'sistema-por-audio': {
+      code: 'sistema-por-audio',
+      name: 'Sistema Sob Medida por Áudio',
+      category: 'gestao',
+      badge: 'Implantação Assistida',
+      badgeTone: 'sky',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Implantação Assistida • Pagamento único',
+      tagline: 'Mande um áudio de 1 minuto no WhatsApp explicando como você trabalha e receba seu painel pronto no celular em 24h.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      testUrl: '/sistema-por-audio',
+      activateUrl: '/ativar?produto=sistema-por-audio',
+      ctaLabel: 'Ativar Sistema por Áudio',
+      isLabs: false,
+      deliverables: [
+        'Construção assistida a partir do seu áudio no WhatsApp (zero formulários)',
+        'Base pronta em 24h adaptada aos termos e cálculos do seu negócio',
+        'Painel instalado no celular (PWA) sem mensalidade nem taxa por usuário',
+        'Evolução e ajustes posteriores também por áudio no WhatsApp'
+      ]
+    },
     'crm-estamparia': {
       code: 'crm-estamparia',
       name: 'CRM & Produção Estamparia',
