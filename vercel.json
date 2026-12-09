@@ -164,11 +164,11 @@
     },
     {
       "source": "/pagar",
-      "destination": "/pagar.html"
+      "destination": "/pagar"
     },
     {
       "source": "/pagar/:cliente",
-      "destination": "/pagar.html"
+      "destination": "/pagar"
     },
     {
       "source": "/loja/:slug/styles.css",
@@ -199,11 +199,11 @@
     },
     {
       "source": "/estamparia",
-      "destination": "/estamparia/index.html"
+      "destination": "/estamparia"
     },
     {
       "source": "/estamparia/:slug",
-      "destination": "/estamparia/index.html"
+      "destination": "/estamparia"
     },
     {
       "source": "/demo-crm-estamparia",
@@ -215,83 +215,83 @@
     },
     {
       "source": "/app",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/app/:code",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/orcamento-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/cardapio-qr",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/agenda-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/encomendas-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/consignado-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/contratos-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/calc-pro",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/kit-balcao",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/cofre-whatsapp",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/imob-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/auto-vitrine",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/marmita-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/mensalidade-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/os-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/obra-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/estetica-agenda",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/locacao-express",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/financas-casal",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/ecosystem-state.txt",
