@@ -545,7 +545,7 @@
         'Histórico organizado de todos os recibos e termos emitidos'
       ],
       fields: [
-        { id: 'docType', label: 'Tipo de Documento', type: 'select', options: ['Recibo de Pagamento', 'Recibo de Sinal / Entrada', 'Recibo de Prestação Autônoma', 'Contrato de Prestação de Serviço', 'Termo de Garantia'], defaultValue: 'Recibo de Pagamento' },
+        { id: 'docType', label: 'Modelo de Documento', type: 'select', options: ['Recibo de Pagamento', 'Recibo de Sinal / Entrada', 'Recibo de Prestação Autônoma', 'Contrato de Prestação de Serviço', 'Contrato de Locação / Aluguel', 'Contrato de Parceria / NDA', 'Termo de Garantia'], defaultValue: 'Recibo de Pagamento' },
         { id: 'client', label: 'Nome / Razão Social do Cliente', type: 'text', placeholder: 'Ex: João Pedro Almeida', required: true },
         { id: 'docId', label: 'CPF / CNPJ do Cliente', type: 'text', placeholder: 'Ex: 123.456.789-00' },
         { id: 'subject', label: 'Objeto / Referente a', type: 'text', placeholder: 'Ex: Instalação de 2 câmeras Wi-Fi + configuração', required: true },
@@ -876,13 +876,13 @@
       category: 'vendas',
       categoryLabel: 'Vendas & Atendimento',
       badge: 'Labs • Acesso Fundador',
-      price: 247,
-      priceFormatted: 'R$ 247',
+      price: 197,
+      priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Portfólio rápido de imóveis para venda e locação com filtro de bairro, valor e agendamento de visita no WhatsApp.',
       route: '/imob-express',
-      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-      hotmartOfferCode: '9wdm2ev8',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
       recordType: 'imovel',
       primaryLabel: 'Cadastrar Imóvel',
       deliverables: [
@@ -992,15 +992,15 @@
     },
     'marmita-express': {
       code: 'marmita-express',
-      name: 'Cardápio & Combos Marmitaria',
-      shortName: 'Marmita Express',
+      name: 'Sistema para Pizzaria & Marmitaria',
+      shortName: 'Pizzaria & Marmita',
       category: 'vendas',
       categoryLabel: 'Vendas & Atendimento',
       badge: 'Labs • Acesso Fundador',
       price: 197,
       priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
-      tagline: 'Gerencie marmitas do dia, combos semanais e pacotes fitness com pedido rápido e taxa de entrega.',
+      tagline: 'Gerencie pizzas, marmitas do dia, combos semanais e pedidos rápidos com taxa de entrega no WhatsApp.',
       route: '/marmita-express',
       checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
       hotmartOfferCode: 'a4hxo75s',
@@ -1180,13 +1180,13 @@
       category: 'gestao',
       categoryLabel: 'Gestão & Produção',
       badge: 'Labs • Acesso Fundador',
-      price: 197,
-      priceFormatted: 'R$ 197',
+      price: 247,
+      priceFormatted: 'R$ 247',
       billing: 'Acesso Fundador • Pagamento único',
       tagline: 'Acompanhe etapas da obra, materiais, diárias e pagamentos por cliente sem planilhas travadas.',
       route: '/obra-express',
-      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-      hotmartOfferCode: 'a4hxo75s',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
       recordType: 'obra',
       primaryLabel: 'Lançar Etapa / Gasto',
       deliverables: [
@@ -1240,18 +1240,18 @@
     },
     'estetica-agenda': {
       code: 'estetica-agenda',
-      name: 'Agenda & Pacotes para Estética',
-      shortName: 'Estética Agenda',
+      name: 'Sistema para Salão & Estética',
+      shortName: 'Salão & Estética',
       category: 'vendas',
       categoryLabel: 'Vendas & Atendimento',
       badge: 'Labs • Acesso Fundador',
-      price: 247,
-      priceFormatted: 'R$ 247',
+      price: 197,
+      priceFormatted: 'R$ 197',
       billing: 'Acesso Fundador • Pagamento único',
-      tagline: 'Controle sessões de pacotes fechados, retornos e confirmação automática de horário no WhatsApp.',
+      tagline: 'Controle atendimentos, sessões de pacotes fechados, retornos e confirmação automática no WhatsApp.',
       route: '/estetica-agenda',
-      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-      hotmartOfferCode: '9wdm2ev8',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
       recordType: 'sessao',
       primaryLabel: 'Novo Pacote / Sessão',
       deliverables: [
@@ -2150,6 +2150,252 @@
       formatWhatsApp: function (r) {
         var c = APPS['cupons-express'].computeRecord(r);
         return ['*CUPOM LIBERADO!*', 'Use o código *' + String(r.code || 'CUPOM').toUpperCase() + '* e ganhe *' + c.highlightValue + '*', toNum(r.minOrder) > 0 ? 'Válido para pedidos a partir de ' + brl(r.minOrder) : 'Sem valor mínimo!'].join('\n');
+      }
+    },
+
+    'oficina-express': {
+      code: 'oficina-express',
+      name: 'Sistema para Oficina & Mecânica',
+      shortName: 'Oficina Express',
+      category: 'gestao',
+      categoryLabel: 'Gestão & Produção',
+      badge: 'Labs • Acesso Fundador',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Controle veículos no pátio, placa, peças, mão de obra, status de reparo e aprovação de orçamento no WhatsApp.',
+      route: '/oficina-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      recordType: 'oficina_os',
+      primaryLabel: 'Abrir Ordem de Oficina',
+      deliverables: [
+        'Ficha por veículo com placa, km, diagnóstico e peças',
+        'Separação clara de valor de peças vs. mão de obra',
+        'Pedido de aprovação de orçamento pronto no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'vehicle', label: 'Veículo / Placa', type: 'text', placeholder: 'Ex: Onix 1.0 • ABC-1D23', required: true },
+        { id: 'client', label: 'Cliente', type: 'text', placeholder: 'Ex: Roberto Lima', required: true },
+        { id: 'service', label: 'Serviço / Diagnóstico', type: 'text', placeholder: 'Ex: Troca de kit embreagem + óleo', required: true },
+        { id: 'parts', label: 'Peças (R$)', type: 'number', defaultValue: 680, step: '10' },
+        { id: 'labor', label: 'Mão de Obra (R$)', type: 'number', defaultValue: 350, step: '10' },
+        { id: 'status', label: 'Status no Pátio', type: 'select', options: ['Aguardando Aprovação', 'Em Reparo', 'Pronto p/ Retirada', 'Entregue'], defaultValue: 'Em Reparo' }
+      ],
+      sampleRecords: [
+        { id: 'sample-ofi-1', vehicle: 'HB20 1.6 • FGH-4J56', client: 'Carla Mendes', service: 'Revisão de freios (pastilhas + discos)', parts: 420, labor: 220, status: 'Aguardando Aprovação' },
+        { id: 'sample-ofi-2', vehicle: 'Strada 1.4 • XYZ-9K88', client: 'Transportadora Alfa', service: 'Alinhamento, balanceamento e suspensão', parts: 590, labor: 280, status: 'Pronto p/ Retirada' }
+      ],
+      computeRecord: function (r) {
+        var total = Math.max(0, toNum(r.parts)) + Math.max(0, toNum(r.labor));
+        return {
+          total: total,
+          badgeText: r.status || 'Em Reparo',
+          headline: r.vehicle || 'Veículo',
+          subline: (r.client || 'Cliente') + ' • ' + (r.service || 'Serviço'),
+          highlightValue: brl(total),
+          detailLine: 'Peças: ' + brl(r.parts) + ' + Mão de obra: ' + brl(r.labor)
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        var ready = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          var c = APPS['oficina-express'].computeRecord(records[i]);
+          total += c.total;
+          if (records[i].status === 'Pronto p/ Retirada') ready += 1;
+        }
+        return [
+          { label: 'Veículos no Pátio', value: String(records.length), tone: 'sky' },
+          { label: 'Prontos p/ Retirada', value: String(ready), tone: 'amber' },
+          { label: 'Faturamento Previsto', value: brl(total), tone: 'emerald' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        var c = APPS['oficina-express'].computeRecord(r);
+        return ['*ORÇAMENTO / STATUS OFICINA*', 'Veículo: *' + (r.vehicle || '-') + '*', 'Cliente: ' + (r.client || '-'), 'Serviço: ' + (r.service || '-'), 'Peças: ' + brl(r.parts) + ' | Mão de obra: ' + brl(r.labor), '*Total: ' + brl(c.total) + '*', 'Status: ' + (r.status || '-')].join('\n');
+      }
+    },
+
+    'petshop-express': {
+      code: 'petshop-express',
+      name: 'Sistema para Pet Shop Express',
+      shortName: 'Pet Shop Express',
+      category: 'gestao',
+      categoryLabel: 'Gestão & Produção',
+      badge: 'Labs • Acesso Fundador',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize agendamentos de banho e tosa, porte do pet, pacotes mensais e aviso de pet pronto no WhatsApp.',
+      route: '/petshop-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      recordType: 'pet_atendimento',
+      primaryLabel: 'Agendar Banho / Tosa',
+      deliverables: [
+        'Agenda de banho, tosa e hidratação com porte do pet',
+        'Controle de tutor, telefone e status (Em Banho / Pronto)',
+        'Aviso automático de "Pet pronto para buscar" no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'petName', label: 'Nome do Pet & Raça', type: 'text', placeholder: 'Ex: Thor (Golden Retriever)', required: true },
+        { id: 'tutor', label: 'Nome do Tutor', type: 'text', placeholder: 'Ex: Fernanda Souza', required: true },
+        { id: 'service', label: 'Serviço', type: 'select', options: ['Banho & Tosa Higiênica', 'Banho + Tosa Completa', 'Banho Simples', 'Pacote Mensal (4 banhos)'], defaultValue: 'Banho & Tosa Higiênica' },
+        { id: 'size', label: 'Porte', type: 'select', options: ['Pequeno', 'Médio', 'Grande'], defaultValue: 'Médio' },
+        { id: 'price', label: 'Valor (R$)', type: 'number', defaultValue: 95, step: '5', required: true },
+        { id: 'status', label: 'Status', type: 'select', options: ['Agendado', 'Em Atendimento', 'Pronto p/ Buscar', 'Entregue'], defaultValue: 'Agendado' }
+      ],
+      sampleRecords: [
+        { id: 'sample-pet-1', petName: 'Mel (Shih-tzu)', tutor: 'Juliana Alves', service: 'Banho + Tosa Completa', size: 'Pequeno', price: 85, status: 'Pronto p/ Buscar' },
+        { id: 'sample-pet-2', petName: 'Rex (Border Collie)', tutor: 'Lucas Martins', service: 'Pacote Mensal (4 banhos)', size: 'Médio', price: 280, status: 'Agendado' }
+      ],
+      computeRecord: function (r) {
+        var val = Math.max(0, toNum(r.price));
+        return {
+          val: val,
+          badgeText: (r.size || 'Médio') + ' • ' + (r.status || 'Agendado'),
+          headline: r.petName || 'Pet',
+          subline: 'Tutor: ' + (r.tutor || '-') + ' • ' + (r.service || 'Banho'),
+          highlightValue: brl(val),
+          detailLine: 'Clique em WhatsApp para avisar o tutor'
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        var ready = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          total += Math.max(0, toNum(records[i].price));
+          if (records[i].status === 'Pronto p/ Buscar') ready += 1;
+        }
+        return [
+          { label: 'Pets na Agenda', value: String(records.length), tone: 'sky' },
+          { label: 'Prontos p/ Buscar', value: String(ready), tone: 'amber' },
+          { label: 'Previsão do Dia', value: brl(total), tone: 'emerald' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*PET SHOP EXPRESS*', 'Olá, *' + (r.tutor || 'tutor') + '*!', 'Atualização de *' + (r.petName || 'seu pet') + '* (' + (r.service || 'Banho') + '): *' + (r.status || 'Pronto') + '*.'].join('\n');
+      }
+    },
+
+    'advocacia-express': {
+      code: 'advocacia-express',
+      name: 'Kit para Advocacia Express',
+      shortName: 'Advocacia Express',
+      category: 'documentos',
+      categoryLabel: 'Documentos & Balcão',
+      badge: 'Labs • Acesso Fundador',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Gerencie atendimentos iniciais, contratos de honorários, prazos de audiência e atualização de processos no WhatsApp.',
+      route: '/advocacia-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      recordType: 'caso_juridico',
+      primaryLabel: 'Novo Caso / Atendimento',
+      deliverables: [
+        'Controle de clientes, área jurídica, nº do processo e honorários',
+        'Registro de prazos e próximo andamento do caso',
+        'Atualização formal pronta para enviar ao cliente no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'client', label: 'Nome do Cliente', type: 'text', placeholder: 'Ex: Eduardo Pereira', required: true },
+        { id: 'area', label: 'Área', type: 'select', options: ['Trabalhista', 'Cível / Consumidor', 'Família', 'Previdenciário', 'Empresarial'], defaultValue: 'Cível / Consumidor' },
+        { id: 'caseNumber', label: 'Nº Processo / Referência', type: 'text', placeholder: 'Ex: 1004521-88.2026.8.26.0100' },
+        { id: 'stage', label: 'Andamento Atual', type: 'text', placeholder: 'Ex: Aguardando audiência de conciliação', required: true },
+        { id: 'fee', label: 'Honorários Combinados (R$)', type: 'number', defaultValue: 2500, step: '100' },
+        { id: 'nextDate', label: 'Próximo Prazo / Data', type: 'text', placeholder: 'Ex: 18/12/2026 14h' }
+      ],
+      sampleRecords: [
+        { id: 'sample-adv-1', client: 'Marina Almeida', area: 'Cível / Consumidor', caseNumber: '1023490-12.2026.8.26.0100', stage: 'Petição inicial protocolada', fee: 2400, nextDate: '22/12/2026' }
+      ],
+      computeRecord: function (r) {
+        var fee = Math.max(0, toNum(r.fee));
+        return {
+          fee: fee,
+          badgeText: (r.area || 'Jurídico') + (r.nextDate ? ' • Prazo: ' + r.nextDate : ''),
+          headline: r.client || 'Cliente',
+          subline: (r.caseNumber ? 'Proc: ' + r.caseNumber + ' • ' : '') + (r.stage || 'Em andamento'),
+          highlightValue: brl(fee),
+          detailLine: 'Resumo de andamento pronto para WhatsApp'
+        };
+      },
+      computeSummary: function (records) {
+        var total = 0;
+        for (var i = 0; i < records.length; i += 1) total += Math.max(0, toNum(records[i].fee));
+        return [
+          { label: 'Casos Ativos', value: String(records.length), tone: 'sky' },
+          { label: 'Honorários Contratados', value: brl(total), tone: 'emerald' },
+          { label: 'Comunicação', value: 'WhatsApp Direto', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*ATUALIZAÇÃO DE PROCESSO*', 'Cliente: *' + (r.client || '-') + '*', r.caseNumber ? 'Processo: ' + r.caseNumber : '', 'Área: ' + (r.area || '-'), 'Andamento: ' + (r.stage || '-'), r.nextDate ? 'Próxima data: *' + r.nextDate + '*' : ''].filter(Boolean).join('\n');
+      }
+    },
+
+    'curriculo-express': {
+      code: 'curriculo-express',
+      name: 'Gerador de Currículo & Portfólio Express',
+      shortName: 'Currículo Express',
+      category: 'documentos',
+      categoryLabel: 'Documentos & Balcão',
+      badge: 'Labs • Acesso Fundador',
+      price: 67,
+      priceFormatted: 'R$ 67',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Monte currículo limpo em PDF A4 e apresentação profissional de portfólio para enviar direto para recrutadores.',
+      route: '/curriculo-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
+      hotmartOfferCode: '9sf8dtw1',
+      recordType: 'curriculo',
+      primaryLabel: 'Gerar / Salvar Currículo',
+      deliverables: [
+        'Layout limpo A4 otimizado para impressão e PDF',
+        'Estrutura direta: Objetivo, Experiência, Formação e Links',
+        'Mensagem de apresentação pronta para enviar no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'fullName', label: 'Nome Completo', type: 'text', placeholder: 'Ex: Bruno Henrique Ferreira', required: true },
+        { id: 'role', label: 'Cargo / Área Pretendida', type: 'text', placeholder: 'Ex: Analista Administrativo / Financeiro', required: true },
+        { id: 'city', label: 'Cidade / UF', type: 'text', defaultValue: 'São Paulo / SP' },
+        { id: 'experience', label: 'Resumo de Experiência', type: 'textarea', placeholder: 'Ex: 4 anos em contas a pagar, conciliação bancária e Excel avançado.' },
+        { id: 'portfolioUrl', label: 'LinkedIn / Portfólio (opcional)', type: 'text', placeholder: 'Ex: linkedin.com/in/brunoferreira' }
+      ],
+      sampleRecords: [
+        {
+          id: 'sample-cur-1',
+          fullName: 'Larissa Nogueira',
+          role: 'Assistente Comercial & Atendimento',
+          city: 'Belo Horizonte / MG',
+          experience: '3 anos em vendas internas, CRM e pós-venda via WhatsApp.',
+          portfolioUrl: 'linkedin.com/in/larissanogueira'
+        }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: r.city || 'Brasil',
+          headline: r.fullName || 'Candidato',
+          subline: r.role || 'Objetivo profissional',
+          highlightValue: 'PDF A4',
+          detailLine: r.experience || 'Resumo profissional'
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Versões Salvas', value: String(records.length), tone: 'sky' },
+          { label: 'Formato', value: 'PDF A4 Limpo', tone: 'emerald' },
+          { label: 'Envio', value: 'WhatsApp + E-mail', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['Olá! Segue minha apresentação profissional:', '*' + (r.fullName || '-') + '* — ' + (r.role || '-'), r.city ? 'Local: ' + r.city : '', r.experience ? 'Resumo: ' + r.experience : '', r.portfolioUrl ? 'Link: ' + r.portfolioUrl : ''].filter(Boolean).join('\n');
       }
     }
   };

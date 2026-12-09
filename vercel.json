@@ -339,6 +339,22 @@
       "destination": "/app"
     },
     {
+      "source": "/oficina-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/petshop-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/advocacia-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/curriculo-express",
+      "destination": "/app"
+    },
+    {
       "source": "/ecosystem-state.txt",
       "destination": "https://control4-hq.vercel.app/ecosystem-state.txt"
     }
