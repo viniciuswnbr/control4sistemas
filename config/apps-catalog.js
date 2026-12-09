@@ -2755,8 +2755,8 @@
       deliverables: [
         'E-book direto ao ponto em PDF para leitura no celular ou computador',
         'Planner de aplicação em PDF pronto para imprimir ou preencher',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'module', label: 'Capítulo / Etapa', type: 'text', placeholder: 'Ex: Semana 1 — Diagnóstico e Meta', required: true },
@@ -2839,7 +2839,7 @@
         'Abas prontas de Entradas, Saídas, Meta Mensal e Resumo Anual',
         'Compatível com Google Sheets e Microsoft Excel',
         'Entrega do link/arquivo via WhatsApp e e-mail em até 24h',
-        'Garantia Hotmart 7 dias'
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'desc', label: 'Descrição', type: 'text', placeholder: 'Ex: Receita Serviços Semana 1', required: true },
@@ -2889,7 +2889,7 @@
         'Template duplicável com 1 clique para sua conta gratuita do Notion',
         'Painéis de Tarefas, Projetos, Notas e Metas semanais',
         'Guia rápido de uso + entrega via WhatsApp/e-mail em até 24h',
-        'Garantia Hotmart 7 dias'
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'pageName', label: 'Página / Base do Notion', type: 'text', placeholder: 'Ex: Painel Semanal de Tarefas', required: true },
@@ -2929,8 +2929,8 @@
       deliverables: [
         'Visão Diária, Semanal e Mensal em PDF A4 limpo',
         'Blocos de prioridades, hábitos e revisão da semana',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'day', label: 'Dia / Semana', type: 'text', placeholder: 'Ex: Segunda-feira', required: true },
@@ -2971,7 +2971,7 @@
         'Modelos para Abordagem, Orçamento, Follow-up e Reativação',
         'Cópia em 1 clique direto para o WhatsApp',
         'Entrega organizada via WhatsApp / e-mail em até 24h',
-        'Garantia Hotmart 7 dias'
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'stage', label: 'Momento da Conversa', type: 'select', options: ['Primeiro Contato', 'Envio de Orçamento', 'Follow-up 48h', 'Quebra de Objeção', 'Reativação de Cliente'], defaultValue: 'Follow-up 48h' },
@@ -3011,8 +3011,8 @@
       deliverables: [
         'Quadros de acompanhamento para desafios de 21 e 30 dias',
         'Checklist diário imprimível e versão digital',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'habit', label: 'Hábito do Desafio', type: 'text', placeholder: 'Ex: Caminhar 20 min + 2L de água', required: true },
@@ -3052,8 +3052,8 @@
       deliverables: [
         'Mapa mensal de hábitos + escala visual de humor e energia',
         'Versão imprimível A4 + guia de preenchimento rápido',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'date', label: 'Data', type: 'text', defaultValue: '09/12/2026', required: true },
@@ -3094,7 +3094,7 @@
         'Fichas de treino A/B/C para fazer em casa sem aparelhos',
         'Progressão semanal para iniciantes e intermediários',
         'Entrega do guia PDF via WhatsApp e e-mail em até 24h',
-        'Garantia Hotmart 7 dias'
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'workout', label: 'Treino / Dia', type: 'text', placeholder: 'Ex: Treino A — Superiores + Core', required: true },
@@ -3134,8 +3134,8 @@
       deliverables: [
         'Diário noturno e matinal em PDF para mapear qualidade do sono',
         'Guia prático de higiene do sono e respiração',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'date', label: 'Data', type: 'text', defaultValue: '09/12/2026', required: true },
@@ -3176,8 +3176,8 @@
       deliverables: [
         'Sessões curtas para Manhã (Foco), Pausa (Ansiedade) e Noite (Sono)',
         'Guia de respiração e roteiro impresso de apoio',
-        'Entrega via WhatsApp / e-mail em até 24h (áudios finais fornecidos pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        '7 roteiros completos em PDF (áudios em gravação — entrega em até 24h por WhatsApp/e-mail após confirmação)',
+        'Garantia do produtor de 7 dias'
       ],
       fields: [
         { id: 'session', label: 'Sessão / Tema', type: 'text', placeholder: 'Ex: Respiração para Desacelerar (7 min)', required: true },

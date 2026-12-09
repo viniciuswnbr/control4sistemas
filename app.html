@@ -348,6 +348,7 @@
     </div>
   </div>
 
+  <script src="/config/ct4-funnel.js"></script>
   <script src="/js/referral-tracker.js"></script>
   <script src="/js/labs-cloud-auth.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
@@ -396,7 +397,11 @@
       document.getElementById('form-heading').textContent = app.primaryLabel;
 
       var ctaBtn = document.getElementById('labs-cta-btn');
-      ctaBtn.href = '/ativar?produto=' + encodeURIComponent(app.code);
+      var kitCheckoutUrl =
+        window.CT4_FUNNEL && typeof window.CT4_FUNNEL.getKitCheckoutUrl === 'function'
+          ? window.CT4_FUNNEL.getKitCheckoutUrl(app.code)
+          : '';
+      ctaBtn.href = kitCheckoutUrl || ('/ativar?produto=' + encodeURIComponent(app.code));
       ctaBtn.textContent = '🚀 Garantir Acesso Fundador (' + app.priceFormatted + ' único)';
 
       // Entregáveis

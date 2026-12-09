@@ -992,8 +992,8 @@
       deliverables: [
         'E-book direto ao ponto em PDF para leitura no celular ou computador',
         'Planner de aplicação em PDF pronto para imprimir ou preencher',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ]
     },
     'prompts-express': {
@@ -1039,7 +1039,7 @@
         'Abas prontas de Entradas, Saídas, Meta Mensal e Resumo Anual',
         'Compatível com Google Sheets e Microsoft Excel',
         'Entrega do link/arquivo via WhatsApp e e-mail em até 24h',
-        'Garantia Hotmart 7 dias'
+        'Garantia do produtor de 7 dias'
       ]
     },
     'template-notion-express': {
@@ -1062,7 +1062,7 @@
         'Template duplicável com 1 clique para sua conta gratuita do Notion',
         'Painéis de Tarefas, Projetos, Notas e Metas semanais',
         'Guia rápido de uso + entrega via WhatsApp/e-mail em até 24h',
-        'Garantia Hotmart 7 dias'
+        'Garantia do produtor de 7 dias'
       ]
     },
     'planner-express': {
@@ -1084,8 +1084,8 @@
       deliverables: [
         'Visão Diária, Semanal e Mensal em PDF A4 limpo',
         'Blocos de prioridades, hábitos e revisão da semana',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ]
     },
     'scripts-whatsapp-express': {
@@ -1108,7 +1108,7 @@
         'Modelos para Abordagem, Orçamento, Follow-up e Reativação',
         'Cópia em 1 clique direto para o WhatsApp',
         'Entrega organizada via WhatsApp / e-mail em até 24h',
-        'Garantia Hotmart 7 dias'
+        'Garantia do produtor de 7 dias'
       ]
     },
     'desafio-habitos-express': {
@@ -1130,8 +1130,8 @@
       deliverables: [
         'Quadros de acompanhamento para desafios de 21 e 30 dias',
         'Checklist diário imprimível e versão digital',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ]
     },
     'tracker-habitos-express': {
@@ -1153,8 +1153,8 @@
       deliverables: [
         'Mapa mensal de hábitos + escala visual de humor e energia',
         'Versão imprimível A4 + guia de preenchimento rápido',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ]
     },
     'treino-casa-express': {
@@ -1177,7 +1177,7 @@
         'Fichas de treino A/B/C para fazer em casa sem aparelhos',
         'Progressão semanal para iniciantes e intermediários',
         'Entrega do guia PDF via WhatsApp e e-mail em até 24h',
-        'Garantia Hotmart 7 dias'
+        'Garantia do produtor de 7 dias'
       ]
     },
     'diario-sono-express': {
@@ -1199,8 +1199,8 @@
       deliverables: [
         'Diário noturno e matinal em PDF para mapear qualidade do sono',
         'Guia prático de higiene do sono e respiração',
-        'Entrega via WhatsApp / e-mail após confirmação (arquivo final fornecido pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
+        'Garantia do produtor de 7 dias'
       ]
     },
     'meditacao-express': {
@@ -1222,8 +1222,8 @@
       deliverables: [
         'Sessões curtas para Manhã (Foco), Pausa (Ansiedade) e Noite (Sono)',
         'Guia de respiração e roteiro impresso de apoio',
-        'Entrega via WhatsApp / e-mail em até 24h (áudios finais fornecidos pelo produtor)',
-        'Garantia Hotmart 7 dias'
+        '7 roteiros completos em PDF (áudios em gravação — entrega em até 24h por WhatsApp/e-mail após confirmação)',
+        'Garantia do produtor de 7 dias'
       ]
     }
   };
