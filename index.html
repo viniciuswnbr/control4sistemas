@@ -30,13 +30,14 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "ProfessionalService",
+          "@type": ["Organization", "ProfessionalService"],
           "@id": "https://control4sistemas.com.br/#organization",
           "name": "Control 4 Sistemas",
           "url": "https://control4sistemas.com.br/",
+          "logo": "https://control4sistemas.com.br/favicon.svg",
           "email": "contato@control4sistemas.com.br",
           "telephone": "+55-12-98860-0746",
-          "description": "Desenvolvimento de sistemas web sob medida, catálogos digitais com checkout no WhatsApp (Vitrine Express), sites institucionais de alta conversão e automação empresarial no Vale do Paraíba - SP.",
+          "description": "Sistemas web prontos e sob medida construídos por áudio ou foto de caderno no WhatsApp, catálogos digitais (Vitrine Express) e painéis de gestão com pagamento único, sem mensalidade e ativação em até 24h.",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Taubaté",
@@ -55,63 +56,10 @@
           "knowsAbout": [
             "Desenvolvimento Web",
             "Catálogo Digital WhatsApp",
-            "Sistemas Sob Medida",
-            "Automação"
+            "Sistemas Sob Medida por Áudio",
+            "Automação",
+            "PWA para Pequenas Empresas"
           ],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Soluções e Pacotes Control 4 Sistemas",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "price": "397.00",
-                "priceCurrency": "BRL",
-                "priceSpecification": {
-                  "@type": "UnitPriceSpecification",
-                  "price": "397.00",
-                  "priceCurrency": "BRL",
-                  "unitText": "Setup inicial (a partir de) + R$ 49/mês hospedagem/suporte"
-                },
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Vitrine Express WhatsApp",
-                  "description": "Catálogo digital rápido com fotos otimizadas em WebP, carrinho WhatsApp, carrinho compartilhável, chave Pix opcional e taxa 0% sobre vendas."
-                }
-              },
-              {
-                "@type": "Offer",
-                "price": "697.00",
-                "priceCurrency": "BRL",
-                "priceSpecification": {
-                  "@type": "UnitPriceSpecification",
-                  "price": "697.00",
-                  "priceCurrency": "BRL",
-                  "unitText": "A partir de"
-                },
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Site Profissional + Google/IA",
-                  "description": "Página de alta conversão com SEO local Vale do Paraíba, Schema JSON-LD, Google Analytics 4 e botão WhatsApp."
-                }
-              },
-              {
-                "@type": "Offer",
-                "price": "1490.00",
-                "priceCurrency": "BRL",
-                "priceSpecification": {
-                  "@type": "UnitPriceSpecification",
-                  "price": "1490.00",
-                  "priceCurrency": "BRL",
-                  "unitText": "A partir de"
-                },
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Sistema & Automação Sob Medida",
-                  "description": "Painéis de gestão, integrações Supabase/APIs e fluxos personalizados sem cobrança por usuário."
-                }
-              }
-            ]
-          },
           "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+55-12-98860-0746",
@@ -123,23 +71,52 @@
           ]
         },
         {
+          "@type": "SoftwareApplication",
+          "@id": "https://control4sistemas.com.br/#software",
+          "name": "Ecossistema Control 4 Sistemas",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Android, iOS (PWA)",
+          "url": "https://control4sistemas.com.br/ecossistema",
+          "description": "Plataforma com 22 sistemas web prontos e criação de sistema sob medida por áudio ou foto de caderno no WhatsApp, com pagamento único entre R$ 37,00 e R$ 397,00, sem mensalidade e ativação em até 24h.",
+          "provider": {
+            "@id": "https://control4sistemas.com.br/#organization"
+          },
+          "offers": {
+            "@type": "AggregateOffer",
+            "lowPrice": "37.00",
+            "highPrice": "397.00",
+            "priceCurrency": "BRL",
+            "offerCount": "22",
+            "availability": "https://schema.org/InStock",
+            "url": "https://control4sistemas.com.br/ecossistema"
+          }
+        },
+        {
           "@type": "FAQPage",
           "@id": "https://control4sistemas.com.br/#faqpage",
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Qual o custo-benefício e como funciona o investimento nos pacotes da Control 4 Sistemas?",
+              "name": "Os sistemas da Control 4 têm mensalidade ou são de pagamento único?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Trabalhamos com escopo fechado e custo-benefício transparente, sem cobrança por usuário cadastrado. Você investe na implantação do seu site, Vitrine Express ou sistema sob medida com preço justo para pequenas e médias empresas do Vale do Paraíba e de todo o Brasil."
+                "text": "Os sistemas do ecossistema Control 4 (de R$ 37,00 a R$ 397,00) funcionam com pagamento único e sem mensalidade obrigatória. Você ativa seu painel em até 24h, sem taxa por usuário e com 0% de comissão sobre vendas."
               }
             },
             {
               "@type": "Question",
-              "name": "Qual é o prazo de entrega para Vitrine Express, sites e sistemas?",
+              "name": "Como funciona a criação de sistema por áudio ou foto no WhatsApp?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Soluções rápidas como a Vitrine Express WhatsApp e sites institucionais são entregues entre 48 horas e 7 dias. Sistemas sob medida a partir das nossas bases prontas entram em produção entre 2 e 4 semanas."
+                "text": "Basta enviar um áudio de 1 minuto no WhatsApp explicando sua rotina, ou mandar fotos do seu caderno, ficha de pedido ou prints de tabela. Nossa equipe estrutura seu sistema web/PWA personalizado e entrega pronto no celular em até 24h."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qual é o prazo de entrega para Vitrine Express, sistemas prontos e sistema por áudio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Os sistemas prontos e a Vitrine Express são ativados automaticamente em até 24h após o pagamento. O Sistema Sob Medida por Áudio e Foto também tem base entregue em até 24h direto no seu celular."
               }
             },
             {
@@ -147,15 +124,7 @@
               "name": "A Vitrine Express cobra comissão ou taxa sobre vendas no WhatsApp?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Não. A taxa sobre vendas é zero: os pedidos montados no catálogo chegam formatados diretamente no WhatsApp da sua empresa, inclusive com chave Pix opcional, sem intermediários ou comissões de marketplace."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Como funcionam a hospedagem, manutenção e o suporte após a entrega?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Os projetos rodam em infraestrutura em nuvem de alta disponibilidade e baixo custo. Oferecemos plano opcional de hospedagem gerenciada, backups, ajustes e suporte técnico próximo para Taubaté, Vale do Paraíba e atendimento remoto nacional."
+                "text": "Não. A taxa sobre vendas é zero: os pedidos montados no catálogo chegam formatados diretamente no WhatsApp da sua empresa, com QR Code Pix automático e sem comissões de marketplace."
               }
             },
             {
@@ -163,7 +132,7 @@
               "name": "O catálogo e os sistemas funcionam bem no celular e os dados ficam comigo?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sim. Todas as interfaces são responsivas, leves e funcionam direto no navegador do celular, tablet ou computador, mantendo o controle total dos seus dados e cadastros."
+                "text": "Sim. Todas as interfaces funcionam no navegador e como PWA instalado no celular, tablet ou computador, com sincronização na nuvem e exportação dos dados em JSON e CSV."
               }
             }
           ]

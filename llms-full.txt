@@ -1,0 +1,387 @@
+# Control 4 Sistemas — Catálogo Técnico Completo (llms-full.txt)
+
+> Documentação estruturada de todos os 22 produtos ativos da Control 4 Sistemas e das páginas de solução por segmento. Todos os sistemas operam no navegador e como PWA no celular, com pagamento único em BRL e zero comissão sobre vendas.
+
+## Informações Gerais da Empresa
+- **Nome:** Control 4 Sistemas
+- **URL Canônica:** https://control4sistemas.com.br
+- **Proposta de Valor:** Sistemas web prontos e sistemas sob medida criados a partir de áudios e fotos de caderno/ficha no WhatsApp, entregues em até 24h com pagamento único.
+- **Checkout & Garantia:** Hotmart (produto mestre 9146140, garantia de 7 dias, ativação automática via webhook).
+- **Contato / WhatsApp:** https://wa.me/5512988600746 | contato@control4sistemas.com.br
+
+## Ficha Completa dos 22 Produtos
+
+### Vitrine Express (`vitrine-express`)
+- **Código:** `vitrine-express`
+- **Preço Único (BRL):** R$ 397 (Pagamento único • Sem taxa por venda)
+- **Categoria:** vendas | **Selo:** Consolidado
+- **Público-alvo:** Comércios locais, lojas de Instagram, confeitarias, pizzarias, pet shops, boutiques e negócios que vendem pelo WhatsApp.
+- **Problema que resolve:** Catálogo digital com pedidos no WhatsApp, Pix automático e painel próprio em 24h.
+- **Diferenciais e Entregáveis:**
+  - Loja publicada em control4sistemas.com.br/loja/sua-marca
+  - Painel Admin com PIN exclusivo + importador rápido de catálogo
+  - Pedidos estruturados direto no WhatsApp + QR Code Pix automático
+  - Garantia Hotmart 7 dias + zero comissão por venda
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/testar
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=vitrine-express
+
+### Sistema Sob Medida por Áudio (`sistema-por-audio`)
+- **Código:** `sistema-por-audio`
+- **Preço Único (BRL):** R$ 247 (Implantação Assistida • Pagamento único)
+- **Categoria:** gestao | **Selo:** Implantação Assistida
+- **Público-alvo:** Empreendedores, autônomos e pequenas empresas que controlam tudo no caderno, áudio ou planilhas e querem um sistema sob medida sem saber programar.
+- **Problema que resolve:** Mande um áudio de 1 minuto no WhatsApp explicando como você trabalha e receba seu painel pronto no celular em 24h.
+- **Diferenciais e Entregáveis:**
+  - Construção assistida a partir do seu áudio no WhatsApp (zero formulários)
+  - Base pronta em 24h adaptada aos termos e cálculos do seu negócio
+  - Painel instalado no celular (PWA) sem mensalidade nem taxa por usuário
+  - Evolução e ajustes posteriores também por áudio no WhatsApp
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/sistema-por-audio
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=sistema-por-audio
+
+### CRM & Produção Estamparia (`crm-estamparia`)
+- **Código:** `crm-estamparia`
+- **Preço Único (BRL):** R$ 247 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Estamparias, confecções DTF/serigrafia, gráficas rápidas e ateliês de personalizados.
+- **Problema que resolve:** Orçamentos, aprovação de arte, kanban de produção e controle de prazos para estamparias e personalizados.
+- **Diferenciais e Entregáveis:**
+  - Kanban visual de pedidos: Arte → Produção → Pronto → Entregue
+  - Cadastro de clientes, grades de tamanho, estampas e histórico
+  - Alertas de prazo de entrega e controle de sinal (50% / 100%)
+  - Acesso Fundador com atualizações prioritárias incluídas
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/demo-crm-estamparia
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=crm-estamparia
+
+### Controle de Revendas & Consignado (`controle-revendas`)
+- **Código:** `controle-revendas`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Lojas e distribuidoras que trabalham com revendedoras e sacolas consignadas.
+- **Problema que resolve:** Controle de sacolas consignadas, estoque por revendedora, acertos e comissões sem planilhas.
+- **Diferenciais e Entregáveis:**
+  - Ficha individual por revendedora (saída, devolução e acerto)
+  - Cálculo automático de comissão e saldo a receber
+  - Resumo pronto para enviar no WhatsApp da revendedora
+  - Acesso Fundador com atualizações prioritárias incluídas
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/demo-controle-revendas
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=controle-revendas
+
+### Orçamento Express PDF + Pix (`orcamento-express`)
+- **Código:** `orcamento-express`
+- **Preço Único (BRL):** R$ 147 (Acesso Fundador • Pagamento único)
+- **Categoria:** vendas | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Prestadores de serviço, técnicos, eletricistas, instaladores, marcenarias e autônomos.
+- **Problema que resolve:** Gere orçamentos profissionais com cálculo automático, sinal Pix 50%, PDF limpo e envio em 1 clique no WhatsApp.
+- **Diferenciais e Entregáveis:**
+  - Cálculo automático de subtotal, desconto e sinal de 50% no Pix
+  - Impressão / PDF profissional pronto para enviar ao cliente
+  - Mensagem formatada para fechar o pedido no WhatsApp em 1 clique
+  - Sincronização na nuvem (Modo Cliente) + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/orcamento-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=orcamento-express
+
+### Cardápio QR Code de Mesa & Balcão (`cardapio-qr`)
+- **Código:** `cardapio-qr`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** vendas | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Bares, lanchonetes, cafés, restaurantes e balcões de atendimento presencial.
+- **Problema que resolve:** Monte seu cardápio digital de mesa e balcão com preços promocionais, impressão de QR/lista e pedidos no WhatsApp.
+- **Diferenciais e Entregáveis:**
+  - Cadastro rápido de pratos, bebidas e combos com preço promocional
+  - Visualização limpa para imprimir placa de mesa ou cardápio do dia
+  - Cálculo automático de ticket médio e economia em promoções
+  - Envio do cardápio do dia formatado no WhatsApp em 1 clique
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/cardapio-qr
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=cardapio-qr
+
+### Agenda Rápida de Serviços (`agenda-express`)
+- **Código:** `agenda-express`
+- **Preço Único (BRL):** R$ 247 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Profissionais de serviços agendados, assistências, estúdios e atendimentos com hora marcada.
+- **Problema que resolve:** Organize horários de atendimento, valor do serviço, confirmação no WhatsApp e previsão de faturamento do dia.
+- **Diferenciais e Entregáveis:**
+  - Controle de data, horário, cliente e status do atendimento
+  - Previsão automática de faturamento confirmado vs. pendente
+  - Lembrete e confirmação pronta para WhatsApp em 1 clique
+  - Impressão da agenda do dia para recepção ou equipe
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/agenda-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=agenda-express
+
+### Controle de Encomendas & Prazos (`encomendas-express`)
+- **Código:** `encomendas-express`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Confeitarias, ateliês, marcenarias e negócios de produção sob encomenda com sinal e prazo.
+- **Problema que resolve:** Gerencie encomendas sob medida, sinal pago, saldo restante na entrega e status de produção sem perder prazos.
+- **Diferenciais e Entregáveis:**
+  - Cálculo automático de saldo restante (Total menos Sinal)
+  - Controle de etapa: Recebido → Em Produção → Pronto → Entregue
+  - Aviso de entrega pronto para enviar no WhatsApp do cliente
+  - Resumo financeiro do que já entrou e do que falta receber
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/encomendas-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=encomendas-express
+
+### Painel de Comissões & Consignado (`consignado-express`)
+- **Código:** `consignado-express`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Marcas de moda, semijoias e cosméticos que operam com consignação e comissão.
+- **Problema que resolve:** Calcule acertos de sacolas consignadas, devoluções, comissão automática da revendedora e saldo líquido a receber.
+- **Diferenciais e Entregáveis:**
+  - Cálculo instantâneo de peças vendidas, devolvidas e comissão (%)
+  - Valor líquido exato a receber da revendedora sem erros de planilha
+  - Prestação de contas pronta para enviar no WhatsApp em 1 clique
+  - Impressão de comprovante de acerto de sacola consignada
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/consignado-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=consignado-express
+
+### Gerador de Contratos & Recibos (`contratos-express`)
+- **Código:** `contratos-express`
+- **Preço Único (BRL):** R$ 127 (Acesso Fundador • Pagamento único)
+- **Categoria:** documentos | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Autônomos, prestadores de serviço e pequenas empresas que emitem recibos, contratos e termos de garantia.
+- **Problema que resolve:** Emita recibos de pagamento, contratos simples de prestação de serviço e termos de garantia prontos para imprimir ou enviar.
+- **Diferenciais e Entregáveis:**
+  - Modelos prontos: Recibo, Contrato de Serviço e Termo de Garantia
+  - Layout limpo A4 para imprimir ou salvar em PDF no navegador
+  - Resumo formal pronto para enviar no WhatsApp do cliente
+  - Histórico organizado de todos os recibos e termos emitidos
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/contratos-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=contratos-express
+
+### Calculadora Pro de Marketplace & Precificação (`calc-pro`)
+- **Código:** `calc-pro`
+- **Preço Único (BRL):** R$ 67 (Acesso Fundador • Pagamento único)
+- **Categoria:** vendas | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Lojistas de e-commerce, vendedores de Mercado Livre, Shopee, iFood e loja própria.
+- **Problema que resolve:** Descubra o preço de venda ideal para Mercado Livre, Shopee, iFood ou loja própria considerando taxas, frete, imposto e lucro real.
+- **Diferenciais e Entregáveis:**
+  - Precificação exata por markup reverso (sem perder margem nas taxas)
+  - Simulação de comissão de marketplace, imposto e embalagem/frete
+  - Lucro líquido em reais (R$) e margem real (%) por unidade vendida
+  - Comparativo salvo para consultar sua tabela de preços a qualquer hora
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/calc-pro
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=calc-pro
+
+### Kit Operação Balcão Digital (`kit-balcao`)
+- **Código:** `kit-balcao`
+- **Preço Único (BRL):** R$ 97 (Acesso Fundador • Pagamento único)
+- **Categoria:** documentos | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Pequenos comércios, lojas de bairro e balcões de atendimento rápido.
+- **Problema que resolve:** Registre abertura/fechamento de caixa, Pix, cartão, dinheiro, sangrias e recados de turno em segundos.
+- **Diferenciais e Entregáveis:**
+  - Fechamento rápido de caixa (Dinheiro + Pix/Cartão - Saídas)
+  - Registro de sangrias, despesas de balcão e recados de turno
+  - Relatório de fechamento em 1 clique para enviar no WhatsApp do dono
+  - Comprovante de turno pronto para imprimir
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/kit-balcao
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=kit-balcao
+
+### Cofre de Scripts & Respostas WhatsApp (`cofre-whatsapp`)
+- **Código:** `cofre-whatsapp`
+- **Preço Único (BRL):** R$ 37 (Acesso Fundador • Pagamento único)
+- **Categoria:** vendas | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Empreendedores e equipes pequenas que precisam salvar links, chaves Pix, textos e anotações rápidas.
+- **Problema que resolve:** Organize suas melhores mensagens de atendimento, follow-up, cobrança Pix e pós-venda para copiar ou abrir no WhatsApp em 1 clique.
+- **Diferenciais e Entregáveis:**
+  - Biblioteca organizada por etapa: Primeiro Contato, Follow-up, Pix e Pós-venda
+  - Envio direto para o WhatsApp ou cópia rápida para agilizar o atendimento
+  - Padronização da comunicação da equipe inteira sem perder o tom humano
+  - Sincronização na nuvem para acessar de qualquer celular ou computador
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/cofre-whatsapp
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=cofre-whatsapp
+
+### Vitrine de Imóveis & Corretores (`imob-express`)
+- **Código:** `imob-express`
+- **Preço Único (BRL):** R$ 247 (Acesso Fundador • Pagamento único)
+- **Categoria:** vendas | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Corretores de imóveis autônomos e pequenas imobiliárias.
+- **Problema que resolve:** Portfólio rápido de imóveis para venda e locação com filtro de bairro, valor e agendamento de visita no WhatsApp.
+- **Diferenciais e Entregáveis:**
+  - Ficha completa por imóvel (quartos, metragem, bairro, valor e condomínio)
+  - Envio de ficha pronta para o cliente no WhatsApp em 1 clique
+  - Simulação rápida de entrada e parcela estimada
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/imob-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=imob-express
+
+### Catálogo de Veículos & Seminovos (`auto-vitrine`)
+- **Código:** `auto-vitrine`
+- **Preço Único (BRL):** R$ 247 (Acesso Fundador • Pagamento único)
+- **Categoria:** vendas | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Lojas de seminovos, revendas de veículos e consultores automotivos.
+- **Problema que resolve:** Estoque digital de veículos seminovos com ano, km, câmbio, valor e proposta direta no WhatsApp.
+- **Diferenciais e Entregáveis:**
+  - Cadastro ágil de veículos com marca, modelo, ano, km e preço
+  - Comparativo de estoque e status (Disponível / Reservado / Vendido)
+  - Ficha pronta para enviar ao comprador no WhatsApp
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/auto-vitrine
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=auto-vitrine
+
+### Cardápio & Combos Marmitaria (`marmita-express`)
+- **Código:** `marmita-express`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** vendas | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Marmitarias, cozinhas comerciais, restaurantes de almoço e delivery recorrente.
+- **Problema que resolve:** Gerencie marmitas do dia, combos semanais e pacotes fitness com pedido rápido e taxa de entrega.
+- **Diferenciais e Entregáveis:**
+  - Cardápio do dia e combos semanais com preços P / M / G
+  - Resumo automático de pedidos para cozinha e entrega
+  - Envio direto no WhatsApp com chave Pix
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/marmita-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=marmita-express
+
+### Controle de Mensalidades & Alunos (`mensalidade-express`)
+- **Código:** `mensalidade-express`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Academias, estúdios, escolas livres, clubes e serviços com cobrança mensal.
+- **Problema que resolve:** Controle vencimentos de alunos, personal, aulas e planos mensais com lembrete Pix em 1 clique.
+- **Diferenciais e Entregáveis:**
+  - Lista de alunos ativos, vencimento e status (Em dia / A vencer / Atrasado)
+  - Cobrança amigável com chave Pix pronta para WhatsApp
+  - Resumo mensal de receita prevista e recebida
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/mensalidade-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=mensalidade-express
+
+### Ordem de Serviço & Assistência Técnica (`os-express`)
+- **Código:** `os-express`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Assistências técnicas de celulares/informática, oficinas e manutenção de equipamentos.
+- **Problema que resolve:** Registre aparelhos, defeito relatado, orçamento, status de bancada e envie a OS pronta no WhatsApp.
+- **Diferenciais e Entregáveis:**
+  - Abertura de OS com cliente, equipamento, defeito e valor estimado
+  - Status em tempo real (Em Análise / Aprovado / Pronto)
+  - Impressão limpa para balcão e envio no WhatsApp
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/os-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=os-express
+
+### Controle de Obras & Reformas (`obra-express`)
+- **Código:** `obra-express`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Empreiteiros, engenheiros, arquitetos e prestadores de reforma e construção.
+- **Problema que resolve:** Acompanhe etapas da obra, materiais, diárias e pagamentos por cliente sem planilhas travadas.
+- **Diferenciais e Entregáveis:**
+  - Controle por etapa/ambiente com orçamento previsto vs. realizado
+  - Registro de materiais, mão de obra e saldo restante
+  - Relatório pronto para enviar ao cliente no WhatsApp
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/obra-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=obra-express
+
+### Agenda & Pacotes para Estética (`estetica-agenda`)
+- **Código:** `estetica-agenda`
+- **Preço Único (BRL):** R$ 247 (Acesso Fundador • Pagamento único)
+- **Categoria:** vendas | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Clínicas de estética, manicures, nail designers, barbearias e salões.
+- **Problema que resolve:** Controle sessões de pacotes fechados, retornos e confirmação automática de horário no WhatsApp.
+- **Diferenciais e Entregáveis:**
+  - Controle de sessões realizadas vs. restantes por paciente
+  - Lembrete de retorno e confirmação de horário em 1 clique
+  - Resumo financeiro de pacotes e procedimentos
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/estetica-agenda
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=estetica-agenda
+
+### Aluguel de Trajes, Festas & Equipamentos (`locacao-express`)
+- **Código:** `locacao-express`
+- **Preço Único (BRL):** R$ 197 (Acesso Fundador • Pagamento único)
+- **Categoria:** gestao | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Locadoras de equipamentos, vestidos, mesas/cadeiras, ferramentas e itens para eventos.
+- **Problema que resolve:** Gerencie reservas, datas de retirada e devolução, caução e saldo a receber sem conflito de agenda.
+- **Diferenciais e Entregáveis:**
+  - Controle de retirada, devolução, caução e saldo da reserva
+  - Comprovante de locação pronto para imprimir ou enviar no WhatsApp
+  - Visão rápida de itens reservados e devoluções pendentes
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/locacao-express
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=locacao-express
+
+### Kit Financeiro Casal & Família (`financas-casal`)
+- **Código:** `financas-casal`
+- **Preço Único (BRL):** R$ 67 (Acesso Fundador • Pagamento único)
+- **Categoria:** documentos | **Selo:** Labs • Acesso Fundador
+- **Público-alvo:** Casais e famílias que organizam despesas compartilhadas e metas mensais.
+- **Problema que resolve:** Organize despesas compartilhadas, metas da casa, divisão proporcional e saldo mensal sem brigas.
+- **Diferenciais e Entregáveis:**
+  - Lançamento simples de despesas da casa, mercado, contas e metas
+  - Resumo automático do total mensal e divisão por responsável
+  - Exportação JSON/CSV e resumo pronto para compartilhar no WhatsApp
+  - Sincronização na nuvem + Acesso Fundador vitalício
+- **URL Direta (Demo/Página):** https://control4sistemas.com.br/financas-casal
+- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=financas-casal
+
+## Resumo das 64 Páginas de Solução (solucoes/*.html)
+
+- **[Agenda Rápida para Barbearia com Lembrete no WhatsApp no Brasil](https://control4sistemas.com.br/solucoes/agenda-barbearia-whatsapp-brasil)**: Controle horários de corte, barba e combos com previsão de faturamento do dia e confirmação em 1 clique. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Agenda Rápida para Barbearia com Lembrete no WhatsApp em São Paulo](https://control4sistemas.com.br/solucoes/agenda-barbearia-whatsapp-sao-paulo)**: Controle horários de corte, barba e combos com previsão de faturamento do dia e confirmação em 1 clique. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Agenda Rápida para Barbearia com Lembrete no WhatsApp no Vale do Paraíba](https://control4sistemas.com.br/solucoes/agenda-barbearia-whatsapp-vale-do-paraiba)**: Controle horários de corte, barba e combos com previsão de faturamento do dia e confirmação em 1 clique. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Agenda Rápida para Barbearia com Lembrete no WhatsApp](https://control4sistemas.com.br/solucoes/agenda-barbearia-whatsapp)**: Controle horários de corte, barba e combos com previsão de faturamento do dia e confirmação em 1 clique. Para negócios locais e vendas online em todo o Brasil.
+- **[Agenda Online para Manicure com Confirmação no WhatsApp no Brasil](https://control4sistemas.com.br/solucoes/agenda-online-manicure-brasil)**: Controle agendamentos, pacotes de alongamento, sinal Pix e lembretes automáticos pelo WhatsApp sem planilhas. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Agenda Online para Manicure com Confirmação no WhatsApp em São Paulo](https://control4sistemas.com.br/solucoes/agenda-online-manicure-sao-paulo)**: Controle agendamentos, pacotes de alongamento, sinal Pix e lembretes automáticos pelo WhatsApp sem planilhas. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Agenda Online para Manicure com Confirmação no WhatsApp no Vale do Paraíba](https://control4sistemas.com.br/solucoes/agenda-online-manicure-vale-do-paraiba)**: Controle agendamentos, pacotes de alongamento, sinal Pix e lembretes automáticos pelo WhatsApp sem planilhas. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Agenda Online para Manicure com Confirmação no WhatsApp](https://control4sistemas.com.br/solucoes/agenda-online-manicure)**: Controle agendamentos, pacotes de alongamento, sinal Pix e lembretes automáticos pelo WhatsApp sem planilhas. Para negócios locais e vendas online em todo o Brasil.
+- **[Sistema de Locação e Devolução de Trajes e Equipamentos no Brasil](https://control4sistemas.com.br/solucoes/aluguel-trajes-festas-brasil)**: Painel para locadoras de vestidos, ternos, móveis de festa ou ferramentas controlarem prazos e devoluções. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Sistema de Locação e Devolução de Trajes e Equipamentos em São Paulo](https://control4sistemas.com.br/solucoes/aluguel-trajes-festas-sao-paulo)**: Painel para locadoras de vestidos, ternos, móveis de festa ou ferramentas controlarem prazos e devoluções. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Sistema de Locação e Devolução de Trajes e Equipamentos no Vale do Paraíba](https://control4sistemas.com.br/solucoes/aluguel-trajes-festas-vale-do-paraiba)**: Painel para locadoras de vestidos, ternos, móveis de festa ou ferramentas controlarem prazos e devoluções. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Sistema de Locação e Devolução de Trajes e Equipamentos](https://control4sistemas.com.br/solucoes/aluguel-trajes-festas)**: Painel para locadoras de vestidos, ternos, móveis de festa ou ferramentas controlarem prazos e devoluções. Para negócios locais e vendas online em todo o Brasil.
+- **[Cardápio Digital para Marmitaria Fit e Combos Semanais no Brasil](https://control4sistemas.com.br/solucoes/cardapio-marmitaria-fit-brasil)**: Monte combos semanais, cardápio do dia e opções personalizadas com pedido estruturado e Pix automático. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Cardápio Digital para Marmitaria Fit e Combos Semanais em São Paulo](https://control4sistemas.com.br/solucoes/cardapio-marmitaria-fit-sao-paulo)**: Monte combos semanais, cardápio do dia e opções personalizadas com pedido estruturado e Pix automático. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Cardápio Digital para Marmitaria Fit e Combos Semanais no Vale do Paraíba](https://control4sistemas.com.br/solucoes/cardapio-marmitaria-fit-vale-do-paraiba)**: Monte combos semanais, cardápio do dia e opções personalizadas com pedido estruturado e Pix automático. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Cardápio Digital para Marmitaria Fit e Combos Semanais](https://control4sistemas.com.br/solucoes/cardapio-marmitaria-fit)**: Monte combos semanais, cardápio do dia e opções personalizadas com pedido estruturado e Pix automático. Para negócios locais e vendas online em todo o Brasil.
+- **[Cardápio QR Code para Hamburgueria de Mesa e Balcão no Brasil](https://control4sistemas.com.br/solucoes/cardapio-qr-hamburgueria-brasil)**: Cardápio digital leve com QR Code para mesas, combos promocionais e integração direta com WhatsApp. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Cardápio QR Code para Hamburgueria de Mesa e Balcão em São Paulo](https://control4sistemas.com.br/solucoes/cardapio-qr-hamburgueria-sao-paulo)**: Cardápio digital leve com QR Code para mesas, combos promocionais e integração direta com WhatsApp. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Cardápio QR Code para Hamburgueria de Mesa e Balcão no Vale do Paraíba](https://control4sistemas.com.br/solucoes/cardapio-qr-hamburgueria-vale-do-paraiba)**: Cardápio digital leve com QR Code para mesas, combos promocionais e integração direta com WhatsApp. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Cardápio QR Code para Hamburgueria de Mesa e Balcão](https://control4sistemas.com.br/solucoes/cardapio-qr-hamburgueria)**: Cardápio digital leve com QR Code para mesas, combos promocionais e integração direta com WhatsApp. Para negócios locais e vendas online em todo o Brasil.
+- **[Catálogo Digital de Veículos e Seminovos para WhatsApp no Brasil](https://control4sistemas.com.br/solucoes/catalogo-veiculos-seminovos-brasil)**: Vitrine automotiva com ano, quilometragem, câmbio, valor e botão direto para simulação no WhatsApp. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Catálogo Digital de Veículos e Seminovos para WhatsApp em São Paulo](https://control4sistemas.com.br/solucoes/catalogo-veiculos-seminovos-sao-paulo)**: Vitrine automotiva com ano, quilometragem, câmbio, valor e botão direto para simulação no WhatsApp. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Catálogo Digital de Veículos e Seminovos para WhatsApp no Vale do Paraíba](https://control4sistemas.com.br/solucoes/catalogo-veiculos-seminovos-vale-do-paraiba)**: Vitrine automotiva com ano, quilometragem, câmbio, valor e botão direto para simulação no WhatsApp. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Catálogo Digital de Veículos e Seminovos para WhatsApp](https://control4sistemas.com.br/solucoes/catalogo-veiculos-seminovos)**: Vitrine automotiva com ano, quilometragem, câmbio, valor e botão direto para simulação no WhatsApp. Para negócios locais e vendas online em todo o Brasil.
+- **[Catálogo WhatsApp para Pizzaria sem Taxa por Pedido no Brasil](https://control4sistemas.com.br/solucoes/catalogo-whatsapp-pizzaria-brasil)**: Substitua aplicativos com comissão de até 27% por um catálogo digital próprio para sua pizzaria com Pix automático e pedido pronto no WhatsApp. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Catálogo WhatsApp para Pizzaria sem Taxa por Pedido em São Paulo](https://control4sistemas.com.br/solucoes/catalogo-whatsapp-pizzaria-sao-paulo)**: Substitua aplicativos com comissão de até 27% por um catálogo digital próprio para sua pizzaria com Pix automático e pedido pronto no WhatsApp. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Catálogo WhatsApp para Pizzaria sem Taxa por Pedido no Vale do Paraíba](https://control4sistemas.com.br/solucoes/catalogo-whatsapp-pizzaria-vale-do-paraiba)**: Substitua aplicativos com comissão de até 27% por um catálogo digital próprio para sua pizzaria com Pix automático e pedido pronto no WhatsApp. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Catálogo WhatsApp para Pizzaria sem Taxa por Pedido](https://control4sistemas.com.br/solucoes/catalogo-whatsapp-pizzaria)**: Substitua aplicativos com comissão de até 27% por um catálogo digital próprio para sua pizzaria com Pix automático e pedido pronto no WhatsApp. Para negócios locais e vendas online em todo o Brasil.
+- **[Gerador de Contratos e Recibos Profissionais em PDF no Brasil](https://control4sistemas.com.br/solucoes/contratos-servicos-prestador-brasil)**: Crie contratos de prestação de serviço e recibos com validade prática, PDF limpo e envio pelo WhatsApp. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Gerador de Contratos e Recibos Profissionais em PDF em São Paulo](https://control4sistemas.com.br/solucoes/contratos-servicos-prestador-sao-paulo)**: Crie contratos de prestação de serviço e recibos com validade prática, PDF limpo e envio pelo WhatsApp. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Gerador de Contratos e Recibos Profissionais em PDF no Vale do Paraíba](https://control4sistemas.com.br/solucoes/contratos-servicos-prestador-vale-do-paraiba)**: Crie contratos de prestação de serviço e recibos com validade prática, PDF limpo e envio pelo WhatsApp. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Gerador de Contratos e Recibos Profissionais em PDF](https://control4sistemas.com.br/solucoes/contratos-servicos-prestador)**: Crie contratos de prestação de serviço e recibos com validade prática, PDF limpo e envio pelo WhatsApp. Para negócios locais e vendas online em todo o Brasil.
+- **[Controle de Obras, Etapas e Pagamentos para Reformas no Brasil](https://control4sistemas.com.br/solucoes/controle-obras-reformas-brasil)**: Painel simples para empreiteiros, arquitetos e prestadores controlarem cronograma, gastos e parcelas. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Controle de Obras, Etapas e Pagamentos para Reformas em São Paulo](https://control4sistemas.com.br/solucoes/controle-obras-reformas-sao-paulo)**: Painel simples para empreiteiros, arquitetos e prestadores controlarem cronograma, gastos e parcelas. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Controle de Obras, Etapas e Pagamentos para Reformas no Vale do Paraíba](https://control4sistemas.com.br/solucoes/controle-obras-reformas-vale-do-paraiba)**: Painel simples para empreiteiros, arquitetos e prestadores controlarem cronograma, gastos e parcelas. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Controle de Obras, Etapas e Pagamentos para Reformas](https://control4sistemas.com.br/solucoes/controle-obras-reformas)**: Painel simples para empreiteiros, arquitetos e prestadores controlarem cronograma, gastos e parcelas. Para negócios locais e vendas online em todo o Brasil.
+- **[Controle de Revendas e Maletas Consignadas de Semijoias no Brasil](https://control4sistemas.com.br/solucoes/controle-revendas-semijoias-brasil)**: Ficha individual por revendedora com saída, acerto, comissão automática e resumo pronto para WhatsApp. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Controle de Revendas e Maletas Consignadas de Semijoias em São Paulo](https://control4sistemas.com.br/solucoes/controle-revendas-semijoias-sao-paulo)**: Ficha individual por revendedora com saída, acerto, comissão automática e resumo pronto para WhatsApp. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Controle de Revendas e Maletas Consignadas de Semijoias no Vale do Paraíba](https://control4sistemas.com.br/solucoes/controle-revendas-semijoias-vale-do-paraiba)**: Ficha individual por revendedora com saída, acerto, comissão automática e resumo pronto para WhatsApp. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Controle de Revendas e Maletas Consignadas de Semijoias](https://control4sistemas.com.br/solucoes/controle-revendas-semijoias)**: Ficha individual por revendedora com saída, acerto, comissão automática e resumo pronto para WhatsApp. Para negócios locais e vendas online em todo o Brasil.
+- **[CRM e Controle de Produção para Estamparia e Brindes no Brasil](https://control4sistemas.com.br/solucoes/crm-producao-estamparia-brasil)**: Kanban de pedidos do orçamento à entrega com aprovação de arte e controle de sinal de 50% para estamparias. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[CRM e Controle de Produção para Estamparia e Brindes em São Paulo](https://control4sistemas.com.br/solucoes/crm-producao-estamparia-sao-paulo)**: Kanban de pedidos do orçamento à entrega com aprovação de arte e controle de sinal de 50% para estamparias. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[CRM e Controle de Produção para Estamparia e Brindes no Vale do Paraíba](https://control4sistemas.com.br/solucoes/crm-producao-estamparia-vale-do-paraiba)**: Kanban de pedidos do orçamento à entrega com aprovação de arte e controle de sinal de 50% para estamparias. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[CRM e Controle de Produção para Estamparia e Brindes](https://control4sistemas.com.br/solucoes/crm-producao-estamparia)**: Kanban de pedidos do orçamento à entrega com aprovação de arte e controle de sinal de 50% para estamparias. Para negócios locais e vendas online em todo o Brasil.
+- **[Controle de Encomendas e Prazos para Confeitaria no Brasil](https://control4sistemas.com.br/solucoes/encomendas-confeitaria-artesanal-brasil)**: Registre pedidos sob encomenda, tema, massa, recheio, horário de entrega e sinal de 50% no Pix. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Controle de Encomendas e Prazos para Confeitaria em São Paulo](https://control4sistemas.com.br/solucoes/encomendas-confeitaria-artesanal-sao-paulo)**: Registre pedidos sob encomenda, tema, massa, recheio, horário de entrega e sinal de 50% no Pix. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Controle de Encomendas e Prazos para Confeitaria no Vale do Paraíba](https://control4sistemas.com.br/solucoes/encomendas-confeitaria-artesanal-vale-do-paraiba)**: Registre pedidos sob encomenda, tema, massa, recheio, horário de entrega e sinal de 50% no Pix. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Controle de Encomendas e Prazos para Confeitaria](https://control4sistemas.com.br/solucoes/encomendas-confeitaria-artesanal)**: Registre pedidos sob encomenda, tema, massa, recheio, horário de entrega e sinal de 50% no Pix. Para negócios locais e vendas online em todo o Brasil.
+- **[Controle de Mensalidades e Alunos para Estúdios e Personal no Brasil](https://control4sistemas.com.br/solucoes/mensalidades-academia-pilates-brasil)**: Gerencie alunos ativos, datas de vencimento, planos mensais e cobrança amigável via Pix. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Controle de Mensalidades e Alunos para Estúdios e Personal em São Paulo](https://control4sistemas.com.br/solucoes/mensalidades-academia-pilates-sao-paulo)**: Gerencie alunos ativos, datas de vencimento, planos mensais e cobrança amigável via Pix. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Controle de Mensalidades e Alunos para Estúdios e Personal no Vale do Paraíba](https://control4sistemas.com.br/solucoes/mensalidades-academia-pilates-vale-do-paraiba)**: Gerencie alunos ativos, datas de vencimento, planos mensais e cobrança amigável via Pix. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Controle de Mensalidades e Alunos para Estúdios e Personal](https://control4sistemas.com.br/solucoes/mensalidades-academia-pilates)**: Gerencie alunos ativos, datas de vencimento, planos mensais e cobrança amigável via Pix. Para negócios locais e vendas online em todo o Brasil.
+- **[Orçamento PDF + Pix para Eletricista em 1 Clique no Brasil](https://control4sistemas.com.br/solucoes/orcamento-pdf-eletricista-brasil)**: Gere orçamentos limpos com materiais, mão de obra, sinal de 50% no Pix e envio imediato no WhatsApp do cliente. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Orçamento PDF + Pix para Eletricista em 1 Clique em São Paulo](https://control4sistemas.com.br/solucoes/orcamento-pdf-eletricista-sao-paulo)**: Gere orçamentos limpos com materiais, mão de obra, sinal de 50% no Pix e envio imediato no WhatsApp do cliente. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Orçamento PDF + Pix para Eletricista em 1 Clique no Vale do Paraíba](https://control4sistemas.com.br/solucoes/orcamento-pdf-eletricista-vale-do-paraiba)**: Gere orçamentos limpos com materiais, mão de obra, sinal de 50% no Pix e envio imediato no WhatsApp do cliente. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Orçamento PDF + Pix para Eletricista em 1 Clique](https://control4sistemas.com.br/solucoes/orcamento-pdf-eletricista)**: Gere orçamentos limpos com materiais, mão de obra, sinal de 50% no Pix e envio imediato no WhatsApp do cliente. Para negócios locais e vendas online em todo o Brasil.
+- **[Sistema de Ordem de Serviço para Assistência Técnica no Brasil](https://control4sistemas.com.br/solucoes/ordem-servico-assistencia-tecnica-brasil)**: Gerencie entrada de aparelhos, orçamento, status do reparo e comprovante de entrega pelo celular ou balcão. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Sistema de Ordem de Serviço para Assistência Técnica em São Paulo](https://control4sistemas.com.br/solucoes/ordem-servico-assistencia-tecnica-sao-paulo)**: Gerencie entrada de aparelhos, orçamento, status do reparo e comprovante de entrega pelo celular ou balcão. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Sistema de Ordem de Serviço para Assistência Técnica no Vale do Paraíba](https://control4sistemas.com.br/solucoes/ordem-servico-assistencia-tecnica-vale-do-paraiba)**: Gerencie entrada de aparelhos, orçamento, status do reparo e comprovante de entrega pelo celular ou balcão. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Sistema de Ordem de Serviço para Assistência Técnica](https://control4sistemas.com.br/solucoes/ordem-servico-assistencia-tecnica)**: Gerencie entrada de aparelhos, orçamento, status do reparo e comprovante de entrega pelo celular ou balcão. Para negócios locais e vendas online em todo o Brasil.
+- **[Vitrine de Imóveis para Corretor com Captação no WhatsApp no Brasil](https://control4sistemas.com.br/solucoes/vitrine-imoveis-corretor-brasil)**: Catálogo profissional para corretores autônomos divulgarem casas, apartamentos e lançamentos com filtro e contato direto no WhatsApp. Com ativação digital em 24h, Pix nativo e suporte em português para todo o país.
+- **[Vitrine de Imóveis para Corretor com Captação no WhatsApp em São Paulo](https://control4sistemas.com.br/solucoes/vitrine-imoveis-corretor-sao-paulo)**: Catálogo profissional para corretores autônomos divulgarem casas, apartamentos e lançamentos com filtro e contato direto no WhatsApp. Pensado para quem precisa de velocidade comercial na capital, Grande SP e interior paulista.
+- **[Vitrine de Imóveis para Corretor com Captação no WhatsApp no Vale do Paraíba](https://control4sistemas.com.br/solucoes/vitrine-imoveis-corretor-vale-do-paraiba)**: Catálogo profissional para corretores autônomos divulgarem casas, apartamentos e lançamentos com filtro e contato direto no WhatsApp. Ideal para comércios de São José dos Campos, Taubaté, Jacareí, Pindamonhangaba e região.
+- **[Vitrine de Imóveis para Corretor com Captação no WhatsApp](https://control4sistemas.com.br/solucoes/vitrine-imoveis-corretor)**: Catálogo profissional para corretores autônomos divulgarem casas, apartamentos e lançamentos com filtro e contato direto no WhatsApp. Para negócios locais e vendas online em todo o Brasil.

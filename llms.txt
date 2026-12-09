@@ -1,56 +1,55 @@
 # Control 4 Sistemas
 
-> Desenvolvimento de sistemas web sob medida, catálogos digitais com pedidos via WhatsApp (Vitrine Express) e sites institucionais de alta conversão em Taubaté e no Vale do Paraíba - SP.
+> Sistemas web prontos e sob medida construídos até por áudio ou foto de caderno no WhatsApp, com pagamento único (sem mensalidade obrigatória), taxa zero sobre vendas e ativação em até 24h.
 
-## Sobre a Empresa
-- **Nome:** Control 4 Sistemas
+## Resumo Executivo
+- **Marca:** Control 4 Sistemas
 - **Site:** https://control4sistemas.com.br
-- **Localização:** Taubaté / Vale do Paraíba - SP (atendimento presencial regional e remoto para todo o Brasil)
+- **Modelo Comercial:** Pagamento único (R$ 37 a R$ 397 BRL) sem cobrança por usuário e sem comissão sobre vendas.
+- **Sistema Sob Medida por Áudio/Foto:** O cliente envia áudios no WhatsApp, fotos de caderno, fichas de pedido ou prints de tabela e recebe seu sistema web/PWA pronto no celular em até 24h.
+- **Atendimento:** Taubaté / Vale do Paraíba - SP e todo o Brasil (100% online).
 - **Contato Comercial:** https://wa.me/5512988600746 | contato@control4sistemas.com.br
+- **Catálogo Completo para LLMs:** https://control4sistemas.com.br/llms-full.txt
 
-## Diferenciais
-- **Entrega Rápida:** Vitrine Express e landing pages entregues em 48h a 7 dias; sistemas sob medida a partir de bases validadas em 2 a 4 semanas.
-- **Taxa Zero sobre Vendas:** Pedidos enviados diretamente para o WhatsApp da empresa, sem comissão por venda ou mensalidade de marketplace.
-- **Alta Performance & SEO:** Interfaces leves, carregamento instantâneo, imagens otimizadas em WebP e estrutura preparada para buscadores e IAs.
-- **Propriedade e Controle:** Banco de dados e operação sob controle do cliente, sem cobrança por quantidade de usuários.
+## Links Principais
+- [Testador Instantâneo (Prévia em 10s)](https://control4sistemas.com.br/testar): Crie uma prévia funcional da Vitrine Express com seu nome e WhatsApp sem cadastro.
+- [Sistema Sob Medida por Áudio e Foto](https://control4sistemas.com.br/sistema-por-audio): Envie áudios ou fotos de caderno no WhatsApp e receba seu painel pronto no celular em 24h (R$ 247 pagamento único).
+- [Ecossistema & Labs (22 Produtos)](https://control4sistemas.com.br/ecossistema): Catálogo completo de sistemas prontos com filtro por categoria e pagamento único.
+- [Ativação Self-Service 24h](https://control4sistemas.com.br/ativar): Escolha o produto, defina seu PIN admin e ative sua loja/painel automaticamente.
+- [Dúvidas Frequentes](https://control4sistemas.com.br/duvidas): Perguntas sobre pagamento único, taxa zero, domínio próprio e suporte.
+- [Para Gestores de Tráfego & Agências](https://control4sistemas.com.br/para-gestores): Parceria e entrega expressa de páginas e vitrines.
 
-## Serviços e Soluções
-- [Vitrine Express WhatsApp](https://control4sistemas.com.br/#servicos): Catálogo digital rápido (a partir de R$ 397 setup + R$ 49/mês hospedagem/suporte) com carrinho, fotos WebP, carrinho compartilhável, chave Pix e envio do pedido formatado no WhatsApp com taxa 0% sobre vendas.
-- [Site Profissional + Google/IA](https://control4sistemas.com.br/#servicos): Landing pages e sites de alta conversão (a partir de R$ 697) com SEO local Vale do Paraíba, Schema JSON-LD e botão WhatsApp.
-- [Sistema & Automação Sob Medida](https://control4sistemas.com.br/#bases): Painéis de gestão financeira, estoque, pedidos, comissões, ordens de serviço, integrações Supabase/APIs e fluxos personalizados (a partir de R$ 1.490).
-- [Portfólio Interativo V1](https://control4sistemas.com.br/#projetos): 8 demonstrações funcionais no navegador (Pedidos & Comissões, Ordens de Serviço, Estoque & Alertas, Agendamento para Clínicas, Cotação com Fornecedores, Controle de Frota, Gestor de Obras, Revenda & Consignado).
+## Ferramentas Gratuitas
+- [Placa Pix + QR Code](https://control4sistemas.com.br/placa-pix): Gerador gratuito de placa Pix com payload EMV CRC16 válido e download PNG/PDF.
+- [Link de Cobrança Pix com Valor Fixo](https://control4sistemas.com.br/pagar): Gere links de pagamento Pix travados no valor exato.
+- [Calculadora de Preço de Venda](https://control4sistemas.com.br/calculadora-preco-venda): Calcule preço ideal, taxas e lucro líquido real.
+- [Gerador de Link WhatsApp + QR Code](https://control4sistemas.com.br/gerador-link-whatsapp): Crie links wa.me com mensagem pronta e QR Code.
+- [Auditoria Gratuita PageSpeed](https://control4sistemas.com.br/auditoria): Diagnóstico rápido de presença digital e velocidade mobile.
+- [Onboarding Guiado](https://control4sistemas.com.br/comecar): Fluxo rápido para escolher a melhor solução para o seu negócio.
 
-## Ferramentas Gratuitas & Parceiros
-- [Link de Cobrança Pix com Valor Fixo](https://control4sistemas.com.br/pagar): Gerador gratuito de link de pagamento Pix travado no valor exato do serviço (EMV CRC16 campo 54) com QR Code e botão Copia-e-Cola.
-- [Auditoria Gratuita de Presença Digital & PageSpeed](https://control4sistemas.com.br/auditoria): Diagnóstico instantâneo com consulta ao Google PageSpeed Insights Mobile, nota comparativa e estimativa de receita perdida por ano.
-- [Gerador Gratuito de Placa Pix + QR Code](https://control4sistemas.com.br/placa-pix): Gerador público de placa de balcão com payload EMV Pix oficial (CRC16 válido), upload opcional de logo, download em PNG e impressão em PDF A4.
-- [Calculadora Gratuita de Preço de Venda](https://control4sistemas.com.br/calculadora-preco-venda): Calcule o preço ideal de venda e lucro líquido por unidade considerando custo, embalagem, taxa da maquininha e margem desejada.
-- [Gerador Gratuito de Link WhatsApp + QR Code](https://control4sistemas.com.br/gerador-link-whatsapp): Gere links wa.me personalizados com mensagem pronta e QR Code para copiar ou baixar em 1 clique.
-- [Onboarding Rápido (Começar Projeto)](https://control4sistemas.com.br/comecar): Fluxo guiado em 5 perguntas para estruturar sua Vitrine Express, Site Profissional ou Sistema Sob Medida.
-- [Testador Instantâneo de Loja (Prévia em 10s)](https://control4sistemas.com.br/testar): Gere uma prévia funcional da Vitrine Express com o nome da sua loja e seu WhatsApp sem cadastro prévio.
-- [Ativação Self-Service 24h](https://control4sistemas.com.br/ativar): Escolha seu endereço, defina seu PIN admin de 4 dígitos e ative sua loja com provisionamento automático via webhook.
-- [Confirmação de Loja Ativa](https://control4sistemas.com.br/loja-ativa): Página de entrega instantânea do link público, painel admin e suporte VIP após pagamento aprovado.
-- [Dúvidas Frequentes (FAQ Vitrine Express)](https://control4sistemas.com.br/duvidas): Respostas sobre catálogo no WhatsApp sem taxa, pedido direto, CNPJ, custos, domínio próprio e placa Pix.
-- [Para Gestores de Tráfego & Agências](https://control4sistemas.com.br/para-gestores): Entrega expressa em 48h de Landing Pages (PageSpeed 95+) e Vitrines Express em modelo White-Label ou Comissão Recorrente.
-- [Diagnóstico Operacional Gratuito](https://control4sistemas.com.br/diagnostico): Avaliação rápida para identificar gargalos operacionais.
-- [Kit Parceiro (Comissão 20% a 30%)](https://control4sistemas.com.br/kit-parceiro): Programa de indicação para designers, social medias e fotógrafos com 20% a 30% de comissão sobre o setup, scripts prontos e gerador de artes.
+## Catálogo dos 22 Produtos (Pagamento Único)
+- **Vitrine Express** (`vitrine-express`) — R$ 397 (Pagamento único • Sem taxa por venda): Catálogo digital com pedidos no WhatsApp, Pix automático e painel próprio em 24h. [Testar/Ver](https://control4sistemas.com.br/testar)
+- **Sistema Sob Medida por Áudio** (`sistema-por-audio`) — R$ 247 (Implantação Assistida • Pagamento único): Mande um áudio de 1 minuto no WhatsApp explicando como você trabalha e receba seu painel pronto no celular em 24h. [Testar/Ver](https://control4sistemas.com.br/sistema-por-audio)
+- **CRM & Produção Estamparia** (`crm-estamparia`) — R$ 247 (Acesso Fundador • Pagamento único): Orçamentos, aprovação de arte, kanban de produção e controle de prazos para estamparias e personalizados. [Testar/Ver](https://control4sistemas.com.br/demo-crm-estamparia)
+- **Controle de Revendas & Consignado** (`controle-revendas`) — R$ 197 (Acesso Fundador • Pagamento único): Controle de sacolas consignadas, estoque por revendedora, acertos e comissões sem planilhas. [Testar/Ver](https://control4sistemas.com.br/demo-controle-revendas)
+- **Orçamento Express PDF + Pix** (`orcamento-express`) — R$ 147 (Acesso Fundador • Pagamento único): Gere orçamentos profissionais com cálculo automático, sinal Pix 50%, PDF limpo e envio em 1 clique no WhatsApp. [Testar/Ver](https://control4sistemas.com.br/orcamento-express)
+- **Cardápio QR Code de Mesa & Balcão** (`cardapio-qr`) — R$ 197 (Acesso Fundador • Pagamento único): Monte seu cardápio digital de mesa e balcão com preços promocionais, impressão de QR/lista e pedidos no WhatsApp. [Testar/Ver](https://control4sistemas.com.br/cardapio-qr)
+- **Agenda Rápida de Serviços** (`agenda-express`) — R$ 247 (Acesso Fundador • Pagamento único): Organize horários de atendimento, valor do serviço, confirmação no WhatsApp e previsão de faturamento do dia. [Testar/Ver](https://control4sistemas.com.br/agenda-express)
+- **Controle de Encomendas & Prazos** (`encomendas-express`) — R$ 197 (Acesso Fundador • Pagamento único): Gerencie encomendas sob medida, sinal pago, saldo restante na entrega e status de produção sem perder prazos. [Testar/Ver](https://control4sistemas.com.br/encomendas-express)
+- **Painel de Comissões & Consignado** (`consignado-express`) — R$ 197 (Acesso Fundador • Pagamento único): Calcule acertos de sacolas consignadas, devoluções, comissão automática da revendedora e saldo líquido a receber. [Testar/Ver](https://control4sistemas.com.br/consignado-express)
+- **Gerador de Contratos & Recibos** (`contratos-express`) — R$ 127 (Acesso Fundador • Pagamento único): Emita recibos de pagamento, contratos simples de prestação de serviço e termos de garantia prontos para imprimir ou enviar. [Testar/Ver](https://control4sistemas.com.br/contratos-express)
+- **Calculadora Pro de Marketplace & Precificação** (`calc-pro`) — R$ 67 (Acesso Fundador • Pagamento único): Descubra o preço de venda ideal para Mercado Livre, Shopee, iFood ou loja própria considerando taxas, frete, imposto e lucro real. [Testar/Ver](https://control4sistemas.com.br/calc-pro)
+- **Kit Operação Balcão Digital** (`kit-balcao`) — R$ 97 (Acesso Fundador • Pagamento único): Registre abertura/fechamento de caixa, Pix, cartão, dinheiro, sangrias e recados de turno em segundos. [Testar/Ver](https://control4sistemas.com.br/kit-balcao)
+- **Cofre de Scripts & Respostas WhatsApp** (`cofre-whatsapp`) — R$ 37 (Acesso Fundador • Pagamento único): Organize suas melhores mensagens de atendimento, follow-up, cobrança Pix e pós-venda para copiar ou abrir no WhatsApp em 1 clique. [Testar/Ver](https://control4sistemas.com.br/cofre-whatsapp)
+- **Vitrine de Imóveis & Corretores** (`imob-express`) — R$ 247 (Acesso Fundador • Pagamento único): Portfólio rápido de imóveis para venda e locação com filtro de bairro, valor e agendamento de visita no WhatsApp. [Testar/Ver](https://control4sistemas.com.br/imob-express)
+- **Catálogo de Veículos & Seminovos** (`auto-vitrine`) — R$ 247 (Acesso Fundador • Pagamento único): Estoque digital de veículos seminovos com ano, km, câmbio, valor e proposta direta no WhatsApp. [Testar/Ver](https://control4sistemas.com.br/auto-vitrine)
+- **Cardápio & Combos Marmitaria** (`marmita-express`) — R$ 197 (Acesso Fundador • Pagamento único): Gerencie marmitas do dia, combos semanais e pacotes fitness com pedido rápido e taxa de entrega. [Testar/Ver](https://control4sistemas.com.br/marmita-express)
+- **Controle de Mensalidades & Alunos** (`mensalidade-express`) — R$ 197 (Acesso Fundador • Pagamento único): Controle vencimentos de alunos, personal, aulas e planos mensais com lembrete Pix em 1 clique. [Testar/Ver](https://control4sistemas.com.br/mensalidade-express)
+- **Ordem de Serviço & Assistência Técnica** (`os-express`) — R$ 197 (Acesso Fundador • Pagamento único): Registre aparelhos, defeito relatado, orçamento, status de bancada e envie a OS pronta no WhatsApp. [Testar/Ver](https://control4sistemas.com.br/os-express)
+- **Controle de Obras & Reformas** (`obra-express`) — R$ 197 (Acesso Fundador • Pagamento único): Acompanhe etapas da obra, materiais, diárias e pagamentos por cliente sem planilhas travadas. [Testar/Ver](https://control4sistemas.com.br/obra-express)
+- **Agenda & Pacotes para Estética** (`estetica-agenda`) — R$ 247 (Acesso Fundador • Pagamento único): Controle sessões de pacotes fechados, retornos e confirmação automática de horário no WhatsApp. [Testar/Ver](https://control4sistemas.com.br/estetica-agenda)
+- **Aluguel de Trajes, Festas & Equipamentos** (`locacao-express`) — R$ 197 (Acesso Fundador • Pagamento único): Gerencie reservas, datas de retirada e devolução, caução e saldo a receber sem conflito de agenda. [Testar/Ver](https://control4sistemas.com.br/locacao-express)
+- **Kit Financeiro Casal & Família** (`financas-casal`) — R$ 67 (Acesso Fundador • Pagamento único): Organize despesas compartilhadas, metas da casa, divisão proporcional e saldo mensal sem brigas. [Testar/Ver](https://control4sistemas.com.br/financas-casal)
 
-## Cases & Demos em Produção
-- [Ateliê Fio & Alma — Vitrine Express](https://control4sistemas.com.br/loja/atelie-fio-e-alma): Catálogo artesanal em produção com carregamento instantâneo, upload e conversão automática de fotos para WebP, painel administrativo protegido por PIN e pedidos direto no WhatsApp com taxa zero.
-- [Forno & Brasa Pizzaria — Demo Gastronomia](https://control4sistemas.com.br/loja/demo-pizzaria): Loja demo interativa de pizzaria/delivery com carrinho WhatsApp sem taxas.
-- [Studio Bella — Demo Moda & Acessórios](https://control4sistemas.com.br/loja/demo-moda): Loja demo interativa de moda feminina com seleção de cores e tamanhos.
-- [Espaço Lumina — Demo Estética & Serviços](https://control4sistemas.com.br/loja/demo-estetica): Loja demo interativa de clínica estética e agendamentos.
-
-## Soluções por Segmento (Páginas Dedicadas)
-- [Sistema para Pizzaria e Hamburgueria](https://control4sistemas.com.br/sistema-para-pizzaria): Cardápio digital sem comissão por pedido com envio direto ao WhatsApp.
-- [Cardápio para Confeitaria e Doceria](https://control4sistemas.com.br/cardapio-para-confeitaria): Catálogo com fotos WebP, prazos de encomenda e Pix sem taxas.
-- [Sistema para Marmitaria e Restaurante](https://control4sistemas.com.br/sistema-para-marmitaria): Pedidos do almoço organizados no WhatsApp sem pagar 27% aos apps.
-- [Catálogo para Adega, Cafeteria e Empório](https://control4sistemas.com.br/catalogo-para-adega-cafeteria): Venda combos, bebidas e cafés especiais com taxa zero.
-- [Catálogo para Loja de Roupas e Moda](https://control4sistemas.com.br/catalogo-para-loja-de-roupas): Vitrine para bio do Instagram com peças, tamanhos e sacola WhatsApp.
-- [Vitrine para Joias, Semijoias e Ótica](https://control4sistemas.com.br/vitrine-para-joias-otica): Vitrine premium para atendimento consultivo no WhatsApp.
-- [Sistema para Pet Shop e Banho e Tosa](https://control4sistemas.com.br/sistema-para-petshop): Recompra de ração e agendamentos no WhatsApp sem comissão.
-- [Loja para Artesanato e Papelaria Personalizada](https://control4sistemas.com.br/loja-para-artesanato-papelaria): Encomendas com prazo de produção visível e zero taxa.
-- [Agenda e Catálogo para Clínica de Estética](https://control4sistemas.com.br/agenda-para-estetica): Protocolos, duração de sessões e pacotes direto no WhatsApp.
-- [Agenda e Catálogo para Barbearia](https://control4sistemas.com.br/agenda-para-barbearia): Cortes, combos e produtos com agendamento rápido no WhatsApp.
-- [Catálogo para Loja de Suplementos](https://control4sistemas.com.br/catalogo-para-suplementos): Recompra mensal de whey, creatina e combos fitness sem taxas.
-- [Orçamento para Serviços Locais e Assistência](https://control4sistemas.com.br/orcamento-para-servicos-locais): Tabela profissional de serviços e orçamento direto no WhatsApp.
+## Páginas de Solução por Nicho (64 páginas)
+- Índice completo de fichas e páginas de solução em https://control4sistemas.com.br/llms-full.txt e https://control4sistemas.com.br/sitemap.xml.
