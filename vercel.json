@@ -303,6 +303,42 @@
       "destination": "/app"
     },
     {
+      "source": "/vitrine-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/pagina-vendas-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/proposta-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/captura-leads-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/kit-posts-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/legendas-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/carrosseis-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/link-bio-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/cupons-express",
+      "destination": "/app"
+    },
+    {
       "source": "/ecosystem-state.txt",
       "destination": "https://control4-hq.vercel.app/ecosystem-state.txt"
     }

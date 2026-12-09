@@ -1617,6 +1617,540 @@
           r.notes ? 'Obs: ' + r.notes : ''
         ].filter(Boolean).join('\n');
       }
+    },
+
+    'vitrine-express': {
+      code: 'vitrine-express',
+      name: 'Vitrine Express WhatsApp',
+      shortName: 'Vitrine Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Consolidado',
+      price: 397,
+      priceFormatted: 'R$ 397',
+      billing: 'Pagamento único • Sem taxa por venda',
+      tagline: 'Catálogo digital com pedidos no WhatsApp, Pix automático e painel próprio em 24h.',
+      route: '/vitrine-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=iz12wh6q',
+      hotmartOfferCode: 'iz12wh6q',
+      recordType: 'catalogo_item',
+      primaryLabel: 'Simular Produto na Vitrine',
+      deliverables: [
+        'Loja publicada em control4sistemas.com.br/loja/sua-marca',
+        'Painel Admin com PIN exclusivo + importador rápido de catálogo',
+        'Pedidos estruturados direto no WhatsApp + QR Code Pix automático',
+        'Garantia Hotmart 7 dias + zero comissão por venda'
+      ],
+      fields: [
+        { id: 'name', label: 'Nome do Produto', type: 'text', placeholder: 'Ex: Kit Camisetas Algodão Premium (3 un)', required: true },
+        { id: 'category', label: 'Categoria', type: 'select', options: ['Destaques', 'Mais Vendidos', 'Promoções', 'Novidades'], defaultValue: 'Destaques' },
+        { id: 'price', label: 'Preço (R$)', type: 'number', defaultValue: 129.9, step: '0.10', required: true },
+        { id: 'stock', label: 'Disponibilidade', type: 'select', options: ['Em Estoque', 'Sob Encomenda', 'Esgotado'], defaultValue: 'Em Estoque' },
+        { id: 'notes', label: 'Descrição Curta', type: 'textarea', placeholder: 'Ex: Tamanhos P, M, G e GG. Envio em 24h.' }
+      ],
+      sampleRecords: [
+        { id: 'sample-vit-1', name: 'Tênis Casual Couro Legítimo', category: 'Destaques', price: 249.9, stock: 'Em Estoque', notes: 'Numeração 38 ao 43 • Pix com 5% off.' },
+        { id: 'sample-vit-2', name: 'Mochila Executiva Impermeável', category: 'Mais Vendidos', price: 189.0, stock: 'Em Estoque', notes: 'Compartimento para notebook 15.6".' }
+      ],
+      computeRecord: function (r) {
+        var price = Math.max(0, toNum(r.price));
+        return {
+          price: price,
+          badgeText: (r.category || 'Vitrine') + ' • ' + (r.stock || 'Em Estoque'),
+          headline: r.name || 'Produto',
+          subline: r.notes || 'Sem descrição',
+          highlightValue: brl(price),
+          detailLine: 'Pedido direto no WhatsApp • Taxa 0%'
+        };
+      },
+      computeSummary: function (records) {
+        var sum = 0;
+        for (var i = 0; i < records.length; i += 1) sum += Math.max(0, toNum(records[i].price));
+        return [
+          { label: 'Produtos na Vitrine', value: String(records.length), tone: 'sky' },
+          { label: 'Ticket Médio', value: brl(records.length ? sum / records.length : 0), tone: 'emerald' },
+          { label: 'Comissão / Taxa', value: '0%', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*PEDIDO VITRINE EXPRESS*', 'Produto: *' + (r.name || '-') + '*', 'Valor: *' + brl(r.price) + '*', r.notes ? 'Obs: ' + r.notes : ''].filter(Boolean).join('\n');
+      }
+    },
+
+    'pagina-vendas-express': {
+      code: 'pagina-vendas-express',
+      name: 'Página de Vendas Express',
+      shortName: 'Página de Vendas',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Estruture oferta, benefícios, garantia, FAQ e botão de checkout/WhatsApp para vender seu produto ou serviço em 24h.',
+      route: '/pagina-vendas-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      recordType: 'pagina_vendas',
+      primaryLabel: 'Criar Bloco de Oferta',
+      deliverables: [
+        'Estrutura completa: Promessa, Benefícios, Oferta, Garantia e CTA',
+        'Link direto para checkout ou fechamento no WhatsApp',
+        'Exportação pronta para publicar ou compartilhar no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'offerName', label: 'Nome do Produto / Serviço', type: 'text', placeholder: 'Ex: Consultoria Express de Tráfego Local', required: true },
+        { id: 'headline', label: 'Promessa Principal (Headline)', type: 'text', placeholder: 'Ex: Lotamos sua agenda local em 15 dias com anúncios diretos', required: true },
+        { id: 'price', label: 'Preço da Oferta (R$)', type: 'number', defaultValue: 297, step: '1', required: true },
+        { id: 'guarantee', label: 'Garantia', type: 'select', options: ['7 dias incondicional', '15 dias', '30 dias', 'Sem garantia adicional'], defaultValue: '7 dias incondicional' },
+        { id: 'ctaText', label: 'Texto do Botão (CTA)', type: 'text', defaultValue: 'Quero Garantir Minha Vaga' },
+        { id: 'benefits', label: 'Principais Entregáveis', type: 'textarea', placeholder: 'Ex: Configuração de campanha + criativos + acompanhamento 15 dias' }
+      ],
+      sampleRecords: [
+        {
+          id: 'sample-pv-1',
+          offerName: 'Pacote Clareamento + Limpeza Dental',
+          headline: 'Sorriso mais branco em 2 sessões com avaliação inclusa',
+          price: 490,
+          guarantee: '7 dias incondicional',
+          ctaText: 'Agendar Avaliação no WhatsApp',
+          benefits: 'Avaliação completa, profilaxia e 2 sessões de clareamento.'
+        }
+      ],
+      computeRecord: function (r) {
+        var price = Math.max(0, toNum(r.price));
+        return {
+          price: price,
+          badgeText: 'Garantia: ' + (r.guarantee || '7 dias'),
+          headline: r.offerName || 'Oferta',
+          subline: r.headline || 'Headline da página',
+          highlightValue: brl(price),
+          detailLine: 'CTA: "' + (r.ctaText || 'Comprar Agora') + '"'
+        };
+      },
+      computeSummary: function (records) {
+        var sum = 0;
+        for (var i = 0; i < records.length; i += 1) sum += Math.max(0, toNum(records[i].price));
+        return [
+          { label: 'Ofertas Estruturadas', value: String(records.length), tone: 'sky' },
+          { label: 'Ticket Médio', value: brl(records.length ? sum / records.length : 0), tone: 'emerald' },
+          { label: 'Entrega', value: '24h no ar', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*' + (r.offerName || 'OFERTA') + '*', r.headline || '', 'Investimento: *' + brl(r.price) + '*', r.benefits ? 'Inclui: ' + r.benefits : '', 'Garantia: ' + (r.guarantee || '7 dias')].filter(Boolean).join('\n');
+      }
+    },
+
+    'proposta-express': {
+      code: 'proposta-express',
+      name: 'Gerador de Propostas Comerciais',
+      shortName: 'Proposta Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Monte propostas comerciais com escopo, cronograma, condições de pagamento e PDF limpo para fechar contratos maiores.',
+      route: '/proposta-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
+      recordType: 'proposta',
+      primaryLabel: 'Nova Proposta Comercial',
+      deliverables: [
+        'Proposta estruturada com escopo, prazo e condições de pagamento',
+        'Layout A4 pronto para imprimir ou salvar em PDF',
+        'Resumo executivo pronto para enviar no WhatsApp do decisor',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'client', label: 'Empresa / Cliente', type: 'text', placeholder: 'Ex: Construtora Horizonte', required: true },
+        { id: 'project', label: 'Título da Proposta', type: 'text', placeholder: 'Ex: Gestão de Redes Sociais + Anúncios Locais', required: true },
+        { id: 'value', label: 'Valor Total (R$)', type: 'number', defaultValue: 1800, step: '10', required: true },
+        { id: 'deadline', label: 'Prazo de Entrega / Vigência', type: 'text', defaultValue: '30 dias' },
+        { id: 'paymentTerms', label: 'Condições de Pagamento', type: 'select', options: ['50% sinal + 50% entrega', 'À vista no Pix (5% off)', 'Mensal recorrente', 'Parcelado 2x no cartão'], defaultValue: '50% sinal + 50% entrega' },
+        { id: 'scope', label: 'Escopo e Entregáveis', type: 'textarea', placeholder: 'Ex: 12 posts mensais, 4 reels e relatório quinzenal.' }
+      ],
+      sampleRecords: [
+        {
+          id: 'sample-prop-1',
+          client: 'Odonto Prime Centro',
+          project: 'Implantação de Site + Google Meu Negócio',
+          value: 1650,
+          deadline: '10 dias úteis',
+          paymentTerms: '50% sinal + 50% entrega',
+          scope: 'Landing page responsiva, integração WhatsApp e otimização Google Maps.'
+        }
+      ],
+      computeRecord: function (r) {
+        var val = Math.max(0, toNum(r.value));
+        return {
+          val: val,
+          badgeText: (r.paymentTerms || 'Proposta') + ' • ' + (r.deadline || '15 dias'),
+          headline: r.client || 'Cliente',
+          subline: r.project || 'Proposta Comercial',
+          highlightValue: brl(val),
+          detailLine: r.scope || 'Escopo sob medida'
+        };
+      },
+      computeSummary: function (records) {
+        var sum = 0;
+        for (var i = 0; i < records.length; i += 1) sum += Math.max(0, toNum(records[i].value));
+        return [
+          { label: 'Propostas Ativas', value: String(records.length), tone: 'sky' },
+          { label: 'Volume em Propostas', value: brl(sum), tone: 'emerald' },
+          { label: 'Formato', value: 'PDF A4 + WhatsApp', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*PROPOSTA COMERCIAL*', 'Para: *' + (r.client || '-') + '*', 'Projeto: ' + (r.project || '-'), 'Investimento: *' + brl(r.value) + '*', 'Condição: ' + (r.paymentTerms || '-'), 'Prazo: ' + (r.deadline || '-'), r.scope ? 'Escopo: ' + r.scope : ''].filter(Boolean).join('\n');
+      }
+    },
+
+    'captura-leads-express': {
+      code: 'captura-leads-express',
+      name: 'Página de Captura de Leads Express',
+      shortName: 'Captura de Leads',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Capture nome, WhatsApp e interesse dos visitantes com isca digital ou orçamento rápido e receba leads organizados.',
+      route: '/captura-leads-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
+      recordType: 'lead_captura',
+      primaryLabel: 'Simular Lead Capturado',
+      deliverables: [
+        'Formulário enxuto de alta conversão (Nome + WhatsApp + Interesse)',
+        'Isca digital ou chamada direta para atendimento no WhatsApp',
+        'Lista de leads capturados com exportação CSV/JSON',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'leadName', label: 'Nome do Lead', type: 'text', placeholder: 'Ex: Mariana Costa', required: true },
+        { id: 'whatsapp', label: 'WhatsApp', type: 'text', placeholder: 'Ex: (11) 98888-7766', required: true },
+        { id: 'interest', label: 'Interesse / Isca Solicitada', type: 'text', placeholder: 'Ex: Guia de Manutenção Preventiva', required: true },
+        { id: 'origin', label: 'Origem', type: 'select', options: ['Instagram Bio', 'Anúncio Meta', 'Google Ads', 'Indicação'], defaultValue: 'Instagram Bio' }
+      ],
+      sampleRecords: [
+        { id: 'sample-cap-1', leadName: 'Rafael Oliveira', whatsapp: '(12) 99123-4567', interest: 'Tabela de Preços 2026', origin: 'Instagram Bio' },
+        { id: 'sample-cap-2', leadName: 'Camila Santos', whatsapp: '(11) 98234-5678', interest: 'Avaliação Gratuita', origin: 'Anúncio Meta' }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: r.origin || 'Orgânico',
+          headline: r.leadName || 'Lead',
+          subline: r.interest || 'Interesse',
+          highlightValue: r.whatsapp || 'Sem WhatsApp',
+          detailLine: 'Pronto para abordagem inicial no WhatsApp'
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Leads Capturados', value: String(records.length), tone: 'sky' },
+          { label: 'Canal Principal', value: 'WhatsApp', tone: 'emerald' },
+          { label: 'Exportação', value: 'CSV / JSON', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['Olá, *' + (r.leadName || 'tudo bem') + '*! Vi seu interesse em *' + (r.interest || 'nosso material') + '*. Posso te enviar agora por aqui?'].join('\n');
+      }
+    },
+
+    'kit-posts-express': {
+      code: 'kit-posts-express',
+      name: 'Kit de Posts para Instagram Express',
+      shortName: 'Kit de Posts IG',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize seu calendário de posts, formatos, ganchos e chamadas para ação sem travar na hora de publicar.',
+      route: '/kit-posts-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      recordType: 'post_ig',
+      primaryLabel: 'Planejar Novo Post',
+      deliverables: [
+        'Calendário semanal de conteúdo (Feed, Reels e Stories)',
+        'Roteiros prontos com Gancho + Desenvolvimento + CTA',
+        'Cópia rápida para enviar ao designer ou publicar no Instagram',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'topic', label: 'Tema / Título do Post', type: 'text', placeholder: 'Ex: 3 erros que fazem seu cliente pedir desconto', required: true },
+        { id: 'format', label: 'Formato', type: 'select', options: ['Carrossel', 'Reels', 'Post Único', 'Sequência Stories'], defaultValue: 'Carrossel' },
+        { id: 'goal', label: 'Objetivo', type: 'select', options: ['Atrair Seguidores', 'Gerar Direct / WhatsApp', 'Autoridade', 'Quebra de Objeção'], defaultValue: 'Gerar Direct / WhatsApp' },
+        { id: 'cta', label: 'Chamada para Ação (CTA)', type: 'text', defaultValue: 'Comente QUERO para receber no Direct' },
+        { id: 'status', label: 'Status', type: 'select', options: ['Ideia', 'Em Produção', 'Pronto', 'Publicado'], defaultValue: 'Pronto' }
+      ],
+      sampleRecords: [
+        { id: 'sample-post-1', topic: 'Bastidores: como entregamos em 24h', format: 'Reels', goal: 'Autoridade', cta: 'Chame no link da bio', status: 'Pronto' },
+        { id: 'sample-post-2', topic: 'Checklist antes de fechar orçamento', format: 'Carrossel', goal: 'Gerar Direct / WhatsApp', cta: 'Salve para consultar depois', status: 'Publicado' }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: (r.format || 'Post') + ' • ' + (r.status || 'Ideia'),
+          headline: r.topic || 'Tema do post',
+          subline: 'Objetivo: ' + (r.goal || 'Engajamento'),
+          highlightValue: r.format || 'Feed',
+          detailLine: 'CTA: ' + (r.cta || '-')
+        };
+      },
+      computeSummary: function (records) {
+        var ready = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          if (records[i].status === 'Pronto' || records[i].status === 'Publicado') ready += 1;
+        }
+        return [
+          { label: 'Posts Planejados', value: String(records.length), tone: 'sky' },
+          { label: 'Prontos / Publicados', value: String(ready), tone: 'emerald' },
+          { label: 'Formato', value: 'Feed + Reels', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*PAUTA INSTAGRAM*', 'Tema: *' + (r.topic || '-') + '*', 'Formato: ' + (r.format || '-') + ' | Objetivo: ' + (r.goal || '-'), 'CTA: ' + (r.cta || '-')].join('\n');
+      }
+    },
+
+    'legendas-express': {
+      code: 'legendas-express',
+      name: 'Gerador de Legendas com IA Express',
+      shortName: 'Legendas Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Crie e salve legendas persuasivas com gancho inicial, corpo direto, hashtags e CTA para Instagram e WhatsApp.',
+      route: '/legendas-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      recordType: 'legenda_ia',
+      primaryLabel: 'Criar Nova Legenda',
+      deliverables: [
+        'Estrutura validada: Gancho + Dor/Desejo + Prova + CTA',
+        'Banco pessoal de legendas reutilizáveis por campanha',
+        'Cópia em 1 clique para Instagram, TikTok ou Status do WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'product', label: 'Produto / Assunto', type: 'text', placeholder: 'Ex: Bolo Vulcão de Chocolate Belga', required: true },
+        { id: 'tone', label: 'Tom de Voz', type: 'select', options: ['Direto & Comercial', 'Acolhedor & Próximo', 'Autoridade & Técnico', 'Urgência / Oferta'], defaultValue: 'Direto & Comercial' },
+        { id: 'hook', label: 'Gancho (1ª linha)', type: 'text', placeholder: 'Ex: O segredo da nossa entrega no mesmo dia...', required: true },
+        { id: 'body', label: 'Texto Principal', type: 'textarea', placeholder: 'Escreva os benefícios e detalhes da oferta.' },
+        { id: 'cta', label: 'CTA Final', type: 'text', defaultValue: 'Clique no link da bio e peça pelo WhatsApp.' }
+      ],
+      sampleRecords: [
+        {
+          id: 'sample-leg-1',
+          product: 'Combo Pizza Grande + Borda Recheada',
+          tone: 'Urgência / Oferta',
+          hook: 'Hoje a noite pede pizza quentinha sem taxa de espera.',
+          body: 'Massa artesanal de fermentação lenta, recheio caprichado e entrega rápida na sua região.',
+          cta: 'Peça direto pelo link da bio!'
+        }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: r.tone || 'Comercial',
+          headline: r.product || 'Legenda',
+          subline: r.hook || 'Gancho inicial',
+          highlightValue: 'Pronta',
+          detailLine: r.cta || 'Sem CTA'
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Legendas Salvas', value: String(records.length), tone: 'sky' },
+          { label: 'Estrutura', value: 'Gancho + CTA', tone: 'emerald' },
+          { label: 'Cópia', value: '1 Clique', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return [r.hook || '', '', r.body || '', '', r.cta || ''].filter(function (v, idx) { return v !== '' || idx === 1 || idx === 3; }).join('\n');
+      }
+    },
+
+    'carrosseis-express': {
+      code: 'carrosseis-express',
+      name: 'Pack de Carrosséis Prontos Express',
+      shortName: 'Carrosséis Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Estruture carrosséis de 5 a 7 lâminas com capa magnética, desenvolvimento claro e última tela de conversão.',
+      route: '/carrosseis-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      recordType: 'carrossel',
+      primaryLabel: 'Montar Novo Carrossel',
+      deliverables: [
+        'Roteiro lâmina por lâmina (Capa, Conteúdo e CTA final)',
+        'Modelos de educativo, comparativo, passo a passo e oferta',
+        'Texto organizado pronto para copiar para o Canva ou Figma',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'cover', label: 'Capa (Slide 1)', type: 'text', placeholder: 'Ex: 5 sinais de que você precisa trocar seu filtro', required: true },
+        { id: 'style', label: 'Modelo', type: 'select', options: ['Passo a Passo', 'Erros Comuns', 'Antes & Depois', 'Lista Prática'], defaultValue: 'Passo a Passo' },
+        { id: 'slidesCount', label: 'Qtd de Lâminas', type: 'number', defaultValue: 6, step: '1' },
+        { id: 'outline', label: 'Resumo dos Slides', type: 'textarea', placeholder: 'Slide 2: ...\nSlide 3: ...\nSlide final: CTA WhatsApp' }
+      ],
+      sampleRecords: [
+        {
+          id: 'sample-car-1',
+          cover: 'Como escolher o plano ideal sem pagar mensalidade cara',
+          style: 'Lista Prática',
+          slidesCount: 6,
+          outline: 'S2: Custo oculto de assinaturas | S3: O que você realmente usa | S4: Pagamento único | S5: Garantia | S6: Chame no WhatsApp'
+        }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: (r.style || 'Carrossel') + ' • ' + (r.slidesCount || 5) + ' slides',
+          headline: r.cover || 'Capa',
+          subline: r.outline || 'Roteiro dos slides',
+          highlightValue: (r.slidesCount || 5) + ' lâminas',
+          detailLine: 'Pronto para diagramação'
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Carrosséis Criados', value: String(records.length), tone: 'sky' },
+          { label: 'Formato', value: 'Capa + Slides + CTA', tone: 'emerald' },
+          { label: 'Uso', value: 'Canva / IG', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*ROTEIRO DE CARROSSEL (' + (r.slidesCount || 5) + ' slides)*', 'Capa: *' + (r.cover || '-') + '*', 'Modelo: ' + (r.style || '-'), r.outline || ''].filter(Boolean).join('\n');
+      }
+    },
+
+    'link-bio-express': {
+      code: 'link-bio-express',
+      name: 'Link na Bio + QR Code Express',
+      shortName: 'Link na Bio + QR',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 67,
+      priceFormatted: 'R$ 67',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Centralize WhatsApp, catálogo, catálogo PDF, endereço e chave Pix num único link leve com placa QR Code.',
+      route: '/link-bio-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
+      hotmartOfferCode: '9sf8dtw1',
+      recordType: 'bio_link',
+      primaryLabel: 'Adicionar Botão / Link',
+      deliverables: [
+        'Botões ilimitados para WhatsApp, Cardápio, Localização e Instagram',
+        'Ordenação por prioridade e destaque no botão principal',
+        'Exportação da lista de links e pronto para QR Code de balcão',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'label', label: 'Texto do Botão', type: 'text', placeholder: 'Ex: Pedir no WhatsApp Agora', required: true },
+        { id: 'url', label: 'Link de Destino (URL)', type: 'text', placeholder: 'Ex: https://wa.me/5511999998888', required: true },
+        { id: 'kind', label: 'Tipo de Link', type: 'select', options: ['WhatsApp', 'Catálogo / Loja', 'Agendamento', 'Instagram / Rede', 'Localização Maps'], defaultValue: 'WhatsApp' },
+        { id: 'highlight', label: 'Destaque', type: 'select', options: ['Principal', 'Secundário'], defaultValue: 'Principal' }
+      ],
+      sampleRecords: [
+        { id: 'sample-bio-1', label: 'Falar no WhatsApp (Atendimento Rápido)', url: 'https://wa.me/5512988600746', kind: 'WhatsApp', highlight: 'Principal' },
+        { id: 'sample-bio-2', label: 'Ver Catálogo Completo', url: 'https://control4sistemas.com.br/testar', kind: 'Catálogo / Loja', highlight: 'Secundário' }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: (r.kind || 'Link') + ' • ' + (r.highlight || 'Principal'),
+          headline: r.label || 'Botão',
+          subline: r.url || 'https://...',
+          highlightValue: r.highlight === 'Principal' ? 'Destaque' : 'Link',
+          detailLine: 'Compatível com QR Code e Instagram Bio'
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Botões Ativos', value: String(records.length), tone: 'sky' },
+          { label: 'Taxa', value: 'R$ 0/mês', tone: 'emerald' },
+          { label: 'QR Code', value: 'Incluso', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*LINK DA BIO*', (r.label || '-') + ': ' + (r.url || '-')].join('\n');
+      }
+    },
+
+    'cupons-express': {
+      code: 'cupons-express',
+      name: 'Sistema de Cupons & Promoções Express',
+      shortName: 'Cupons Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Crie códigos de desconto, campanhas relâmpago, regras de pedido mínimo e envie cupons prontos no WhatsApp.',
+      route: '/cupons-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      recordType: 'cupom',
+      primaryLabel: 'Criar Novo Cupom',
+      deliverables: [
+        'Cadastro de código promocional (% ou R$ fixo) e pedido mínimo',
+        'Controle de validade e status (Ativo / Encerrado)',
+        'Mensagem promocional pronta para lista de transmissão no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'code', label: 'Código do Cupom', type: 'text', placeholder: 'Ex: BEMVINDO10', required: true },
+        { id: 'discountType', label: 'Tipo de Desconto', type: 'select', options: ['Percentual (%)', 'Valor Fixo (R$)', 'Frete Grátis'], defaultValue: 'Percentual (%)' },
+        { id: 'discountVal', label: 'Valor do Desconto', type: 'number', defaultValue: 10, step: '1', required: true },
+        { id: 'minOrder', label: 'Pedido Mínimo (R$)', type: 'number', defaultValue: 80, step: '5' },
+        { id: 'status', label: 'Status', type: 'select', options: ['Ativo', 'Pausado', 'Encerrado'], defaultValue: 'Ativo' }
+      ],
+      sampleRecords: [
+        { id: 'sample-cup-1', code: 'PRIMEIRACOMPRA', discountType: 'Percentual (%)', discountVal: 10, minOrder: 100, status: 'Ativo' },
+        { id: 'sample-cup-2', code: 'PIX15', discountType: 'Valor Fixo (R$)', discountVal: 15, minOrder: 120, status: 'Ativo' }
+      ],
+      computeRecord: function (r) {
+        var val = toNum(r.discountVal);
+        var label = r.discountType === 'Valor Fixo (R$)' ? brl(val) + ' OFF' : (r.discountType === 'Frete Grátis' ? 'Frete Grátis' : val + '% OFF');
+        return {
+          isActive: (r.status || 'Ativo') === 'Ativo',
+          badgeText: (r.status || 'Ativo') + ' • Mín: ' + brl(r.minOrder),
+          headline: String(r.code || 'CUPOM').toUpperCase(),
+          subline: r.discountType || 'Desconto',
+          highlightValue: label,
+          detailLine: 'Válido para pedidos acima de ' + brl(r.minOrder)
+        };
+      },
+      computeSummary: function (records) {
+        var active = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          if ((records[i].status || 'Ativo') === 'Ativo') active += 1;
+        }
+        return [
+          { label: 'Cupons Criados', value: String(records.length), tone: 'sky' },
+          { label: 'Cupons Ativos', value: String(active), tone: 'emerald' },
+          { label: 'Canal', value: 'WhatsApp + Vitrine', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        var c = APPS['cupons-express'].computeRecord(r);
+        return ['*CUPOM LIBERADO!*', 'Use o código *' + String(r.code || 'CUPOM').toUpperCase() + '* e ganhe *' + c.highlightValue + '*', toNum(r.minOrder) > 0 ? 'Válido para pedidos a partir de ' + brl(r.minOrder) : 'Sem valor mínimo!'].join('\n');
+      }
     }
   };
 

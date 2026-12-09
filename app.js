@@ -1007,10 +1007,17 @@
       });
       slugInput.addEventListener('input', () => {
         slugEditedManually = true;
-        const clean = slugify(slugInput.value);
+        const clean = String(slugInput.value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/^-+/, '')
+          .replace(/-{2,}/g, '-')
+          .slice(0, 48);
         slugInput.value = clean;
         if (slugCheckTimer) clearTimeout(slugCheckTimer);
-        slugCheckTimer = setTimeout(() => checkPreviewSlug(clean), 320);
+        slugCheckTimer = setTimeout(() => checkPreviewSlug(slugify(clean)), 320);
       });
     }
 
@@ -1259,7 +1266,8 @@
       }
 
       const origemQuery = origemParam ? `&origem=${encodeURIComponent(origemParam)}` : '';
-      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}&preview=1${origemQuery}`;
+      const prodQuery = produtoParam ? `&produto=${encodeURIComponent(produtoParam)}` : '';
+      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}&preview=1${origemQuery}${prodQuery}`;
 
       if (isMultiStep) {
         const readyTitle = document.getElementById('preview-ready-title');
@@ -1270,7 +1278,6 @@
         if (readySlug) readySlug.textContent = `/loja/${slugVal}`;
         if (openLiveBtn) openLiveBtn.href = targetUrl;
         if (activateOfficialBtn) {
-          const prodQuery = produtoParam ? `&produto=${encodeURIComponent(produtoParam)}` : '';
           activateOfficialBtn.href = `/ativar?nome=${encodeURIComponent(nome)}&nicho=${encodeURIComponent(segmento)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}${prodQuery}`;
         }
         setStep(3);

@@ -558,6 +558,190 @@
         'Lista de reposição pronta para enviar ao fornecedor no WhatsApp',
         'Sincronização na nuvem + Acesso Fundador vitalício'
       ]
+    },
+    'pagina-vendas-express': {
+      code: 'pagina-vendas-express',
+      name: 'Página de Vendas Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Estruture oferta, benefícios, garantia, FAQ e botão de checkout/WhatsApp para vender seu produto ou serviço em 24h.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      testUrl: '/pagina-vendas-express',
+      activateUrl: '/ativar?produto=pagina-vendas-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Estrutura completa: Promessa, Benefícios, Oferta, Garantia e CTA',
+        'Link direto para checkout ou fechamento no WhatsApp',
+        'Exportação pronta para publicar ou compartilhar no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'proposta-express': {
+      code: 'proposta-express',
+      name: 'Gerador de Propostas Comerciais',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Monte propostas comerciais com escopo, cronograma, condições de pagamento e PDF limpo para fechar contratos maiores.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
+      testUrl: '/proposta-express',
+      activateUrl: '/ativar?produto=proposta-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Proposta estruturada com escopo, prazo e condições de pagamento',
+        'Layout A4 pronto para imprimir ou salvar em PDF',
+        'Resumo executivo pronto para enviar no WhatsApp do decisor',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'captura-leads-express': {
+      code: 'captura-leads-express',
+      name: 'Página de Captura de Leads Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Capture nome, WhatsApp e interesse dos visitantes com isca digital ou orçamento rápido e receba leads organizados.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
+      testUrl: '/captura-leads-express',
+      activateUrl: '/ativar?produto=captura-leads-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Formulário enxuto de alta conversão (Nome + WhatsApp + Interesse)',
+        'Isca digital ou chamada direta para atendimento no WhatsApp',
+        'Lista de leads capturados com exportação CSV/JSON',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'kit-posts-express': {
+      code: 'kit-posts-express',
+      name: 'Kit de Posts para Instagram Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize seu calendário de posts, formatos, ganchos e chamadas para ação sem travar na hora de publicar.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      testUrl: '/kit-posts-express',
+      activateUrl: '/ativar?produto=kit-posts-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Calendário semanal de conteúdo (Feed, Reels e Stories)',
+        'Roteiros prontos com Gancho + Desenvolvimento + CTA',
+        'Cópia rápida para enviar ao designer ou publicar no Instagram',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'legendas-express': {
+      code: 'legendas-express',
+      name: 'Gerador de Legendas com IA Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Crie e salve legendas persuasivas com gancho inicial, corpo direto, hashtags e CTA para Instagram e WhatsApp.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      testUrl: '/legendas-express',
+      activateUrl: '/ativar?produto=legendas-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Estrutura validada: Gancho + Dor/Desejo + Prova + CTA',
+        'Banco pessoal de legendas reutilizáveis por campanha',
+        'Cópia em 1 clique para Instagram, TikTok ou Status do WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'carrosseis-express': {
+      code: 'carrosseis-express',
+      name: 'Pack de Carrosséis Prontos Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Estruture carrosséis de 5 a 7 lâminas com capa magnética, desenvolvimento claro e última tela de conversão.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      testUrl: '/carrosseis-express',
+      activateUrl: '/ativar?produto=carrosseis-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Roteiro lâmina por lâmina (Capa, Conteúdo e CTA final)',
+        'Modelos de educativo, comparativo, passo a passo e oferta',
+        'Texto organizado pronto para copiar para o Canva ou Figma',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'link-bio-express': {
+      code: 'link-bio-express',
+      name: 'Link na Bio + QR Code Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 67,
+      priceFormatted: 'R$ 67',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Centralize WhatsApp, catálogo, endereço e chave Pix num único link leve com placa QR Code.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
+      hotmartOfferCode: '9sf8dtw1',
+      testUrl: '/link-bio-express',
+      activateUrl: '/ativar?produto=link-bio-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Botões ilimitados para WhatsApp, Cardápio, Localização e Instagram',
+        'Ordenação por prioridade e destaque no botão principal',
+        'Exportação da lista de links e pronto para QR Code de balcão',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'cupons-express': {
+      code: 'cupons-express',
+      name: 'Sistema de Cupons & Promoções Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Crie códigos de desconto, campanhas relâmpago, regras de pedido mínimo e envie cupons prontos no WhatsApp.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      testUrl: '/cupons-express',
+      activateUrl: '/ativar?produto=cupons-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Cadastro de código promocional (% ou R$ fixo) e pedido mínimo',
+        'Controle de validade e status (Ativo / Encerrado)',
+        'Mensagem promocional pronta para lista de transmissão no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
     }
   };
 

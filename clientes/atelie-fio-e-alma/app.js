@@ -3875,7 +3875,10 @@
       var seg = resolvePreviewSegment(state.tenantSlug);
       var finalNome = nomeParam || state.config.brandName || '';
       var finalWhats = whatsParam || state.config.whatsapp || '';
+      var produtoParam = (params.get('produto') || '').trim().toLowerCase() || 'vitrine-express';
+      var slugParam = (params.get('slug') || '').trim().toLowerCase();
       var slugSugerido =
+        slugParam ||
         finalNome
           .normalize('NFD')
           .replace(/[\u0300-\u036f]/g, '')
@@ -3884,7 +3887,9 @@
           .replace(/^-+|-+$/g, '')
           .slice(0, 48) || '';
       cta.href =
-        '/ativar?produto=vitrine-express&nome=' +
+        '/ativar?produto=' +
+        encodeURIComponent(produtoParam) +
+        '&nome=' +
         encodeURIComponent(finalNome) +
         '&nicho=' +
         encodeURIComponent(seg) +
