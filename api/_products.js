@@ -195,11 +195,29 @@ const PRODUCTS = {
   },
   'financas-casal': {
     code: 'financas-casal',
-    name: 'Kit Financeiro Casal & Família',
+    name: 'Controle Financeiro Casal & PME',
     badge: 'Labs • Acesso Fundador',
-    price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
+    price: 97,
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+    hotmartOfferCode: 'pfnco99l',
+    isLabs: true
+  },
+  'crm-express': {
+    code: 'crm-express',
+    name: 'CRM Simples para Prestadores',
+    badge: 'Labs • Acesso Fundador',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+    hotmartOfferCode: '9wdm2ev8',
+    isLabs: true
+  },
+  'estoque-express': {
+    code: 'estoque-express',
+    name: 'Controle de Estoque Simples',
+    badge: 'Labs • Acesso Fundador',
+    price: 197,
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
+    hotmartOfferCode: 'a4hxo75s',
     isLabs: true
   }
 };
@@ -209,8 +227,8 @@ const HOTMART_CHECKOUT_BASE = 'https://pay.hotmart.com/T108789332B?checkoutMode=
 
 const HOTMART_OFFER_TO_PRODUCTS = {
   l07vdpwo: ['cofre-whatsapp'],
-  '9sf8dtw1': ['calc-pro', 'financas-casal'],
-  pfnco99l: ['kit-balcao'],
+  '9sf8dtw1': ['calc-pro'],
+  pfnco99l: ['kit-balcao', 'financas-casal'],
   '37n8ytlf': ['contratos-express'],
   '7reglh9l': ['orcamento-express'],
   a4hxo75s: [
@@ -222,9 +240,10 @@ const HOTMART_OFFER_TO_PRODUCTS = {
     'mensalidade-express',
     'os-express',
     'obra-express',
-    'locacao-express'
+    'locacao-express',
+    'estoque-express'
   ],
-  '9wdm2ev8': ['crm-estamparia', 'agenda-express', 'imob-express', 'auto-vitrine', 'estetica-agenda', 'sistema-por-audio'],
+  '9wdm2ev8': ['crm-estamparia', 'agenda-express', 'imob-express', 'auto-vitrine', 'estetica-agenda', 'sistema-por-audio', 'crm-express'],
   iz12wh6q: ['vitrine-express'],
   t108789332b: ['vitrine-express']
 };

@@ -295,6 +295,14 @@
       "destination": "/app"
     },
     {
+      "source": "/crm-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/estoque-express",
+      "destination": "/app"
+    },
+    {
       "source": "/ecosystem-state.txt",
       "destination": "https://control4-hq.vercel.app/ecosystem-state.txt"
     }

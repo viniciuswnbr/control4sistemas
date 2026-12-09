@@ -545,7 +545,7 @@
         'Histórico organizado de todos os recibos e termos emitidos'
       ],
       fields: [
-        { id: 'docType', label: 'Tipo de Documento', type: 'select', options: ['Recibo de Pagamento', 'Contrato de Prestação de Serviço', 'Termo de Garantia'], defaultValue: 'Recibo de Pagamento' },
+        { id: 'docType', label: 'Tipo de Documento', type: 'select', options: ['Recibo de Pagamento', 'Recibo de Sinal / Entrada', 'Recibo de Prestação Autônoma', 'Contrato de Prestação de Serviço', 'Termo de Garantia'], defaultValue: 'Recibo de Pagamento' },
         { id: 'client', label: 'Nome / Razão Social do Cliente', type: 'text', placeholder: 'Ex: João Pedro Almeida', required: true },
         { id: 'docId', label: 'CPF / CNPJ do Cliente', type: 'text', placeholder: 'Ex: 123.456.789-00' },
         { id: 'subject', label: 'Objeto / Referente a', type: 'text', placeholder: 'Ex: Instalação de 2 câmeras Wi-Fi + configuração', required: true },
@@ -565,6 +565,17 @@
           paymentMethod: 'Pix',
           city: 'Curitiba / PR',
           notes: 'Pagamento quitado integralmente.'
+        },
+        {
+          id: 'sample-doc-2',
+          docType: 'Recibo de Sinal / Entrada',
+          client: 'Marcos Henrique Silva',
+          docId: '312.654.987-00',
+          subject: 'Sinal de 50% para pintura residencial (3 cômodos)',
+          amount: 900,
+          paymentMethod: 'Pix',
+          city: 'Campinas / SP',
+          notes: 'Saldo restante de R$ 900,00 na entrega do serviço.'
         }
       ],
       computeRecord: function (r) {
@@ -1362,31 +1373,31 @@
     },
     'financas-casal': {
       code: 'financas-casal',
-      name: 'Kit Financeiro Casal & Família',
-      shortName: 'Finanças Casal',
+      name: 'Controle Financeiro Casal & PME',
+      shortName: 'Finanças Casal/PME',
       category: 'documentos',
       categoryLabel: 'Documentos & Balcão',
       badge: 'Labs • Acesso Fundador',
-      price: 67,
-      priceFormatted: 'R$ 67',
+      price: 97,
+      priceFormatted: 'R$ 97',
       billing: 'Acesso Fundador • Pagamento único',
-      tagline: 'Organize despesas compartilhadas, metas da casa, divisão proporcional e saldo mensal sem brigas.',
+      tagline: 'Organize despesas compartilhadas, fluxo simples de pequena empresa, metas e divisão mensal sem planilhas.',
       route: '/financas-casal',
-      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-      hotmartOfferCode: '9sf8dtw1',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
       recordType: 'despesa',
       primaryLabel: 'Lançar Despesa / Meta',
       deliverables: [
-        'Lançamento simples de despesas da casa, mercado, contas e metas',
+        'Lançamento simples de despesas da casa, PME, contas e metas',
         'Resumo automático do total mensal e divisão por responsável',
         'Exportação JSON/CSV e resumo pronto para compartilhar no WhatsApp',
         'Sincronização na nuvem + Acesso Fundador vitalício'
       ],
       fields: [
-        { id: 'item', label: 'Descrição da Conta / Meta', type: 'text', placeholder: 'Ex: Supermercado do Mês / Aluguel', required: true },
-        { id: 'category', label: 'Categoria', type: 'select', options: ['Casa & Contas', 'Mercado', 'Lazer', 'Meta / Reserva', 'Transporte'], defaultValue: 'Casa & Contas' },
+        { id: 'item', label: 'Descrição da Conta / Meta', type: 'text', placeholder: 'Ex: Supermercado do Mês / Aluguel / Fornecedor', required: true },
+        { id: 'category', label: 'Categoria', type: 'select', options: ['Casa & Contas', 'PME / Operacional', 'Mercado', 'Lazer', 'Meta / Reserva', 'Transporte'], defaultValue: 'Casa & Contas' },
         { id: 'amount', label: 'Valor (R$)', type: 'number', defaultValue: 450, step: '1', required: true },
-        { id: 'payer', label: 'Quem Pagou / Responsável', type: 'select', options: ['Dividido 50/50', 'Parceiro(a) A', 'Parceiro(a) B'], defaultValue: 'Dividido 50/50' }
+        { id: 'payer', label: 'Quem Pagou / Responsável', type: 'select', options: ['Dividido 50/50', 'Parceiro(a) A', 'Parceiro(a) B', 'Caixa PME'], defaultValue: 'Dividido 50/50' }
       ],
       sampleRecords: [
         { id: 'sample-fin-1', item: 'Aluguel + Condomínio', category: 'Casa & Contas', amount: 2200, payer: 'Dividido 50/50' },
@@ -1418,7 +1429,193 @@
         ];
       },
       formatWhatsApp: function (r) {
-        return ['*RESUMO FINANCEIRO CASA*', (r.item || '-') + ' (' + (r.category || 'Casa') + ')', 'Valor: *' + brl(r.amount) + '*', 'Divisão: ' + (r.payer || 'Dividido 50/50')].join('\n');
+        return ['*RESUMO FINANCEIRO*', (r.item || '-') + ' (' + (r.category || 'Casa') + ')', 'Valor: *' + brl(r.amount) + '*', 'Divisão: ' + (r.payer || 'Dividido 50/50')].join('\n');
+      }
+    },
+
+    'crm-express': {
+      code: 'crm-express',
+      name: 'CRM Simples para Prestadores',
+      shortName: 'CRM Express',
+      category: 'gestao',
+      categoryLabel: 'Gestão & Produção',
+      badge: 'Labs • Acesso Fundador',
+      price: 247,
+      priceFormatted: 'R$ 247',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Acompanhe leads, orçamentos enviados, retornos pendentes e fechamentos no WhatsApp sem CRM complexo.',
+      route: '/crm-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
+      hotmartOfferCode: '9wdm2ev8',
+      recordType: 'lead_crm',
+      primaryLabel: 'Novo Contato / Lead',
+      deliverables: [
+        'Funil simples: Novo Lead → Orçamento Enviado → Negociação → Fechado',
+        'Previsão automática de valor em negociação vs. fechado',
+        'Mensagem de follow-up pronta para WhatsApp em 1 clique',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'client', label: 'Nome do Cliente / Empresa', type: 'text', placeholder: 'Ex: Clínica Vida Plena', required: true },
+        { id: 'phone', label: 'WhatsApp do Cliente', type: 'text', placeholder: 'Ex: (11) 99999-8888' },
+        { id: 'service', label: 'Serviço de Interesse', type: 'text', placeholder: 'Ex: Instalação de 2 aparelhos split', required: true },
+        { id: 'stage', label: 'Etapa do Funil', type: 'select', options: ['Novo Lead', 'Orçamento Enviado', 'Em Negociação', 'Fechado', 'Concluído'], defaultValue: 'Novo Lead' },
+        { id: 'value', label: 'Valor Estimado (R$)', type: 'number', defaultValue: 650, step: '1', required: true },
+        { id: 'nextFollowUp', label: 'Próximo Retorno', type: 'text', placeholder: 'Ex: Amanhã 14h' },
+        { id: 'notes', label: 'Observações', type: 'textarea', placeholder: 'Ex: Pediu opção de pagamento em 2x.' }
+      ],
+      sampleRecords: [
+        {
+          id: 'sample-crm-1',
+          client: 'Condomínio Parque Verde',
+          phone: '(12) 98888-1122',
+          service: 'Revisão elétrica de áreas comuns',
+          stage: 'Orçamento Enviado',
+          value: 1450,
+          nextFollowUp: 'Quinta-feira 10h',
+          notes: 'Síndico pediu envio do PDF no WhatsApp.'
+        },
+        {
+          id: 'sample-crm-2',
+          client: 'Padaria Central',
+          phone: '(11) 97777-3344',
+          service: 'Manutenção preventiva de balcão refrigerado',
+          stage: 'Fechado',
+          value: 780,
+          nextFollowUp: 'Visita agendada',
+          notes: 'Sinal de 50% confirmado via Pix.'
+        }
+      ],
+      computeRecord: function (r) {
+        var val = Math.max(0, toNum(r.value));
+        var stage = r.stage || 'Novo Lead';
+        return {
+          value: val,
+          isClosed: stage === 'Fechado' || stage === 'Concluído',
+          badgeText: stage + (r.nextFollowUp ? ' • Retorno: ' + r.nextFollowUp : ''),
+          headline: r.client || 'Cliente',
+          subline: r.service || 'Serviço',
+          highlightValue: brl(val),
+          detailLine: (r.phone ? r.phone + ' • ' : '') + (r.notes || 'Sem observações')
+        };
+      },
+      computeSummary: function (records) {
+        var openVal = 0;
+        var closedVal = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          var c = APPS['crm-express'].computeRecord(records[i]);
+          if (c.isClosed) closedVal += c.value;
+          else openVal += c.value;
+        }
+        return [
+          { label: 'Contatos no Funil', value: String(records.length), tone: 'sky' },
+          { label: 'Em Negociação', value: brl(openVal), tone: 'amber' },
+          { label: 'Fechado', value: brl(closedVal), tone: 'emerald' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return [
+          '*FOLLOW-UP COMERCIAL*',
+          'Olá, *' + (r.client || 'cliente') + '*! Tudo bem?',
+          'Passando para confirmar sobre: ' + (r.service || 'nosso orçamento') + ' (' + brl(r.value) + ').',
+          r.nextFollowUp ? 'Combinado para: ' + r.nextFollowUp : '',
+          'Posso te ajudar a concluir hoje?'
+        ].filter(Boolean).join('\n');
+      }
+    },
+
+    'estoque-express': {
+      code: 'estoque-express',
+      name: 'Controle de Estoque Simples',
+      shortName: 'Estoque Express',
+      category: 'gestao',
+      categoryLabel: 'Gestão & Produção',
+      badge: 'Labs • Acesso Fundador',
+      price: 197,
+      priceFormatted: 'R$ 197',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Controle entradas, saídas, estoque mínimo e valor parado em mercadorias sem planilhas confusas.',
+      route: '/estoque-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
+      hotmartOfferCode: 'a4hxo75s',
+      recordType: 'estoque_item',
+      primaryLabel: 'Cadastrar Item no Estoque',
+      deliverables: [
+        'Alerta visual automático quando o item atinge o estoque mínimo',
+        'Cálculo instantâneo do capital total imobilizado em estoque',
+        'Lista de reposição pronta para enviar ao fornecedor no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'item', label: 'Nome do Produto / Insumo', type: 'text', placeholder: 'Ex: Embalagem Kraft M (pct 50 un)', required: true },
+        { id: 'sku', label: 'Código / SKU (opcional)', type: 'text', placeholder: 'Ex: EMB-012' },
+        { id: 'category', label: 'Categoria', type: 'select', options: ['Produtos', 'Insumos', 'Peças', 'Embalagens'], defaultValue: 'Produtos' },
+        { id: 'qty', label: 'Quantidade Atual', type: 'number', defaultValue: 12, step: '1', required: true },
+        { id: 'minQty', label: 'Estoque Mínimo', type: 'number', defaultValue: 5, step: '1', required: true },
+        { id: 'unitCost', label: 'Custo Unitário (R$)', type: 'number', defaultValue: 24.5, step: '0.01', required: true },
+        { id: 'notes', label: 'Fornecedor / Observação', type: 'textarea', placeholder: 'Ex: Fornecedor Distribuidora Sul' }
+      ],
+      sampleRecords: [
+        {
+          id: 'sample-est-1',
+          item: 'Cabo Flexível 2,5mm (rolo 100m)',
+          sku: 'CAB-25',
+          category: 'Insumos',
+          qty: 3,
+          minQty: 5,
+          unitCost: 145,
+          notes: 'Repor esta semana com distribuidor.'
+        },
+        {
+          id: 'sample-est-2',
+          item: 'Caixa Kraft Delivery G (pct 50 un)',
+          sku: 'EMB-G50',
+          category: 'Embalagens',
+          qty: 14,
+          minQty: 6,
+          unitCost: 38,
+          notes: 'Estoque confortável para a quinzena.'
+        }
+      ],
+      computeRecord: function (r) {
+        var qty = Math.max(0, toNum(r.qty));
+        var minQty = Math.max(0, toNum(r.minQty));
+        var unitCost = Math.max(0, toNum(r.unitCost));
+        var totalVal = qty * unitCost;
+        var isLow = qty <= minQty;
+        return {
+          totalVal: totalVal,
+          isLow: isLow,
+          badgeText: (r.category || 'Estoque') + ' • ' + (isLow ? '⚠️ Repor Estoque' : 'OK'),
+          headline: r.item || 'Item',
+          subline: (r.sku ? 'SKU: ' + r.sku + ' • ' : '') + 'Qtd: ' + qty + ' (Mín: ' + minQty + ')',
+          highlightValue: brl(totalVal),
+          detailLine: 'Custo unitário: ' + brl(unitCost) + (r.notes ? ' • ' + r.notes : '')
+        };
+      },
+      computeSummary: function (records) {
+        var totalVal = 0;
+        var lowCount = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          var c = APPS['estoque-express'].computeRecord(records[i]);
+          totalVal += c.totalVal;
+          if (c.isLow) lowCount += 1;
+        }
+        return [
+          { label: 'Itens Cadastrados', value: String(records.length), tone: 'sky' },
+          { label: 'Alertas de Reposição', value: String(lowCount), tone: 'amber' },
+          { label: 'Valor em Estoque', value: brl(totalVal), tone: 'emerald' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        var c = APPS['estoque-express'].computeRecord(r);
+        return [
+          '*CONTROLE DE ESTOQUE*',
+          'Item: *' + (r.item || '-') + '*' + (r.sku ? ' (' + r.sku + ')' : ''),
+          'Quantidade atual: *' + (r.qty || 0) + '* | Mínimo: ' + (r.minQty || 0),
+          c.isLow ? 'Status: *REPOSIÇÃO NECESSÁRIA*' : 'Status: Estoque OK',
+          r.notes ? 'Obs: ' + r.notes : ''
+        ].filter(Boolean).join('\n');
       }
     }
   };
