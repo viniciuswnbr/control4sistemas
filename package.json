@@ -1,0 +1,12 @@
+{
+  "name": "control4-sistemas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:serverless": "node scripts/check_serverless_limit.mjs",
+    "prebuild": "node scripts/check_serverless_limit.mjs",
+    "build": "node scripts/generate_deploy_info.mjs",
+    "smoke:postdeploy": "node scripts/post_deploy_smoke.mjs"
+  }
+}

@@ -1,0 +1,30 @@
+name: CI Guardrail — Serverless & Syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  guardrail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout ct4
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Auditar limite de funções serverless (<= 10)
+        run: node scripts/check_serverless_limit.mjs
+
+      - name: Validar sintaxe de scripts e APIs
+        run: |
+          for f in scripts/*.mjs api/*.js api/_handlers/*.js; do
+            node --check "$f"
+          done

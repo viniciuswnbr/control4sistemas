@@ -1,0 +1,39 @@
+name: Smoke Test Pós-Deploy & IndexNow Seguro
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  post-deploy-smoke:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       (github.event.deployment_status.environment == 'Production' ||
+        github.event.deployment_status.environment == 'production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout ct4
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar Playwright Chromium
+        run: npx playwright@1.58.2 install --with-deps chromium && npm install --no-save playwright@1.58.2
+
+      - name: Auditar limite serverless antes da validação
+        run: node scripts/check_serverless_limit.mjs
+
+      - name: Executar Smoke Test (18 rotas + E2E /testar -> /ativar)
+        env:
+          SMOKE_BASE_URL: https://www.control4sistemas.com.br
+        run: node scripts/post_deploy_smoke.mjs
+
+      - name: Submeter Sitemap ao IndexNow após deploy validado
+        if: success()
+        run: node scripts/ping_indexnow.mjs
