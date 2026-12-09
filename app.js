@@ -1048,6 +1048,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     const origemParam = (urlParams.get('origem') || '').trim().toLowerCase();
     const nomeUrlParam = (urlParams.get('nome') || '').trim();
+    const produtoParam = (urlParams.get('produto') || '').trim().toLowerCase();
     const nichoParam = (urlParams.get('nicho') || '').trim().toLowerCase();
     const autoseedParam = urlParams.get('autoseed') === '1';
 
@@ -1055,10 +1056,62 @@
       nameInput.value = nomeUrlParam;
     }
 
-    if (nichoParam && segmentInput) {
-      const hasOption = Array.from(segmentInput.options).some((opt) => opt.value === nichoParam);
+    const productSeeds = window.CT4_PRODUCT_SEEDS || {};
+    const activeProductSeed = produtoParam && productSeeds[produtoParam] ? productSeeds[produtoParam] : null;
+    const effectiveNiche = nichoParam || (activeProductSeed ? activeProductSeed.defaultNiche : '');
+
+    if (effectiveNiche && segmentInput) {
+      const hasOption = Array.from(segmentInput.options).some((opt) => opt.value === effectiveNiche);
       if (hasOption) {
-        segmentInput.value = nichoParam;
+        segmentInput.value = effectiveNiche;
+      }
+    }
+
+    if (activeProductSeed) {
+      const ctxCard = document.getElementById('product-context-preview');
+      const ctxIcon = document.getElementById('product-context-icon');
+      const ctxBadge = document.getElementById('product-context-badge');
+      const ctxTitle = document.getElementById('product-context-title');
+      const ctxSubtitle = document.getElementById('product-context-subtitle');
+      const ctxItems = document.getElementById('product-context-items');
+      const ctxActivate = document.getElementById('product-context-activate-cta');
+      const pal = activeProductSeed.palette || {};
+
+      if (ctxCard) {
+        ctxCard.style.backgroundColor = pal.bg || 'rgba(16,185,129,0.08)';
+        ctxCard.style.borderColor = pal.border || 'rgba(16,185,129,0.35)';
+        ctxCard.classList.remove('hidden');
+      }
+      if (ctxIcon && activeProductSeed.svgIcon) {
+        ctxIcon.innerHTML = activeProductSeed.svgIcon;
+      }
+      if (ctxBadge) {
+        ctxBadge.textContent = `Prévia configurada para: ${activeProductSeed.badgeLabel}`;
+        ctxBadge.style.backgroundColor = pal.badgeBg || 'rgba(16,185,129,0.16)';
+        ctxBadge.style.color = pal.badgeText || '#6EE7B7';
+      }
+      if (ctxTitle) ctxTitle.textContent = activeProductSeed.title;
+      if (ctxSubtitle) ctxSubtitle.textContent = activeProductSeed.subtitle;
+      if (ctxActivate) {
+        ctxActivate.href = `/ativar?produto=${encodeURIComponent(activeProductSeed.productCode)}`;
+      }
+      if (ctxItems && Array.isArray(activeProductSeed.items)) {
+        ctxItems.innerHTML = activeProductSeed.items
+          .map((it) => {
+            const priceLabel = Number(it.price || 0) > 0
+              ? Number(it.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+              : 'Incluso';
+            return (
+              '<div class="rounded-xl border border-slate-800/90 bg-slate-950/75 p-3.5 text-xs">' +
+              `<div class="text-[11px] font-mono mb-1" style="color:${pal.badgeText || '#6EE7B7'}">${it.category}</div>` +
+              `<div class="font-bold text-white leading-snug">${it.name}</div>` +
+              `<div class="mt-2 flex items-center justify-between text-slate-300">` +
+              `<span class="font-extrabold" style="color:${pal.accent || '#10B981'}">${priceLabel}</span>` +
+              `<span class="text-[11px] text-slate-400">${it.lead_time || ''}</span>` +
+              '</div></div>'
+            );
+          })
+          .join('');
       }
     }
 
@@ -1217,7 +1270,8 @@
         if (readySlug) readySlug.textContent = `/loja/${slugVal}`;
         if (openLiveBtn) openLiveBtn.href = targetUrl;
         if (activateOfficialBtn) {
-          activateOfficialBtn.href = `/ativar?nome=${encodeURIComponent(nome)}&nicho=${encodeURIComponent(segmento)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}`;
+          const prodQuery = produtoParam ? `&produto=${encodeURIComponent(produtoParam)}` : '';
+          activateOfficialBtn.href = `/ativar?nome=${encodeURIComponent(nome)}&nicho=${encodeURIComponent(segmento)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}${prodQuery}`;
         }
         setStep(3);
       } else {

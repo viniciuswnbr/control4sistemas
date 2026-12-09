@@ -39,6 +39,8 @@
     })(window, document, 'clarity', 'script', 'zh9ji51ore');
   </script>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <script src="/config/apps-catalog.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 
   <style>
     body { font-family: 'Inter', sans-serif; }
@@ -124,9 +126,33 @@
           </span>
         </div>
         <h1 id="app-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-          Carregando Micro-SaaS...
+          Orçamento Express PDF + Pix
         </h1>
-        <p id="app-tagline" class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+        <p id="app-tagline" class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">Gere orçamentos profissionais com cálculo automático, sinal Pix 50%, PDF limpo e envio em 1 clique no WhatsApp.</p>
+        <script>
+          (function () {
+            var c = window.CT4_APPS_CATALOG;
+            if (!c) return;
+            var p = new URLSearchParams(window.location.search);
+            var q = (p.get('code') || p.get('produto') || '').trim().toLowerCase();
+            var segs = window.location.pathname.replace(/\/+$/, '').toLowerCase().split('/').filter(Boolean);
+            var last = segs[segs.length - 1] || '';
+            var code = (q && c.has(q)) ? q : (last && last !== 'app' && last !== 'app.html' && c.has(last) ? last : 'orcamento-express');
+            var a = c.get(code);
+            if (!a) return;
+            document.title = a.name + ' | Control 4 Labs';
+            document.getElementById('header-app-name').textContent = a.shortName;
+            document.getElementById('app-category-pill').textContent = 'Control 4 Labs • ' + a.categoryLabel;
+            document.getElementById('app-price-pill').textContent = a.priceFormatted + ' único • Acesso Fundador';
+            document.getElementById('app-title').textContent = a.name;
+            document.getElementById('app-tagline').textContent = a.tagline;
+            var btn = document.getElementById('labs-cta-btn');
+            if (btn) {
+              btn.href = '/ativar?produto=' + encodeURIComponent(a.code);
+              btn.textContent = '🚀 Garantir Acesso Fundador (' + a.priceFormatted + ' único)';
+            }
+          })();
+        </script>
       </div>
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
         <button
@@ -322,7 +348,6 @@
     </div>
   </div>
 
-  <script src="/config/apps-catalog.js"></script>
   <script src="/js/referral-tracker.js"></script>
   <script src="/js/labs-cloud-auth.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
