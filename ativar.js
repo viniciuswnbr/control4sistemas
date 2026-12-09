@@ -336,6 +336,11 @@
         'barbearia',
         'suplementos',
         'servicos',
+        'oficina',
+        'obras',
+        'imoveis',
+        'advocacia',
+        'curriculo',
         'outro'
       ];
       if (allowed.indexOf(nicho) !== -1) {

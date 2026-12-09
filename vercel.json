@@ -379,6 +379,50 @@
       "destination": "/app"
     },
     {
+      "source": "/kit-ebook-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/prompts-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/planilha-financeira-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/template-notion-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/planner-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/scripts-whatsapp-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/desafio-habitos-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/tracker-habitos-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/treino-casa-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/diario-sono-express",
+      "destination": "/app"
+    },
+    {
+      "source": "/meditacao-express",
+      "destination": "/app"
+    },
+    {
       "source": "/ecosystem-state.txt",
       "destination": "https://control4-hq.vercel.app/ecosystem-state.txt"
     }
