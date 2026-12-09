@@ -342,7 +342,7 @@
       price: Number(row.price) || 0,
       leadTime: row.lead_time || '',
       description: row.description || '',
-      image: img || FALLBACK_CONFIG.products[0].image,
+      image: img || (TENANT_SLUG === 'atelie-fio-e-alma' ? FALLBACK_CONFIG.products[0].image : ''),
       sortOrder: Number(row.sort_order) || 0
     };
   }
@@ -399,6 +399,15 @@
         couponCode: String(themeObj.couponCode || '').trim().toUpperCase(),
         couponDiscount: Math.min(90, Math.max(0, Number(themeObj.couponDiscount) || 0)),
         theme: Object.assign({}, baseConfig.theme || {}, themeObj),
+        ui: baseConfig.ui || (
+          /pizza|burger|confeit|doc|marmit|a[çc]a[ií]|bebida|adega|cafe|restaur|food/i.test(String(themeObj.niche || tenant.tagline || ''))
+            ? UI_PROFILES.alimentacao
+            : /estetica|barbear|salao|sal[ãa]o|servic|clinic|agenda|obra|assist/i.test(String(themeObj.niche || tenant.tagline || ''))
+              ? UI_PROFILES.servicos
+              : /croch[êe]|artesanato/i.test(String(themeObj.niche || tenant.brand_name || ''))
+                ? undefined
+                : UI_PROFILES.varejo
+        ),
         supabase: baseConfig.supabase,
         cloudinary: baseConfig.cloudinary,
         products: Array.isArray(products)
@@ -727,7 +736,7 @@
           leadTime: 'Pronta Entrega',
           description: 'Colete estruturado e calça pantalona em linho misto com caimento impecável e bolsos laterais.',
           tags: ['alfaiataria', 'linho', 'conjunto'],
-          image: 'https://images.unsplash.com/photo-1483985988635-f99373579371?auto=format&fit=crop&w=800&q=80'
+          image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'vestido-midi',
@@ -1148,6 +1157,10 @@
 
   function loadBaseConfig() {
     return loadLocalJsonConfig().then(function (localConfig) {
+      if (DEMO_TENANTS[TENANT_SLUG]) {
+        state.cloudActive = false;
+        return localConfig;
+      }
       return fetchFromSupabase(localConfig)
         .then(function (remoteConfig) {
           if (remoteConfig) {
@@ -1548,13 +1561,13 @@
       .map(function (prod) {
         var lead = prod.leadTime || state.config.defaultLeadTime;
         var badgeText = badgePrefix ? badgePrefix + lead : (prod.leadTime || ui.defaultBadge || lead);
-        var imgSrc = prod.image || FALLBACK_CONFIG.products[0].image;
+        var imgSrc = prod.image || (state.tenantSlug === 'atelie-fio-e-alma' ? FALLBACK_CONFIG.products[0].image : '');
         var sel = getCardSelection(prod.id);
         var quickUrl = buildQuickOrderUrl(prod.id);
         return (
           '<article class="product-card" data-product-card="' + escapeHtml(prod.id) + '">' +
-            '<div class="product-media" data-zoom-id="' + escapeHtml(prod.id) + '" role="button" tabindex="0" aria-label="Ampliar foto de ' + escapeHtml(prod.name) + '">' +
-              '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'is-fallback\');this.style.display=\'none\';" />' +
+            '<div class="product-media' + (imgSrc ? '' : ' is-fallback') + '" data-zoom-id="' + escapeHtml(prod.id) + '" role="button" tabindex="0" aria-label="Ampliar foto de ' + escapeHtml(prod.name) + '">' +
+              (imgSrc ? '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'is-fallback\');this.style.display=\'none\';" />' : '') +
               '<div class="product-media-fallback" aria-hidden="true">' +
                 '<span class="product-media-fallback-cat">' + escapeHtml(prod.category || 'Catálogo') + '</span>' +
                 '<span class="product-media-fallback-title">' + escapeHtml(prod.name) + '</span>' +
@@ -1808,6 +1821,10 @@
           '<p>Escolha uma peça do catálogo para montar sua encomenda sob medida.</p>' +
         '</div>';
     } else {
+      var showQuickChips = ((state.config && state.config.ui) || {}).showQuickChips !== false;
+      var notePlaceholder = showQuickChips
+        ? 'Detalhes extras (ex.: fio mais fino, medida...)'
+        : 'Observações do item (opcional)...';
       els.cartItems.innerHTML = state.cart
         .map(function (entry, idx) {
           var prod = findProductById(entry.id);
@@ -1824,8 +1841,8 @@
                   '<span class="cart-item-meta">' + formatBRL(subtotal) + ' • ' + escapeHtml(lead) + '</span>' +
                 '</div>' +
               '</div>' +
-              renderQuickChipsHtml('cart', String(idx), entry.color || '', entry.size || '') +
-              '<input type="text" class="cart-item-note" data-note-idx="' + idx + '" value="' + escapeHtml(entry.note || '') + '" placeholder="Detalhes extras (ex.: fio mais fino, medida...)" aria-label="Personalização de ' + escapeHtml(prod.name) + '" />' +
+              (showQuickChips ? renderQuickChipsHtml('cart', String(idx), entry.color || '', entry.size || '') : '') +
+              '<input type="text" class="cart-item-note" data-note-idx="' + idx + '" value="' + escapeHtml(entry.note || '') + '" placeholder="' + notePlaceholder + '" aria-label="Personalização de ' + escapeHtml(prod.name) + '" />' +
               '<div class="cart-item-actions">' +
                 '<div class="qty-control">' +
                   '<button type="button" class="qty-btn" data-qty-idx="' + idx + '" data-delta="-1" aria-label="Diminuir quantidade">-</button>' +
@@ -2754,6 +2771,7 @@
       renderStoreHeader();
       renderCategories();
       renderProducts();
+      document.documentElement.classList.remove('ct4-hydrating');
       renderCart();
       if (els.adminWidgetSnippet) {
       els.adminWidgetSnippet.textContent =
@@ -3891,6 +3909,7 @@
       renderStoreHeader();
       renderCategories();
       renderProducts();
+      document.documentElement.classList.remove('ct4-hydrating');
 
       var loadedShared = applySharedCartFromUrl(params);
       renderCart();

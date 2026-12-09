@@ -31,6 +31,19 @@
   />
 
   <link rel="stylesheet" href="styles.css" />
+  <style>html.ct4-hydrating body{opacity:0;}</style>
+  <script>
+    (function () {
+      var p = location.pathname || '';
+      var q = location.search || '';
+      if (p.indexOf('/loja/demo-') === 0 || q.indexOf('preview=1') !== -1 || q.indexOf('nome=') !== -1) {
+        document.documentElement.classList.add('ct4-hydrating');
+        setTimeout(function () {
+          document.documentElement.classList.remove('ct4-hydrating');
+        }, 2000);
+      }
+    })();
+  </script>
 
   <!-- DNS Prefetch para Analytics -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
@@ -837,7 +850,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js" defer></script>
   <!-- Modal Incorporar no Site / Bio -->
   <div id="embed-modal-backdrop" class="modal-backdrop" hidden></div>
   <section id="embed-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title" hidden style="max-width:540px;">
