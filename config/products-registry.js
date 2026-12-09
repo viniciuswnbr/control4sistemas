@@ -834,6 +834,144 @@
         'Mensagem de apresentação pronta para enviar no WhatsApp',
         'Sincronização na nuvem + Acesso Fundador vitalício'
       ]
+    },
+    'certificado-express': {
+      code: 'certificado-express',
+      name: 'Gerador de Certificados Express',
+      category: 'documentos',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Emita certificados de cursos, oficinas e eventos com carga horária, código de verificação e PDF A4 em segundos.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      testUrl: '/certificado-express',
+      activateUrl: '/ativar?produto=certificado-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Emissão rápida com nome do aluno, curso, carga horária e data',
+        'Layout A4 pronto para imprimir ou salvar em PDF',
+        'Envio imediato do comprovante/certificado no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'sorteio-express': {
+      code: 'sorteio-express',
+      name: 'Sistema de Sorteios Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 67,
+      priceFormatted: 'R$ 67',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize campanhas de sorteio, números da rifa ou participantes, regras e divulgação transparente no WhatsApp.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
+      hotmartOfferCode: '9sf8dtw1',
+      testUrl: '/sorteio-express',
+      activateUrl: '/ativar?produto=sorteio-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Registro de campanhas, prêmios, data do sorteio e participantes',
+        'Controle de números reservados vs. pagos',
+        'Resumo pronto para divulgar no WhatsApp e Instagram',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'quiz-leads-express': {
+      code: 'quiz-leads-express',
+      name: 'Quiz Interativo para Captar Leads',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Qualifique leads com perguntas rápidas antes de abrir o WhatsApp, aumentando a taxa de fechamento.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
+      testUrl: '/quiz-leads-express',
+      activateUrl: '/ativar?produto=quiz-leads-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Fluxo de 3 a 5 perguntas para diagnosticar o perfil do cliente',
+        'Classificação automática do interesse antes do atendimento',
+        'Envio das respostas formatadas direto no seu WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'chatbot-express': {
+      code: 'chatbot-express',
+      name: 'Chatbot de WhatsApp com Fluxos Prontos',
+      category: 'vendas',
+      badge: 'Labs • Pré-reserva Fundador',
+      badgeTone: 'amber',
+      price: 297,
+      priceFormatted: 'R$ 297',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Estruture menus de autoatendimento, respostas por palavra-chave e triagem inicial para WhatsApp Business.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/chatbot-express',
+      activateUrl: '/ativar?produto=chatbot-express',
+      ctaLabel: 'Reservar Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Árvore de atendimento pronta (Boas-vindas, Preços, Horários e Humano)',
+        'Respostas rápidas organizadas por gatilho de palavra-chave',
+        'Exportação dos scripts prontos para colar no WhatsApp Business / API',
+        'Pré-reserva de Acesso Fundador sem cobrança antecipada'
+      ]
+    },
+    'metricas-express': {
+      code: 'metricas-express',
+      name: 'Dashboard de Métricas do Instagram Express',
+      category: 'vendas',
+      badge: 'Labs • Acesso Fundador',
+      badgeTone: 'amber',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Acompanhe alcance, salvamentos, cliques na bio e leads vindos do Instagram numa visão simples semanal.',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
+      testUrl: '/metricas-express',
+      activateUrl: '/ativar?produto=metricas-express',
+      ctaLabel: 'Garantir Acesso Fundador',
+      isLabs: true,
+      deliverables: [
+        'Registro de alcance, curtidas, salvamentos e cliques no link da bio',
+        'Cálculo automático de taxa de conversão de cliques para WhatsApp',
+        'Relatório semanal pronto para enviar ao cliente ou sócio',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ]
+    },
+    'clube-templates': {
+      code: 'clube-templates',
+      name: 'Clube de Templates Express (Assinatura)',
+      category: 'vendas',
+      badge: 'Labs • Assinatura (Em Definição)',
+      badgeTone: 'amber',
+      price: 47,
+      priceFormatted: 'R$ 47/mês',
+      billing: 'Assinatura mensal • Cobrança recorrente sujeita à configuração do produtor no checkout',
+      tagline: 'Biblioteca contínua de templates prontos para negócios locais. Modelo recorrente em pré-reserva.',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      testUrl: '/clube-templates',
+      activateUrl: '/ativar?produto=clube-templates',
+      ctaLabel: 'Reservar Vaga no Clube',
+      isLabs: true,
+      deliverables: [
+        'Acesso aos novos modelos mensais de páginas, scripts e fluxos',
+        'Organização por nicho e objetivo de venda',
+        'Atenção: assinatura mensal sujeita à decisão do produtor e configuração recorrente no checkout',
+        'Pré-reserva sem cobrança automática nesta etapa'
+      ]
     }
   };
 

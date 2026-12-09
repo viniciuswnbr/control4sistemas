@@ -2397,6 +2397,343 @@
       formatWhatsApp: function (r) {
         return ['Olá! Segue minha apresentação profissional:', '*' + (r.fullName || '-') + '* — ' + (r.role || '-'), r.city ? 'Local: ' + r.city : '', r.experience ? 'Resumo: ' + r.experience : '', r.portfolioUrl ? 'Link: ' + r.portfolioUrl : ''].filter(Boolean).join('\n');
       }
+    },
+
+    'certificado-express': {
+      code: 'certificado-express',
+      name: 'Gerador de Certificados Express',
+      shortName: 'Certificado Express',
+      category: 'documentos',
+      categoryLabel: 'Documentos & Balcão',
+      badge: 'Labs • Acesso Fundador',
+      price: 97,
+      priceFormatted: 'R$ 97',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Emita certificados de cursos, oficinas e eventos com carga horária, código de verificação e PDF A4 em segundos.',
+      route: '/certificado-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+      hotmartOfferCode: 'pfnco99l',
+      recordType: 'certificado',
+      primaryLabel: 'Emitir Certificado',
+      deliverables: [
+        'Emissão rápida com nome do aluno, curso, carga horária e data',
+        'Layout A4 pronto para imprimir ou salvar em PDF',
+        'Envio imediato do comprovante/certificado no WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'student', label: 'Nome do Participante', type: 'text', placeholder: 'Ex: Mariana Ribeiro', required: true },
+        { id: 'course', label: 'Curso / Workshop / Evento', type: 'text', placeholder: 'Ex: Imersão Design de Sobrancelhas', required: true },
+        { id: 'hours', label: 'Carga Horária (h)', type: 'number', defaultValue: 8, step: '1', required: true },
+        { id: 'date', label: 'Data de Conclusão', type: 'text', defaultValue: '09/12/2026' },
+        { id: 'issuer', label: 'Instituição / Instrutor', type: 'text', placeholder: 'Ex: Instituto Bela Vista' }
+      ],
+      sampleRecords: [
+        { id: 'sample-cert-1', student: 'Gabriel Costa', course: 'Workshop Fotografia de Produtos no Celular', hours: 6, date: '05/12/2026', issuer: 'Estúdio Foco' }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: (r.hours || 4) + 'h • ' + (r.date || '2026'),
+          headline: r.student || 'Participante',
+          subline: r.course || 'Curso / Evento',
+          highlightValue: 'Certificado A4',
+          detailLine: r.issuer ? 'Emitido por: ' + r.issuer : 'Pronto para PDF'
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Certificados Emitidos', value: String(records.length), tone: 'sky' },
+          { label: 'Formato', value: 'PDF A4', tone: 'emerald' },
+          { label: 'Entrega', value: 'WhatsApp / Impressão', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*CERTIFICADO DE CONCLUSÃO*', 'Participante: *' + (r.student || '-') + '*', 'Curso: ' + (r.course || '-'), 'Carga horária: ' + (r.hours || 4) + 'h | Data: ' + (r.date || '-'), r.issuer ? 'Emitente: ' + r.issuer : ''].filter(Boolean).join('\n');
+      }
+    },
+
+    'sorteio-express': {
+      code: 'sorteio-express',
+      name: 'Sistema de Sorteios Express',
+      shortName: 'Sorteio Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 67,
+      priceFormatted: 'R$ 67',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Organize campanhas de sorteio, números da rifa ou participantes, regras e divulgação transparente no WhatsApp.',
+      route: '/sorteio-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
+      hotmartOfferCode: '9sf8dtw1',
+      recordType: 'sorteio',
+      primaryLabel: 'Cadastrar Campanha / Participante',
+      deliverables: [
+        'Registro de campanhas, prêmios, data do sorteio e participantes',
+        'Controle de números reservados vs. pagos',
+        'Resumo pronto para divulgar no WhatsApp e Instagram',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'campaign', label: 'Campanha / Prêmio', type: 'text', placeholder: 'Ex: Sorteio Kit Churrasco de Natal', required: true },
+        { id: 'participant', label: 'Participante / Nº da Sorte', type: 'text', placeholder: 'Ex: Nº 042 — Camila Silva', required: true },
+        { id: 'ticketPrice', label: 'Valor da Cota (R$, 0 se gratuito)', type: 'number', defaultValue: 0, step: '1' },
+        { id: 'drawDate', label: 'Data do Sorteio', type: 'text', defaultValue: '20/12/2026 19h' },
+        { id: 'status', label: 'Status', type: 'select', options: ['Confirmado', 'Aguardando Pagamento', 'Premiado'], defaultValue: 'Confirmado' }
+      ],
+      sampleRecords: [
+        { id: 'sample-sort-1', campaign: 'Sorteio Dia dos Clientes', participant: 'Nº 017 — Lucas Rocha', ticketPrice: 0, drawDate: '15/12/2026 18h', status: 'Confirmado' },
+        { id: 'sample-sort-2', campaign: 'Sorteio Dia dos Clientes', participant: 'Nº 023 — Ana Paula', ticketPrice: 0, drawDate: '15/12/2026 18h', status: 'Confirmado' }
+      ],
+      computeRecord: function (r) {
+        var price = Math.max(0, toNum(r.ticketPrice));
+        return {
+          badgeText: (r.status || 'Confirmado') + ' • ' + (r.drawDate || '-'),
+          headline: r.participant || 'Participante',
+          subline: r.campaign || 'Campanha',
+          highlightValue: price > 0 ? brl(price) : 'Gratuito',
+          detailLine: 'Participação registrada com transparência'
+        };
+      },
+      computeSummary: function (records) {
+        var confirmed = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          if (records[i].status === 'Confirmado') confirmed += 1;
+        }
+        return [
+          { label: 'Participações', value: String(records.length), tone: 'sky' },
+          { label: 'Confirmados', value: String(confirmed), tone: 'emerald' },
+          { label: 'Divulgação', value: 'WhatsApp + IG', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*COMPROVANTE DE SORTEIO*', 'Campanha: *' + (r.campaign || '-') + '*', 'Participante: ' + (r.participant || '-'), 'Data do sorteio: ' + (r.drawDate || '-'), 'Status: ' + (r.status || 'Confirmado')].join('\n');
+      }
+    },
+
+    'quiz-leads-express': {
+      code: 'quiz-leads-express',
+      name: 'Quiz Interativo para Captar Leads',
+      shortName: 'Quiz de Leads',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Qualifique leads com perguntas rápidas antes de abrir o WhatsApp, aumentando a taxa de fechamento.',
+      route: '/quiz-leads-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
+      recordType: 'quiz_lead',
+      primaryLabel: 'Simular Resposta de Quiz',
+      deliverables: [
+        'Fluxo de 3 a 5 perguntas para diagnosticar o perfil do cliente',
+        'Classificação automática do interesse antes do atendimento',
+        'Envio das respostas formatadas direto no seu WhatsApp',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'leadName', label: 'Nome do Lead', type: 'text', placeholder: 'Ex: Tiago Mendes', required: true },
+        { id: 'profile', label: 'Perfil / Resultado do Quiz', type: 'select', options: ['Pronto para Comprar', 'Pesquisando Opções', 'Precisa de Diagnóstico'], defaultValue: 'Pronto para Comprar' },
+        { id: 'need', label: 'Principal Necessidade', type: 'text', placeholder: 'Ex: Automação de atendimento no WhatsApp', required: true },
+        { id: 'budgetRange', label: 'Faixa de Investimento', type: 'select', options: ['Até R$ 200', 'R$ 200 a R$ 500', 'Acima de R$ 500'], defaultValue: 'R$ 200 a R$ 500' }
+      ],
+      sampleRecords: [
+        { id: 'sample-quiz-1', leadName: 'Patrícia Lima', profile: 'Pronto para Comprar', need: 'Cardápio digital com pedido no WhatsApp', budgetRange: 'R$ 200 a R$ 500' }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: r.profile || 'Qualificado',
+          headline: r.leadName || 'Lead',
+          subline: r.need || 'Necessidade',
+          highlightValue: r.budgetRange || '-',
+          detailLine: 'Lead qualificado via Quiz Interativo'
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Respostas no Quiz', value: String(records.length), tone: 'sky' },
+          { label: 'Qualificação', value: 'Automática', tone: 'emerald' },
+          { label: 'Destino', value: 'WhatsApp', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*RESULTADO DO QUIZ*', 'Nome: *' + (r.leadName || '-') + '*', 'Perfil: ' + (r.profile || '-'), 'Necessidade: ' + (r.need || '-'), 'Faixa: ' + (r.budgetRange || '-')].join('\n');
+      }
+    },
+
+    'chatbot-express': {
+      code: 'chatbot-express',
+      name: 'Chatbot de WhatsApp com Fluxos Prontos',
+      shortName: 'Chatbot Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Pré-reserva Fundador',
+      price: 297,
+      priceFormatted: 'R$ 297',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Estruture menus de autoatendimento, respostas por palavra-chave e triagem inicial para WhatsApp Business.',
+      route: '/chatbot-express',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      recordType: 'chatbot_fluxo',
+      primaryLabel: 'Criar Bloco de Fluxo',
+      deliverables: [
+        'Árvore de atendimento pronta (Boas-vindas, Preços, Horários e Humano)',
+        'Respostas rápidas organizadas por gatilho de palavra-chave',
+        'Exportação dos scripts prontos para colar no WhatsApp Business / API',
+        'Pré-reserva de Acesso Fundador sem cobrança antecipada'
+      ],
+      fields: [
+        { id: 'trigger', label: 'Gatilho / Opção do Menu', type: 'text', placeholder: 'Ex: Opção 1 — Orçamento / Preços', required: true },
+        { id: 'segment', label: 'Objetivo do Fluxo', type: 'select', options: ['Boas-vindas', 'Qualificação de Lead', 'Tabela de Preços', 'Agendamento', 'Pós-venda / Suporte'], defaultValue: 'Boas-vindas' },
+        { id: 'replyText', label: 'Mensagem de Resposta Automática', type: 'textarea', placeholder: 'Ex: Olá! Para agilizar seu atendimento, me diga qual serviço você procura.', required: true },
+        { id: 'nextStep', label: 'Próximo Passo / Encaminhamento', type: 'text', defaultValue: 'Transferir para atendente humano' }
+      ],
+      sampleRecords: [
+        { id: 'sample-bot-1', trigger: 'Saudação Inicial ("Oi", "Olá")', segment: 'Boas-vindas', replyText: 'Olá! Bem-vindo(a). Digite 1 para Orçamento, 2 para Horários ou 3 para falar com a equipe.', nextStep: 'Aguardar escolha 1, 2 ou 3' },
+        { id: 'sample-bot-2', trigger: 'Opção 1 — Orçamento', segment: 'Qualificação de Lead', replyText: 'Perfeito! Me envie seu nome e o serviço desejado que já calculamos na hora.', nextStep: 'Coletar dados e notificar vendedor' }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: r.segment || 'Fluxo',
+          headline: r.trigger || 'Gatilho',
+          subline: r.replyText || 'Resposta automática',
+          highlightValue: 'Ativo',
+          detailLine: 'Próximo passo: ' + (r.nextStep || '-')
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Blocos de Fluxo', value: String(records.length), tone: 'sky' },
+          { label: 'Atendimento', value: '24/7 Triagem', tone: 'emerald' },
+          { label: 'Exportação', value: 'JSON / Texto', tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*FLUXO CHATBOT (' + (r.segment || 'Geral') + ')*', 'Gatilho: *' + (r.trigger || '-') + '*', 'Resposta:', r.replyText || '-', 'Encaminhamento: ' + (r.nextStep || '-')].join('\n');
+      }
+    },
+
+    'metricas-express': {
+      code: 'metricas-express',
+      name: 'Dashboard de Métricas do Instagram Express',
+      shortName: 'Métricas IG Express',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Acesso Fundador',
+      price: 147,
+      priceFormatted: 'R$ 147',
+      billing: 'Acesso Fundador • Pagamento único',
+      tagline: 'Acompanhe alcance, salvamentos, cliques na bio e leads vindos do Instagram numa visão simples semanal.',
+      route: '/metricas-express',
+      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+      hotmartOfferCode: '7reglh9l',
+      recordType: 'metrica_ig',
+      primaryLabel: 'Registrar Semana / Post',
+      deliverables: [
+        'Registro de alcance, curtidas, salvamentos e cliques no link da bio',
+        'Cálculo automático de taxa de conversão de cliques para WhatsApp',
+        'Relatório semanal pronto para enviar ao cliente ou sócio',
+        'Sincronização na nuvem + Acesso Fundador vitalício'
+      ],
+      fields: [
+        { id: 'period', label: 'Período / Campanha', type: 'text', placeholder: 'Ex: Semana 01/12 a 07/12', required: true },
+        { id: 'reach', label: 'Alcance Total', type: 'number', defaultValue: 4200, step: '10', required: true },
+        { id: 'bioClicks', label: 'Cliques na Bio / WhatsApp', type: 'number', defaultValue: 95, step: '1', required: true },
+        { id: 'leads', label: 'Conversas Iniciadas', type: 'number', defaultValue: 28, step: '1' }
+      ],
+      sampleRecords: [
+        { id: 'sample-met-1', period: 'Semana 1 — Dezembro', reach: 5400, bioClicks: 132, leads: 39 },
+        { id: 'sample-met-2', period: 'Semana 2 — Dezembro', reach: 6850, bioClicks: 174, leads: 52 }
+      ],
+      computeRecord: function (r) {
+        var reach = Math.max(1, toNum(r.reach));
+        var clicks = Math.max(0, toNum(r.bioClicks));
+        var leads = Math.max(0, toNum(r.leads));
+        var ctr = ((clicks / reach) * 100).toFixed(2);
+        return {
+          reach: reach,
+          clicks: clicks,
+          leads: leads,
+          badgeText: 'CTR Bio: ' + ctr + '%',
+          headline: r.period || 'Período',
+          subline: 'Alcance: ' + reach.toLocaleString('pt-BR') + ' • Cliques: ' + clicks,
+          highlightValue: leads + ' leads',
+          detailLine: 'Conversão clique → conversa: ' + (clicks ? ((leads / clicks) * 100).toFixed(1) : '0.0') + '%'
+        };
+      },
+      computeSummary: function (records) {
+        var totalReach = 0;
+        var totalLeads = 0;
+        for (var i = 0; i < records.length; i += 1) {
+          totalReach += Math.max(0, toNum(records[i].reach));
+          totalLeads += Math.max(0, toNum(records[i].leads));
+        }
+        return [
+          { label: 'Períodos Registrados', value: String(records.length), tone: 'sky' },
+          { label: 'Alcance Acumulado', value: totalReach.toLocaleString('pt-BR'), tone: 'emerald' },
+          { label: 'Leads Gerados', value: String(totalLeads), tone: 'amber' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        var c = APPS['metricas-express'].computeRecord(r);
+        return ['*RELATÓRIO INSTAGRAM*', 'Período: *' + (r.period || '-') + '*', 'Alcance: ' + c.reach.toLocaleString('pt-BR'), 'Cliques na Bio: ' + c.clicks + ' (' + c.badgeText + ')', 'Conversas no WhatsApp: *' + c.leads + '*'].join('\n');
+      }
+    },
+
+    'clube-templates': {
+      code: 'clube-templates',
+      name: 'Clube de Templates Express (Assinatura)',
+      shortName: 'Clube de Templates',
+      category: 'vendas',
+      categoryLabel: 'Vendas & Atendimento',
+      badge: 'Labs • Assinatura (Em Definição)',
+      price: 47,
+      priceFormatted: 'R$ 47/mês',
+      billing: 'Assinatura mensal • Cobrança recorrente sujeita à configuração do produtor no checkout',
+      tagline: 'Biblioteca contínua de templates prontos para negócios locais. Modelo recorrente em pré-reserva (cobrança recorrente depende de configuração no checkout).',
+      route: '/clube-templates',
+      checkoutUrl: '',
+      hotmartOfferCode: '',
+      recordType: 'template_clube',
+      primaryLabel: 'Explorar / Salvar Template',
+      deliverables: [
+        'Acesso aos novos modelos mensais de páginas, scripts e fluxos',
+        'Organização por nicho e objetivo de venda',
+        'Atenção: assinatura mensal sujeita à decisão do produtor e configuração recorrente no checkout',
+        'Pré-reserva sem cobrança automática nesta etapa'
+      ],
+      fields: [
+        { id: 'templateName', label: 'Nome do Template', type: 'text', placeholder: 'Ex: Pack Promoção Fim de Mês', required: true },
+        { id: 'category', label: 'Categoria', type: 'select', options: ['Página de Vendas', 'Carrossel Canva', 'Script WhatsApp', 'Fluxo de Atendimento'], defaultValue: 'Página de Vendas' },
+        { id: 'niche', label: 'Nicho Indicado', type: 'text', placeholder: 'Ex: Estética, Delivery, Serviços', required: true },
+        { id: 'notes', label: 'Observações de Uso', type: 'textarea', placeholder: 'Ex: Trocar logo, WhatsApp e oferta principal.' }
+      ],
+      sampleRecords: [
+        { id: 'sample-clube-1', templateName: 'Oferta Relâmpago 48h (WhatsApp + Página)', category: 'Página de Vendas', niche: 'Comércio Local', notes: 'Modelo recorrente sujeito à ativação de assinatura pelo produtor.' },
+        { id: 'sample-clube-2', templateName: 'Sequência Stories de Reativação', category: 'Script WhatsApp', niche: 'Serviços & Estética', notes: 'Ideal para clientes que pediram orçamento há 15 dias.' }
+      ],
+      computeRecord: function (r) {
+        return {
+          badgeText: (r.category || 'Template') + ' • ' + (r.niche || 'Geral'),
+          headline: r.templateName || 'Template',
+          subline: r.notes || 'Pronto para adaptar ao seu negócio',
+          highlightValue: 'R$ 47/mês*',
+          detailLine: '*Assinatura recorrente pendente de configuração no checkout'
+        };
+      },
+      computeSummary: function (records) {
+        return [
+          { label: 'Modelos no Catálogo', value: String(records.length), tone: 'sky' },
+          { label: 'Plano Previsto', value: 'R$ 47/mês', tone: 'amber' },
+          { label: 'Status Checkout', value: 'Pré-reserva', tone: 'emerald' }
+        ];
+      },
+      formatWhatsApp: function (r) {
+        return ['*CLUBE DE TEMPLATES*', 'Modelo: *' + (r.templateName || '-') + '*', 'Categoria: ' + (r.category || '-') + ' | Nicho: ' + (r.niche || '-'), r.notes ? 'Obs: ' + r.notes : ''].filter(Boolean).join('\n');
+      }
     }
   };
 

@@ -327,6 +327,60 @@ const PRODUCTS = {
     checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
     hotmartOfferCode: '9sf8dtw1',
     isLabs: true
+  },
+  'certificado-express': {
+    code: 'certificado-express',
+    name: 'Gerador de Certificados Express',
+    badge: 'Labs • Acesso Fundador',
+    price: 97,
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
+    hotmartOfferCode: 'pfnco99l',
+    isLabs: true
+  },
+  'sorteio-express': {
+    code: 'sorteio-express',
+    name: 'Sistema de Sorteios Express',
+    badge: 'Labs • Acesso Fundador',
+    price: 67,
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
+    hotmartOfferCode: '9sf8dtw1',
+    isLabs: true
+  },
+  'quiz-leads-express': {
+    code: 'quiz-leads-express',
+    name: 'Quiz Interativo para Captar Leads',
+    badge: 'Labs • Acesso Fundador',
+    price: 147,
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+    hotmartOfferCode: '7reglh9l',
+    isLabs: true
+  },
+  'chatbot-express': {
+    code: 'chatbot-express',
+    name: 'Chatbot de WhatsApp com Fluxos Prontos',
+    badge: 'Labs • Pré-reserva Fundador',
+    price: 297,
+    checkoutUrl: '',
+    hotmartOfferCode: '',
+    isLabs: true
+  },
+  'metricas-express': {
+    code: 'metricas-express',
+    name: 'Dashboard de Métricas do Instagram Express',
+    badge: 'Labs • Acesso Fundador',
+    price: 147,
+    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
+    hotmartOfferCode: '7reglh9l',
+    isLabs: true
+  },
+  'clube-templates': {
+    code: 'clube-templates',
+    name: 'Clube de Templates Express (Assinatura)',
+    badge: 'Labs • Assinatura (Em Definição)',
+    price: 47,
+    checkoutUrl: '',
+    hotmartOfferCode: '',
+    isLabs: true
   }
 };
 
@@ -335,10 +389,10 @@ const HOTMART_CHECKOUT_BASE = 'https://pay.hotmart.com/T108789332B?checkoutMode=
 
 const HOTMART_OFFER_TO_PRODUCTS = {
   l07vdpwo: ['cofre-whatsapp'],
-  '9sf8dtw1': ['calc-pro', 'link-bio-express', 'curriculo-express'],
-  pfnco99l: ['kit-balcao', 'financas-casal', 'kit-posts-express', 'legendas-express', 'carrosseis-express', 'cupons-express'],
+  '9sf8dtw1': ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express'],
+  pfnco99l: ['kit-balcao', 'financas-casal', 'kit-posts-express', 'legendas-express', 'carrosseis-express', 'cupons-express', 'certificado-express'],
   '37n8ytlf': ['contratos-express'],
-  '7reglh9l': ['orcamento-express', 'proposta-express', 'captura-leads-express'],
+  '7reglh9l': ['orcamento-express', 'proposta-express', 'captura-leads-express', 'quiz-leads-express', 'metricas-express'],
   a4hxo75s: [
     'controle-revendas',
     'cardapio-qr',

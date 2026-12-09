@@ -1140,6 +1140,9 @@
     if (DEMO_TENANTS[TENANT_SLUG]) {
       return Promise.resolve(cloneData(DEMO_TENANTS[TENANT_SLUG]));
     }
+    if (TENANT_SLUG && TENANT_SLUG.indexOf('demo-') === 0 && DEMO_TENANTS['demo-servicos']) {
+      return Promise.resolve(cloneData(DEMO_TENANTS['demo-servicos']));
+    }
     if (location.protocol === 'file:') {
       return Promise.resolve(cloneData(FALLBACK_CONFIG));
     }
@@ -3800,7 +3803,12 @@
       'estetica',
       'barbearia',
       'suplementos',
-      'servicos'
+      'servicos',
+      'oficina',
+      'obras',
+      'imoveis',
+      'advocacia',
+      'curriculo'
     ];
     for (var i = 0; i < known.length; i += 1) {
       if (slug.indexOf(known[i]) !== -1) return known[i];
