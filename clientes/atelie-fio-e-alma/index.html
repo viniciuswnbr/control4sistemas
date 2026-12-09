@@ -36,11 +36,12 @@
     (function () {
       var p = location.pathname || '';
       var q = location.search || '';
-      if (p.indexOf('/loja/demo-') === 0 || q.indexOf('preview=1') !== -1 || q.indexOf('nome=') !== -1) {
+      var isWhiteLabelLoja = p.indexOf('/loja/') === 0 && p.indexOf('/loja/atelie-fio-e-alma') !== 0;
+      if (isWhiteLabelLoja || q.indexOf('preview=1') !== -1 || q.indexOf('nome=') !== -1) {
         document.documentElement.classList.add('ct4-hydrating');
         setTimeout(function () {
           document.documentElement.classList.remove('ct4-hydrating');
-        }, 2000);
+        }, 8000);
       }
     })();
   </script>

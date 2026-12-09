@@ -3973,6 +3973,8 @@
       } else if (params.get('admin') === '1') {
         openAdmin();
       }
+    }).catch(function () {
+      document.documentElement.classList.remove('ct4-hydrating');
     });
   }
 
