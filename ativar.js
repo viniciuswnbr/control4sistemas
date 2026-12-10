@@ -26,6 +26,8 @@
   var CHECKOUT_URL = selectedProduct.checkoutUrl || '';
 
   function renderSelectedProductUI() {
+    var i18n = window.Control4I18n;
+    var isEn = i18n && i18n.getLanguage() === 'en';
     var badgeEl = document.getElementById('act-product-badge');
     var titleEl = document.getElementById('act-product-title');
     var subtitleEl = document.getElementById('act-product-subtitle');
@@ -34,10 +36,18 @@
     var delivEl = document.getElementById('act-product-deliverables');
     var btnEl = document.getElementById('act-submit-btn');
 
+    var badgeText = i18n ? i18n.getProductField(selectedProduct.code, 'badge', selectedProduct.badge) : selectedProduct.badge;
+    var taglineText = i18n ? i18n.getProductField(selectedProduct.code, 'tagline', selectedProduct.tagline) : selectedProduct.tagline;
+    var priceText = i18n ? i18n.getProductField(selectedProduct.code, 'priceFormatted', selectedProduct.priceFormatted) : selectedProduct.priceFormatted;
+    var billingText = i18n ? i18n.getProductField(selectedProduct.code, 'billing', selectedProduct.billing) : selectedProduct.billing;
+    var delivList = (isEn && i18n.PRODUCT_EN[selectedProduct.code] && i18n.PRODUCT_EN[selectedProduct.code].deliverables)
+      ? i18n.PRODUCT_EN[selectedProduct.code].deliverables
+      : selectedProduct.deliverables;
+
     if (badgeEl) {
       badgeEl.textContent = selectedProduct.isLabs
-        ? '🧪 ' + selectedProduct.badge + ' • Vagas Limitadas'
-        : '🚀 ' + selectedProduct.badge + ' • Instalação Automática';
+        ? '🧪 ' + badgeText + (isEn ? ' • Limited Spots' : ' • Vagas Limitadas')
+        : '🚀 ' + badgeText + (isEn ? ' • Automatic Setup' : ' • Instalação Automática');
       if (selectedProduct.isLabs) {
         badgeEl.className =
           'inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-400/30 px-3 py-1 text-xs font-semibold text-amber-300 mb-3';
@@ -45,20 +55,22 @@
     }
     if (titleEl) {
       titleEl.textContent = selectedProduct.isLabs
-        ? 'Acesso Fundador: ' + selectedProduct.name
-        : 'Ative Sua ' + selectedProduct.name + ' Oficial';
+        ? (isEn ? 'Founder Access: ' : 'Acesso Fundador: ') + selectedProduct.name
+        : (isEn ? 'Activate Your Official ' : 'Ative Sua ') + selectedProduct.name + (isEn ? '' : ' Oficial');
     }
-    if (subtitleEl && selectedProduct.tagline) {
-      subtitleEl.textContent = selectedProduct.tagline;
+    if (subtitleEl && taglineText) {
+      subtitleEl.textContent = isEn
+        ? taglineText + ' (Content & interface in Portuguese - Brazil)'
+        : taglineText;
     }
-    if (priceEl && selectedProduct.priceFormatted) {
-      priceEl.textContent = selectedProduct.priceFormatted;
+    if (priceEl && priceText) {
+      priceEl.textContent = priceText;
     }
-    if (billingEl && selectedProduct.billing) {
-      billingEl.textContent = selectedProduct.billing;
+    if (billingEl && billingText) {
+      billingEl.textContent = billingText;
     }
-    if (delivEl && Array.isArray(selectedProduct.deliverables) && selectedProduct.deliverables.length > 0) {
-      delivEl.innerHTML = selectedProduct.deliverables
+    if (delivEl && Array.isArray(delivList) && delivList.length > 0) {
+      delivEl.innerHTML = delivList
         .map(function (item) {
           return '<li>✓ ' + item + '</li>';
         })
@@ -66,9 +78,13 @@
     }
     if (btnEl) {
       btnEl.textContent = selectedProduct.checkoutUrl
-        ? '🔒 Ir para Pagamento Seguro & Ativar (' + selectedProduct.priceFormatted + ')'
-        : '🚀 Reservar Acesso Fundador (' + selectedProduct.priceFormatted + ')';
+        ? (isEn ? '🔒 Proceed to Secure Checkout & Activate (' : '🔒 Ir para Pagamento Seguro & Ativar (') + priceText + ')'
+        : (isEn ? '🚀 Reserve Founder Access (' : '🚀 Reservar Acesso Fundador (') + priceText + ')';
     }
+  }
+
+  if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+    window.Control4I18n.onLanguageChange(renderSelectedProductUI);
   }
 
   var form = document.getElementById('activate-form');

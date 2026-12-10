@@ -231,6 +231,9 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" hreflang="pt-BR" href="https://control4sistemas.com.br/">
+  <link rel="alternate" hreflang="en" href="https://control4sistemas.com.br/en">
+  <link rel="alternate" hreflang="x-default" href="https://control4sistemas.com.br/">
 </head>
 <body class="bg-white text-slate-900 font-sans antialiased selection:bg-sky-100 selection:text-sky-900">
 
@@ -255,22 +258,22 @@
 
         <!-- Navegação Desktop -->
         <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
-          <a href="#bases" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">
+          <a href="#bases" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.bases">
             Bases Prontas
           </a>
-          <a href="#projetos" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">
+          <a href="#projetos" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.portfolio">
             Portfólio V1
           </a>
-          <a href="/diagnostico" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">
+          <a href="/diagnostico" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.diag">
             Diagnóstico
           </a>
-          <a href="/calculadora-margem" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">
+          <a href="/calculadora-margem" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.margin">
             Calculadora de Margem
           </a>
-          <a href="/loterias" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">
+          <a href="/loterias" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.lotteries">
             Loterias Caixa
           </a>
-          <a href="/parceiros" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors">
+          <a href="/parceiros" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.partners">
             Parceiros
           </a>
         </nav>
@@ -282,7 +285,7 @@
             onclick="registrarConversao('navbar')"
             class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 transition-colors"
           >
-            <span>Solicitar Orçamento</span>
+            <span data-i18n="nav.quote_cta">Solicitar Orçamento</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
 
@@ -357,17 +360,17 @@
           <div class="lg:col-span-5 space-y-6">
             <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 shadow-xs">
               <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-              <span class="font-mono text-xs font-medium uppercase tracking-wider text-sky-700">
+              <span class="font-mono text-xs font-medium uppercase tracking-wider text-sky-700" data-i18n="idx.hero_badge">
                 Catálogo Digital &amp; Pedidos no WhatsApp
               </span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-slate-900 leading-[1.15]" data-i18n-html="idx.hero_h1_html">
               Seu catálogo online com pedido direto no WhatsApp —
               <span class="text-sky-600">sem taxa por venda.</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n-html="idx.hero_sub_html">
               Crie uma prévia gratuita com o nome da sua loja em 10 segundos ou ative sua vitrine completa por <strong class="text-slate-900">R$ 397</strong> (pagamento único, sem mensalidade obrigatória).
             </p>
 
@@ -378,7 +381,7 @@
                 class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-sm hover:bg-emerald-700 transition-colors"
               >
                 <i data-lucide="zap" class="w-4 h-4"></i>
-                <span>Testar Minha Loja Grátis</span>
+                <span data-i18n="idx.hero_cta_test">Testar Minha Loja Grátis</span>
               </a>
               <a
                 href="/loja/atelie-fio-e-alma"
@@ -387,22 +390,22 @@
                 onclick="registrarConversao('hero_loja_real')"
                 class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3.5 text-sm sm:text-base font-semibold text-slate-800 shadow-xs hover:bg-slate-50 hover:border-slate-400 transition-colors"
               >
-                <span>👀 Ver Loja Real Funcionando (Ateliê Fio &amp; Alma) ↗</span>
+                <span data-i18n="idx.hero_cta_real">👀 Ver Loja Real Funcionando (Ateliê Fio &amp; Alma) ↗</span>
               </a>
             </div>
 
             <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-500">
               <span class="flex items-center gap-1.5">
                 <i data-lucide="monitor" class="w-3.5 h-3.5 text-sky-600"></i>
-                Funciona no Navegador
+                <span data-i18n="idx.hero_p1">Funciona no Navegador</span>
               </span>
               <span class="flex items-center gap-1.5">
                 <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>
-                Sem Mensalidade por Usuário
+                <span data-i18n="idx.hero_p2">Sem Mensalidade por Usuário</span>
               </span>
               <span class="flex items-center gap-1.5">
                 <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sky-600"></i>
-                100% Sob Medida
+                <span data-i18n="idx.hero_p3">100% Sob Medida</span>
               </span>
             </div>
 
@@ -412,7 +415,7 @@
               class="inline-flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-50/80 px-3.5 py-2 text-xs font-semibold text-sky-800 hover:bg-sky-100 transition-colors"
             >
               <i data-lucide="mic" class="w-3.5 h-3.5 text-sky-600"></i>
-              <span>Prefere explicar por áudio no WhatsApp? Montamos seu sistema em 24h &rarr;</span>
+              <span data-i18n="idx.hero_audio">Prefere explicar por áudio no WhatsApp? Montamos seu sistema em 24h &rarr;</span>
             </a>
           </div>
 
@@ -3139,7 +3142,7 @@
             <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
             <span>CONTROL 4 <span class="text-sky-600">//</span> SISTEMAS</span>
           </div>
-          <p class="text-xs text-slate-500">
+          <p class="text-xs text-slate-500" data-i18n="idx.footer_loc">
             Atendimento no Vale do Paraíba (SP) e em todo o Brasil.
           </p>
           <p class="text-xs text-slate-500 font-mono">
@@ -3148,16 +3151,16 @@
         </div>
 
         <nav class="md:col-span-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600" aria-label="Links do rodapé">
-          <a href="#pacotes" class="hover:text-sky-600 transition-colors">Pacotes</a>
-          <a href="#bases" class="hover:text-sky-600 transition-colors">Bases Prontas</a>
-          <a href="#projetos" class="hover:text-sky-600 transition-colors">Portfólio V1</a>
-          <a href="/auditoria" class="hover:text-sky-600 transition-colors">Auditoria Grátis</a>
-          <a href="/placa-pix" class="hover:text-sky-600 transition-colors">Placa Pix Grátis</a>
-          <a href="/diagnostico" class="hover:text-sky-600 transition-colors">Diagnóstico</a>
-          <a href="/calculadora-margem" class="hover:text-sky-600 transition-colors">Calculadora de Margem</a>
-          <a href="/kit-parceiro" class="hover:text-sky-600 transition-colors">Kit Parceiro</a>
-          <a href="/parceiros" class="hover:text-sky-600 transition-colors">Parceiros</a>
-          <a href="#contato" onclick="registrarConversao('footer')" class="hover:text-sky-600 transition-colors">Orçamento</a>
+          <a href="#pacotes" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_packages">Pacotes</a>
+          <a href="#bases" class="hover:text-sky-600 transition-colors" data-i18n="nav.bases">Bases Prontas</a>
+          <a href="#projetos" class="hover:text-sky-600 transition-colors" data-i18n="nav.portfolio">Portfólio V1</a>
+          <a href="/auditoria" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_audit">Auditoria Grátis</a>
+          <a href="/placa-pix" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_pix">Placa Pix Grátis</a>
+          <a href="/diagnostico" class="hover:text-sky-600 transition-colors" data-i18n="nav.diag">Diagnóstico</a>
+          <a href="/calculadora-margem" class="hover:text-sky-600 transition-colors" data-i18n="nav.margin">Calculadora de Margem</a>
+          <a href="/kit-parceiro" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_partner_kit">Kit Parceiro</a>
+          <a href="/parceiros" class="hover:text-sky-600 transition-colors" data-i18n="nav.partners">Parceiros</a>
+          <a href="#contato" onclick="registrarConversao('footer')" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_quote">Orçamento</a>
         </nav>
 
         <div class="md:col-span-3 md:text-right">
@@ -3169,14 +3172,14 @@
             aria-label="Canal Oficial da Control 4 Sistemas no YouTube"
           >
             <i data-lucide="youtube" class="w-4 h-4 text-rose-600"></i>
-            <span>Canal no YouTube</span>
+            <span data-i18n="idx.footer_yt">Canal no YouTube</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
           </a>
         </div>
       </div>
 
       <div class="mt-6 pt-5 border-t border-slate-200/80">
-        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2.5">Soluções por Segmento</p>
+        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2.5" data-i18n="idx.footer_niches">Soluções por Segmento</p>
         <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-500">
           <a href="/sistema-para-pizzaria" class="hover:text-sky-600 transition-colors">Pizzaria</a>
           <a href="/cardapio-para-confeitaria" class="hover:text-sky-600 transition-colors">Confeitaria</a>
@@ -3196,8 +3199,8 @@
       <div class="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
         <span>Control 4 Sistemas — CNPJ / Atendimento Comercial B2B</span>
         <div class="flex items-center gap-4">
-          <a href="/privacidade" class="hover:text-slate-600 transition-colors">Política de Privacidade</a>
-          <a href="/termos" class="hover:text-slate-600 transition-colors">Termos de Uso</a>
+          <a href="/privacidade" class="hover:text-slate-600 transition-colors" data-i18n="idx.footer_privacy">Política de Privacidade</a>
+          <a href="/termos" class="hover:text-slate-600 transition-colors" data-i18n="idx.footer_terms">Termos de Uso</a>
         </div>
       </div>
     </div>
@@ -3209,6 +3212,7 @@
   <a
     id="wa-float-btn"
     data-wa-locked="true"
+    data-i18n-href="idx.wa_float_href"
     href="https://wa.me/5512988600746?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Control%204%20Sistemas.%20Tenho%20interesse%20em%3A%0A1.%20Quero%20uma%20Vitrine%20Express%0A2.%20Quero%20um%20Site%20Profissional%0A3.%20Quero%20um%20Sistema%20Sob%20Medida"
     target="_blank"
     rel="noopener noreferrer"
@@ -3217,12 +3221,13 @@
   >
     <i data-lucide="message-circle" class="w-5 h-5 shrink-0"></i>
     <span class="hidden sm:flex flex-col text-left leading-tight">
-      <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-100">Atendimento • Online</span>
-      <span id="wa-float-label" class="text-xs font-semibold">Escolher Solução</span>
+      <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-100" data-i18n="idx.wa_float_status">Atendimento • Online</span>
+      <span id="wa-float-label" class="text-xs font-semibold" data-i18n="idx.wa_float_label">Escolher Solução</span>
     </span>
   </a>
 
   <!-- Script Principal -->
+  <script src="/js/i18n-switcher.js"></script>
   <script src="/config/products-registry.js"></script>
   <script src="/js/referral-tracker.js"></script>
   <script src="app.js"></script>

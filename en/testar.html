@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Your Store in 10 Seconds (Free) — Control 4 Sistemas</title>
+  <meta name="description" content="Create a free live preview of your digital catalog with your store name and test WhatsApp orders in 10 seconds.">
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/en/testar">
+  <meta name="theme-color" content="#0F172A" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://control4sistemas.com.br/testar" />
+  <meta property="og:title" content="Teste Sua Loja Pronta em 10 Segundos (Grátis) | Control 4 Sistemas" />
+  <meta
+    property="og:description"
+    content="Coloque o nome da sua loja e seu WhatsApp e teste seu catálogo digital sem taxas funcionando ao vivo."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" hreflang="pt-BR" href="https://control4sistemas.com.br/testar">
+  <link rel="alternate" hreflang="en" href="https://control4sistemas.com.br/en/testar">
+  <link rel="alternate" hreflang="x-default" href="https://control4sistemas.com.br/testar">
+  <script>try{localStorage.setItem('control4_lang','en');}catch(_e){}</script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30">
+
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="font-mono text-xs sm:text-sm font-bold tracking-wider text-white flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>CONTROL 4 <span class="text-sky-400">//</span> SISTEMAS</span>
+      </a>
+      <div class="flex items-center gap-4 text-xs sm:text-sm">
+        <a href="/duvidas" class="text-slate-300 hover:text-white transition-colors" data-i18n="nav.faq">Dúvidas</a>
+        <a href="/" class="text-sky-400 hover:text-sky-300 font-semibold transition-colors" data-i18n="nav.back_site">Voltar ao site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-14">
+    <div class="w-full max-w-4xl">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300 mb-3" data-i18n="tst.badge">
+          ⚡ Sem cadastro • Sem cartão • Resultado na hora
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight" data-i18n="tst.h1">
+          Teste Sua Loja Pronta em 10 Segundos (Grátis)
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 mt-3" data-i18n="tst.sub">
+          Preencha os 3 campos abaixo e veja seu catálogo digital funcionando com o nome da sua loja e pedidos chegando direto no seu WhatsApp.
+        </p>
+      </div>
+
+      <form id="instant-preview-form" class="rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur-md p-6 sm:p-8 shadow-2xl">
+        <div id="preview-import-banner" class="hidden mb-5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm text-emerald-200 flex items-center justify-between gap-3">
+          <span id="preview-import-banner-text"></span>
+        </div>
+
+        <!-- Indicador de Passos (Mobile-First 1 foco por tela) -->
+        <div class="flex items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span id="step-pill-1" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500 text-slate-950 text-xs font-extrabold">1</span>
+            <span id="step-label-1" class="text-xs font-semibold text-white" data-i18n="tst.step1">Nome &amp; Link</span>
+          </div>
+          <span class="h-px flex-1 bg-slate-800"></span>
+          <div class="flex items-center gap-2">
+            <span id="step-pill-2" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-slate-400 text-xs font-extrabold">2</span>
+            <span id="step-label-2" class="text-xs font-semibold text-slate-400" data-i18n="tst.step2">WhatsApp &amp; Nicho</span>
+          </div>
+          <span class="h-px flex-1 bg-slate-800"></span>
+          <div class="flex items-center gap-2">
+            <span id="step-pill-3" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-slate-400 text-xs font-extrabold">3</span>
+            <span id="step-label-3" class="text-xs font-semibold text-slate-400" data-i18n="tst.step3">Prévia Pronta</span>
+          </div>
+        </div>
+
+        <!-- PASSO 1: Nome + Slug ao Vivo -->
+        <div id="preview-step-1" class="space-y-4">
+          <div>
+            <label for="preview-store-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="tst.label_name">
+              1. Nome da sua loja ou negócio
+            </label>
+            <input
+              type="text"
+              id="preview-store-name"
+              data-testid="preview-store-name-input"
+              name="nome"
+              required
+              data-i18n-placeholder="tst.ph_name"
+              placeholder="Ex.: Doceria da Ana"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-4 py-3.5 text-base text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="preview-store-slug" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="tst.label_slug">
+              Seu link exclusivo (verificação ao vivo)
+            </label>
+            <div class="flex items-center rounded-xl border border-slate-700 bg-slate-950/90 overflow-hidden focus-within:border-sky-400">
+              <span class="px-3 py-3 text-xs font-mono text-slate-400 bg-slate-900 border-r border-slate-800 shrink-0">/loja/</span>
+              <input
+                type="text"
+                id="preview-store-slug"
+                name="slug"
+                placeholder="doceria-da-ana"
+                class="w-full bg-transparent px-3 py-3 text-sm font-mono text-emerald-300 placeholder-slate-600 focus:outline-none"
+              />
+            </div>
+            <p id="preview-slug-status" class="mt-1.5 text-xs text-slate-400" data-i18n="tst.slug_hint">Digite o nome acima para verificar a disponibilidade do seu link.</p>
+            <div id="preview-slug-suggestions" class="hidden mt-2 flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button
+              type="button"
+              id="preview-next-step1-btn"
+              data-i18n="tst.btn_continue"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base px-6 py-3.5 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
+            >
+              Continuar &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- PASSO 2: WhatsApp + Nicho -->
+        <div id="preview-step-2" class="hidden space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="preview-store-segment" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="tst.label_segment">
+                2. Segmento do negócio
+              </label>
+              <select
+                id="preview-store-segment"
+                data-testid="preview-niche-select"
+                name="segmento"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-4 py-3.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+              >
+                <optgroup label="Alimentação &amp; Delivery">
+                  <option value="pizzaria">Pizzaria &amp; Hamburgueria</option>
+                  <option value="confeitaria">Doceria, Bolos &amp; Confeitaria</option>
+                  <option value="marmitaria">Marmitaria, Restaurante &amp; Açaí</option>
+                  <option value="bebidas">Adega, Cafeteria &amp; Empório</option>
+                </optgroup>
+                <optgroup label="Moda, Casa &amp; Varejo">
+                  <option value="moda">Moda, Roupas &amp; Calçados</option>
+                  <option value="acessorios">Joias, Ótica &amp; Acessórios</option>
+                  <option value="petshop">Pet Shop &amp; Agropecuária</option>
+                  <option value="artesanato">Papelaria, Presentes &amp; Artesanato</option>
+                </optgroup>
+                <optgroup label="Beleza, Saúde &amp; Serviços">
+                  <option value="estetica">Clínica de Estética &amp; Spa</option>
+                  <option value="barbearia">Barbearia &amp; Salão de Beleza</option>
+                  <option value="suplementos">Suplementos, Fitness &amp; Farmácia</option>
+                  <option value="servicos">Serviços Locais, Assistência &amp; Autônomos</option>
+                  <option value="oficina">Oficina Mecânica &amp; Auto Center</option>
+                  <option value="obras">Obras, Reformas &amp; Engenharia</option>
+                  <option value="imoveis">Imobiliária &amp; Corretores</option>
+                  <option value="advocacia">Advocacia &amp; Consultoria Jurídica</option>
+                  <option value="curriculo">Currículo, Portfólio &amp; Carreira</option>
+                </optgroup>
+                <optgroup label="Outro Segmento">
+                  <option value="outro">Outro (fora da lista)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div>
+              <label for="preview-store-whats" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="tst.label_whats">
+                Seu WhatsApp (com DDD)
+              </label>
+              <input
+                type="tel"
+                id="preview-store-whats"
+                data-testid="preview-whatsapp-input"
+                name="whats"
+                inputmode="numeric"
+                maxlength="15"
+                required
+                placeholder="(12) 99999-9999"
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-2">
+            <button
+              type="button"
+              id="preview-back-step2-btn"
+              data-i18n="tst.btn_back"
+              class="w-full sm:w-auto rounded-xl border border-slate-700 hover:border-slate-500 px-5 py-3 text-xs sm:text-sm font-semibold text-slate-300 transition-colors cursor-pointer"
+            >
+              &larr; Voltar
+            </button>
+            <button
+              type="submit"
+              id="preview-submit-btn"
+              data-testid="preview-submit-btn"
+              data-i18n="tst.btn_generate"
+              class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base px-6 py-3.5 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
+            >
+              ⚡ Gerar Minha Prévia Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- PASSO 3: Prévia Pronta -->
+        <div id="preview-step-3" class="hidden space-y-5 text-center">
+          <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300" data-i18n="tst.ready_badge">
+            ✅ Prévia Personalizada Pronta!
+          </div>
+          <h2 id="preview-ready-title" class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="tst.ready_title">Sua loja está pronta para testar</h2>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto" data-i18n-html="tst.ready_sub_html">
+            Abra sua vitrine interativa para simular um pedido real no seu WhatsApp ou garanta seu link oficial <code id="preview-ready-slug" class="text-emerald-300 font-mono"></code> agora.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <a
+              id="preview-open-live-btn"
+              href="#"
+              data-i18n="tst.btn_open_live"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm px-6 py-3.5 transition-all"
+            >
+              👀 Abrir Minha Prévia ao Vivo &rarr;
+            </a>
+            <a
+              id="preview-activate-official-btn"
+              href="/ativar"
+              data-i18n="tst.btn_activate"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm px-6 py-3.5 transition-all"
+            >
+              🚀 Ativar Link Oficial Agora
+            </a>
+          </div>
+        </div>
+
+        <p id="instant-preview-error" class="mt-3 text-xs text-rose-400 hidden" role="alert"></p>
+      </form>
+
+      <!-- Prévia Contextual por Tipo de Produto (?produto=...) -->
+      <div id="product-context-preview" class="hidden mt-6 rounded-2xl border p-5 sm:p-6 transition-colors">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-start gap-3">
+            <div id="product-context-icon" class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-slate-950/70 border border-white/10"></div>
+            <div>
+              <span
+                id="product-context-badge"
+                class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-semibold"
+              >
+                Prévia configurada para: Vitrine Express
+              </span>
+              <h2 id="product-context-title" class="text-base sm:text-lg font-bold text-white mt-1.5"></h2>
+              <p id="product-context-subtitle" class="text-xs sm:text-sm text-slate-300 mt-0.5"></p>
+            </div>
+          </div>
+          <a
+            id="product-context-activate-cta"
+            data-testid="activate-store-cta"
+            href="/ativar?produto=vitrine-express"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 shadow-lg shadow-emerald-500/20 transition-all shrink-0"
+          >
+            🚀 Ativar Minha Loja
+          </a>
+        </div>
+        <div id="product-context-items" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div id="autoseed-preview-card" class="hidden mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-semibold">
+              ✨ Modelo Clonado em 1 Clique
+            </span>
+            <h2 id="autoseed-preview-title" class="text-base sm:text-lg font-bold text-white mt-0.5">
+              3 itens modelo prontos para sua loja
+            </h2>
+          </div>
+          <a
+            id="autoseed-open-demo-btn"
+            href="/loja/demo-pizzaria?preview=1"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 transition-colors"
+          >
+            👀 Ver Loja Populada Agora &rarr;
+          </a>
+        </div>
+        <div id="autoseed-items-grid" class="grid sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-3 gap-4 text-xs text-slate-300">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+          <strong class="block text-white mb-1">1. Prévia instantânea</strong>
+          Sem login, sem senha, sem precisar falar com ninguém.
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+          <strong class="block text-white mb-1">2. Teste no seu WhatsApp</strong>
+          Adicione itens à sacola e receba o pedido formatado no seu celular.
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+          <strong class="block text-white mb-1">3. Ativação automática 24h</strong>
+          Gostou? Ative na hora e receba o link oficial + painel admin com PIN.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-slate-950/90 py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2.5">Soluções por Segmento</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-400">
+        <a href="/sistema-para-pizzaria" class="hover:text-sky-400 transition-colors">Pizzaria</a>
+        <a href="/cardapio-para-confeitaria" class="hover:text-sky-400 transition-colors">Confeitaria</a>
+        <a href="/sistema-para-marmitaria" class="hover:text-sky-400 transition-colors">Marmitaria</a>
+        <a href="/catalogo-para-adega-cafeteria" class="hover:text-sky-400 transition-colors">Adega &amp; Cafeteria</a>
+        <a href="/catalogo-para-loja-de-roupas" class="hover:text-sky-400 transition-colors">Loja de Roupas</a>
+        <a href="/vitrine-para-joias-otica" class="hover:text-sky-400 transition-colors">Joias &amp; Ótica</a>
+        <a href="/sistema-para-petshop" class="hover:text-sky-400 transition-colors">Pet Shop</a>
+        <a href="/loja-para-artesanato-papelaria" class="hover:text-sky-400 transition-colors">Artesanato &amp; Papelaria</a>
+        <a href="/agenda-para-estetica" class="hover:text-sky-400 transition-colors">Estética</a>
+        <a href="/agenda-para-barbearia" class="hover:text-sky-400 transition-colors">Barbearia</a>
+        <a href="/catalogo-para-suplementos" class="hover:text-sky-400 transition-colors">Suplementos</a>
+        <a href="/orcamento-para-servicos-locais" class="hover:text-sky-400 transition-colors">Serviços Locais</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/i18n-switcher.js"></script>
+  <script src="/config/ct4-funnel.js"></script>
+  <script src="/js/niche-seeds.js"></script>
+  <script src="/app.js"></script>
+<script src="/js/referral-tracker.js"></script>
+</body>
+</html>
