@@ -7,20 +7,9 @@
    */
   global.CT4_FUNNEL = {
     CHECKOUT_VITRINE_URL: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=iz12wh6q',
-    CHECKOUT_KIT_EBOOK_URL: 'https://pay.hotmart.com/B108890329U',
-    // TODO: trocar pelo link pay.hotmart.com quando o produtor criar o produto
-    CHECKOUT_PROMPTS_URL: '/ativar?produto=prompts-express',
-    // TODO: trocar pelo link pay.hotmart.com quando o produtor criar o produto
-    CHECKOUT_PLANILHA_FINANCEIRA_URL: '/ativar?produto=planilha-financeira-express',
-    // TODO: trocar pelo link pay.hotmart.com quando o produtor criar o produto
-    CHECKOUT_TEMPLATE_NOTION_URL: '/ativar?produto=template-notion-express',
-    CHECKOUT_PLANNER_URL: 'https://pay.hotmart.com/V108890450X',
-    // TODO: trocar pelo link pay.hotmart.com quando o produtor criar o produto
-    CHECKOUT_SCRIPTS_WHATSAPP_URL: '/ativar?produto=scripts-whatsapp-express',
-    CHECKOUT_DESAFIO_HABITOS_URL: 'https://pay.hotmart.com/J108890489L',
-    CHECKOUT_TRACKER_HABITOS_URL: 'https://pay.hotmart.com/D108890530T',
-    CHECKOUT_DIARIO_SONO_URL: 'https://pay.hotmart.com/D108890702G',
-    CHECKOUT_MEDITACAO_URL: 'https://pay.hotmart.com/X108890886W',
+    CHECKOUT_PROMPTS_URL: 'https://pay.hotmart.com/N108891174P',
+    CHECKOUT_PLANILHA_FINANCEIRA_URL: 'https://pay.hotmart.com/T108891225H',
+    CHECKOUT_SCRIPTS_WHATSAPP_URL: 'https://pay.hotmart.com/K108891281X',
     WHATSAPP_SUPPORT: '5512988600746',
     SITE_URL: 'https://control4sistemas.com.br',
     SUPABASE_URL: 'https://eyinimyrycqaafupkaaa.supabase.co',
@@ -28,16 +17,9 @@
       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5aW5pbXlyeWNxYWFmdXBrYWFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzOTEzNjAsImV4cCI6MjExMDk2NzM2MH0.s8hXWZ7FEg8CF0gccz9_txft-2nui1bEX_NPosdHaZ4',
     getKitCheckoutUrl: function (code) {
       var map = {
-        'kit-ebook-express': this.CHECKOUT_KIT_EBOOK_URL,
         'prompts-express': this.CHECKOUT_PROMPTS_URL,
         'planilha-financeira-express': this.CHECKOUT_PLANILHA_FINANCEIRA_URL,
-        'template-notion-express': this.CHECKOUT_TEMPLATE_NOTION_URL,
-        'planner-express': this.CHECKOUT_PLANNER_URL,
-        'scripts-whatsapp-express': this.CHECKOUT_SCRIPTS_WHATSAPP_URL,
-        'desafio-habitos-express': this.CHECKOUT_DESAFIO_HABITOS_URL,
-        'tracker-habitos-express': this.CHECKOUT_TRACKER_HABITOS_URL,
-        'diario-sono-express': this.CHECKOUT_DIARIO_SONO_URL,
-        'meditacao-express': this.CHECKOUT_MEDITACAO_URL
+        'scripts-whatsapp-express': this.CHECKOUT_SCRIPTS_WHATSAPP_URL
       };
       return map[String(code || '').trim().toLowerCase()] || '';
     },

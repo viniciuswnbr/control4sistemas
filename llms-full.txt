@@ -9,7 +9,7 @@
 - **Checkout & Garantia:** Hotmart (produto mestre 9146140, garantia de 7 dias, ativação automática via webhook).
 - **Contato / WhatsApp:** https://wa.me/5512988600746 | contato@control4sistemas.com.br
 
-## Ficha Completa dos 52 Produtos
+## Ficha Completa dos 45 Produtos
 
 ### Vitrine Express (`vitrine-express`)
 - **Código:** `vitrine-express`
@@ -599,20 +599,6 @@
 - **URL Direta (Demo/Página):** https://control4sistemas.com.br/clube-templates
 - **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=clube-templates
 
-### Kit E-book + Planner Express (`kit-ebook-express`)
-- **Código:** `kit-ebook-express`
-- **Preço Único (BRL):** R$ 47 (Kit Digital • Pagamento único)
-- **Categoria:** documentos | **Selo:** Kit Digital • Acesso Fundador
-- **Público-alvo:** Pequenas empresas, autônomos e equipes operacionais.
-- **Problema que resolve:** Guia prático em PDF acompanhado de planner de aplicação diária para colocar o método em prática sem enrolação.
-- **Diferenciais e Entregáveis:**
-  - E-book direto ao ponto em PDF para leitura no celular ou computador
-  - Planner de aplicação em PDF pronto para imprimir ou preencher
-  - Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento
-  - Garantia do produtor de 7 dias
-- **URL Direta (Demo/Página):** https://control4sistemas.com.br/kit-ebook-express
-- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=kit-ebook-express
-
 ### Pack de Prompts de IA por Profissão (`prompts-express`)
 - **Código:** `prompts-express`
 - **Preço Único (BRL):** R$ 97 (Kit Digital • Pagamento único)
@@ -641,34 +627,6 @@
 - **URL Direta (Demo/Página):** https://control4sistemas.com.br/planilha-financeira-express
 - **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=planilha-financeira-express
 
-### Template Notion Express (`template-notion-express`)
-- **Código:** `template-notion-express`
-- **Preço Único (BRL):** R$ 67 (Kit Digital • Pagamento único)
-- **Categoria:** documentos | **Selo:** Kit Digital • Acesso Fundador
-- **Público-alvo:** Pequenas empresas, autônomos e equipes operacionais.
-- **Problema que resolve:** Workspace pronto no Notion para organizar projetos, tarefas da semana, finanças e rotina em um só painel.
-- **Diferenciais e Entregáveis:**
-  - Template duplicável com 1 clique para sua conta gratuita do Notion
-  - Painéis de Tarefas, Projetos, Notas e Metas semanais
-  - Guia rápido de uso + entrega via WhatsApp/e-mail em até 24h
-  - Garantia do produtor de 7 dias
-- **URL Direta (Demo/Página):** https://control4sistemas.com.br/template-notion-express
-- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=template-notion-express
-
-### Planner Digital Imprimível Express (`planner-express`)
-- **Código:** `planner-express`
-- **Preço Único (BRL):** R$ 47 (Kit Digital • Pagamento único)
-- **Categoria:** documentos | **Selo:** Kit Digital • Acesso Fundador
-- **Público-alvo:** Pequenas empresas, autônomos e equipes operacionais.
-- **Problema que resolve:** Planner semanal, mensal e diário em PDF A4 pronto para imprimir ou usar em tablet.
-- **Diferenciais e Entregáveis:**
-  - Visão Diária, Semanal e Mensal em PDF A4 limpo
-  - Blocos de prioridades, hábitos e revisão da semana
-  - Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento
-  - Garantia do produtor de 7 dias
-- **URL Direta (Demo/Página):** https://control4sistemas.com.br/planner-express
-- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=planner-express
-
 ### Banco de Scripts de WhatsApp Express (`scripts-whatsapp-express`)
 - **Código:** `scripts-whatsapp-express`
 - **Preço Único (BRL):** R$ 97 (Kit Digital • Pagamento único)
@@ -682,62 +640,6 @@
   - Garantia do produtor de 7 dias
 - **URL Direta (Demo/Página):** https://control4sistemas.com.br/scripts-whatsapp-express
 - **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=scripts-whatsapp-express
-
-### Desafio de Hábitos 21/30 Dias Express (`desafio-habitos-express`)
-- **Código:** `desafio-habitos-express`
-- **Preço Único (BRL):** R$ 47 (Kit Digital • Pagamento único)
-- **Categoria:** documentos | **Selo:** Kit Digital • Acesso Fundador
-- **Público-alvo:** Pequenas empresas, autônomos e equipes operacionais.
-- **Problema que resolve:** Roteiro estruturado de 21 e 30 dias com metas diárias simples para criar consistência sem sobrecarga.
-- **Diferenciais e Entregáveis:**
-  - Quadros de acompanhamento para desafios de 21 e 30 dias
-  - Checklist diário imprimível e versão digital
-  - Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento
-  - Garantia do produtor de 7 dias
-- **URL Direta (Demo/Página):** https://control4sistemas.com.br/desafio-habitos-express
-- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=desafio-habitos-express
-
-### Tracker de Hábitos e Humor Express (`tracker-habitos-express`)
-- **Código:** `tracker-habitos-express`
-- **Preço Único (BRL):** R$ 47 (Kit Digital • Pagamento único)
-- **Categoria:** documentos | **Selo:** Kit Digital • Acesso Fundador
-- **Público-alvo:** Pequenas empresas, autônomos e equipes operacionais.
-- **Problema que resolve:** Acompanhe energia, humor, sono e hábitos diários em um mapa visual mensal simples.
-- **Diferenciais e Entregáveis:**
-  - Mapa mensal de hábitos + escala visual de humor e energia
-  - Versão imprimível A4 + guia de preenchimento rápido
-  - Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento
-  - Garantia do produtor de 7 dias
-- **URL Direta (Demo/Página):** https://control4sistemas.com.br/tracker-habitos-express
-- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=tracker-habitos-express
-
-### Diário de Sono e Ansiedade Express (`diario-sono-express`)
-- **Código:** `diario-sono-express`
-- **Preço Único (BRL):** R$ 47 (Kit Digital • Pagamento único)
-- **Categoria:** documentos | **Selo:** Kit Digital • Acesso Fundador
-- **Público-alvo:** Pequenas empresas, autônomos e equipes operacionais.
-- **Problema que resolve:** Registre horários de sono, gatilhos do dia e técnicas de desaceleração noturna em um diário guiado.
-- **Diferenciais e Entregáveis:**
-  - Diário noturno e matinal em PDF para mapear qualidade do sono
-  - Guia prático de higiene do sono e respiração
-  - Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento
-  - Garantia do produtor de 7 dias
-- **URL Direta (Demo/Página):** https://control4sistemas.com.br/diario-sono-express
-- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=diario-sono-express
-
-### Pack de Meditações Guiadas Express (`meditacao-express`)
-- **Código:** `meditacao-express`
-- **Preço Único (BRL):** R$ 67 (Kit Digital • Pagamento único)
-- **Categoria:** documentos | **Selo:** Kit Digital • Acesso Fundador
-- **Público-alvo:** Pequenas empresas, autônomos e equipes operacionais.
-- **Problema que resolve:** 7 roteiros guiados em PDF para foco, respiração e relaxamento (5 a 12 min, formato texto/PDF sem áudio).
-- **Diferenciais e Entregáveis:**
-  - 7 roteiros completos em PDF para Manhã (Foco), Pausa (Ansiedade) e Noite (Sono)
-  - Guia de respiração e prática guiada para ler no celular ou imprimir (somente PDF, sem áudio)
-  - Entrega automática via Hotmart e e-mail após confirmação
-  - Garantia do produtor de 7 dias
-- **URL Direta (Demo/Página):** https://control4sistemas.com.br/meditacao-express
-- **URL de Ativação:** https://control4sistemas.com.br/ativar?produto=meditacao-express
 
 ## Resumo das 64 Páginas de Solução (solucoes/*.html)
 

@@ -2736,48 +2736,6 @@
       }
     },
 
-    'kit-ebook-express': {
-      code: 'kit-ebook-express',
-      name: 'Kit E-book + Planner Express',
-      shortName: 'E-book + Planner',
-      category: 'documentos',
-      categoryLabel: 'Documentos & Balcão',
-      badge: 'Kit Digital • Acesso Fundador',
-      price: 47,
-      priceFormatted: 'R$ 47',
-      billing: 'Kit Digital • Pagamento único',
-      tagline: 'Guia prático em PDF acompanhado de planner de aplicação diária para colocar o método em prática sem enrolação.',
-      route: '/kit-ebook-express',
-      checkoutUrl: 'https://pay.hotmart.com/B108890329U',
-      hotmartOfferCode: '',
-      recordType: 'kit_digital',
-      primaryLabel: 'Simular Item do Planner',
-      deliverables: [
-        'E-book direto ao ponto em PDF para leitura no celular ou computador',
-        'Planner de aplicação em PDF pronto para imprimir ou preencher',
-        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
-        'Garantia do produtor de 7 dias'
-      ],
-      fields: [
-        { id: 'module', label: 'Capítulo / Etapa', type: 'text', placeholder: 'Ex: Semana 1 — Diagnóstico e Meta', required: true },
-        { id: 'action', label: 'Ação Prática', type: 'text', placeholder: 'Ex: Definir rotina de 20 min por dia', required: true },
-        { id: 'status', label: 'Status', type: 'select', options: ['Pendente', 'Em Andamento', 'Concluído'], defaultValue: 'Em Andamento' }
-      ],
-      sampleRecords: [
-        { id: 'sample-ebk-1', module: 'Módulo 1 — Organização Inicial', action: 'Mapear prioridades da semana no planner', status: 'Concluído' },
-        { id: 'sample-ebk-2', module: 'Módulo 2 — Execução Diária', action: 'Aplicar bloco de foco de 30 minutos', status: 'Em Andamento' }
-      ],
-      computeRecord: function (r) {
-        return { badgeText: r.status || 'Pendente', headline: r.module || 'Etapa', subline: r.action || 'Ação prática', highlightValue: 'PDF + Guia', detailLine: 'Kit Digital • Prévia estrutural' };
-      },
-      computeSummary: function (records) {
-        return [{ label: 'Etapas do Kit', value: String(records.length), tone: 'sky' }, { label: 'Formato', value: 'E-book + Planner', tone: 'emerald' }, { label: 'Entrega', value: 'WhatsApp / E-mail', tone: 'amber' }];
-      },
-      formatWhatsApp: function (r) {
-        return ['*KIT E-BOOK + PLANNER*', 'Etapa: *' + (r.module || '-') + '*', 'Ação: ' + (r.action || '-'), 'Status: ' + (r.status || '-')].join('\n');
-      }
-    },
-
     'prompts-express': {
       code: 'prompts-express',
       name: 'Pack de Prompts de IA por Profissão',
@@ -2790,8 +2748,8 @@
       billing: 'Kit Digital • Pagamento único',
       tagline: 'Biblioteca organizada de prompts prontos para copiar e usar em atendimento, vendas, conteúdo e gestão por nicho.',
       route: '/prompts-express',
-      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-      hotmartOfferCode: 'pfnco99l',
+      checkoutUrl: 'https://pay.hotmart.com/N108891174P',
+      hotmartOfferCode: '',
       recordType: 'prompt_ia',
       primaryLabel: 'Salvar Prompt Personalizado',
       deliverables: [
@@ -2831,8 +2789,8 @@
       billing: 'Kit Digital • Pagamento único',
       tagline: 'Modelo pronto de fluxo de caixa, entradas, saídas fixas/variáveis e meta mensal para Excel e Google Sheets.',
       route: '/planilha-financeira-express',
-      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-      hotmartOfferCode: '9sf8dtw1',
+      checkoutUrl: 'https://pay.hotmart.com/T108891225H',
+      hotmartOfferCode: '',
       recordType: 'planilha_fin',
       primaryLabel: 'Simular Lançamento',
       deliverables: [
@@ -2869,88 +2827,6 @@
       }
     },
 
-    'template-notion-express': {
-      code: 'template-notion-express',
-      name: 'Template Notion Express',
-      shortName: 'Template Notion',
-      category: 'documentos',
-      categoryLabel: 'Documentos & Balcão',
-      badge: 'Kit Digital • Acesso Fundador',
-      price: 67,
-      priceFormatted: 'R$ 67',
-      billing: 'Kit Digital • Pagamento único',
-      tagline: 'Workspace pronto no Notion para organizar projetos, tarefas da semana, finanças e rotina em um só painel.',
-      route: '/template-notion-express',
-      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-      hotmartOfferCode: '9sf8dtw1',
-      recordType: 'notion_tpl',
-      primaryLabel: 'Simular Bloco Notion',
-      deliverables: [
-        'Template duplicável com 1 clique para sua conta gratuita do Notion',
-        'Painéis de Tarefas, Projetos, Notas e Metas semanais',
-        'Guia rápido de uso + entrega via WhatsApp/e-mail em até 24h',
-        'Garantia do produtor de 7 dias'
-      ],
-      fields: [
-        { id: 'pageName', label: 'Página / Base do Notion', type: 'text', placeholder: 'Ex: Painel Semanal de Tarefas', required: true },
-        { id: 'area', label: 'Área', type: 'select', options: ['Trabalho & Projetos', 'Finanças', 'Rotina Pessoal', 'Conteúdo'], defaultValue: 'Trabalho & Projetos' },
-        { id: 'notes', label: 'O que organiza', type: 'textarea', placeholder: 'Ex: Backlog, Em andamento, Concluído.' }
-      ],
-      sampleRecords: [
-        { id: 'sample-not-1', pageName: 'Central de Projetos & Entregas', area: 'Trabalho & Projetos', notes: 'Visão Kanban + Lista de prioridades da semana.' }
-      ],
-      computeRecord: function (r) {
-        return { badgeText: r.area || 'Notion', headline: r.pageName || 'Página', subline: r.notes || 'Template duplicável', highlightValue: '1 Clique', detailLine: 'Funciona no plano gratuito do Notion' };
-      },
-      computeSummary: function (records) {
-        return [{ label: 'Bases Inclusas', value: String(records.length), tone: 'sky' }, { label: 'Plataforma', value: 'Notion Gratuito', tone: 'emerald' }, { label: 'Entrega', value: 'Link + Guia', tone: 'amber' }];
-      },
-      formatWhatsApp: function (r) {
-        return ['*TEMPLATE NOTION*', 'Base: *' + (r.pageName || '-') + '*', 'Área: ' + (r.area || '-'), r.notes || ''].filter(Boolean).join('\n');
-      }
-    },
-
-    'planner-express': {
-      code: 'planner-express',
-      name: 'Planner Digital Imprimível Express',
-      shortName: 'Planner Digital',
-      category: 'documentos',
-      categoryLabel: 'Documentos & Balcão',
-      badge: 'Kit Digital • Acesso Fundador',
-      price: 47,
-      priceFormatted: 'R$ 47',
-      billing: 'Kit Digital • Pagamento único',
-      tagline: 'Planner semanal, mensal e diário em PDF A4 pronto para imprimir ou usar em tablet.',
-      route: '/planner-express',
-      checkoutUrl: 'https://pay.hotmart.com/V108890450X',
-      hotmartOfferCode: '',
-      recordType: 'planner',
-      primaryLabel: 'Adicionar Bloco do Planner',
-      deliverables: [
-        'Visão Diária, Semanal e Mensal em PDF A4 limpo',
-        'Blocos de prioridades, hábitos e revisão da semana',
-        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
-        'Garantia do produtor de 7 dias'
-      ],
-      fields: [
-        { id: 'day', label: 'Dia / Semana', type: 'text', placeholder: 'Ex: Segunda-feira', required: true },
-        { id: 'priority', label: 'Prioridade Principal', type: 'text', placeholder: 'Ex: Finalizar 3 entregas da manhã', required: true },
-        { id: 'status', label: 'Status', type: 'select', options: ['Planejado', 'Feito'], defaultValue: 'Planejado' }
-      ],
-      sampleRecords: [
-        { id: 'sample-pln-1', day: 'Semana 1 — Foco Principal', priority: 'Organizar agenda e metas financeiras do mês', status: 'Planejado' }
-      ],
-      computeRecord: function (r) {
-        return { badgeText: r.status || 'Planejado', headline: r.day || 'Dia', subline: r.priority || 'Prioridade', highlightValue: 'PDF A4', detailLine: 'Pronto para imprimir' };
-      },
-      computeSummary: function (records) {
-        return [{ label: 'Blocos', value: String(records.length), tone: 'sky' }, { label: 'Formato', value: 'PDF A4 Imprimível', tone: 'emerald' }, { label: 'Entrega', value: 'Kit Digital', tone: 'amber' }];
-      },
-      formatWhatsApp: function (r) {
-        return ['*PLANNER DIGITAL*', (r.day || '-') + ': ' + (r.priority || '-')].join('\n');
-      }
-    },
-
     'scripts-whatsapp-express': {
       code: 'scripts-whatsapp-express',
       name: 'Banco de Scripts de WhatsApp Express',
@@ -2963,8 +2839,8 @@
       billing: 'Kit Digital • Pagamento único',
       tagline: 'Scripts prontos para primeiro atendimento, envio de orçamento, follow-up, cobrança educada e reativação de clientes.',
       route: '/scripts-whatsapp-express',
-      checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-      hotmartOfferCode: 'pfnco99l',
+      checkoutUrl: 'https://pay.hotmart.com/K108891281X',
+      hotmartOfferCode: '',
       recordType: 'script_wa',
       primaryLabel: 'Salvar Script',
       deliverables: [
@@ -2989,172 +2865,6 @@
       },
       formatWhatsApp: function (r) {
         return r.message || '';
-      }
-    },
-
-    'desafio-habitos-express': {
-      code: 'desafio-habitos-express',
-      name: 'Desafio de Hábitos 21/30 Dias Express',
-      shortName: 'Desafio Hábitos',
-      category: 'documentos',
-      categoryLabel: 'Documentos & Balcão',
-      badge: 'Kit Digital • Acesso Fundador',
-      price: 47,
-      priceFormatted: 'R$ 47',
-      billing: 'Kit Digital • Pagamento único',
-      tagline: 'Roteiro estruturado de 21 e 30 dias com metas diárias simples para criar consistência sem sobrecarga.',
-      route: '/desafio-habitos-express',
-      checkoutUrl: 'https://pay.hotmart.com/J108890489L',
-      hotmartOfferCode: '',
-      recordType: 'desafio_habito',
-      primaryLabel: 'Registrar Dia do Desafio',
-      deliverables: [
-        'Quadros de acompanhamento para desafios de 21 e 30 dias',
-        'Checklist diário imprimível e versão digital',
-        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
-        'Garantia do produtor de 7 dias'
-      ],
-      fields: [
-        { id: 'habit', label: 'Hábito do Desafio', type: 'text', placeholder: 'Ex: Caminhar 20 min + 2L de água', required: true },
-        { id: 'day', label: 'Dia Atual (1 a 30)', type: 'number', defaultValue: 1, step: '1', required: true },
-        { id: 'status', label: 'Concluído hoje?', type: 'select', options: ['Concluído', 'Pendente'], defaultValue: 'Concluído' }
-      ],
-      sampleRecords: [
-        { id: 'sample-des-1', habit: 'Leitura 15 min + Sem celular ao acordar', day: 7, status: 'Concluído' }
-      ],
-      computeRecord: function (r) {
-        return { badgeText: 'Dia ' + (r.day || 1) + ' • ' + (r.status || 'Concluído'), headline: r.habit || 'Hábito', subline: 'Meta de consistência 21/30 dias', highlightValue: 'Dia ' + (r.day || 1), detailLine: 'Kit Digital de Hábitos' };
-      },
-      computeSummary: function (records) {
-        return [{ label: 'Hábitos Ativos', value: String(records.length), tone: 'sky' }, { label: 'Ciclo', value: '21 / 30 dias', tone: 'emerald' }, { label: 'Formato', value: 'Kit Digital', tone: 'amber' }];
-      },
-      formatWhatsApp: function (r) {
-        return ['*DESAFIO DE HÁBITOS*', 'Hábito: ' + (r.habit || '-'), 'Dia ' + (r.day || 1) + ': *' + (r.status || 'Concluído') + '*'].join('\n');
-      }
-    },
-
-    'tracker-habitos-express': {
-      code: 'tracker-habitos-express',
-      name: 'Tracker de Hábitos e Humor Express',
-      shortName: 'Tracker Hábitos',
-      category: 'documentos',
-      categoryLabel: 'Documentos & Balcão',
-      badge: 'Kit Digital • Acesso Fundador',
-      price: 47,
-      priceFormatted: 'R$ 47',
-      billing: 'Kit Digital • Pagamento único',
-      tagline: 'Acompanhe energia, humor, sono e hábitos diários em um mapa visual mensal simples.',
-      route: '/tracker-habitos-express',
-      checkoutUrl: 'https://pay.hotmart.com/D108890530T',
-      hotmartOfferCode: '',
-      recordType: 'tracker_humor',
-      primaryLabel: 'Registrar Dia',
-      deliverables: [
-        'Mapa mensal de hábitos + escala visual de humor e energia',
-        'Versão imprimível A4 + guia de preenchimento rápido',
-        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
-        'Garantia do produtor de 7 dias'
-      ],
-      fields: [
-        { id: 'date', label: 'Data', type: 'text', defaultValue: '09/12/2026', required: true },
-        { id: 'mood', label: 'Humor / Energia', type: 'select', options: ['Ótimo', 'Bom', 'Neutro', 'Cansado', 'Estressado'], defaultValue: 'Bom' },
-        { id: 'habitsDone', label: 'Hábitos Cumpridos', type: 'text', placeholder: 'Ex: Água, Treino, Leitura', required: true }
-      ],
-      sampleRecords: [
-        { id: 'sample-trk-1', date: '09/12/2026', mood: 'Bom', habitsDone: 'Água 2L, Caminhada 30 min' }
-      ],
-      computeRecord: function (r) {
-        return { badgeText: 'Humor: ' + (r.mood || 'Bom'), headline: r.date || 'Hoje', subline: r.habitsDone || '-', highlightValue: r.mood || 'Bom', detailLine: 'Registro diário de bem-estar' };
-      },
-      computeSummary: function (records) {
-        return [{ label: 'Dias Registrados', value: String(records.length), tone: 'sky' }, { label: 'Foco', value: 'Hábitos + Humor', tone: 'emerald' }, { label: 'Formato', value: 'PDF A4 + App', tone: 'amber' }];
-      },
-      formatWhatsApp: function (r) {
-        return ['*TRACKER DE HÁBITOS*', 'Data: ' + (r.date || '-'), 'Humor: ' + (r.mood || '-'), 'Hábitos: ' + (r.habitsDone || '-')].join('\n');
-      }
-    },
-
-    'diario-sono-express': {
-      code: 'diario-sono-express',
-      name: 'Diário de Sono e Ansiedade Express',
-      shortName: 'Diário de Sono',
-      category: 'documentos',
-      categoryLabel: 'Documentos & Balcão',
-      badge: 'Kit Digital • Acesso Fundador',
-      price: 47,
-      priceFormatted: 'R$ 47',
-      billing: 'Kit Digital • Pagamento único',
-      tagline: 'Registre horários de sono, gatilhos do dia e técnicas de desaceleração noturna em um diário guiado.',
-      route: '/diario-sono-express',
-      checkoutUrl: 'https://pay.hotmart.com/D108890702G',
-      hotmartOfferCode: '',
-      recordType: 'diario_sono',
-      primaryLabel: 'Registrar Noite / Desaceleração',
-      deliverables: [
-        'Diário noturno e matinal em PDF para mapear qualidade do sono',
-        'Guia prático de higiene do sono e respiração',
-        'Entrega em até 24h por WhatsApp/e-mail após a confirmação do pagamento',
-        'Garantia do produtor de 7 dias'
-      ],
-      fields: [
-        { id: 'date', label: 'Data', type: 'text', defaultValue: '09/12/2026', required: true },
-        { id: 'hours', label: 'Horas de Sono', type: 'number', defaultValue: 7.5, step: '0.5' },
-        { id: 'quality', label: 'Qualidade', type: 'select', options: ['Repousante', 'Regular', 'Agitado'], defaultValue: 'Repousante' },
-        { id: 'notes', label: 'Observação / Gatilho', type: 'textarea', placeholder: 'Ex: Desliguei telas 40 min antes de dormir.' }
-      ],
-      sampleRecords: [
-        { id: 'sample-sno-1', date: '08/12/2026', hours: 7.5, quality: 'Repousante', notes: 'Respiração 4-7-8 antes de deitar.' }
-      ],
-      computeRecord: function (r) {
-        return { badgeText: (r.hours || 7) + 'h • ' + (r.quality || 'Regular'), headline: r.date || 'Noite', subline: r.notes || 'Registro de sono', highlightValue: (r.hours || 7) + 'h', detailLine: 'Diário de Sono e Bem-estar' };
-      },
-      computeSummary: function (records) {
-        return [{ label: 'Registros', value: String(records.length), tone: 'sky' }, { label: 'Foco', value: 'Sono & Calma', tone: 'emerald' }, { label: 'Formato', value: 'Kit PDF', tone: 'amber' }];
-      },
-      formatWhatsApp: function (r) {
-        return ['*DIÁRIO DE SONO*', 'Data: ' + (r.date || '-'), 'Sono: ' + (r.hours || 7) + 'h (' + (r.quality || '-') + ')', r.notes || ''].filter(Boolean).join('\n');
-      }
-    },
-
-    'meditacao-express': {
-      code: 'meditacao-express',
-      name: 'Pack de Meditações Guiadas Express',
-      shortName: 'Meditações Guiadas',
-      category: 'documentos',
-      categoryLabel: 'Documentos & Balcão',
-      badge: 'Kit Digital • Acesso Fundador',
-      price: 67,
-      priceFormatted: 'R$ 67',
-      billing: 'Kit Digital • Pagamento único',
-      tagline: '7 roteiros guiados em PDF para foco, respiração e relaxamento (5 a 12 min, formato texto/PDF sem áudio).',
-      route: '/meditacao-express',
-      checkoutUrl: 'https://pay.hotmart.com/X108890886W',
-      hotmartOfferCode: '',
-      recordType: 'meditacao',
-      primaryLabel: 'Registrar Sessão',
-      deliverables: [
-        '7 roteiros completos em PDF para Manhã (Foco), Pausa (Ansiedade) e Noite (Sono)',
-        'Guia de respiração e prática guiada para ler no celular ou imprimir (somente PDF, sem áudio)',
-        'Entrega automática via Hotmart e e-mail após confirmação',
-        'Garantia do produtor de 7 dias'
-      ],
-      fields: [
-        { id: 'session', label: 'Sessão / Tema', type: 'text', placeholder: 'Ex: Respiração para Desacelerar (7 min)', required: true },
-        { id: 'moment', label: 'Momento', type: 'select', options: ['Manhã (Foco)', 'Pausa no Dia', 'Noite (Sono)'], defaultValue: 'Pausa no Dia' },
-        { id: 'duration', label: 'Duração (min)', type: 'number', defaultValue: 8, step: '1' }
-      ],
-      sampleRecords: [
-        { id: 'sample-med-1', session: 'Aterramento e Respiração Consciente', moment: 'Pausa no Dia', duration: 7 },
-        { id: 'sample-med-2', session: 'Relaxamento Progressivo Noturno', moment: 'Noite (Sono)', duration: 10 }
-      ],
-      computeRecord: function (r) {
-        return { badgeText: (r.moment || 'Pausa') + ' • ' + (r.duration || 8) + ' min', headline: r.session || 'Sessão', subline: 'Prática guiada curta', highlightValue: (r.duration || 8) + ' min', detailLine: 'Pack de Meditações Guiadas' };
-      },
-      computeSummary: function (records) {
-        return [{ label: 'Sessões', value: String(records.length), tone: 'sky' }, { label: 'Duração', value: '5 a 12 min', tone: 'emerald' }, { label: 'Entrega', value: 'Kit Digital', tone: 'amber' }];
-      },
-      formatWhatsApp: function (r) {
-        return ['*MEDITAÇÃO GUIADA*', (r.session || '-') + ' (' + (r.moment || '-') + ' • ' + (r.duration || 8) + ' min)'].join('\n');
       }
     }
   };

@@ -1058,16 +1058,9 @@
     'chatbot-express': ['WhatsApp Chatbot with Ready Flows', 'Structure self-service menus, keywords, and initial triage for WhatsApp Business.'],
     'metricas-express': ['Instagram Metrics Dashboard', 'Track reach, bio clicks, and leads from Instagram in a simple weekly view.'],
     'clube-templates': ['Templates Club', 'Ongoing library of ready templates. Recurring billing pending checkout setup.'],
-    'kit-ebook-express': ['E-book + Planner', 'Practical PDF guide paired with a daily action planner. Delivered within 24h after confirmation.'],
     'prompts-express': ['AI Prompts Pack', 'Organized library of ready prompts by profession for support, sales, and content.'],
     'planilha-financeira-express': ['Smart Financial Spreadsheet', 'Cash flow, inflows, fixed/variable outflows, and monthly goals for Excel & Google Sheets.'],
-    'template-notion-express': ['Notion Template', 'Ready Notion workspace to organize projects, weekly tasks, finances, and routine.'],
-    'planner-express': ['Printable Digital Planner', 'Weekly, monthly, and daily A4 PDF planner ready to print or use on a tablet.'],
-    'scripts-whatsapp-express': ['WhatsApp Scripts Bank', 'Ready scripts for first contact, quote delivery, follow-up, and reactivation.'],
-    'desafio-habitos-express': ['21/30-Day Habit Challenge', 'Structured 21- and 30-day roadmap with simple daily goals to build consistency.'],
-    'tracker-habitos-express': ['Habit & Mood Tracker', 'Track energy, mood, sleep, and daily habits in a simple monthly visual map.'],
-    'diario-sono-express': ['Sleep & Anxiety Journal', 'Log sleep schedules, daily triggers, and evening wind-down techniques.'],
-    'meditacao-express': ['Guided Meditations Pack', '7 guided PDF scripts for focus, breathing, and relaxation (5–12 min, PDF only, no audio).']
+    'scripts-whatsapp-express': ['WhatsApp Scripts Bank', 'Ready scripts for first contact, quote delivery, follow-up, and reactivation.']
   };
 
   function translateLabsGrid(lang) {

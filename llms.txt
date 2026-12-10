@@ -27,7 +27,7 @@
 - [Auditoria Gratuita PageSpeed](https://control4sistemas.com.br/auditoria): Diagnóstico rápido de presença digital e velocidade mobile.
 - [Onboarding Guiado](https://control4sistemas.com.br/comecar): Fluxo rápido para escolher a melhor solução para o seu negócio.
 
-## Catálogo dos 52 Produtos (Pagamento Único)
+## Catálogo dos 45 Produtos (Pagamento Único)
 - **Vitrine Express** (`vitrine-express`) — R$ 397 (Pagamento único • Sem taxa por venda): Catálogo digital com pedidos no WhatsApp, Pix automático e painel próprio em 24h. [Testar/Ver](https://control4sistemas.com.br/testar)
 - **Sistema Sob Medida por Áudio** (`sistema-por-audio`) — R$ 247 (Implantação Assistida • Pagamento único): Mande um áudio de 1 minuto no WhatsApp explicando como você trabalha e receba seu painel pronto no celular em 24h. [Testar/Ver](https://control4sistemas.com.br/sistema-por-audio)
 - **CRM & Produção Estamparia** (`crm-estamparia`) — R$ 247 (Acesso Fundador • Pagamento único): Orçamentos, aprovação de arte, kanban de produção e controle de prazos para estamparias e personalizados. [Testar/Ver](https://control4sistemas.com.br/demo-crm-estamparia)
@@ -70,16 +70,9 @@
 - **Chatbot de WhatsApp com Fluxos Prontos** (`chatbot-express`) — R$ 297 (Acesso Fundador • Pagamento único): Estruture menus de autoatendimento, respostas por palavra-chave e triagem inicial para WhatsApp Business. [Testar/Ver](https://control4sistemas.com.br/chatbot-express)
 - **Dashboard de Métricas do Instagram Express** (`metricas-express`) — R$ 147 (Acesso Fundador • Pagamento único): Acompanhe alcance, salvamentos, cliques na bio e leads vindos do Instagram numa visão simples semanal. [Testar/Ver](https://control4sistemas.com.br/metricas-express)
 - **Clube de Templates Express (Assinatura)** (`clube-templates`) — R$ 47/mês (Assinatura mensal • Cobrança recorrente sujeita à configuração do produtor no checkout): Biblioteca contínua de templates prontos para negócios locais. Modelo recorrente em pré-reserva. [Testar/Ver](https://control4sistemas.com.br/clube-templates)
-- **Kit E-book + Planner Express** (`kit-ebook-express`) — R$ 47 (Kit Digital • Pagamento único): Guia prático em PDF acompanhado de planner de aplicação diária para colocar o método em prática sem enrolação. [Testar/Ver](https://control4sistemas.com.br/kit-ebook-express)
 - **Pack de Prompts de IA por Profissão** (`prompts-express`) — R$ 97 (Kit Digital • Pagamento único): Biblioteca organizada de prompts prontos para copiar e usar em atendimento, vendas, conteúdo e gestão por nicho. [Testar/Ver](https://control4sistemas.com.br/prompts-express)
 - **Planilha Financeira Inteligente Express** (`planilha-financeira-express`) — R$ 67 (Kit Digital • Pagamento único): Modelo pronto de fluxo de caixa, entradas, saídas fixas/variáveis e meta mensal para Excel e Google Sheets. [Testar/Ver](https://control4sistemas.com.br/planilha-financeira-express)
-- **Template Notion Express** (`template-notion-express`) — R$ 67 (Kit Digital • Pagamento único): Workspace pronto no Notion para organizar projetos, tarefas da semana, finanças e rotina em um só painel. [Testar/Ver](https://control4sistemas.com.br/template-notion-express)
-- **Planner Digital Imprimível Express** (`planner-express`) — R$ 47 (Kit Digital • Pagamento único): Planner semanal, mensal e diário em PDF A4 pronto para imprimir ou usar em tablet. [Testar/Ver](https://control4sistemas.com.br/planner-express)
 - **Banco de Scripts de WhatsApp Express** (`scripts-whatsapp-express`) — R$ 97 (Kit Digital • Pagamento único): Scripts prontos para primeiro atendimento, envio de orçamento, follow-up, cobrança educada e reativação de clientes. [Testar/Ver](https://control4sistemas.com.br/scripts-whatsapp-express)
-- **Desafio de Hábitos 21/30 Dias Express** (`desafio-habitos-express`) — R$ 47 (Kit Digital • Pagamento único): Roteiro estruturado de 21 e 30 dias com metas diárias simples para criar consistência sem sobrecarga. [Testar/Ver](https://control4sistemas.com.br/desafio-habitos-express)
-- **Tracker de Hábitos e Humor Express** (`tracker-habitos-express`) — R$ 47 (Kit Digital • Pagamento único): Acompanhe energia, humor, sono e hábitos diários em um mapa visual mensal simples. [Testar/Ver](https://control4sistemas.com.br/tracker-habitos-express)
-- **Diário de Sono e Ansiedade Express** (`diario-sono-express`) — R$ 47 (Kit Digital • Pagamento único): Registre horários de sono, gatilhos do dia e técnicas de desaceleração noturna em um diário guiado. [Testar/Ver](https://control4sistemas.com.br/diario-sono-express)
-- **Pack de Meditações Guiadas Express** (`meditacao-express`) — R$ 67 (Kit Digital • Pagamento único): 7 roteiros guiados em PDF para foco, respiração e relaxamento (5 a 12 min, formato texto/PDF sem áudio). [Testar/Ver](https://control4sistemas.com.br/meditacao-express)
 
 ## Páginas de Solução por Nicho (64 páginas)
 - Índice completo de fichas e páginas de solução em https://control4sistemas.com.br/llms-full.txt e https://control4sistemas.com.br/sitemap.xml.

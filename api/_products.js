@@ -382,22 +382,13 @@ const PRODUCTS = {
     hotmartOfferCode: '',
     isLabs: true
   },
-  'kit-ebook-express': {
-    code: 'kit-ebook-express',
-    name: 'Kit E-book + Planner Express',
-    badge: 'Kit Digital • Acesso Fundador',
-    price: 47,
-    checkoutUrl: 'https://pay.hotmart.com/B108890329U',
-    hotmartOfferCode: '',
-    isLabs: true
-  },
   'prompts-express': {
     code: 'prompts-express',
     name: 'Pack de Prompts de IA por Profissão',
     badge: 'Kit Digital • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/N108891174P',
+    hotmartOfferCode: '',
     isLabs: true
   },
   'planilha-financeira-express': {
@@ -405,25 +396,7 @@ const PRODUCTS = {
     name: 'Planilha Financeira Inteligente Express',
     badge: 'Kit Digital • Acesso Fundador',
     price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
-    isLabs: true
-  },
-  'template-notion-express': {
-    code: 'template-notion-express',
-    name: 'Template Notion Express',
-    badge: 'Kit Digital • Acesso Fundador',
-    price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
-    isLabs: true
-  },
-  'planner-express': {
-    code: 'planner-express',
-    name: 'Planner Digital Imprimível Express',
-    badge: 'Kit Digital • Acesso Fundador',
-    price: 47,
-    checkoutUrl: 'https://pay.hotmart.com/V108890450X',
+    checkoutUrl: 'https://pay.hotmart.com/T108891225H',
     hotmartOfferCode: '',
     isLabs: true
   },
@@ -432,43 +405,7 @@ const PRODUCTS = {
     name: 'Banco de Scripts de WhatsApp Express',
     badge: 'Kit Digital • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
-    isLabs: true
-  },
-  'desafio-habitos-express': {
-    code: 'desafio-habitos-express',
-    name: 'Desafio de Hábitos 21/30 Dias Express',
-    badge: 'Kit Digital • Acesso Fundador',
-    price: 47,
-    checkoutUrl: 'https://pay.hotmart.com/J108890489L',
-    hotmartOfferCode: '',
-    isLabs: true
-  },
-  'tracker-habitos-express': {
-    code: 'tracker-habitos-express',
-    name: 'Tracker de Hábitos e Humor Express',
-    badge: 'Kit Digital • Acesso Fundador',
-    price: 47,
-    checkoutUrl: 'https://pay.hotmart.com/D108890530T',
-    hotmartOfferCode: '',
-    isLabs: true
-  },
-  'diario-sono-express': {
-    code: 'diario-sono-express',
-    name: 'Diário de Sono e Ansiedade Express',
-    badge: 'Kit Digital • Acesso Fundador',
-    price: 47,
-    checkoutUrl: 'https://pay.hotmart.com/D108890702G',
-    hotmartOfferCode: '',
-    isLabs: true
-  },
-  'meditacao-express': {
-    code: 'meditacao-express',
-    name: 'Pack de Meditações Guiadas Express',
-    badge: 'Kit Digital • Acesso Fundador',
-    price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/X108890886W',
+    checkoutUrl: 'https://pay.hotmart.com/K108891281X',
     hotmartOfferCode: '',
     isLabs: true
   }
@@ -479,8 +416,8 @@ const HOTMART_CHECKOUT_BASE = 'https://pay.hotmart.com/T108789332B?checkoutMode=
 
 const HOTMART_OFFER_TO_PRODUCTS = {
   l07vdpwo: ['cofre-whatsapp'],
-  '9sf8dtw1': ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express', 'planilha-financeira-express', 'template-notion-express'],
-  pfnco99l: ['kit-balcao', 'financas-casal', 'kit-posts-express', 'legendas-express', 'carrosseis-express', 'cupons-express', 'certificado-express', 'prompts-express', 'scripts-whatsapp-express'],
+  '9sf8dtw1': ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express'],
+  pfnco99l: ['kit-balcao', 'financas-casal', 'kit-posts-express', 'legendas-express', 'carrosseis-express', 'cupons-express', 'certificado-express'],
   '37n8ytlf': ['contratos-express'],
   '7reglh9l': ['orcamento-express', 'proposta-express', 'captura-leads-express', 'quiz-leads-express', 'metricas-express'],
   a4hxo75s: [
