@@ -1485,7 +1485,19 @@
     'Entrega Rápida • 25 min': 'Fast Delivery • 25 min',
     'Entrega Rápida • 30 min': 'Fast Delivery • 30 min',
     'Entrega Rápida • 40 min': 'Fast Delivery • 40 min',
-    'Catálogo': 'Catalog'
+    'Catálogo': 'Catalog',
+    'Pronta entrega hoje ou encomenda programada': 'Ready for delivery today or scheduled order',
+    'Bolos': 'Cakes',
+    'Doces Finos': 'Fine Sweets',
+    'Tortas': 'Pies & Tarts',
+    'Bolo Red Velvet Cream Cheese (1,5kg)': 'Red Velvet Cream Cheese Cake (1.5kg)',
+    'Massa aveludada de cacau, recheio de cream cheese frosting e frutas vermelhas frescas.': 'Velvety cocoa sponge, cream cheese frosting filling, and fresh berries.',
+    'Caixa Degustação 12 Brigadeiros Gourmet': 'Tasting Box 12 Gourmet Brigadeiros',
+    'Seleção com chocolate belga ao leite, pistache, creme brûlée e ninho com nutella.': 'Selection of milk Belgian chocolate, pistachio, crème brûlée, and Ninho with Nutella.',
+    'Torta de Limão Siciliano & Merengue': 'Sicilian Lemon & Meringue Tart',
+    'Base sablée crocante, curd cremoso de limão siciliano e merengue suíço maçaricado.': 'Crisp sablée crust, creamy Sicilian lemon curd, and torched Swiss meringue.',
+    'Box 6 Brownies Recheados Premium': 'Box of 6 Premium Stuffed Brownies',
+    'Brownies úmidos de chocolate 70% com cobertura de doce de leite argentino e castanhas.': 'Moist 70% dark chocolate brownies topped with dulce de leche and nuts.'
   };
 
   function isStoreEn() {
@@ -2866,6 +2878,8 @@
       document.documentElement.classList.remove('ct4-hydrating');
       if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
         window.Control4I18n.onLanguageChange(function () {
+          applyPreviewModeFromUrl(params);
+          renderStoreHeader();
           renderCategories();
           renderProducts();
           renderCart();
@@ -3990,6 +4004,7 @@
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-+|-+$/g, '')
           .slice(0, 48) || '';
+      var langSuffix = isStoreEn() ? '&lang=en' : '';
       cta.href =
         '/ativar?produto=' +
         encodeURIComponent(produtoParam) +
@@ -4000,7 +4015,17 @@
         '&whats=' +
         encodeURIComponent(finalWhats) +
         '&slug=' +
-        encodeURIComponent(slugSugerido);
+        encodeURIComponent(slugSugerido) +
+        langSuffix;
+      var registry = window.CT4_PRODUCTS_REGISTRY;
+      var prodInfo = registry && typeof registry.get === 'function' ? registry.get(produtoParam) : null;
+      var ptPrice = (prodInfo && prodInfo.priceFormatted) ? prodInfo.priceFormatted : 'R$ 397';
+      var priceText = window.Control4I18n && typeof window.Control4I18n.getProductField === 'function'
+        ? window.Control4I18n.getProductField(produtoParam, 'priceFormatted', ptPrice)
+        : ptPrice;
+      cta.textContent = isStoreEn()
+        ? '🚀 Love it! Activate Now (' + priceText + ')'
+        : '🚀 Gostei! Ativar Agora (' + priceText + ')';
     }
   }
 
@@ -4021,6 +4046,8 @@
       document.documentElement.classList.remove('ct4-hydrating');
       if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
         window.Control4I18n.onLanguageChange(function () {
+          applyPreviewModeFromUrl(params);
+          renderStoreHeader();
           renderCategories();
           renderProducts();
           renderCart();

@@ -8,7 +8,7 @@
     name="description"
     content="Teste gratuitamente os Micro-SaaS do Control 4 Labs no navegador ou ative sua versão na nuvem com pagamento único."
   />
-  <link rel="canonical" href="https://control4sistemas.com.br/app" />
+  <link rel="canonical" href="https://control4sistemas.com.br/en/captura-leads-express">
   <meta name="theme-color" content="#0F172A" />
   <link rel="manifest" href="/manifest.json" />
 
@@ -466,7 +466,19 @@
         'Ex: Pediu opção de pagamento em 2x.': 'E.g.: Asked for 2x installment option.',
         'Sem observações': 'No notes',
         'Cliente': 'Client',
-        'Serviço': 'Service'
+        'Serviço': 'Service',
+        // Vitrine Express sample records
+        'Tênis Casual Couro Legítimo': 'Genuine Leather Casual Sneakers',
+        'Numeração 38 ao 43 • Pix com 5% off.': 'Sizes 38–43 • 5% off via Pix.',
+        'Mochila Executiva Impermeável': 'Waterproof Executive Backpack',
+        'Compartimento para notebook 15.6".': 'Fits up to 15.6" laptop.',
+        // CRM Express sample records
+        'Condomínio Parque Verde': 'Parque Verde Condo',
+        'Revisão elétrica de áreas comuns': 'Common area electrical inspection',
+        '(12) 98888-1122 • Síndico pediu envio do PDF no WhatsApp.': '(12) 98888-1122 • Property manager requested PDF on WhatsApp.',
+        'Padaria Central': 'Central Bakery',
+        'Manutenção preventiva de balcão refrigerado': 'Preventive maintenance of refrigerated counter',
+        '(11) 97777-3344 • Sinal de 50% confirmado via Pix.': '(11) 97777-3344 • 50% deposit confirmed via Pix.'
       };
       function isAppEn() {
         return window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
@@ -487,7 +499,9 @@
           .replace(/^Em Negociação/, 'In Negotiation')
           .replace(/^Fechado/, 'Closed')
           .replace(/^Concluído/, 'Completed')
-          .replace(/ • Retorno: /, ' • Follow-up: ');
+          .replace(/ • Retorno: /, ' • Follow-up: ')
+          .replace(/Quinta-feira 10h/g, 'Thursday 10 AM')
+          .replace(/Visita agendada/g, 'Visit scheduled');
       }
 
       var appReadyForRender = false;
@@ -510,6 +524,9 @@
             return '<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>' + escapeHtml(d) + '</span></li>';
           })
           .join('');
+        if (typeof renderAppsSwitcher === 'function') {
+          renderAppsSwitcher();
+        }
         if (appReadyForRender) {
           renderForm();
           renderAll();
@@ -524,25 +541,33 @@
 
       // Switcher de Apps
       var switcherEl = document.getElementById('apps-switcher');
-      switcherEl.innerHTML = catalog
-        .list('all')
-        .map(function (item) {
-          var active = item.code === app.code;
-          return (
-            '<a href="' +
-            item.route +
-            '" class="rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ' +
-            (active
-              ? 'bg-amber-400 text-slate-950 border-amber-400'
-              : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white') +
-            '">' +
-            escapeHtml(item.shortName) +
-            ' (' +
-            escapeHtml(item.priceFormatted) +
-            ')</a>'
-          );
-        })
-        .join('');
+      function renderAppsSwitcher() {
+        var i18n = window.Control4I18n;
+        var isEn = i18n && i18n.getLanguage() === 'en';
+        switcherEl.innerHTML = catalog
+          .list('all')
+          .map(function (item) {
+            var active = item.code === app.code;
+            var itemName = i18n ? i18n.getProductField(item.code, 'name', item.shortName) : item.shortName;
+            var itemPrice = i18n ? i18n.getProductField(item.code, 'priceFormatted', item.priceFormatted) : item.priceFormatted;
+            var href = isEn && i18n ? (item.route + '?lang=en') : item.route;
+            return (
+              '<a href="' +
+              href +
+              '" class="rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ' +
+              (active
+                ? 'bg-amber-400 text-slate-950 border-amber-400'
+                : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white') +
+              '">' +
+              escapeHtml(itemName) +
+              ' (' +
+              escapeHtml(itemPrice) +
+              ')</a>'
+            );
+          })
+          .join('');
+      }
+      renderAppsSwitcher();
 
       // Link de Indicação
       var urlParams = new URLSearchParams(window.location.search);

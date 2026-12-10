@@ -413,8 +413,8 @@
 
     document.documentElement.lang = currentLang === 'en' ? 'en' : 'pt-BR';
     applyPageMeta(currentLang);
-    translateTextNodes(currentLang);
     translateLabsGrid(currentLang);
+    translateTextNodes(currentLang);
 
     var btns = document.querySelectorAll('.ct4-lang-btn');
     for (var j = 0; j < btns.length; j += 1) {
@@ -937,7 +937,7 @@
       if (!parent || parent.nodeType !== 1) continue;
       var tag = parent.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'CODE' || tag === 'PRE') continue;
-      if (parent.closest && parent.closest('[data-i18n], [data-i18n-html], .ct4-lang-switch')) continue;
+      if (parent.closest && parent.closest('[data-i18n], [data-i18n-html], .ct4-lang-switch, #labs-products-grid, #labs-category-filters, #crud-table-body, #crud-count')) continue;
 
       if (originalTextMap && !originalTextMap.has(node)) {
         originalTextMap.set(node, node.nodeValue);
@@ -985,6 +985,14 @@
         else if (ariaPt === 'Garantias da ativação') ariaEn = 'Activation guarantees';
         else if (ariaPt === 'Abrir sacola de encomendas') ariaEn = 'Open order bag';
         else if (ariaPt === 'Catálogo de peças') ariaEn = 'Product catalog';
+        else if (ariaPt === 'Navegação principal') ariaEn = 'Main navigation';
+        else if (ariaPt === 'Control 4 Sistemas - Ir para o topo') ariaEn = 'Control 4 Sistemas - Back to top';
+        else if (ariaPt === 'Filtrar por status') ariaEn = 'Filter by status';
+        else if (ariaPt === 'Falar com a Control 4 Sistemas no WhatsApp') ariaEn = 'Chat with Control 4 Sistemas on WhatsApp';
+        else if (ariaPt === 'Canal Oficial da Control 4 Sistemas no YouTube') ariaEn = 'Control 4 Sistemas Official YouTube Channel';
+        else if (ariaPt === 'Fechar') ariaEn = 'Close';
+        else if (ariaPt === 'Imagem ampliada do produto') ariaEn = 'Enlarged product image';
+        else if (ariaPt === 'Fechar imagem ampliada') ariaEn = 'Close enlarged image';
         else if (/^Alterar status do pedido\s+/.test(ariaPt)) ariaEn = ariaPt.replace('Alterar status do pedido', 'Change status of order');
         else if (/^Excluir pedido\s+/.test(ariaPt)) ariaEn = ariaPt.replace('Excluir pedido', 'Delete order');
         ael.setAttribute('aria-label', ariaEn || ariaPt);

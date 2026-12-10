@@ -345,6 +345,10 @@
   if (crudTableBody) {
     renderCrudTable();
 
+    if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+      window.Control4I18n.onLanguageChange(renderCrudTable);
+    }
+
     if (crudSearch) crudSearch.addEventListener('input', renderCrudTable);
     if (crudFilter) crudFilter.addEventListener('change', renderCrudTable);
 
@@ -1080,6 +1084,45 @@
     const activeProductSeed = produtoParam && productSeeds[produtoParam] ? productSeeds[produtoParam] : null;
     const effectiveNiche = nichoParam || (activeProductSeed ? activeProductSeed.defaultNiche : '');
 
+    function getPreviewProductPrice(code) {
+      const targetCode = code || 'vitrine-express';
+      const registry = window.CT4_PRODUCTS_REGISTRY;
+      const prod = registry && typeof registry.get === 'function' ? registry.get(targetCode) : null;
+      const ptPrice = (prod && prod.priceFormatted) ? prod.priceFormatted : 'R$ 397';
+      const i18n = window.Control4I18n;
+      const priceText = i18n && typeof i18n.getProductField === 'function'
+        ? i18n.getProductField(targetCode, 'priceFormatted', ptPrice)
+        : ptPrice;
+      const nameText = i18n && typeof i18n.getProductField === 'function'
+        ? i18n.getProductField(targetCode, 'name', (prod && prod.name) || 'Vitrine Express')
+        : ((prod && prod.name) || 'Vitrine Express');
+      return { priceText: priceText, nameText: nameText };
+    }
+
+    function updateTestarActivateButtons() {
+      const i18n = window.Control4I18n;
+      const isEn = i18n && i18n.getLanguage() === 'en';
+      const activeCode = produtoParam || 'vitrine-express';
+      const info = getPreviewProductPrice(activeCode);
+      const officialBtn = document.getElementById('preview-activate-official-btn');
+      if (officialBtn) {
+        officialBtn.textContent = isEn
+          ? `🚀 Activate Official Link Now (${info.priceText})`
+          : `🚀 Ativar Link Oficial Agora (${info.priceText})`;
+      }
+      const ctxActivateBtn = document.getElementById('product-context-activate-cta');
+      if (ctxActivateBtn) {
+        ctxActivateBtn.textContent = isEn
+          ? `🚀 Activate ${info.nameText} (${info.priceText})`
+          : `🚀 Ativar ${info.nameText} (${info.priceText})`;
+      }
+    }
+
+    updateTestarActivateButtons();
+    if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+      window.Control4I18n.onLanguageChange(updateTestarActivateButtons);
+    }
+
     if (effectiveNiche && segmentInput) {
       const hasOption = Array.from(segmentInput.options).some((opt) => opt.value === effectiveNiche);
       if (hasOption) {
@@ -1280,7 +1323,9 @@
 
       const origemQuery = origemParam ? `&origem=${encodeURIComponent(origemParam)}` : '';
       const prodQuery = produtoParam ? `&produto=${encodeURIComponent(produtoParam)}` : '';
-      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}&preview=1${origemQuery}${prodQuery}`;
+      const isEnReady = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+      const langQuery = isEnReady ? '&lang=en' : '';
+      const targetUrl = `/loja/demo-${encodeURIComponent(segmento)}?nome=${encodeURIComponent(nome)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}&preview=1${origemQuery}${prodQuery}${langQuery}`;
 
       if (isMultiStep) {
         const readyTitle = document.getElementById('preview-ready-title');
@@ -1288,14 +1333,14 @@
         const openLiveBtn = document.getElementById('preview-open-live-btn');
         const activateOfficialBtn = document.getElementById('preview-activate-official-btn');
         if (readyTitle) {
-          var isEnReady = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
           readyTitle.textContent = isEnReady ? `${nome} is ready to test!` : `${nome} está pronta para testar!`;
         }
         if (readySlug) readySlug.textContent = `/loja/${slugVal}`;
         if (openLiveBtn) openLiveBtn.href = targetUrl;
         if (activateOfficialBtn) {
-          activateOfficialBtn.href = `/ativar?nome=${encodeURIComponent(nome)}&nicho=${encodeURIComponent(segmento)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}${prodQuery}`;
+          activateOfficialBtn.href = `/ativar?nome=${encodeURIComponent(nome)}&nicho=${encodeURIComponent(segmento)}&whats=${encodeURIComponent(whatsDigits)}&slug=${encodeURIComponent(slugVal)}${prodQuery}${langQuery}`;
         }
+        updateTestarActivateButtons();
         setStep(3);
       } else {
         window.location.href = targetUrl;
