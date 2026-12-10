@@ -200,7 +200,7 @@
     },
     {
       "source": "/loja/:slug",
-      "destination": "/loja-shell.html"
+      "destination": "/loja-shell"
     },
     {
       "source": "/estamparia",
