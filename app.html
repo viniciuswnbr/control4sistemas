@@ -143,16 +143,18 @@
             var code = (q && c.has(q)) ? q : (last && last !== 'app' && last !== 'app.html' && c.has(last) ? last : 'orcamento-express');
             var a = c.get(code);
             if (!a) return;
+            var isEnInit = false;
+            try { isEnInit = (p.get('lang') || localStorage.getItem('control4_lang')) === 'en'; } catch (_e) {}
             document.title = a.name + ' | Control 4 Labs';
             document.getElementById('header-app-name').textContent = a.shortName;
             document.getElementById('app-category-pill').textContent = 'Control 4 Labs • ' + a.categoryLabel;
-            document.getElementById('app-price-pill').textContent = a.priceFormatted + ' único • Acesso Fundador';
+            document.getElementById('app-price-pill').textContent = a.priceFormatted + (isEnInit ? ' (BRL) • Founder Access' : ' único • Acesso Fundador');
             document.getElementById('app-title').textContent = a.name;
-            document.getElementById('app-tagline').textContent = a.tagline;
+            document.getElementById('app-tagline').textContent = (window.Control4I18n && window.Control4I18n.getProductField) ? window.Control4I18n.getProductField(a.code, 'tagline', a.tagline) : a.tagline;
             var btn = document.getElementById('labs-cta-btn');
             if (btn) {
               btn.href = '/ativar?produto=' + encodeURIComponent(a.code);
-              btn.textContent = '🚀 Garantir Acesso Fundador (' + a.priceFormatted + ' único)';
+              btn.textContent = (isEnInit ? '🚀 Get Founder Access (' + a.priceFormatted + ' BRL)' : '🚀 Garantir Acesso Fundador (' + a.priceFormatted + ' único)');
             }
           })();
         </script>
@@ -161,6 +163,7 @@
         <button
           type="button"
           id="btn-print-pdf"
+          data-i18n="app.btn_print"
           class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-slate-100 hover:border-sky-400 transition-colors"
         >
           🖨️ Imprimir / PDF
@@ -182,6 +185,7 @@
         <button
           type="button"
           id="btn-open-embed"
+          data-i18n="app.btn_embed"
           class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-slate-100 hover:border-sky-400 transition-colors"
         >
           🔗 Incorporar / Bio
@@ -189,6 +193,7 @@
         <button
           type="button"
           id="btn-share-summary-wpp"
+          data-i18n="app.btn_wpp_summary"
           class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
         >
           💬 Resumo no WhatsApp
@@ -204,10 +209,11 @@
       <!-- Formulário Declarativo -->
       <div id="tour-form" class="no-print lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900 p-6">
         <div class="flex items-center justify-between gap-2 mb-4">
-          <h2 id="form-heading" class="text-lg font-bold text-white">Novo Registro</h2>
+          <h2 id="form-heading" class="text-lg font-bold text-white" data-i18n="app.form_heading">Novo Registro</h2>
           <button
             type="button"
             id="btn-reset-samples"
+            data-i18n="app.btn_reset"
             class="text-[11px] font-mono text-slate-400 hover:text-amber-300 transition-colors"
           >
             Restaurar exemplos
@@ -220,11 +226,12 @@
       <div id="tour-records" class="lg:col-span-7 space-y-4">
         <div class="no-print flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-lg font-bold text-white">
-            Registros &amp; Cálculos <span id="records-count" class="text-xs font-mono text-slate-400"></span>
+            <span data-i18n="app.records_title">Registros &amp; Cálculos</span> <span id="records-count" class="text-xs font-mono text-slate-400"></span>
           </h2>
           <input
             type="search"
             id="records-search"
+            data-i18n-placeholder="app.records_search_ph"
             placeholder="Filtrar registros..."
             class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-400 focus:outline-none"
           />
@@ -236,24 +243,24 @@
     <!-- Comparador Visual: Papel/Planilha vs. Sistema -->
     <section id="comparador-papel-vs-sistema" class="no-print rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h3 class="text-base sm:text-lg font-bold text-white">⚡ Papel &amp; Planilha vs. Sistema Control 4</h3>
-        <span class="text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-3 py-0.5">Economia média: +6h/semana</span>
+        <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="app.comp_title">⚡ Papel &amp; Planilha vs. Sistema Control 4</h3>
+        <span class="text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-3 py-0.5" data-i18n="app.comp_badge">Economia média: +6h/semana</span>
       </div>
       <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
         <div class="rounded-xl border border-rose-500/20 bg-rose-950/10 p-4 space-y-2">
-          <p class="font-bold text-rose-300">❌ No Papel, Bloco de Notas ou Planilha</p>
+          <p class="font-bold text-rose-300" data-i18n="app.comp_bad_title">❌ No Papel, Bloco de Notas ou Planilha</p>
           <ul class="space-y-1.5 text-slate-300">
-            <li>• Digita os mesmos dados e valores toda vez no WhatsApp</li>
-            <li>• Risco de erro de cálculo, desconto ou perda de histórico</li>
-            <li>• Sem backup automático nem acesso rápido no celular</li>
+            <li data-i18n="app.comp_bad_1">• Digita os mesmos dados e valores toda vez no WhatsApp</li>
+            <li data-i18n="app.comp_bad_2">• Risco de erro de cálculo, desconto ou perda de histórico</li>
+            <li data-i18n="app.comp_bad_3">• Sem backup automático nem acesso rápido no celular</li>
           </ul>
         </div>
         <div class="rounded-xl border border-emerald-500/30 bg-emerald-950/15 p-4 space-y-2">
-          <p class="font-bold text-emerald-300">✅ Com o Sistema Control 4 Labs</p>
+          <p class="font-bold text-emerald-300" data-i18n="app.comp_good_title">✅ Com o Sistema Control 4 Labs</p>
           <ul class="space-y-1.5 text-slate-200">
-            <li>• Cálculo automático, PDF limpo e envio em 1 clique no WhatsApp</li>
-            <li>• Totais, indicadores e organização atualizados em tempo real</li>
-            <li>• Instalável no celular (PWA) + Backup JSON/CSV + Nuvem vitalícia</li>
+            <li data-i18n="app.comp_good_1">• Cálculo automático, PDF limpo e envio em 1 clique no WhatsApp</li>
+            <li data-i18n="app.comp_good_2">• Totais, indicadores e organização atualizados em tempo real</li>
+            <li data-i18n="app.comp_good_3">• Instalável no celular (PWA) + Backup JSON/CSV + Nuvem vitalícia</li>
           </ul>
         </div>
       </div>
@@ -262,17 +269,17 @@
     <!-- Entregáveis + Cartão Indique e Ganhe -->
     <section class="no-print grid md:grid-cols-2 gap-6">
       <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
-        <h3 class="text-base font-bold text-white mb-3">✅ O que está incluído no Acesso Fundador</h3>
+        <h3 class="text-base font-bold text-white mb-3" data-i18n="app.inc_title">✅ O que está incluído no Acesso Fundador</h3>
         <ul id="app-deliverables" class="space-y-2 text-sm text-slate-300"></ul>
       </div>
 
       <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 to-emerald-950/30 p-6 flex flex-col justify-between gap-4">
         <div>
-          <span class="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300">
+          <span class="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300" data-i18n="app.ref_badge">
             💸 Programa Parceiro Control 4
           </span>
-          <h3 class="mt-2 text-lg font-bold text-white">Indique e Ganhe R$ 80 via Pix</h3>
-          <p class="mt-1 text-sm text-slate-300">
+          <h3 class="mt-2 text-lg font-bold text-white" data-i18n="app.ref_title">Indique e Ganhe R$ 80 via Pix</h3>
+          <p class="mt-1 text-sm text-slate-300" data-i18n="app.ref_desc">
             Indique este sistema para outro empreendedor. A cada ativação confirmada pelo seu link, você recebe R$ 80 direto no Pix.
           </p>
         </div>
@@ -286,6 +293,7 @@
           <button
             type="button"
             id="btn-copy-referral"
+            data-i18n="app.ref_copy"
             class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors shrink-0"
           >
             Copiar Link
@@ -296,7 +304,7 @@
 
     <!-- Navegador Rápido entre os 9 Sistemas Labs -->
     <section class="no-print rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-      <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+      <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3" data-i18n="app.explore_more">
         Explorar outros Micro-SaaS do Control 4 Labs
       </p>
       <div id="apps-switcher" class="flex flex-wrap gap-2"></div>
@@ -394,9 +402,7 @@
       document.getElementById('print-app-title').textContent = app.name;
       document.getElementById('print-date').textContent = 'Emitido em ' + new Date().toLocaleDateString('pt-BR');
       document.getElementById('app-category-pill').textContent = 'Control 4 Labs • ' + app.categoryLabel;
-      document.getElementById('app-price-pill').textContent = app.priceFormatted + ' único • Acesso Fundador';
       document.getElementById('app-title').textContent = app.name;
-      document.getElementById('app-tagline').textContent = app.tagline;
       document.getElementById('form-heading').textContent = app.primaryLabel;
 
       var ctaBtn = document.getElementById('labs-cta-btn');
@@ -405,15 +411,28 @@
           ? window.CT4_FUNNEL.getKitCheckoutUrl(app.code)
           : '';
       ctaBtn.href = kitCheckoutUrl || ('/ativar?produto=' + encodeURIComponent(app.code));
-      ctaBtn.textContent = '🚀 Garantir Acesso Fundador (' + app.priceFormatted + ' único)';
-
-      // Entregáveis
       var delivEl = document.getElementById('app-deliverables');
-      delivEl.innerHTML = app.deliverables
-        .map(function (d) {
-          return '<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>' + escapeHtml(d) + '</span></li>';
-        })
-        .join('');
+
+      function renderAppI18n() {
+        var i18n = window.Control4I18n;
+        var isEn = i18n && i18n.getLanguage() === 'en';
+        var taglineVal = i18n ? i18n.getProductField(app.code, 'tagline', app.tagline) : app.tagline;
+        var deliverablesVal = i18n ? i18n.getProductField(app.code, 'deliverables', app.deliverables) : app.deliverables;
+        document.getElementById('app-price-pill').textContent = app.priceFormatted + (isEn ? ' (BRL) • Founder Access' : ' único • Acesso Fundador');
+        document.getElementById('app-tagline').textContent = taglineVal;
+        ctaBtn.textContent = isEn
+          ? ('🚀 Get Founder Access (' + app.priceFormatted + ' BRL)')
+          : ('🚀 Garantir Acesso Fundador (' + app.priceFormatted + ' único)');
+        delivEl.innerHTML = (Array.isArray(deliverablesVal) ? deliverablesVal : app.deliverables)
+          .map(function (d) {
+            return '<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>' + escapeHtml(d) + '</span></li>';
+          })
+          .join('');
+      }
+      renderAppI18n();
+      if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+        window.Control4I18n.onLanguageChange(renderAppI18n);
+      }
 
       // Switcher de Apps
       var switcherEl = document.getElementById('apps-switcher');

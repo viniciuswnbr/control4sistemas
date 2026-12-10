@@ -38,7 +38,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="alternate" hreflang="pt-BR" href="https://control4sistemas.com.br/ativar">
+        <link rel="alternate" hreflang="pt-BR" href="https://control4sistemas.com.br/ativar">
   <link rel="alternate" hreflang="en" href="https://control4sistemas.com.br/en/ativar">
   <link rel="alternate" hreflang="x-default" href="https://control4sistemas.com.br/ativar">
   <script>try{localStorage.setItem('control4_lang','en');}catch(_e){}</script>
@@ -91,13 +91,14 @@
           id="preview-prefill-notice"
           class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs font-medium text-emerald-300"
           role="status"
+          data-i18n="act.prefill_notice"
         >
           ✨ Dados da sua prévia carregados! Falta apenas seu e-mail para liberar sua loja.
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label for="act-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="act-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="act.label_name">
               Nome da loja
             </label>
             <input
@@ -105,13 +106,14 @@
               id="act-name"
               data-testid="preview-store-name-input"
               required
+              data-i18n-placeholder="act.ph_name"
               placeholder="Ex.: Doceria da Ana"
               class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
             />
           </div>
 
           <div>
-            <label for="act-niche" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="act-niche" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="act.label_niche">
               Segmento
             </label>
             <select
@@ -150,19 +152,20 @@
         </div>
 
         <div id="act-niche-custom-wrap" class="hidden">
-          <label for="act-niche-custom" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="act-niche-custom" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="act.label_niche_custom">
             Qual é o seu segmento?
           </label>
           <input
             type="text"
             id="act-niche-custom"
+            data-i18n-placeholder="act.ph_niche_custom"
             placeholder="Ex.: Floricultura, Oficina Mecânica, Materiais de Construção..."
             class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
           />
         </div>
 
         <div>
-          <label for="act-slug" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="act-slug" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="act.label_slug">
             Endereço da sua loja
           </label>
           <div class="flex items-center rounded-xl border border-slate-700 bg-slate-950 overflow-hidden focus-within:border-sky-400">
@@ -173,11 +176,12 @@
               type="text"
               id="act-slug"
               required
+              data-i18n-placeholder="act.ph_slug"
               placeholder="doceria-da-ana"
               class="w-full bg-transparent px-3 py-3 text-sm font-mono text-white placeholder-slate-500 focus:outline-none"
             />
           </div>
-          <p id="slug-status" class="mt-1.5 text-xs text-slate-400">
+          <p id="slug-status" class="mt-1.5 text-xs text-slate-400" data-i18n="act.slug_hint">
             Digite o nome ou personalize o link acima.
           </p>
           <div id="slug-suggestions" class="mt-2 flex flex-wrap gap-2 hidden" aria-label="Sugestões de endereço disponíveis"></div>
@@ -185,7 +189,7 @@
 
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label for="act-whats" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="act-whats" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="act.label_whats">
               WhatsApp dos pedidos (com DDD)
             </label>
             <input
@@ -199,7 +203,7 @@
           </div>
 
           <div>
-            <label for="act-pin" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="act-pin" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="act.label_pin">
               PIN Admin (4 dígitos)
             </label>
             <input
@@ -208,6 +212,7 @@
               inputmode="numeric"
               maxlength="4"
               required
+              data-i18n-placeholder="act.ph_pin"
               placeholder="Ex.: 2026"
               class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-mono tracking-widest text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
             />
@@ -215,13 +220,14 @@
         </div>
 
         <div>
-          <label for="act-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="act-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" data-i18n="act.label_email">
             Seu melhor e-mail (para recibo e acesso)
           </label>
           <input
             type="email"
             id="act-email"
             required
+            data-i18n-placeholder="act.ph_email"
             placeholder="contato@sualoja.com.br"
             class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
           />
@@ -233,22 +239,22 @@
           <div class="flex items-start gap-2">
             <span class="shrink-0 text-sm" aria-hidden="true">⚡</span>
             <div>
-              <strong class="block text-white font-semibold">Liberação Automática:</strong>
-              <span>Loja e painel liberados na tela em até 30s após o Pix.</span>
+              <strong class="block text-white font-semibold" data-i18n="act.g1_title">Liberação Automática:</strong>
+              <span data-i18n="act.g1_desc">Loja e painel liberados na tela em até 30s após o Pix.</span>
             </div>
           </div>
           <div class="flex items-start gap-2">
             <span class="shrink-0 text-sm" aria-hidden="true">🛡️</span>
             <div>
-              <strong class="block text-white font-semibold">Garantia Hotmart 7 Dias:</strong>
-              <span>Pagamento 100% protegido com reembolso integral se não gostar.</span>
+              <strong class="block text-white font-semibold" data-i18n="act.g2_title">Garantia Hotmart 7 Dias:</strong>
+              <span data-i18n="act.g2_desc">Pagamento 100% protegido com reembolso integral se não gostar.</span>
             </div>
           </div>
           <div class="flex items-start gap-2">
             <span class="shrink-0 text-sm" aria-hidden="true">💰</span>
             <div>
-              <strong class="block text-white font-semibold">Zero Comissão por Venda:</strong>
-              <span>Os pedidos chegam direto no seu WhatsApp, sem intermediários.</span>
+              <strong class="block text-white font-semibold" data-i18n="act.g3_title">Zero Comissão por Venda:</strong>
+              <span data-i18n="act.g3_desc">Os pedidos chegam direto no seu WhatsApp, sem intermediários.</span>
             </div>
           </div>
         </div>
@@ -258,10 +264,11 @@
             type="submit"
             id="act-submit-btn"
             class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-extrabold text-base px-6 py-4 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
+            data-i18n="act.submit_btn"
           >
             🔒 Ir para Pagamento Seguro &amp; Ativar Loja
           </button>
-          <p class="text-[11px] text-slate-400 text-center mt-3">
+          <p class="text-[11px] text-slate-400 text-center mt-3" data-i18n="act.submit_note">
             Assim que o pagamento for aprovado, sua loja é criada automaticamente em segundos e liberada na página de confirmação.
           </p>
         </div>

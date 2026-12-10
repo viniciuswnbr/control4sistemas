@@ -1492,13 +1492,15 @@
     els.categoryFilters.innerHTML = categories
       .map(function (cat) {
         var activeClass = cat === state.activeCategory ? ' active' : '';
+        var isEn = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+        var label = isEn && cat === 'Todas' ? 'All' : cat;
         return (
           '<button type="button" class="category-pill' +
           activeClass +
           '" data-category="' +
           escapeHtml(cat) +
           '">' +
-          escapeHtml(cat) +
+          escapeHtml(label) +
           '</button>'
         );
       })
@@ -1556,9 +1558,18 @@
 
     els.emptyState.hidden = true;
     var ui = state.config.ui || {};
+    var isEn = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
     var showQuickChips = ui.showQuickChips !== false;
-    var badgePrefix = typeof ui.badgePrefix === 'string' ? ui.badgePrefix : 'Sob encomenda • ';
-    var actionLabel = ui.actionBtn || 'Encomendar';
+    var badgePrefix = typeof ui.badgePrefix === 'string' ? ui.badgePrefix : (isEn ? 'Made to order • ' : 'Sob encomenda • ');
+    if (isEn && badgePrefix === 'Sob encomenda • ') badgePrefix = 'Made to order • ';
+    var actionLabel = ui.actionBtn || (isEn ? 'Order' : 'Encomendar');
+    if (isEn) {
+      if (actionLabel === 'Encomendar') actionLabel = 'Order';
+      else if (actionLabel === 'Pedir') actionLabel = 'Order';
+      else if (actionLabel === 'Adicionar') actionLabel = 'Add';
+      else if (actionLabel === 'Agendar') actionLabel = 'Book';
+    }
+    var quick1xLabel = isEn ? 'Order 1x' : 'Pedir 1x';
 
     els.productGrid.innerHTML = items
       .map(function (prod) {
@@ -1570,7 +1581,7 @@
         return (
           '<article class="product-card" data-product-card="' + escapeHtml(prod.id) + '">' +
             '<div class="product-media' + (imgSrc ? '' : ' is-fallback') + '" data-zoom-id="' + escapeHtml(prod.id) + '" role="button" tabindex="0" aria-label="Ampliar foto de ' + escapeHtml(prod.name) + '">' +
-              (imgSrc ? '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'is-fallback\');this.style.display=\'none\';" />' : '') +
+              (imgSrc ? '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="eager" decoding="async" onerror="this.parentNode.classList.add(\'is-fallback\');this.style.display=\'none\';" />' : '') +
               '<div class="product-media-fallback" aria-hidden="true">' +
                 '<span class="product-media-fallback-cat">' + escapeHtml(prod.category || 'Catálogo') + '</span>' +
                 '<span class="product-media-fallback-title">' + escapeHtml(prod.name) + '</span>' +
@@ -1592,7 +1603,7 @@
                     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                       '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />' +
                     '</svg>' +
-                    '<span>Pedir 1x</span>' +
+                    '<span>' + quick1xLabel + '</span>' +
                   '</a>' +
                 '</div>' +
               '</div>' +
@@ -2775,6 +2786,13 @@
       renderCategories();
       renderProducts();
       document.documentElement.classList.remove('ct4-hydrating');
+      if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+        window.Control4I18n.onLanguageChange(function () {
+          renderCategories();
+          renderProducts();
+          renderCart();
+        });
+      }
       renderCart();
       if (els.adminWidgetSnippet) {
       els.adminWidgetSnippet.textContent =
@@ -3923,6 +3941,13 @@
       renderCategories();
       renderProducts();
       document.documentElement.classList.remove('ct4-hydrating');
+      if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+        window.Control4I18n.onLanguageChange(function () {
+          renderCategories();
+          renderProducts();
+          renderCart();
+        });
+      }
 
       var loadedShared = applySharedCartFromUrl(params);
       renderCart();

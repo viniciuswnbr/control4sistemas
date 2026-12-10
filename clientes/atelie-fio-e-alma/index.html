@@ -39,9 +39,18 @@
       var isWhiteLabelLoja = p.indexOf('/loja/') === 0 && p.indexOf('/loja/atelie-fio-e-alma') !== 0;
       if (isWhiteLabelLoja || q.indexOf('preview=1') !== -1 || q.indexOf('nome=') !== -1) {
         document.documentElement.classList.add('ct4-hydrating');
+        try {
+          var params = new URLSearchParams(q);
+          var nome = (params.get('nome') || '').trim();
+          var isEn = false;
+          try { isEn = (params.get('lang') || localStorage.getItem('control4_lang')) === 'en'; } catch (_e) {}
+          document.title = nome
+            ? (nome + (isEn ? ' | Digital Catalog' : ' | Vitrine Digital'))
+            : (isEn ? 'Digital Catalog | Control 4 Sistemas' : 'Vitrine Digital | Control 4 Sistemas');
+        } catch (_e) {}
         setTimeout(function () {
           document.documentElement.classList.remove('ct4-hydrating');
-        }, 8000);
+        }, 4000);
       }
     })();
   </script>
@@ -82,7 +91,7 @@
   <!-- Barra Fixa de Modo Prévia Gratuita (?preview=1) -->
   <div id="preview-mode-bar" class="preview-mode-bar" hidden role="region" aria-label="Modo Prévia Gratuita">
     <div class="container preview-mode-inner">
-      <span class="preview-mode-text">
+      <span class="preview-mode-text" data-i18n-html="loja.preview_bar_html">
         👀 <strong>Modo Prévia Gratuita</strong> — É assim que seus clientes vão pedir no seu WhatsApp.
       </span>
       <div class="preview-mode-actions">
@@ -90,6 +99,7 @@
           type="button"
           id="preview-whatsapp-btn"
           class="preview-mode-wa-cta"
+          data-i18n="loja.preview_wa_btn"
         >
           📲 Salvar e Enviar Prévia no WhatsApp
         </button>
@@ -98,6 +108,7 @@
           data-testid="activate-store-cta"
           href="/ativar"
           class="preview-mode-cta"
+          data-i18n="loja.preview_activate_btn"
         >
           🚀 Gostei! Ativar Minha Loja Oficial Agora
         </a>
@@ -125,7 +136,7 @@
           <path d="M3 6h18" />
           <path d="M16 10a4 4 0 0 1-8 0" />
         </svg>
-        <span id="cart-trigger-label" class="cart-trigger-label">Sacola</span>
+        <span id="cart-trigger-label" class="cart-trigger-label" data-i18n="loja.bag">Sacola</span>
         <span id="cart-count" class="cart-badge">0</span>
       </button>
     </div>
@@ -182,6 +193,8 @@
             type="search"
             id="search-input"
             class="search-input"
+            data-i18n-placeholder="loja.search_ph"
+            data-i18n-aria-label="loja.search_aria"
             placeholder="Buscar peça..."
             aria-label="Buscar peça no catálogo"
           />
@@ -193,7 +206,7 @@
     <section aria-label="Catálogo de peças">
       <div id="product-grid" class="product-grid"></div>
       <div id="empty-state" class="empty-state" hidden>
-        <p id="empty-state-text">Nenhuma peça encontrada para o filtro selecionado.</p>
+        <p id="empty-state-text" data-i18n="loja.empty">Nenhuma peça encontrada para o filtro selecionado.</p>
       </div>
     </section>
   </main>
@@ -205,9 +218,9 @@
         <strong id="footer-brand-name">Ateliê Fio &amp; Alma</strong> — <span id="footer-tagline">Encomendas artesanais via WhatsApp</span>
       </p>
       <div class="footer-actions">
-        <button type="button" id="open-verified-seal-btn" class="admin-link-btn" style="color:#10b981;font-weight:600;">🛡️ Loja Verificada Control 4</button>
-        <span class="footer-credit"><a id="footer-powered-link" href="https://www.control4sistemas.com.br/" target="_blank" rel="noopener">⚡ Criado com Control 4 Sistemas — Crie o seu em 10s</a></span>
-        <button type="button" id="open-admin-btn" class="admin-link-btn">Gerenciar catálogo</button>
+        <button type="button" id="open-verified-seal-btn" class="admin-link-btn" style="color:#10b981;font-weight:600;" data-i18n="loja.verified_btn">🛡️ Loja Verificada Control 4</button>
+        <span class="footer-credit"><a id="footer-powered-link" href="https://www.control4sistemas.com.br/" target="_blank" rel="noopener" data-i18n="loja.powered_by">⚡ Criado com Control 4 Sistemas — Crie o seu em 10s</a></span>
+        <button type="button" id="open-admin-btn" class="admin-link-btn" data-i18n="loja.manage_btn">Gerenciar catálogo</button>
       </div>
     </div>
   </footer>
@@ -234,7 +247,7 @@
     <div class="mobile-cart-info">
       <span id="mobile-cart-summary">0 itens • R$ 0,00</span>
     </div>
-    <button type="button" id="mobile-open-cart-btn" class="btn btn-whatsapp btn-sm mobile-cart-cta">
+    <button type="button" id="mobile-open-cart-btn" class="btn btn-whatsapp btn-sm mobile-cart-cta" data-i18n="loja.mobile_cart_cta">
       Ver Sacola / Pedir &rarr;
     </button>
   </div>
@@ -877,6 +890,7 @@
     </div>
   </section>
 
+  <script src="/js/i18n-switcher.js"></script>
   <script src="app.js"></script>
   <script src="/widget.js" defer></script>
 </body>
