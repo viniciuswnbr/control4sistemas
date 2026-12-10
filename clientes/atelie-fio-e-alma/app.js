@@ -1431,39 +1431,115 @@
     }
   }
 
+  var STORE_EN_MAP = {
+    'CARDÁPIO DIGITAL • PEDIDO DIRETO': 'DIGITAL MENU • DIRECT ORDER',
+    'Buscar no cardápio...': 'Search menu...',
+    'Meu Pedido': 'My Order',
+    'Seu Pedido': 'Your Order',
+    'Ver Pedido': 'View Order',
+    'Entrega Rápida / Retirada': 'Fast Delivery / Pickup',
+    'Adicionar': 'Add',
+    'Nenhum item encontrado para o filtro selecionado.': 'No items found for the selected filter.',
+    'Cardápio digital com pedido direto no WhatsApp': 'Digital menu with direct WhatsApp orders',
+    'CATÁLOGO OFICIAL • COMPRA DIRETA': 'OFFICIAL CATALOG • DIRECT ORDER',
+    'Buscar produto...': 'Search product...',
+    'Sacola': 'Bag',
+    'Sua Sacola': 'Your Bag',
+    'Ver Sacola': 'View Bag',
+    'Pronta Entrega': 'Ready to Ship',
+    'Comprar': 'Buy',
+    'Nenhum produto encontrado para o filtro selecionado.': 'No products found for the selected filter.',
+    'Catálogo oficial com pedido direto no WhatsApp': 'Official catalog with direct WhatsApp orders',
+    'PORTFÓLIO DE SERVIÇOS & PACOTES': 'SERVICES & PACKAGES PORTFOLIO',
+    'Buscar procedimento ou serviço...': 'Search procedure or service...',
+    'Agendar / Seleção': 'Schedule / Selection',
+    'Sua Seleção de Serviços': 'Your Service Selection',
+    'Ver Seleção': 'View Selection',
+    'Atendimento Agendado': 'Scheduled Service',
+    'Selecionar': 'Select',
+    'Nenhum serviço encontrado para o filtro selecionado.': 'No services found for the selected filter.',
+    'Agendamento e orçamento direto pelo WhatsApp': 'Booking and quotes directly via WhatsApp',
+    'Escolha seus itens e envie o pedido pronto no WhatsApp sem taxas': 'Pick your items and send your ready order on WhatsApp with zero fees',
+    'Entrega Rápida / Retirada • 30 a 45 min': 'Fast Delivery / Pickup • 30 to 45 min',
+    'Entrega rápida: 30 a 45 minutos': 'Fast delivery: 30 to 45 minutes',
+    'Pizzas Clássicas': 'Classic Pizzas',
+    'Pizzas Especiais': 'Special Pizzas',
+    'Combos': 'Combos',
+    'Burgers': 'Burgers',
+    'Pizza Margherita Napoletana (G)': 'Neapolitan Margherita Pizza (L)',
+    'Molho de tomate italiano San Marzano, mozzarella di bufala, manjericão fresco e azeite extravirgem.': 'San Marzano Italian tomato sauce, buffalo mozzarella, fresh basil, and extra virgin olive oil.',
+    'Pizza Pepperoni Crocante & Mel Picante': 'Crispy Pepperoni & Hot Honey Pizza',
+    'Massa de fermentação natural 48h, pepperoni americano fatiado e finalização com mel picante.': '48h sourdough crust, sliced pepperoni, and hot honey finish.',
+    'Smash Burger Duplo Bacon + Fritas': 'Double Bacon Smash Burger + Fries',
+    'Dois blends bovinos 90g prensados na chapa, cheddar inglês, bacon crocante e batata rústica.': 'Two 90g seared beef patties, English cheddar, crispy bacon, and rustic fries.',
+    'Combo Família (2 Pizzas G + Refri 2L)': 'Family Combo (2 Large Pizzas + 2L Soda)',
+    'Escolha 2 sabores tradicionais tamanho grande + refrigerante 2 litros bem gelado.': 'Choose 2 traditional large flavors + ice-cold 2-liter soda.',
+    'Pizza Margherita': 'Margherita Pizza',
+    'Pizza Margherita Artesanal (G)': 'Artisanal Margherita Pizza (L)',
+    'Molho de tomate, mussarela fresca, tomate cereja e manjericão': 'Tomato sauce, fresh mozzarella, cherry tomatoes, and basil',
+    'Pizza Calabresa': 'Calabresa Sausage Pizza',
+    'Pizza Quatro Queijos': 'Four Cheese Pizza',
+    'Combo Família': 'Family Combo',
+    '2 pizzas grandes + refrigerante 2L': '2 large pizzas + 2L soda',
+    'Entrega Rápida • 35 min': 'Fast Delivery • 35 min',
+    'Entrega Rápida • 25 min': 'Fast Delivery • 25 min',
+    'Entrega Rápida • 30 min': 'Fast Delivery • 30 min',
+    'Entrega Rápida • 40 min': 'Fast Delivery • 40 min',
+    'Catálogo': 'Catalog'
+  };
+
+  function isStoreEn() {
+    if (window.Control4I18n && typeof window.Control4I18n.getLanguage === 'function') {
+      return window.Control4I18n.getLanguage() === 'en';
+    }
+    try {
+      var qp = new URLSearchParams(location.search).get('lang');
+      if (qp === 'en' || qp === 'pt') return qp === 'en';
+      return localStorage.getItem('control4_lang') === 'en';
+    } catch (_e) { return false; }
+  }
+
+  function trStore(str) {
+    if (!isStoreEn() || !str) return str;
+    if (STORE_EN_MAP[str]) return STORE_EN_MAP[str];
+    return String(str)
+      .replace(/^Entrega Rápida • /, 'Fast Delivery • ')
+      .replace(/^Entrega Rápida \/ Retirada/, 'Fast Delivery / Pickup');
+  }
+
   function renderStoreHeader() {
     var cfg = state.config;
     var ui = cfg.ui || {};
-    document.title = cfg.brandName + ' | ' + cfg.tagline;
+    document.title = cfg.brandName + ' | ' + trStore(cfg.tagline);
     var canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl && location.protocol !== 'file:') {
       canonicalEl.setAttribute('href', location.origin + '/loja/' + encodeURIComponent(state.tenantSlug));
     }
     if (els.brandKicker && ui.eyebrow) {
-      els.brandKicker.textContent = ui.eyebrow;
+      els.brandKicker.textContent = trStore(ui.eyebrow);
     }
     els.brandName.textContent = cfg.brandName;
-    els.brandTagline.textContent = cfg.tagline;
+    els.brandTagline.textContent = trStore(cfg.tagline);
     els.footerBrandName.textContent = cfg.brandName;
     if (els.footerTagline && ui.footerTagline) {
-      els.footerTagline.textContent = ui.footerTagline;
+      els.footerTagline.textContent = trStore(ui.footerTagline);
     }
-    els.defaultLeadTime.textContent = cfg.defaultLeadTime;
+    els.defaultLeadTime.textContent = trStore(cfg.defaultLeadTime);
     if (els.searchInput && ui.searchPlaceholder) {
-      els.searchInput.placeholder = ui.searchPlaceholder;
-      els.searchInput.setAttribute('aria-label', ui.searchPlaceholder);
+      els.searchInput.placeholder = trStore(ui.searchPlaceholder);
+      els.searchInput.setAttribute('aria-label', trStore(ui.searchPlaceholder));
     }
     if (els.cartTriggerLabel && ui.cartLabel) {
-      els.cartTriggerLabel.textContent = ui.cartLabel;
+      els.cartTriggerLabel.textContent = trStore(ui.cartLabel);
     }
     if (els.cartTitle && ui.cartTitle) {
-      els.cartTitle.textContent = ui.cartTitle;
+      els.cartTitle.textContent = trStore(ui.cartTitle);
     }
     if (els.mobileOpenCartBtn && ui.mobileCartCta) {
-      els.mobileOpenCartBtn.innerHTML = escapeHtml(ui.mobileCartCta) + ' &rarr;';
+      els.mobileOpenCartBtn.innerHTML = escapeHtml(trStore(ui.mobileCartCta)) + ' &rarr;';
     }
     if (els.emptyStateText && ui.emptyText) {
-      els.emptyStateText.textContent = ui.emptyText;
+      els.emptyStateText.textContent = trStore(ui.emptyText);
     }
     var pausedBanner = document.getElementById('store-paused-banner');
     var pausedNoticeEl = document.getElementById('store-paused-notice-text');
@@ -1492,8 +1568,7 @@
     els.categoryFilters.innerHTML = categories
       .map(function (cat) {
         var activeClass = cat === state.activeCategory ? ' active' : '';
-        var isEn = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
-        var label = isEn && cat === 'Todas' ? 'All' : cat;
+        var label = isStoreEn() && cat === 'Todas' ? 'All' : trStore(cat);
         return (
           '<button type="button" class="category-pill' +
           activeClass +
@@ -1558,11 +1633,11 @@
 
     els.emptyState.hidden = true;
     var ui = state.config.ui || {};
-    var isEn = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+    var isEn = isStoreEn();
     var showQuickChips = ui.showQuickChips !== false;
     var badgePrefix = typeof ui.badgePrefix === 'string' ? ui.badgePrefix : (isEn ? 'Made to order • ' : 'Sob encomenda • ');
     if (isEn && badgePrefix === 'Sob encomenda • ') badgePrefix = 'Made to order • ';
-    var actionLabel = ui.actionBtn || (isEn ? 'Order' : 'Encomendar');
+    var actionLabel = trStore(ui.actionBtn || (isEn ? 'Order' : 'Encomendar'));
     if (isEn) {
       if (actionLabel === 'Encomendar') actionLabel = 'Order';
       else if (actionLabel === 'Pedir') actionLabel = 'Order';
@@ -1573,25 +1648,28 @@
 
     els.productGrid.innerHTML = items
       .map(function (prod) {
-        var lead = prod.leadTime || state.config.defaultLeadTime;
-        var badgeText = badgePrefix ? badgePrefix + lead : (prod.leadTime || ui.defaultBadge || lead);
+        var lead = trStore(prod.leadTime || state.config.defaultLeadTime);
+        var badgeText = badgePrefix ? badgePrefix + lead : trStore(prod.leadTime || ui.defaultBadge || lead);
         var imgSrc = prod.image || (state.tenantSlug === 'atelie-fio-e-alma' ? FALLBACK_CONFIG.products[0].image : '');
         var sel = getCardSelection(prod.id);
         var quickUrl = buildQuickOrderUrl(prod.id);
+        var pName = trStore(prod.name);
+        var pCat = trStore(prod.category || 'Catálogo');
+        var pDesc = trStore(prod.description || '');
         return (
           '<article class="product-card" data-product-card="' + escapeHtml(prod.id) + '">' +
-            '<div class="product-media' + (imgSrc ? '' : ' is-fallback') + '" data-zoom-id="' + escapeHtml(prod.id) + '" role="button" tabindex="0" aria-label="Ampliar foto de ' + escapeHtml(prod.name) + '">' +
-              (imgSrc ? '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(prod.name) + '" loading="eager" decoding="async" onerror="this.parentNode.classList.add(\'is-fallback\');this.style.display=\'none\';" />' : '') +
+            '<div class="product-media' + (imgSrc ? '' : ' is-fallback') + '" data-zoom-id="' + escapeHtml(prod.id) + '" role="button" tabindex="0" aria-label="' + (isEn ? 'Zoom photo of ' : 'Ampliar foto de ') + escapeHtml(pName) + '">' +
+              (imgSrc ? '<img class="product-image" src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(pName) + '" loading="eager" decoding="async" onerror="this.parentNode.classList.add(\'is-fallback\');this.style.display=\'none\';" />' : '') +
               '<div class="product-media-fallback" aria-hidden="true">' +
-                '<span class="product-media-fallback-cat">' + escapeHtml(prod.category || 'Catálogo') + '</span>' +
-                '<span class="product-media-fallback-title">' + escapeHtml(prod.name) + '</span>' +
+                '<span class="product-media-fallback-cat">' + escapeHtml(pCat) + '</span>' +
+                '<span class="product-media-fallback-title">' + escapeHtml(pName) + '</span>' +
               '</div>' +
               '<span class="product-lead-badge">' + escapeHtml(badgeText) + '</span>' +
             '</div>' +
             '<div class="product-body">' +
-              '<span class="product-category">' + escapeHtml(prod.category || 'Catálogo') + '</span>' +
-              '<h2 class="product-title">' + escapeHtml(prod.name) + '</h2>' +
-              '<p class="product-description">' + escapeHtml(prod.description || '') + '</p>' +
+              '<span class="product-category">' + escapeHtml(pCat) + '</span>' +
+              '<h2 class="product-title">' + escapeHtml(pName) + '</h2>' +
+              '<p class="product-description">' + escapeHtml(pDesc) + '</p>' +
               (showQuickChips ? renderQuickChipsHtml('card', prod.id, sel.color, sel.size) : '') +
               '<div class="product-footer">' +
                 '<span class="product-price">' + formatBRL(prod.price) + '</span>' +
@@ -5292,4 +5370,13 @@
   bindBloco3Events();
   bindBloco7Events();
   init();
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+      window.Control4I18n.onLanguageChange(function () {
+        renderStoreHeader();
+        renderCategories();
+        renderProducts();
+      });
+    }
+  });
 })();

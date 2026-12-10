@@ -10,7 +10,7 @@
 
   var STORAGE_KEY = 'control4_lang';
   var listeners = [];
-  var currentLang = 'pt';
+  var currentLang = getInitialLang();
 
   var PAGE_META = {
     '/': {
@@ -117,10 +117,17 @@
       ctaLabel: 'Get Founder Access'
     },
     'crm-express': {
+      name: 'Simple CRM for Service Providers',
       badge: 'Labs • Founder Access',
       billing: 'Founder Access • One-time payment',
-      tagline: 'Simple client & deal pipeline with follow-up reminders and 1-click WhatsApp outreach.',
-      ctaLabel: 'Get Founder Access'
+      tagline: 'Track leads, sent quotes, pending follow-ups, and closed deals on WhatsApp without a complex CRM.',
+      ctaLabel: 'Get Founder Access',
+      deliverables: [
+        'Simple funnel: New Lead → Quote Sent → Negotiating → Closed',
+        'Automatic pipeline forecast: negotiating vs. closed value',
+        '1-click ready WhatsApp follow-up message',
+        'Cloud sync + lifetime Founder Access'
+      ]
     },
     'pagina-vendas-express': {
       badge: 'Labs • Founder Access',
@@ -203,6 +210,12 @@
     'tst.badge': '⚡ No sign-up • No credit card • Instant result',
     'tst.h1': 'Test Your Ready Store in 10 Seconds (Free)',
     'tst.sub': 'Fill in the 3 fields below and see your digital catalog running with your store name and orders arriving straight to your WhatsApp.',
+    'tst.f1_t': '1. Instant preview',
+    'tst.f1_d': 'No login, no password, no need to talk to anyone.',
+    'tst.f2_t': '2. Test on your WhatsApp',
+    'tst.f2_d': 'Add items to the bag and receive the formatted order on your phone.',
+    'tst.f3_t': '3. Automatic 24h activation',
+    'tst.f3_d': 'Liked it? Activate right away and get your official link + PIN-protected admin panel.',
     'tst.step1': 'Name & Link',
     'tst.step2': 'WhatsApp & Niche',
     'tst.step3': 'Preview Ready',
@@ -425,6 +438,12 @@
     'Loterias Caixa': 'Lottery Tools',
     'Parceiros': 'Partners',
     'Solicitar Orçamento': 'Request Quote',
+    '1. Prévia instantânea': '1. Instant preview',
+    'Sem login, sem senha, sem precisar falar com ninguém.': 'No login, no password, no need to talk to anyone.',
+    '2. Teste no seu WhatsApp': '2. Test on your WhatsApp',
+    'Adicione itens à sacola e receba o pedido formatado no seu celular.': 'Add items to the bag and receive the formatted order on your phone.',
+    '3. Ativação automática 24h': '3. Automatic 24h activation',
+    'Gostou? Ative na hora e receba o link oficial + painel admin com PIN.': 'Liked it? Activate right away and get your official link + PIN-protected admin panel.',
     'Portfólio V1 (8 Sistemas)': 'V1 Portfolio (8 Systems)',
     'Diagnóstico Interativo (1 min)': 'Interactive Diagnosis (1 min)',
     'Serviços Estratégicos': 'Strategic Services',
@@ -904,6 +923,8 @@
     if (/^[\d.,]+\s+horas\/ano$/.test(trimmed)) return trimmed.replace('horas/ano', 'hours/yr');
     if (/^R\$\s*[\d.,]+\s+único$/.test(trimmed)) return trimmed.replace('único', '(BRL) one-time');
     if (trimmed === 'R$ 47/mês*') return 'R$ 47/mo* (BRL)';
+    if (/^\d+\s+registro\(s\)\s+exibido\(s\)$/.test(trimmed)) return trimmed.replace('registro(s) exibido(s)', 'record(s) shown');
+    if (trimmed === 'Buscar por cliente ou código...') return 'Search by client or code...';
     return null;
   }
 
@@ -949,9 +970,85 @@
       var pel = phEls[p];
       if (!pel.hasAttribute('data-i18n-ph-auto-pt')) pel.setAttribute('data-i18n-ph-auto-pt', pel.getAttribute('placeholder') || '');
       var phPt = pel.getAttribute('data-i18n-ph-auto-pt');
-      pel.setAttribute('placeholder', lang === 'en' && PT_EN_TEXT[phPt] ? PT_EN_TEXT[phPt] : phPt);
+      var phEn = PT_EN_TEXT[phPt] || mapDynamicPtToEn(phPt);
+      pel.setAttribute('placeholder', lang === 'en' && phEn ? phEn : phPt);
+    }
+
+    var ariaEls = document.querySelectorAll('[aria-label]:not([data-i18n-aria-label])');
+    for (var ar = 0; ar < ariaEls.length; ar += 1) {
+      var ael = ariaEls[ar];
+      if (!ael.hasAttribute('data-i18n-aria-auto-pt')) ael.setAttribute('data-i18n-aria-auto-pt', ael.getAttribute('aria-label') || '');
+      var ariaPt = ael.getAttribute('data-i18n-aria-auto-pt');
+      if (lang === 'en') {
+        var ariaEn = null;
+        if (ariaPt === 'Links do rodapé') ariaEn = 'Footer links';
+        else if (ariaPt === 'Garantias da ativação') ariaEn = 'Activation guarantees';
+        else if (ariaPt === 'Abrir sacola de encomendas') ariaEn = 'Open order bag';
+        else if (ariaPt === 'Catálogo de peças') ariaEn = 'Product catalog';
+        else if (/^Alterar status do pedido\s+/.test(ariaPt)) ariaEn = ariaPt.replace('Alterar status do pedido', 'Change status of order');
+        else if (/^Excluir pedido\s+/.test(ariaPt)) ariaEn = ariaPt.replace('Excluir pedido', 'Delete order');
+        ael.setAttribute('aria-label', ariaEn || ariaPt);
+      } else {
+        ael.setAttribute('aria-label', ariaPt);
+      }
     }
   }
+
+  var LABS_CARDS_EN = {
+    'sistema-por-audio': ['Custom System via Voice Note', 'Send a 1-min WhatsApp voice note explaining how you work and get your mobile panel ready in 24h.'],
+    'vitrine-express': ['Vitrine Express', 'Digital catalog with WhatsApp orders, automatic Pix, and your own admin panel in 24h.'],
+    'crm-estamparia': ['Print Shop CRM & Production', 'Quotes, artwork approval, production Kanban, and deadline tracking for print shops and custom goods.'],
+    'controle-revendas': ['Reseller & Consignment Control', 'Track consignment bags, stock per reseller, settlements, and commissions without spreadsheets.'],
+    'orcamento-express': ['Express Quote PDF + Pix', 'Quotes with auto-calculation, 50% Pix deposit, clean PDF, and 1-click WhatsApp send.'],
+    'cardapio-qr': ['Table & Counter QR Menu', 'Digital menu with promos, printable QR sign, and organized WhatsApp orders.'],
+    'agenda-express': ['Fast Service Schedule', 'Time slots, confirmed revenue, WhatsApp reminders, and printable daily schedule.'],
+    'encomendas-express': ['Custom Orders & Deadlines', 'Track custom orders, deposit paid, remaining balance, and pickup alerts.'],
+    'consignado-express': ['Commissions & Consignment Panel', 'Fast bag settlement, returned items, commission (%), and net balance on WhatsApp.'],
+    'contratos-express': ['Contracts & Receipts Generator', 'Issue receipts, service contracts, and warranty terms in A4 PDF or WhatsApp.'],
+    'calc-pro': ['Pro Pricing Calculator', 'Ideal price for Mercado Livre, Shopee, and your own store with fees, shipping, and real profit.'],
+    'kit-balcao': ['Digital Counter Operations Kit', 'Cashier closing, Pix, cash, withdrawals, and shift notes sent to WhatsApp.'],
+    'cofre-whatsapp': ['WhatsApp Scripts Vault', 'Ready-to-copy customer service, follow-up, and Pix payment reminders in 1 click.'],
+    'imob-express': ['Real Estate & Brokers Showcase', 'Fast property portfolio for sale and rent with neighborhood/price filters and WhatsApp booking.'],
+    'auto-vitrine': ['Pre-Owned Vehicles Catalog', 'Digital used-car inventory with year, mileage, transmission, price, and direct WhatsApp offers.'],
+    'marmita-express': ['Pizzeria & Meal Prep System', 'Manage pizzas, daily meals, weekly combos, meal planner, and WhatsApp orders.'],
+    'mensalidade-express': ['Tuition & Student Billing Control', 'Track student due dates, personal training, classes, and monthly plans with 1-click Pix reminders.'],
+    'os-express': ['Work Order & Repair Shop', 'Log devices, reported issue, quote, bench status, and send the work order on WhatsApp.'],
+    'obra-express': ['Construction & Renovation Control', 'Track project stages, materials, daily labor, and client payments without clunky spreadsheets.'],
+    'estetica-agenda': ['Salon & Aesthetics System', 'Track appointments, package sessions, follow-ups, and automatic WhatsApp confirmations.'],
+    'locacao-express': ['Apparel & Equipment Rental', 'Manage bookings, pickup/return dates, security deposit, and balance due with zero schedule conflicts.'],
+    'financas-casal': ['Couple & SMB Financial Control', 'Organize shared expenses, simple small-business cash flow, goals, and monthly splits without spreadsheets.'],
+    'crm-express': ['Simple CRM for Service Providers', 'Track leads, sent quotes, pending follow-ups, and closed deals on WhatsApp without a complex CRM.'],
+    'estoque-express': ['Simple Inventory Control', 'Track stock in, stock out, minimum levels, and tied-up capital without confusing spreadsheets.'],
+    'pagina-vendas-express': ['Express Sales Page', 'Structure your offer, benefits, guarantee, and checkout/WhatsApp CTA to sell in 24h.'],
+    'proposta-express': ['Commercial Proposal Generator', 'Build proposals with scope, timeline, payment terms, and clean PDF to close bigger deals.'],
+    'captura-leads-express': ['Lead Capture Page', 'Capture name, WhatsApp, and interest with a lead magnet or quick quote and receive organized leads.'],
+    'kit-posts-express': ['Instagram Posts Kit', 'Organize post calendar, formats, hooks, and CTAs for Feed and Reels without writer’s block.'],
+    'legendas-express': ['AI Caption Generator', 'Create and save persuasive captions with an opening hook, direct body, and CTA for Instagram & WhatsApp.'],
+    'carrosseis-express': ['Ready Carousels Pack', 'Structure 5-to-7-slide carousels with a magnetic cover, clear flow, and high-converting closing slide.'],
+    'link-bio-express': ['Link in Bio + QR Code', 'Centralize WhatsApp, catalog, address, and Pix key in one fast link with a printable QR sign.'],
+    'cupons-express': ['Coupons & Promos System', 'Create discount codes, flash campaigns, minimum order rules, and send ready coupons on WhatsApp.'],
+    'oficina-express': ['Auto Shop & Mechanics System', 'Track vehicles in the shop, license plate, parts, labor, and quote approvals on WhatsApp.'],
+    'petshop-express': ['Pet Shop System', 'Organize grooming appointments, pet size, monthly packages, and ready-for-pickup alerts.'],
+    'advocacia-express': ['Law Practice Kit', 'Manage consultations, legal fees, hearing deadlines, and case updates on WhatsApp.'],
+    'curriculo-express': ['Resume & Portfolio Generator', 'Build a clean A4 PDF resume and professional presentation to send directly to recruiters.'],
+    'certificado-express': ['Certificate Generator', 'Issue course, workshop, and event certificates with hours and A4 PDF in seconds.'],
+    'sorteio-express': ['Raffle & Giveaway System', 'Organize raffle campaigns, numbers, participants, and transparent sharing on WhatsApp.'],
+    'quiz-leads-express': ['Interactive Lead Quiz', 'Qualify leads with quick questions before opening WhatsApp to close more sales.'],
+    'chatbot-express': ['WhatsApp Chatbot with Ready Flows', 'Structure self-service menus, keywords, and initial triage for WhatsApp Business.'],
+    'metricas-express': ['Instagram Metrics Dashboard', 'Track reach, bio clicks, and leads from Instagram in a simple weekly view.'],
+    'clube-templates': ['Templates Club', 'Ongoing library of ready templates. Recurring billing pending checkout setup.'],
+    'kit-ebook-express': ['E-book + Planner', 'Practical PDF guide paired with a daily action planner. Delivered within 24h after confirmation.'],
+    'prompts-express': ['AI Prompts Pack', 'Organized library of ready prompts by profession for support, sales, and content.'],
+    'planilha-financeira-express': ['Smart Financial Spreadsheet', 'Cash flow, inflows, fixed/variable outflows, and monthly goals for Excel & Google Sheets.'],
+    'template-notion-express': ['Notion Template', 'Ready Notion workspace to organize projects, weekly tasks, finances, and routine.'],
+    'planner-express': ['Printable Digital Planner', 'Weekly, monthly, and daily A4 PDF planner ready to print or use on a tablet.'],
+    'scripts-whatsapp-express': ['WhatsApp Scripts Bank', 'Ready scripts for first contact, quote delivery, follow-up, and reactivation.'],
+    'desafio-habitos-express': ['21/30-Day Habit Challenge', 'Structured 21- and 30-day roadmap with simple daily goals to build consistency.'],
+    'tracker-habitos-express': ['Habit & Mood Tracker', 'Track energy, mood, sleep, and daily habits in a simple monthly visual map.'],
+    'treino-casa-express': ['Home Workout Plan', 'Practical gym-free workout routines (20–30 min/day) with a weekly split.'],
+    'diario-sono-express': ['Sleep & Anxiety Journal', 'Log sleep schedules, daily triggers, and evening wind-down techniques.'],
+    'meditacao-express': ['Guided Meditations Pack', 'Short focus, breathing, and relaxation scripts and sessions (5–12 min) for daily routine.']
+  };
 
   function translateLabsGrid(lang) {
     var grid = document.getElementById('labs-products-grid');
@@ -959,6 +1056,18 @@
     var cards = grid.querySelectorAll('article[data-labs-category]');
     for (var i = 0; i < cards.length; i += 1) {
       var card = cards[i];
+      var code = card.getAttribute('data-product-code') || '';
+      var enCard = LABS_CARDS_EN[code];
+      var h3 = card.querySelector('h3');
+      var descP = card.querySelector('p.mt-2');
+      if (h3) {
+        if (!h3.hasAttribute('data-i18n-pt')) h3.setAttribute('data-i18n-pt', h3.textContent);
+        h3.textContent = (lang === 'en' && enCard) ? enCard[0] : h3.getAttribute('data-i18n-pt');
+      }
+      if (descP) {
+        if (!descP.hasAttribute('data-i18n-pt')) descP.setAttribute('data-i18n-pt', descP.textContent);
+        descP.textContent = (lang === 'en' && enCard) ? enCard[1] : descP.getAttribute('data-i18n-pt');
+      }
       var links = card.querySelectorAll('a');
       for (var l = 0; l < links.length; l += 1) {
         var a = links[l];
@@ -967,6 +1076,9 @@
         if (lang === 'en') {
           if (ptTxt.indexOf('Ver Prévia') !== -1) a.textContent = 'View Preview';
           else if (ptTxt.indexOf('Garantir Kit') !== -1) a.textContent = 'Get Kit →';
+          else if (ptTxt.indexOf('Testar Grátis') !== -1) a.textContent = 'Try Free';
+          else if (ptTxt.indexOf('Como Funciona') !== -1) a.textContent = 'How It Works';
+          else if (ptTxt.indexOf('Ativar Agora') !== -1) a.textContent = 'Activate Now →';
           else if (ptTxt.indexOf('Ativar') !== -1) a.textContent = ptTxt.replace('Ativar', 'Activate');
         } else {
           a.textContent = ptTxt;
@@ -980,7 +1092,9 @@
         var spt = sp.getAttribute('data-i18n-pt') || '';
         if (lang === 'en') {
           if (spt.indexOf('Labs • Acesso Fundador') !== -1) sp.textContent = 'Labs • Founder Access';
-          else if (/^R\$\s*\d+/.test(spt.trim()) && spt.indexOf('(BRL)') === -1) sp.textContent = spt.trim() + ' (BRL)';
+          else if (spt.indexOf('Implantação Assistida') !== -1) sp.textContent = '🎙️ Assisted Setup';
+          else if (spt.indexOf('Consolidado') !== -1) sp.textContent = '✓ Established';
+          else if (/^R\$\s*\d+/.test(spt.trim()) && spt.indexOf('(BRL)') === -1) sp.textContent = spt.trim().replace('único', '(BRL) one-time');
         } else {
           sp.textContent = spt;
         }
@@ -1048,10 +1162,16 @@
     if (typeof fn === 'function') listeners.push(fn);
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function initI18n() {
     mountSwitcher();
     applyLanguage(getInitialLang());
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initI18n);
+  } else {
+    initI18n();
+  }
 
   root.Control4I18n = {
     applyLanguage: applyLanguage,

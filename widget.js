@@ -92,13 +92,20 @@
     '.ct4-w-brand{display:block;margin-top:6px;font-size:10px;color:#94A3B8;text-decoration:none;}';
   document.head.appendChild(style);
 
+  var isEnWidget = (function () {
+    try {
+      var qp = new URLSearchParams(location.search).get('lang');
+      if (qp === 'en' || qp === 'pt') return qp === 'en';
+      return localStorage.getItem('control4_lang') === 'en';
+    } catch (_e) { return false; }
+  })();
   var root = document.createElement('div');
   root.id = 'ct4-widget-root';
   root.innerHTML =
-    '<div id="ct4-widget-panel" role="dialog" aria-label="Atendimento rápido">' +
+    '<div id="ct4-widget-panel" role="dialog" aria-label="' + (isEnWidget ? 'Quick support' : 'Atendimento rápido') + '">' +
       '<div class="ct4-w-head">' +
-        '<div><strong>' + brandName + '</strong><span>Dúvidas rápidas &amp; WhatsApp</span></div>' +
-        '<button type="button" class="ct4-w-close" aria-label="Fechar">&times;</button>' +
+        '<div><strong>' + brandName + '</strong><span>' + (isEnWidget ? 'Quick questions &amp; WhatsApp' : 'Dúvidas rápidas &amp; WhatsApp') + '</span></div>' +
+        '<button type="button" class="ct4-w-close" aria-label="' + (isEnWidget ? 'Close' : 'Fechar') + '">&times;</button>' +
       '</div>' +
       '<div class="ct4-w-body">' +
         preset.faqs.map(function (item) {
@@ -106,11 +113,11 @@
         }).join('') +
       '</div>' +
       '<div class="ct4-w-foot">' +
-        '<a class="ct4-w-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + waNumber + '?text=' + encodeURIComponent('Olá! Estava no catálogo da ' + brandName + ' e tenho uma dúvida.') + '">💬 Falar no WhatsApp</a>' +
-        '<a class="ct4-w-brand" href="https://control4sistemas.com.br/" target="_blank" rel="noopener">Widget por Control 4 Sistemas</a>' +
+        '<a class="ct4-w-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + waNumber + '?text=' + encodeURIComponent('Olá! Estava no catálogo da ' + brandName + ' e tenho uma dúvida.') + '">' + (isEnWidget ? '💬 Chat on WhatsApp' : '💬 Falar no WhatsApp') + '</a>' +
+        '<a class="ct4-w-brand" href="https://control4sistemas.com.br/" target="_blank" rel="noopener">' + (isEnWidget ? 'Widget by Control 4 Sistemas' : 'Widget por Control 4 Sistemas') + '</a>' +
       '</div>' +
     '</div>' +
-    '<button type="button" id="ct4-widget-btn" aria-expanded="false">💬 Dúvidas?</button>';
+    '<button type="button" id="ct4-widget-btn" aria-expanded="false">' + (isEnWidget ? '💬 Questions?' : '💬 Dúvidas?') + '</button>';
 
   document.body.appendChild(root);
 

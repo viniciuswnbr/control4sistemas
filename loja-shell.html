@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine Digital | Control 4 Sistemas</title>
+  <meta name="description" content="Catálogo digital com pedido direto no WhatsApp." />
+  <meta name="theme-color" content="#FAF6F0" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="canonical" href="https://control4sistemas.com.br/clientes/atelie-fio-e-alma" />
+
+  <!-- Garante resolução correta de assets relativos em URLs limpas sem barra final (Vercel cleanUrls) -->
+  <script>
+    (function () {
+      var p = location.pathname;
+      if (location.protocol !== 'file:' && !p.endsWith('/') && !p.endsWith('.html')) {
+        history.replaceState(null, '', p + '/' + location.search + location.hash);
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/clientes/atelie-fio-e-alma/styles.css" />
+  <style>.ct4-skeleton-card{border-radius:16px;border:1px solid #e2e8f0;background:#fff;padding:16px;min-height:220px;display:flex;flex-direction:column;gap:12px;}.ct4-skel-box{border-radius:10px;background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);background-size:200% 100%;animation:ct4skel 1.2s infinite;}@keyframes ct4skel{0%{background-position:200% 0}100%{background-position:-200% 0}}</style>
+  <script>
+    (function () {
+      var p = location.pathname || '';
+      var q = location.search || '';
+      var isWhiteLabelLoja = p.indexOf('/loja/') === 0 && p.indexOf('/loja/atelie-fio-e-alma') !== 0;
+      if (isWhiteLabelLoja || q.indexOf('preview=1') !== -1 || q.indexOf('nome=') !== -1) {
+        
+        try {
+          var params = new URLSearchParams(q);
+          var nome = (params.get('nome') || '').trim();
+          var isEn = false;
+          try { isEn = (params.get('lang') || localStorage.getItem('control4_lang')) === 'en'; } catch (_e) {}
+          document.title = nome
+            ? (nome + (isEn ? ' | Digital Catalog' : ' | Vitrine Digital'))
+            : (isEn ? 'Digital Catalog | Control 4 Sistemas' : 'Vitrine Digital | Control 4 Sistemas');
+        } catch (_e) {}
+        setTimeout(function () {
+          
+        }, 4000);
+      }
+    })();
+  </script>
+
+  <!-- DNS Prefetch para Analytics -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] =
+        c[a] ||
+        function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css" />
+</head>
+<body>
+  <!-- Barra Fixa de Modo Prévia Gratuita (?preview=1) -->
+  <div id="preview-mode-bar" class="preview-mode-bar" hidden role="region" aria-label="Modo Prévia Gratuita">
+    <div class="container preview-mode-inner">
+      <span class="preview-mode-text" data-i18n-html="loja.preview_bar_html">
+        👀 <strong>Modo Prévia Gratuita</strong> — É assim que seus clientes vão pedir no seu WhatsApp.
+      </span>
+      <div class="preview-mode-actions">
+        <button
+          type="button"
+          id="preview-whatsapp-btn"
+          class="preview-mode-wa-cta"
+          data-i18n="loja.preview_wa_btn"
+        >
+          📲 Salvar e Enviar Prévia no WhatsApp
+        </button>
+        <a
+          id="preview-activate-cta"
+          data-testid="activate-store-cta"
+          href="/ativar"
+          class="preview-mode-cta"
+          data-i18n="loja.preview_activate_btn"
+        >
+          🚀 Gostei! Ativar Minha Loja Oficial Agora
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span id="brand-kicker" class="brand-kicker">...</span>
+        <h1 id="brand-name" class="brand-title">...</h1>
+        <p id="brand-tagline" class="brand-tagline">...</p>
+      </div>
+
+      <button
+        type="button"
+        id="open-cart-btn"
+        class="cart-trigger"
+        aria-label="Abrir sacola de encomendas"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span id="cart-trigger-label" class="cart-trigger-label" data-i18n="loja.bag">Sacola</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Banner de Loja Pausada -->
+    <div id="store-paused-banner" class="store-paused-banner" hidden role="status">
+      <strong>⏸️ Loja temporariamente pausada</strong>
+      <span id="store-paused-notice-text">No momento não estamos recebendo novos pedidos. Volte em breve!</span>
+    </div>
+
+    <!-- Barra de Acompanhamento de Pedido (?pedido=CODIGO) -->
+    <section id="order-tracking-banner" class="order-tracking-banner" hidden aria-label="Acompanhamento do pedido">
+      <div class="order-tracking-header">
+        <div>
+          <span class="order-tracking-kicker">Acompanhamento em tempo real</span>
+          <h2 class="order-tracking-title">Pedido <code id="tracking-order-code"></code></h2>
+        </div>
+        <button type="button" id="tracking-refresh-btn" class="btn btn-outline btn-sm">🔄 Atualizar</button>
+      </div>
+      <div class="order-tracking-steps">
+        <div class="tracking-step" data-step="recebido">
+          <span class="tracking-dot">1</span>
+          <span class="tracking-label">Recebido</span>
+        </div>
+        <div class="tracking-step" data-step="em_preparo">
+          <span class="tracking-dot">2</span>
+          <span class="tracking-label">Em Preparo</span>
+        </div>
+        <div class="tracking-step" data-step="saiu_para_entrega">
+          <span class="tracking-dot">3</span>
+          <span class="tracking-label">Saiu para Entrega</span>
+        </div>
+      </div>
+      <p id="tracking-order-meta" class="order-tracking-meta"></p>
+    </section>
+
+    <!-- Lead Time Banner & Filters -->
+    <section class="catalog-controls" aria-label="Filtros do catálogo">
+      <div class="lead-time-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span id="default-lead-time">...</span>
+      </div>
+
+      <div class="controls-row">
+        <div id="category-filters" class="category-pills" role="tablist" aria-label="Categorias"></div>
+        <div class="search-box">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            data-i18n-placeholder="loja.search_ph"
+            data-i18n-aria-label="loja.search_aria"
+            placeholder="Buscar peça..."
+            aria-label="Buscar peça no catálogo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section aria-label="Catálogo de peças">
+      <div id="product-grid" class="product-grid"><div class="ct4-skeleton-card"><div class="ct4-skel-box" style="height:140px;"></div><div class="ct4-skel-box" style="height:18px;width:70%;"></div><div class="ct4-skel-box" style="height:14px;width:45%;"></div></div><div class="ct4-skeleton-card"><div class="ct4-skel-box" style="height:140px;"></div><div class="ct4-skel-box" style="height:18px;width:70%;"></div><div class="ct4-skel-box" style="height:14px;width:45%;"></div></div><div class="ct4-skeleton-card"><div class="ct4-skel-box" style="height:140px;"></div><div class="ct4-skel-box" style="height:18px;width:70%;"></div><div class="ct4-skel-box" style="height:14px;width:45%;"></div></div></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p id="empty-state-text" data-i18n="loja.empty">Nenhuma peça encontrada para o filtro selecionado.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong id="footer-brand-name">...</strong> — <span id="footer-tagline">...</span>
+      </p>
+      <div class="footer-actions">
+        <button type="button" id="open-verified-seal-btn" class="admin-link-btn" style="color:#10b981;font-weight:600;" data-i18n="loja.verified_btn">🛡️ Loja Verificada Control 4</button>
+        <span class="footer-credit"><a id="footer-powered-link" href="https://www.control4sistemas.com.br/" target="_blank" rel="noopener" data-i18n="loja.powered_by">⚡ Criado com Control 4 Sistemas — Crie o seu em 10s</a></span>
+        <button type="button" id="open-admin-btn" class="admin-link-btn" data-i18n="loja.manage_btn">Gerenciar catálogo</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Selo Loja Verificada Control 4 -->
+  <div id="verified-seal-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="verified-seal-title" style="max-width:420px;padding:24px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+      <h3 id="verified-seal-title" style="margin:0;font-size:17px;font-weight:800;color:#0f172a;">🛡️ Loja Verificada Control 4</h3>
+      <button type="button" id="close-verified-seal-btn" class="btn-icon" aria-label="Fechar">✕</button>
+    </div>
+    <p style="font-size:14px;line-height:1.55;color:#475569;margin:0 0 14px;">
+      Esta vitrine oficial opera com tecnologia <strong>Control 4 Sistemas</strong>: pedido direto no WhatsApp do lojista, sem intermediários e sem taxas escondidas.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px;">
+      <span style="font-size:12px;color:#166534;font-weight:600;">Quer uma vitrine oficial para o seu negócio?</span>
+      <a id="verified-seal-cta" href="https://www.control4sistemas.com.br/testar" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+        ⚡ Testar Grátis
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
+    <div class="mobile-cart-info">
+      <span id="mobile-cart-summary">0 itens • R$ 0,00</span>
+    </div>
+    <button type="button" id="mobile-open-cart-btn" class="btn btn-whatsapp btn-sm mobile-cart-cta" data-i18n="loja.mobile_cart_cta">
+      Ver Sacola / Pedir &rarr;
+    </button>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-header">
+      <h2 id="cart-title" class="drawer-title">Sua Sacola de Encomendas</h2>
+      <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Fechar sacola">&times;</button>
+    </div>
+
+    <div id="shared-cart-banner" class="shared-cart-banner" hidden>
+      ✨ Sacola pré-montada para você! Confira os detalhes e clique abaixo para confirmar.
+    </div>
+
+    <div id="cart-items" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="customer-fields">
+        <div id="buyer-autofill-badge" class="buyer-autofill-badge" hidden>
+          <span>⚡ Dados preenchidos automaticamente via Control 4 Express</span>
+          <button type="button" id="clear-buyer-profile-btn" class="buyer-clear-btn">Limpar</button>
+        </div>
+        <div class="customer-fields-row">
+          <div class="form-group">
+            <label for="customer-name" class="form-label">Seu nome</label>
+            <input
+              type="text"
+              id="customer-name"
+              class="form-input form-input-sm"
+              placeholder="Ex.: Maria Silva"
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="customer-phone" class="form-label">Seu WhatsApp</label>
+            <input
+              type="tel"
+              id="customer-phone"
+              class="form-input form-input-sm"
+              placeholder="Ex.: (12) 99999-9999"
+              autocomplete="tel"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customer-location" class="form-label">Cidade / Bairro para entrega</label>
+          <input
+            type="text"
+            id="customer-location"
+            class="form-input form-input-sm"
+            placeholder="Ex.: São José dos Campos / Centro"
+            autocomplete="street-address"
+          />
+        </div>
+        <div class="customer-fields-row">
+          <div class="form-group">
+            <label for="customer-payment-pref" class="form-label">Pagamento preferido</label>
+            <select id="customer-payment-pref" class="form-input form-input-sm">
+              <option value="Pix">Pix</option>
+              <option value="Cartão">Cartão</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="A combinar">A combinar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="customer-delivery-pref" class="form-label">Recebimento</label>
+            <select id="customer-delivery-pref" class="form-input form-input-sm">
+              <option value="Entrega">Entrega</option>
+              <option value="Retirada no local">Retirada no local</option>
+              <option value="A combinar">A combinar</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customer-notes" class="form-label">Observações extras (opcional)</label>
+          <textarea
+            id="customer-notes"
+            class="form-textarea form-input-sm"
+            rows="2"
+            placeholder="Ex.: Detalhes, embrulho para presente..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="cart-totals">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="cart-coupon-input" class="form-label" style="font-size:12px;">Cupom promocional (opcional)</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="cart-coupon-input" class="form-input form-input-sm" placeholder="Ex.: BEMVINDO10" style="text-transform:uppercase;flex:1;" />
+            <button type="button" id="cart-apply-coupon-btn" class="btn btn-outline btn-sm">Aplicar</button>
+          </div>
+          <p id="cart-coupon-feedback" class="shipping-note" hidden style="margin-top:4px;"></p>
+        </div>
+        <div class="total-row">
+          <span>Prazo estimado do pedido</span>
+          <strong id="cart-lead-time">até 12 dias úteis</strong>
+        </div>
+        <div id="cart-discount-row" class="total-row" hidden style="color:#059669;">
+          <span>Desconto cupom (<span id="cart-discount-label"></span>)</span>
+          <strong id="cart-discount-value">- R$ 0,00</strong>
+        </div>
+        <div id="cart-delivery-row" class="total-row" hidden>
+          <span>Taxa fixa de entrega</span>
+          <strong id="cart-delivery-value">R$ 0,00</strong>
+        </div>
+        <div class="total-row total-highlight">
+          <span>Total estimado</span>
+          <strong id="cart-total-value">R$ 0,00</strong>
+        </div>
+        <p id="cart-min-order-warning" class="shipping-note min-order-warning" hidden></p>
+        <p id="cart-shipping-note" class="shipping-note">(Frete a combinar no WhatsApp)</p>
+      </div>
+
+      <a
+        id="whatsapp-checkout-btn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp btn-block"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        Enviar pedido no WhatsApp
+      </a>
+
+      <div class="cart-share-actions">
+        <button
+          type="button"
+          id="share-cart-btn"
+          class="btn btn-outline btn-sm"
+        >
+          🔗 Compartilhar Carrinho
+        </button>
+        <button
+          type="button"
+          id="copy-quote-link-btn"
+          class="btn btn-subtle btn-sm"
+        >
+          📋 Copiar link do orçamento
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Admin Modal -->
+  <div id="admin-backdrop" class="modal-backdrop" hidden></div>
+  <section id="admin-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="admin-title" hidden>
+    <div class="modal-header">
+      <div>
+        <h2 id="admin-title" class="modal-title">Modo Admin • Catálogo</h2>
+        <p class="modal-subtitle">Adicione ou edite peças com compressão automática para WebP.</p>
+      </div>
+      <button type="button" id="close-admin-btn" class="icon-btn" aria-label="Fechar modo admin">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Tela de Bloqueio / Login por PIN -->
+      <div id="admin-pin-gate" class="admin-pin-gate" hidden>
+        <div class="admin-pin-card">
+          <div class="admin-pin-icon">🔐</div>
+          <h3 class="admin-pin-title">Acesso ao Painel Administrativo</h3>
+          <p class="admin-pin-subtitle">Digite o PIN de 4 dígitos definido na ativação da sua loja.</p>
+          <form id="admin-pin-form" class="admin-pin-form">
+            <input
+              type="password"
+              id="admin-pin-input"
+              class="form-input admin-pin-input"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="submit" id="admin-pin-submit-btn" class="btn btn-primary btn-block">
+              Entrar no Painel
+            </button>
+          </form>
+          <p id="admin-pin-error" class="admin-pin-feedback is-error" hidden></p>
+          <p id="admin-pin-success" class="admin-pin-feedback is-success" hidden></p>
+          <button type="button" id="forgot-pin-btn" class="admin-forgot-pin-btn">
+            Esqueci meu PIN
+          </button>
+        </div>
+      </div>
+
+      <!-- Conteúdo Principal do Painel Admin -->
+      <div id="admin-main-content">
+        <!-- Barra Superior: Novidades, Sugerir Melhoria & Tour -->
+        <div class="admin-top-utility-bar">
+          <button type="button" id="admin-changelog-btn" class="btn btn-subtle btn-sm">
+            🆕 Novidades
+          </button>
+          <button type="button" id="admin-feedback-btn" class="btn btn-subtle btn-sm">
+            💡 Sugerir Melhoria
+          </button>
+          <button type="button" id="admin-replay-tour-btn" class="btn btn-subtle btn-sm">
+            🧭 Tour Guiado
+          </button>
+        </div>
+
+        <!-- Abas do Painel -->
+        <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+          <button type="button" class="admin-tab-btn is-active" data-admin-tab="products" role="tab" aria-selected="true">
+            📦 Produtos
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="orders" role="tab" aria-selected="false">
+            🧾 Pedidos <span id="admin-orders-badge" class="admin-tab-badge" hidden>0</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="settings" role="tab" aria-selected="false">
+            ⚙️ Configurações da Loja
+          </button>
+        </div>
+
+        <!-- Aba Produtos -->
+        <div id="admin-tab-products" class="admin-tab-panel">
+          <!-- Checklist Gamificado: Recupere seu Investimento -->
+          <div id="admin-roi-checklist" style="background:linear-gradient(135deg,#ecfdf5 0%,#f0f9ff 100%);border:1px solid #a7f3d0;border-radius:14px;padding:14px 16px;margin-bottom:14px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <div>
+                <strong style="font-size:13px;color:#065f46;">🎯 Checklist: Recupere seu Investimento (Meta: R$ 397 na 1ª semana)</strong>
+              </div>
+              <span id="roi-checklist-pct" style="font-size:12px;font-weight:700;color:#047857;">0% (0/3)</span>
+            </div>
+            <div style="height:6px;background:#d1fae5;border-radius:999px;overflow:hidden;margin-bottom:10px;">
+              <div id="roi-checklist-bar" style="height:100%;width:0%;background:#10b981;transition:width 0.25s ease;"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:12px;color:#1e293b;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">
+                <input type="checkbox" id="roi-chk-1" />
+                <span>1. Editar 1º produto</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">
+                <input type="checkbox" id="roi-chk-2" />
+                <span>2. Compartilhar no Status/WhatsApp</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">
+                <input type="checkbox" id="roi-chk-3" />
+                <span>3. Receber 1º pedido</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-toolbar">
+        <button type="button" id="test-order-client-btn" class="btn btn-whatsapp btn-sm">
+          🛒 Testar Pedido Como Cliente
+        </button>
+        <button type="button" id="toggle-bulk-import-btn" class="btn btn-outline btn-sm">
+          ⚡ Importar Lista Rápida
+        </button>
+        <button type="button" id="download-story-btn" class="btn btn-primary btn-sm">
+          📲 Baixar Story (1080x1920)
+        </button>
+        <button type="button" id="download-status-square-btn" class="btn btn-primary btn-sm">
+          🟩 Status Quadrado (1080x1080)
+        </button>
+        <button type="button" id="download-qr-card-btn" class="btn btn-outline btn-sm">
+          🪪 Cartão QR Imprimível
+        </button>
+        <button type="button" id="print-catalog-pdf-btn" class="btn btn-outline btn-sm">
+          🖨️ Gerar Catálogo PDF (Imprimir)
+        </button>
+        <button type="button" id="export-config-btn" class="btn btn-outline btn-sm">
+          ⬇️ Exportar Backup (JSON)
+        </button>
+        <button type="button" id="export-backup-csv-btn" class="btn btn-outline btn-sm">
+          ⬇️ Exportar Backup (CSV)
+        </button>
+        <button type="button" id="open-embed-modal-btn" class="btn btn-outline btn-sm">
+          🔗 Incorporar no Meu Site / Bio
+        </button>
+        <button type="button" id="reset-config-btn" class="btn btn-outline btn-sm">
+          Restaurar padrão
+        </button>
+      </div>
+
+      <div id="admin-bulk-import-panel" class="admin-bulk-import-panel" hidden>
+        <div class="admin-form-header">
+          <div>
+            <h3 class="admin-section-title">⚡ Importar Lista Rápida</h3>
+            <p class="bulk-import-help">
+              Cole 1 produto por linha nos formatos: <code>Nome do Produto - 45,00</code> ou <code>Nome | Categoria | 45,00 | Descrição</code>
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="ocr-catalog-btn" class="btn btn-primary btn-sm">📷 Importar de Foto/Print</button>
+            <input type="file" id="ocr-catalog-input" accept="image/*" hidden />
+            <button type="button" id="close-bulk-import-btn" class="btn btn-subtle btn-sm">Fechar</button>
+          </div>
+        </div>
+        <p id="ocr-catalog-status" class="bulk-import-help" style="margin-bottom:8px;" hidden></p>
+        <textarea
+          id="bulk-import-textarea"
+          class="form-textarea"
+          rows="5"
+          placeholder="Pizza Calabresa - 49,90&#10;Refrigerante 2L | Bebidas | 12,00 | Coca-Cola ou Guaraná&#10;Bolo de Pote Ninho - 15,00"
+        ></textarea>
+        <div id="bulk-import-preview" class="bulk-import-preview" hidden></div>
+        <div class="admin-form-actions">
+          <button type="button" id="bulk-import-submit-btn" class="btn btn-primary btn-sm" disabled>
+            ⚡ Importar (<span id="bulk-import-count">0</span>) Produtos
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-widget-box">
+        <div class="admin-widget-header">
+          <strong>💬 Widget de Atendimento (1 Linha)</strong>
+          <button type="button" id="copy-widget-snippet-btn" class="btn btn-subtle btn-sm">📋 Copiar código</button>
+        </div>
+        <code id="admin-widget-snippet" class="admin-widget-code"></code>
+      </div>
+
+      <!-- Cartão Indique e Ganhe R$ 80 -->
+      <div id="admin-referral-card" class="admin-referral-card">
+        <div class="admin-referral-header">
+          <div>
+            <span class="admin-referral-badge">🎁 PROGRAMA DE INDICAÇÃO</span>
+            <h4 class="admin-referral-title">Indique e Ganhe R$ 80 via Pix</h4>
+            <p class="admin-referral-desc">
+              Compartilhe seu link exclusivo. A cada lojista que ativar uma Vitrine Express por ele, você ganha <strong>R$ 80</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="admin-referral-link-row">
+          <input type="text" id="admin-referral-link-input" class="form-input" readonly value="https://www.control4sistemas.com.br/" />
+          <button type="button" id="copy-referral-link-btn" class="btn btn-outline btn-sm">📋 Copiar Link</button>
+          <a id="share-referral-wa-btn" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            📲 Enviar no WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <form id="admin-product-form" class="admin-form">
+        <input type="hidden" id="admin-edit-id" value="" />
+        <div class="admin-form-header">
+          <h3 id="admin-form-heading" class="admin-section-title">Adicionar nova peça</h3>
+          <button type="button" id="admin-autofill-btn" class="btn-ai-magic btn-autofill">
+            ⚡ Preencher pela foto
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-image-file" class="form-label">1. Foto da peça (envie primeiro para preencher os campos automaticamente)</label>
+          <div class="file-picker-wrap">
+            <input type="file" id="prod-image-file" class="file-picker-input" accept="image/*" />
+            <label for="prod-image-file" id="prod-image-label" class="file-picker-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <span id="prod-image-label-text">Escolher foto da galeria ou câmera</span>
+            </label>
+          </div>
+          <label for="prod-image-aspect" class="form-label" style="margin-top: 0.45rem;">Proporção do corte automático (máx. 800px em WebP)</label>
+          <select id="prod-image-aspect" class="form-input">
+            <option value="1:1" selected>Quadrado 1:1 (Padrão)</option>
+            <option value="4:5">Retrato 4:5 (Instagram)</option>
+          </select>
+          <p id="inapp-browser-warning" class="inapp-warning" hidden>
+            Se o botão de foto não abrir neste navegador interno, toque nos 3 pontinhos (⋮) ou em compartilhar e escolha <strong>Abrir no Chrome / Safari</strong>.
+          </p>
+          <div id="image-preview-wrap" class="image-preview-wrap" hidden>
+            <img id="image-preview" src="" alt="Prévia da peça em WebP" class="image-preview" />
+            <span id="image-meta" class="image-meta"></span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="prod-name" class="form-label">Nome da peça *</label>
+            <input type="text" id="prod-name" class="form-input" required placeholder="Ex.: Produto Destaque" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-category" class="form-label">Categoria *</label>
+            <input type="text" id="prod-category" class="form-input" required placeholder="Ex.: Bolsas" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-price" class="form-label">Preço (R$) *</label>
+            <input type="number" id="prod-price" class="form-input" step="0.01" min="0" required placeholder="189.90" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-leadtime" class="form-label">Prazo de produção</label>
+            <input type="text" id="prod-leadtime" class="form-input" placeholder="7 a 10 dias úteis" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="ai-label-row">
+            <label for="prod-description" class="form-label">Descrição</label>
+            <button type="button" id="admin-ai-copy-btn" class="btn-ai-magic">
+              ✨ Gerar Descrição que Vende
+            </button>
+          </div>
+          <textarea id="prod-description" class="form-textarea" rows="3" placeholder="Detalhes do fio, medidas e acabamento..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-tags" class="form-label">Tags de busca (opcional, separadas por vírgula)</label>
+          <input type="text" id="prod-tags" class="form-input" placeholder="Ex.: artesanal, presente, sob-medida" />
+        </div>
+
+        <div class="admin-form-actions">
+          <button type="submit" id="admin-save-btn" class="btn btn-primary">Salvar peça</button>
+          <button type="button" id="admin-cancel-edit-btn" class="btn btn-outline" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="admin-list-section">
+        <h3 class="admin-section-title">Peças cadastradas (<span id="admin-product-count">0</span>)</h3>
+        <div id="admin-product-list" class="admin-product-list"></div>
+      </div>
+        </div><!-- /admin-tab-products -->
+
+        <!-- Aba Pedidos -->
+        <div id="admin-tab-orders" class="admin-tab-panel" hidden>
+          <div class="admin-form-header">
+            <div>
+              <h3 class="admin-section-title">Pedidos Recebidos</h3>
+              <p class="bulk-import-help">Atualize o status do pedido para notificar o cliente no WhatsApp e na barra em tempo real.</p>
+            </div>
+            <button type="button" id="refresh-orders-btn" class="btn btn-outline btn-sm">🔄 Atualizar</button>
+          </div>
+          <div id="admin-orders-list" class="admin-orders-list"></div>
+        </div>
+
+        <!-- Aba Configurações da Loja -->
+        <div id="admin-tab-settings" class="admin-tab-panel" hidden>
+          <form id="admin-settings-form" class="admin-form">
+            <h3 class="admin-section-title">⚙️ Configurações da Loja</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cfg-brand-name" class="form-label">Nome da Loja *</label>
+                <input type="text" id="cfg-brand-name" class="form-input" required placeholder="Ex.: Minha Loja" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-whatsapp" class="form-label">WhatsApp de Pedidos (com DDD) *</label>
+                <input type="tel" id="cfg-whatsapp" class="form-input" required placeholder="(12) 99999-9999" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-delivery-fee" class="form-label">Taxa Fixa de Entrega (R$)</label>
+                <input type="number" id="cfg-delivery-fee" class="form-input" step="0.01" min="0" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-min-order" class="form-label">Pedido Mínimo (R$)</label>
+                <input type="number" id="cfg-min-order" class="form-input" step="0.01" min="0" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-store-status" class="form-label">Status da Loja</label>
+                <select id="cfg-store-status" class="form-input">
+                  <option value="open">🟢 Aberta (recebendo pedidos)</option>
+                  <option value="paused">⏸️ Pausada com aviso</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cfg-paused-notice" class="form-label">Aviso quando pausada (opcional)</label>
+                <input type="text" id="cfg-paused-notice" class="form-input" placeholder="Ex.: Voltamos segunda-feira às 09h!" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-coupon-code" class="form-label">Cupom Promocional (ex.: BEMVINDO10)</label>
+                <input type="text" id="cfg-coupon-code" class="form-input" maxlength="24" placeholder="Ex.: BEMVINDO10" style="text-transform:uppercase;" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-coupon-discount" class="form-label">Desconto do Cupom (%)</label>
+                <input type="number" id="cfg-coupon-discount" class="form-input" min="0" max="90" step="1" placeholder="10" />
+              </div>
+            </div>
+            <div class="admin-form-actions">
+              <button type="submit" id="save-settings-btn" class="btn btn-primary">💾 Salvar Configurações</button>
+            </div>
+          </form>
+
+          <!-- Card Self-Service Domínio Próprio -->
+          <div class="admin-domain-card">
+            <div class="admin-domain-badge">🌐 SELF-SERVICE</div>
+            <h4 class="admin-domain-title">Conectar Meu Domínio Próprio (.com.br)</h4>
+            <p class="admin-domain-desc">
+              Quer que sua loja abra em <strong>www.sualoja.com.br</strong>? Basta apontar um registro <code>CNAME</code> no Registro.br (ou provedor) para <code>cname.vercel-dns.com</code> e solicitar a ativação automática abaixo.
+            </p>
+            <div class="admin-domain-steps">
+              <span>1. No Registro.br, crie CNAME <code>www</code> → <code>cname.vercel-dns.com</code></span>
+              <span>2. Informe seu domínio abaixo e finalize a conexão</span>
+            </div>
+            <div class="admin-domain-form-row">
+              <input type="text" id="cfg-custom-domain" class="form-input" placeholder="www.sualoja.com.br" />
+              <button type="button" id="request-domain-btn" class="btn btn-outline btn-sm">
+                🚀 Solicitar Conexão de Domínio
+              </button>
+            </div>
+            <p id="domain-request-feedback" class="bulk-import-help" hidden></p>
+          </div>
+        </div>
+      </div><!-- /admin-main-content -->
+
+      <!-- Botão Flutuante & Gaveta de Ajuda Rápida -->
+      <button type="button" id="admin-help-fab" class="admin-help-fab" aria-expanded="false">
+        ? Ajuda Rápida
+      </button>
+      <div id="admin-help-drawer" class="admin-help-drawer" hidden role="region" aria-label="Ajuda rápida">
+        <div class="admin-help-drawer-header">
+          <strong>❓ Ajuda Rápida (4 Dúvidas Comuns)</strong>
+          <button type="button" id="close-admin-help-btn" class="icon-btn" aria-label="Fechar ajuda">&times;</button>
+        </div>
+        <div class="admin-help-items">
+          <details open class="admin-help-item">
+            <summary>1. Como cadastrar ou editar um produto?</summary>
+            <p>Na aba <strong>📦 Produtos</strong>, preencha nome, categoria, preço e escolha a foto do celular (já convertemos para WebP leve). Para editar, clique em <strong>Editar</strong> na lista abaixo.</p>
+          </details>
+          <details class="admin-help-item">
+            <summary>2. Como pausar um item ou a loja inteira?</summary>
+            <p>Para pausar a loja toda (ex.: feriado ou folga), vá em <strong>⚙️ Configurações da Loja</strong> e mude o status para <strong>Pausada com aviso</strong>. Para remover um item temporariamente, exclua-o na aba Produtos.</p>
+          </details>
+          <details class="admin-help-item">
+            <summary>3. Como configurar taxa de entrega e pedido mínimo?</summary>
+            <p>Acesse a aba <strong>⚙️ Configurações da Loja</strong>, preencha <strong>Taxa Fixa de Entrega (R$)</strong> e/ou <strong>Pedido Mínimo (R$)</strong> e clique em Salvar. O cálculo já aparece na sacola do cliente.</p>
+          </details>
+          <details class="admin-help-item">
+            <summary>4. Como baixar o Story de divulgação?</summary>
+            <p>Na aba <strong>📦 Produtos</strong>, clique no botão <strong>📲 Baixar Story de Divulgação</strong> no topo. Geramos na hora uma imagem 1080x1920 pronta com o QR Code da sua vitrine.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Gaveta de Novidades (changelog.json) -->
+      <div id="admin-changelog-drawer" class="admin-help-drawer" hidden role="region" aria-label="Novidades da plataforma">
+        <div class="admin-help-drawer-header">
+          <strong>🆕 Novidades da Plataforma</strong>
+          <button type="button" id="close-admin-changelog-btn" class="icon-btn" aria-label="Fechar novidades">&times;</button>
+        </div>
+        <div id="admin-changelog-list" class="admin-help-items">
+          <p class="text-muted">Carregando novidades...</p>
+        </div>
+      </div>
+
+      <!-- Gaveta de Sugerir Melhoria (/api/feature-request) -->
+      <div id="admin-feedback-drawer" class="admin-help-drawer" hidden role="region" aria-label="Sugerir melhoria">
+        <div class="admin-help-drawer-header">
+          <strong>💡 Sugerir Melhoria ou Votar</strong>
+          <button type="button" id="close-admin-feedback-btn" class="icon-btn" aria-label="Fechar sugestões">&times;</button>
+        </div>
+        <form id="admin-feedback-form" class="admin-feedback-form">
+          <input
+            type="text"
+            id="admin-feedback-title"
+            class="form-input"
+            required
+            maxlength="140"
+            placeholder="Ex.: Cupom de desconto para clientes VIP"
+          />
+          <textarea
+            id="admin-feedback-desc"
+            class="form-textarea"
+            rows="2"
+            maxlength="400"
+            placeholder="Detalhes opcionais de como isso ajudaria sua loja..."
+          ></textarea>
+          <button type="submit" id="admin-feedback-submit-btn" class="btn btn-primary btn-sm btn-block">
+            🚀 Enviar Sugestão
+          </button>
+          <p id="admin-feedback-status" class="bulk-import-help" hidden></p>
+        </form>
+        <div id="admin-feedback-list" class="admin-help-items" style="margin-top: 10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Captura de Lead da Prévia (/testar e /loja/demo-*) -->
+  <div id="preview-lead-backdrop" class="modal-backdrop" hidden></div>
+  <section id="preview-lead-modal" class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="preview-lead-title" hidden>
+    <div class="modal-header">
+      <div>
+        <h2 id="preview-lead-title" class="modal-title">📲 Enviar Prévia para o Meu WhatsApp</h2>
+        <p class="modal-subtitle">Salve o link completo desta prévia no seu WhatsApp para testar ou compartilhar.</p>
+      </div>
+      <button type="button" id="close-preview-lead-btn" class="icon-btn" aria-label="Fechar modal">&times;</button>
+    </div>
+    <form id="preview-lead-form" class="modal-body preview-lead-body">
+      <div class="form-group">
+        <label for="preview-lead-whats" class="form-label">Seu WhatsApp com DDD *</label>
+        <input
+          type="tel"
+          id="preview-lead-whats"
+          class="form-input"
+          inputmode="numeric"
+          maxlength="16"
+          required
+          placeholder="(12) 99999-9999"
+        />
+      </div>
+      <p id="preview-lead-error" class="admin-pin-feedback is-error" hidden></p>
+      <button type="submit" id="preview-lead-submit-btn" class="btn btn-whatsapp btn-block">
+        📲 Salvar e Abrir no WhatsApp
+      </button>
+    </form>
+  </section>
+
+  <!-- Image Lightbox -->
+  <div id="image-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada do produto" hidden>
+    <button type="button" id="close-lightbox-btn" class="lightbox-close" aria-label="Fechar imagem ampliada">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-image" class="lightbox-image" src="" alt="" />
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Print-only Catalog Sheet (PDF Instantâneo) -->
+  <section id="print-catalog-sheet" class="print-catalog-sheet" aria-hidden="true"></section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js" defer></script>
+  <!-- Modal Incorporar no Site / Bio -->
+  <div id="embed-modal-backdrop" class="modal-backdrop" hidden></div>
+  <section id="embed-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title" hidden style="max-width:540px;">
+    <div class="modal-header">
+      <h2 id="embed-modal-title" class="modal-title">🔗 Incorporar no Meu Site / Bio</h2>
+      <button type="button" id="close-embed-modal-btn" class="icon-btn" aria-label="Fechar">&times;</button>
+    </div>
+    <div style="padding:16px;display:grid;gap:14px;">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Link Direto para Bio do Instagram / WhatsApp</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="embed-direct-link" class="form-input" readonly style="flex:1;font-family:monospace;font-size:12px;" />
+          <button type="button" id="copy-embed-direct-btn" class="btn btn-primary btn-sm">Copiar</button>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Código &lt;iframe&gt; para Incorporar no Seu Site</label>
+        <textarea id="embed-iframe-code" class="form-textarea" rows="3" readonly style="font-family:monospace;font-size:12px;"></textarea>
+        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+          <button type="button" id="copy-embed-iframe-btn" class="btn btn-outline btn-sm">📋 Copiar Código &lt;iframe&gt;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/i18n-switcher.js"></script>
+  <script src="/clientes/atelie-fio-e-alma/app.js"></script>
+  <script src="/widget.js" defer></script>
+</body>
+</html>

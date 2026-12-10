@@ -8,7 +8,7 @@
     name="description"
     content="Teste gratuitamente os Micro-SaaS do Control 4 Labs no navegador ou ative sua versão na nuvem com pagamento único."
   />
-  <link rel="canonical" href="https://control4sistemas.com.br/en/vitrine-express">
+  <link rel="canonical" href="https://control4sistemas.com.br/app" />
   <meta name="theme-color" content="#0F172A" />
   <link rel="manifest" href="/manifest.json" />
 
@@ -417,11 +417,89 @@
       ctaBtn.href = kitCheckoutUrl || ('/ativar?produto=' + encodeURIComponent(app.code));
       var delivEl = document.getElementById('app-deliverables');
 
+      var APP_EN_STRINGS = {
+        // Category labels
+        'Vendas & Atendimento': 'Sales & Support',
+        'Gestão & Produção': 'Management & Production',
+        // Vitrine Express
+        'Simular Produto na Vitrine': 'Simulate Product in Store',
+        'Nome do Produto': 'Product Name',
+        'Categoria': 'Category',
+        'Preço (R$)': 'Price (R$ / BRL)',
+        'Disponibilidade': 'Availability',
+        'Descrição Curta': 'Short Description',
+        'Destaques': 'Featured',
+        'Mais Vendidos': 'Best Sellers',
+        'Promoções': 'Promotions',
+        'Novidades': 'New Arrivals',
+        'Em Estoque': 'In Stock',
+        'Sob Encomenda': 'Made to Order',
+        'Esgotado': 'Out of Stock',
+        'Ex: Kit Camisetas Algodão Premium (3 un)': 'E.g.: Premium Cotton T-Shirt Pack (3 pcs)',
+        'Ex: Tamanhos P, M, G e GG. Envio em 24h.': 'E.g.: Sizes S, M, L, XL. Ships in 24h.',
+        'Produtos na Vitrine': 'Products in Store',
+        'Ticket Médio': 'Average Ticket',
+        'Comissão / Taxa': 'Commission / Fee',
+        'Pedido direto no WhatsApp • Taxa 0%': 'Direct WhatsApp order • 0% fee',
+        'Sem descrição': 'No description',
+        'Produto': 'Product',
+        // CRM Express
+        'CRM Simples para Prestadores': 'Simple CRM for Service Providers',
+        'Novo Contato / Lead': 'New Contact / Lead',
+        'Nome do Cliente / Empresa': 'Client / Company Name',
+        'WhatsApp do Cliente': 'Client WhatsApp',
+        'Serviço de Interesse': 'Service of Interest',
+        'Etapa do Funil': 'Funnel Stage',
+        'Valor Estimado (R$)': 'Estimated Value (R$ / BRL)',
+        'Próximo Retorno': 'Next Follow-up',
+        'Observações': 'Notes',
+        'Novo Lead': 'New Lead',
+        'Orçamento Enviado': 'Quote Sent',
+        'Em Negociação': 'In Negotiation',
+        'Fechado': 'Closed',
+        'Concluído': 'Completed',
+        'Contatos no Funil': 'Contacts in Funnel',
+        'Ex: Clínica Vida Plena': 'E.g.: Vida Plena Clinic',
+        'Ex: (11) 99999-8888': 'E.g.: +55 (11) 99999-8888',
+        'Ex: Instalação de 2 aparelhos split': 'E.g.: Installation of 2 split AC units',
+        'Ex: Amanhã 14h': 'E.g.: Tomorrow 2 PM',
+        'Ex: Pediu opção de pagamento em 2x.': 'E.g.: Asked for 2x installment option.',
+        'Sem observações': 'No notes',
+        'Cliente': 'Client',
+        'Serviço': 'Service'
+      };
+      function isAppEn() {
+        return window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+      }
+      function trApp(str) {
+        if (!isAppEn() || !str) return str;
+        if (APP_EN_STRINGS[str]) return APP_EN_STRINGS[str];
+        return str
+          .replace(/^Destaques • /, 'Featured • ')
+          .replace(/^Mais Vendidos • /, 'Best Sellers • ')
+          .replace(/^Promoções • /, 'Promotions • ')
+          .replace(/^Novidades • /, 'New Arrivals • ')
+          .replace(/ • Em Estoque$/, ' • In Stock')
+          .replace(/ • Sob Encomenda$/, ' • Made to Order')
+          .replace(/ • Esgotado$/, ' • Out of Stock')
+          .replace(/^Novo Lead/, 'New Lead')
+          .replace(/^Orçamento Enviado/, 'Quote Sent')
+          .replace(/^Em Negociação/, 'In Negotiation')
+          .replace(/^Fechado/, 'Closed')
+          .replace(/^Concluído/, 'Completed')
+          .replace(/ • Retorno: /, ' • Follow-up: ');
+      }
+
+      var appReadyForRender = false;
       function renderAppI18n() {
         var i18n = window.Control4I18n;
         var isEn = i18n && i18n.getLanguage() === 'en';
+        var nameVal = i18n ? i18n.getProductField(app.code, 'name', app.name) : app.name;
         var taglineVal = i18n ? i18n.getProductField(app.code, 'tagline', app.tagline) : app.tagline;
         var deliverablesVal = i18n ? i18n.getProductField(app.code, 'deliverables', app.deliverables) : app.deliverables;
+        document.getElementById('app-title').textContent = nameVal;
+        document.getElementById('app-category-pill').textContent = 'Control 4 Labs • ' + trApp(app.categoryLabel);
+        document.getElementById('form-heading').textContent = trApp(app.primaryLabel);
         document.getElementById('app-price-pill').textContent = app.priceFormatted + (isEn ? ' (BRL) • Founder Access' : ' único • Acesso Fundador');
         document.getElementById('app-tagline').textContent = taglineVal;
         ctaBtn.textContent = isEn
@@ -432,11 +510,17 @@
             return '<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>' + escapeHtml(d) + '</span></li>';
           })
           .join('');
+        if (appReadyForRender) {
+          renderForm();
+          renderAll();
+        }
       }
-      renderAppI18n();
-      if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
-        window.Control4I18n.onLanguageChange(renderAppI18n);
-      }
+      document.addEventListener('DOMContentLoaded', function () {
+        renderAppI18n();
+        if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+          window.Control4I18n.onLanguageChange(renderAppI18n);
+        }
+      });
 
       // Switcher de Apps
       var switcherEl = document.getElementById('apps-switcher');
@@ -507,19 +591,19 @@
           .map(function (f) {
             var val = f.defaultValue !== undefined ? f.defaultValue : f.type === 'date' ? today : '';
             var req = f.required ? 'required' : '';
-            var label = '<label class="block text-xs font-semibold text-slate-300 mb-1" for="field-' + f.id + '">' + escapeHtml(f.label) + '</label>';
+            var label = '<label class="block text-xs font-semibold text-slate-300 mb-1" for="field-' + f.id + '">' + escapeHtml(trApp(f.label)) + '</label>';
 
             if (f.type === 'select') {
               var opts = (f.options || [])
                 .map(function (o) {
-                  return '<option value="' + escapeHtml(o) + '"' + (o === val ? ' selected' : '') + '>' + escapeHtml(o) + '</option>';
+                  return '<option value="' + escapeHtml(o) + '"' + (o === val ? ' selected' : '') + '>' + escapeHtml(trApp(o)) + '</option>';
                 })
                 .join('');
               return '<div>' + label + '<select id="field-' + f.id + '" name="' + f.id + '" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">' + opts + '</select></div>';
             }
 
             if (f.type === 'textarea') {
-              return '<div>' + label + '<textarea id="field-' + f.id + '" name="' + f.id + '" rows="2" placeholder="' + escapeHtml(f.placeholder || '') + '" ' + req + ' class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">' + escapeHtml(val) + '</textarea></div>';
+              return '<div>' + label + '<textarea id="field-' + f.id + '" name="' + f.id + '" rows="2" placeholder="' + escapeHtml(trApp(f.placeholder || '')) + '" ' + req + ' class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">' + escapeHtml(val) + '</textarea></div>';
             }
 
             return (
@@ -534,7 +618,7 @@
               '" value="' +
               escapeHtml(val) +
               '" placeholder="' +
-              escapeHtml(f.placeholder || '') +
+              escapeHtml(trApp(f.placeholder || '')) +
               '" ' +
               (f.step ? 'step="' + escapeHtml(f.step) + '" ' : '') +
               req +
@@ -547,7 +631,7 @@
         formEl.innerHTML =
           fieldsHtml +
           '<button type="submit" class="w-full rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300 transition-colors mt-2">+ ' +
-          escapeHtml(app.primaryLabel) +
+          escapeHtml(trApp(app.primaryLabel)) +
           '</button>';
       }
 
@@ -567,7 +651,7 @@
               cls +
               '">' +
               '<p class="print-muted text-[11px] font-mono uppercase tracking-wider opacity-80">' +
-              escapeHtml(k.label) +
+              escapeHtml(trApp(k.label)) +
               '</p>' +
               '<p class="print-strong mt-1 text-2xl font-extrabold font-mono">' +
               escapeHtml(k.value) +
@@ -590,7 +674,9 @@
 
         if (!filtered.length) {
           listEl.innerHTML =
-            '<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">Nenhum registro encontrado. Preencha o formulário ao lado para criar o primeiro.</div>';
+            '<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">' +
+            (isAppEn() ? 'No records found. Fill out the form on the left to create the first one.' : 'Nenhum registro encontrado. Preencha o formulário ao lado para criar o primeiro.') +
+            '</div>';
           return;
         }
 
@@ -599,6 +685,7 @@
             var c = app.computeRecord(r);
             var wppText = app.formatWhatsApp(r);
             var wppUrl = 'https://wa.me/?text=' + encodeURIComponent(wppText);
+            var enMode = isAppEn();
             return (
               '<article class="print-card rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-3" data-record-id="' +
               escapeHtml(r.id) +
@@ -606,13 +693,13 @@
               '<div class="flex flex-wrap items-start justify-between gap-3">' +
               '<div class="min-w-0">' +
               '<span class="inline-flex items-center rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] font-mono text-slate-300">' +
-              escapeHtml(c.badgeText) +
+              escapeHtml(trApp(c.badgeText)) +
               '</span>' +
               '<h3 class="print-strong mt-2 text-base font-bold text-white">' +
-              escapeHtml(c.headline) +
+              escapeHtml(trApp(c.headline)) +
               '</h3>' +
               '<p class="print-muted text-sm text-slate-300">' +
-              escapeHtml(c.subline) +
+              escapeHtml(trApp(c.subline)) +
               '</p>' +
               '</div>' +
               '<div class="text-right shrink-0">' +
@@ -622,20 +709,26 @@
               '</div>' +
               '</div>' +
               '<p class="print-muted text-xs font-mono text-slate-400 border-t border-slate-800 pt-2.5">' +
-              escapeHtml(c.detailLine) +
+              escapeHtml(trApp(c.detailLine)) +
               '</p>' +
               '<div class="no-print flex flex-wrap items-center justify-between gap-2 pt-1">' +
               '<div class="flex flex-wrap gap-2">' +
               '<a href="' +
               wppUrl +
-              '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition-colors">💬 Enviar WhatsApp</a>' +
+              '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition-colors">' +
+              (enMode ? '💬 Send WhatsApp' : '💬 Enviar WhatsApp') +
+              '</a>' +
               '<button type="button" data-action="copy" data-id="' +
               escapeHtml(r.id) +
-              '" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-sky-400 transition-colors">📋 Copiar Texto</button>' +
+              '" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-sky-400 transition-colors">' +
+              (enMode ? '📋 Copy Text' : '📋 Copiar Texto') +
+              '</button>' +
               '</div>' +
               '<button type="button" data-action="delete" data-id="' +
               escapeHtml(r.id) +
-              '" class="text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors">Excluir</button>' +
+              '" class="text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors">' +
+              (enMode ? 'Delete' : 'Excluir') +
+              '</button>' +
               '</div>' +
               '</article>'
             );
@@ -647,6 +740,7 @@
         renderSummary();
         renderRecords();
       }
+      appReadyForRender = true;
 
       // Submit do formulário
       document.getElementById('app-form').addEventListener('submit', function (e) {

@@ -194,7 +194,11 @@
         slugEditedManually = true;
         slugAvailable = true;
         clearSlugSuggestions();
-        setSlugStatus('✓ Endereço disponível! Sua loja ficará em /loja/' + suggested, 'ok');
+        var isEnAtv1 = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+        setSlugStatus(
+          isEnAtv1 ? '✓ Address available! Your store will be at /loja/' + suggested : '✓ Endereço disponível! Sua loja ficará em /loja/' + suggested,
+          'ok'
+        );
       });
       slugSuggestionsEl.appendChild(btn);
     });
@@ -298,12 +302,17 @@
         }
         slugAvailable = true;
         clearSlugSuggestions();
-        setSlugStatus('✓ Endereço disponível! Sua loja ficará em /loja/' + slug, 'ok');
+        var isEnAtv2 = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+        setSlugStatus(
+          isEnAtv2 ? '✓ Address available! Your store will be at /loja/' + slug : '✓ Endereço disponível! Sua loja ficará em /loja/' + slug,
+          'ok'
+        );
         return true;
       })
       .catch(function () {
         slugAvailable = true;
-        setSlugStatus('Endereço pronto: /loja/' + slug, 'muted');
+        var isEnAtv3 = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+        setSlugStatus(isEnAtv3 ? 'Address ready: /loja/' + slug : 'Endereço pronto: /loja/' + slug, 'muted');
         return true;
       });
   }
@@ -621,10 +630,10 @@
         ? window.CT4_REFERRAL.getRef()
         : '';
     if (!refSlug) return;
-    bannerEl.textContent =
-      '🎁 Indicação ativa de @' +
-      refSlug +
-      ': você garantiu bônus exclusivo + suporte prioritário na ativação!';
+    var isEnRef = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+    bannerEl.textContent = isEnRef
+      ? ('🎁 Active referral from @' + refSlug + ': you unlocked an exclusive bonus + priority activation support!')
+      : ('🎁 Indicação ativa de @' + refSlug + ': você garantiu bônus exclusivo + suporte prioritário na ativação!');
     bannerEl.classList.remove('hidden');
   }
 

@@ -302,8 +302,8 @@
                 data-action="toggle-status"
                 data-id="${item.id}"
                 class="inline-flex items-center justify-center rounded p-1 text-slate-500 hover:bg-sky-50 hover:text-sky-600 transition-colors cursor-pointer"
-                title="Alterar status"
-                aria-label="Alterar status do pedido ${item.id}"
+                title="${(window.Control4I18n && window.Control4I18n.getLanguage() === 'en') ? 'Change status' : 'Alterar status'}"
+                aria-label="${(window.Control4I18n && window.Control4I18n.getLanguage() === 'en') ? 'Change status of order' : 'Alterar status do pedido'} ${item.id}"
               >
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
               </button>
@@ -312,8 +312,8 @@
                 data-action="delete"
                 data-id="${item.id}"
                 class="inline-flex items-center justify-center rounded p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer ml-1"
-                title="Excluir registro"
-                aria-label="Excluir pedido ${item.id}"
+                title="${(window.Control4I18n && window.Control4I18n.getLanguage() === 'en') ? 'Delete record' : 'Excluir registro'}"
+                aria-label="${(window.Control4I18n && window.Control4I18n.getLanguage() === 'en') ? 'Delete order' : 'Excluir pedido'} ${item.id}"
               >
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
@@ -325,7 +325,10 @@
     }
 
     if (crudCount) {
-      crudCount.textContent = `${filtered.length} registro(s) exibido(s)`;
+      var isEnCrud = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+      crudCount.textContent = isEnCrud
+        ? `${filtered.length} record(s) shown`
+        : `${filtered.length} registro(s) exibido(s)`;
     }
 
     if (window.lucide) {
@@ -966,12 +969,22 @@
             return false;
           }
           slugAvailable = true;
-          setPreviewSlugStatus('✓ Endereço disponível! Sua loja ficará em /loja/' + slug, 'ok');
+          var isEnSlug = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+          setPreviewSlugStatus(
+            isEnSlug
+              ? ('✓ Address available! Your store will be at /loja/' + slug)
+              : ('✓ Endereço disponível! Sua loja ficará em /loja/' + slug),
+            'ok'
+          );
           return true;
         })
         .catch(() => {
           slugAvailable = true;
-          setPreviewSlugStatus('Endereço pronto: /loja/' + slug, 'muted');
+          var isEnSlugErr = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+          setPreviewSlugStatus(
+            isEnSlugErr ? ('Address ready: /loja/' + slug) : ('Endereço pronto: /loja/' + slug),
+            'muted'
+          );
           return true;
         });
     }
@@ -1274,7 +1287,10 @@
         const readySlug = document.getElementById('preview-ready-slug');
         const openLiveBtn = document.getElementById('preview-open-live-btn');
         const activateOfficialBtn = document.getElementById('preview-activate-official-btn');
-        if (readyTitle) readyTitle.textContent = `${nome} está pronta para testar!`;
+        if (readyTitle) {
+          var isEnReady = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
+          readyTitle.textContent = isEnReady ? `${nome} is ready to test!` : `${nome} está pronta para testar!`;
+        }
         if (readySlug) readySlug.textContent = `/loja/${slugVal}`;
         if (openLiveBtn) openLiveBtn.href = targetUrl;
         if (activateOfficialBtn) {

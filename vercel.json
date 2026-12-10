@@ -195,8 +195,12 @@
       "destination": "/api/og-store?type=loja&slug=:slug"
     },
     {
-      "source": "/loja/:slug",
+      "source": "/loja/atelie-fio-e-alma",
       "destination": "/clientes/atelie-fio-e-alma"
+    },
+    {
+      "source": "/loja/:slug",
+      "destination": "/loja-shell.html"
     },
     {
       "source": "/estamparia",
