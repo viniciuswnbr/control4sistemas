@@ -145,7 +145,10 @@
             if (!a) return;
             var isEnInit = false;
             try { isEnInit = (p.get('lang') || localStorage.getItem('control4_lang')) === 'en'; } catch (_e) {}
-            document.title = a.name + ' | Control 4 Labs';
+            if (!isEnInit || (window.Control4I18n && window.Control4I18n.getProductField)) {
+              var initTitleName = (window.Control4I18n && window.Control4I18n.getProductField) ? window.Control4I18n.getProductField(a.code, 'name', a.name) : a.name;
+              document.title = initTitleName + ' | Control 4 Labs';
+            }
             document.getElementById('header-app-name').textContent = a.shortName;
             document.getElementById('app-category-pill').textContent = 'Control 4 Labs • ' + a.categoryLabel;
             document.getElementById('app-price-pill').textContent = a.priceFormatted + (isEnInit ? ' (BRL) • Founder Access' : ' único • Acesso Fundador');
@@ -507,6 +510,7 @@
         var nameVal = i18n ? i18n.getProductField(app.code, 'name', app.name) : app.name;
         var taglineVal = i18n ? i18n.getProductField(app.code, 'tagline', app.tagline) : app.tagline;
         var deliverablesVal = i18n ? i18n.getProductField(app.code, 'deliverables', app.deliverables) : app.deliverables;
+        document.title = nameVal + ' | Control 4 Labs';
         document.getElementById('app-title').textContent = nameVal;
         document.getElementById('app-category-pill').textContent = 'Control 4 Labs • ' + trApp(app.categoryLabel);
         document.getElementById('form-heading').textContent = trApp(app.primaryLabel);

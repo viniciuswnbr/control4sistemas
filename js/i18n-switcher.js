@@ -348,7 +348,13 @@
     if (field === 'priceFormatted' && ptFallback) {
       return ptFallback.indexOf('(BRL)') === -1 ? ptFallback + ' (BRL)' : ptFallback;
     }
-    return p[field] !== undefined ? p[field] : ptFallback;
+    if (p[field] !== undefined) return p[field];
+    var cardEn = LABS_CARDS_EN[code];
+    if (cardEn) {
+      if (field === 'name' && cardEn[0]) return cardEn[0];
+      if (field === 'tagline' && cardEn[1]) return cardEn[1];
+    }
+    return ptFallback;
   }
 
   function applyPageMeta(lang) {
@@ -427,6 +433,11 @@
 
     for (var k = 0; k < listeners.length; k += 1) {
       try { listeners[k](currentLang); } catch (_e) {}
+    }
+
+    var preloadStyle = document.getElementById('ct4-i18n-preload');
+    if (preloadStyle && preloadStyle.parentNode) {
+      preloadStyle.parentNode.removeChild(preloadStyle);
     }
   }
 
@@ -984,6 +995,8 @@
         if (ariaPt === 'Links do rodapé') ariaEn = 'Footer links';
         else if (ariaPt === 'Garantias da ativação') ariaEn = 'Activation guarantees';
         else if (ariaPt === 'Abrir sacola de encomendas') ariaEn = 'Open order bag';
+        else if (ariaPt === 'Filtros do catálogo') ariaEn = 'Catalog filters';
+        else if (ariaPt === 'Categorias') ariaEn = 'Categories';
         else if (ariaPt === 'Catálogo de peças') ariaEn = 'Product catalog';
         else if (ariaPt === 'Navegação principal') ariaEn = 'Main navigation';
         else if (ariaPt === 'Control 4 Sistemas - Ir para o topo') ariaEn = 'Control 4 Sistemas - Back to top';
@@ -1083,6 +1096,10 @@
         var ptTxt = a.getAttribute('data-i18n-pt') || '';
         if (lang === 'en') {
           if (ptTxt.indexOf('Ver Prévia') !== -1) a.textContent = 'View Preview';
+          else if (ptTxt.indexOf('Testar Demonstração') !== -1) a.textContent = 'Try Demo';
+          else if (ptTxt.indexOf('Acesso Fundador') !== -1) a.textContent = 'Founder Access →';
+          else if (ptTxt.indexOf('Pré-reserva') !== -1) a.textContent = 'Pre-Reserve →';
+          else if (ptTxt.indexOf('Ver Modelos') !== -1) a.textContent = 'View Templates';
           else if (ptTxt.indexOf('Garantir Kit') !== -1) a.textContent = 'Get Kit →';
           else if (ptTxt.indexOf('Testar Grátis') !== -1) a.textContent = 'Try Free';
           else if (ptTxt.indexOf('Como Funciona') !== -1) a.textContent = 'How It Works';
@@ -1108,11 +1125,20 @@
         }
       }
     }
-    var allBtn = document.querySelector('#labs-category-filters button[data-filter="all"]');
-    if (allBtn) {
-      if (!allBtn.hasAttribute('data-i18n-pt')) allBtn.setAttribute('data-i18n-pt', allBtn.textContent);
-      var abt = allBtn.getAttribute('data-i18n-pt') || '';
-      allBtn.textContent = lang === 'en' ? abt.replace('Todos', 'All') : abt;
+    var filterBtns = document.querySelectorAll('#labs-category-filters button[data-filter]');
+    for (var fb = 0; fb < filterBtns.length; fb += 1) {
+      var btn = filterBtns[fb];
+      if (!btn.hasAttribute('data-i18n-pt')) btn.setAttribute('data-i18n-pt', btn.textContent);
+      var fpt = btn.getAttribute('data-i18n-pt') || '';
+      var ftype = btn.getAttribute('data-filter');
+      if (lang === 'en') {
+        if (ftype === 'all') btn.textContent = fpt.replace('Todos', 'All');
+        else if (ftype === 'vendas') btn.textContent = 'Sales & Service';
+        else if (ftype === 'gestao') btn.textContent = 'Management & Production';
+        else if (ftype === 'documentos') btn.textContent = 'Documents & Counter';
+      } else {
+        btn.textContent = fpt;
+      }
     }
   }
 

@@ -53,10 +53,11 @@
           'inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-400/30 px-3 py-1 text-xs font-semibold text-amber-300 mb-3';
       }
     }
+    var nameText = i18n ? i18n.getProductField(selectedProduct.code, 'name', selectedProduct.name) : selectedProduct.name;
     if (titleEl) {
       titleEl.textContent = selectedProduct.isLabs
-        ? (isEn ? 'Founder Access: ' : 'Acesso Fundador: ') + selectedProduct.name
-        : (isEn ? 'Activate Your Official ' : 'Ative Sua ') + selectedProduct.name + (isEn ? '' : ' Oficial');
+        ? (isEn ? 'Founder Access: ' : 'Acesso Fundador: ') + nameText
+        : (isEn ? 'Activate Your Official ' : 'Ative Sua ') + nameText + (isEn ? '' : ' Oficial');
     }
     if (subtitleEl && taglineText) {
       subtitleEl.textContent = isEn

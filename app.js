@@ -262,6 +262,14 @@
     return 'bg-sky-50 text-sky-700 border-sky-200';
   }
 
+  function translateCrudStatus(status) {
+    if (!window.Control4I18n || window.Control4I18n.getLanguage() !== 'en') return status;
+    if (status === 'Pago') return 'Paid';
+    if (status === 'Pendente') return 'Pending';
+    if (status === 'Em Análise') return 'In Review';
+    return status;
+  }
+
   function renderCrudTable() {
     if (!crudTableBody) return;
 
@@ -276,10 +284,11 @@
     });
 
     if (filtered.length === 0) {
+      var isEnEmpty = window.Control4I18n && window.Control4I18n.getLanguage() === 'en';
       crudTableBody.innerHTML = `
         <tr>
           <td colspan="5" class="py-6 text-center text-slate-400 font-mono">
-            Nenhum registro encontrado.
+            ${isEnEmpty ? 'No records found.' : 'Nenhum registro encontrado.'}
           </td>
         </tr>
       `;
@@ -293,7 +302,7 @@
             <td class="py-2.5 px-3 font-mono text-slate-700">${item.valor}</td>
             <td class="py-2.5 px-3">
               <span class="inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClass(item.status)}">
-                ${item.status}
+                ${translateCrudStatus(item.status)}
               </span>
             </td>
             <td class="py-2.5 px-3 text-right whitespace-nowrap">

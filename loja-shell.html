@@ -33,14 +33,24 @@
     (function () {
       var p = location.pathname || '';
       var q = location.search || '';
+      var isEn = false;
+      try {
+        var params = new URLSearchParams(q);
+        isEn = (params.get('lang') || localStorage.getItem('control4_lang')) === 'en';
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          var st = document.createElement('style');
+          st.id = 'ct4-i18n-preload';
+          st.textContent = '[data-i18n],[data-i18n-html]{visibility:hidden;}';
+          document.head.appendChild(st);
+        }
+      } catch (_e) {}
       var isWhiteLabelLoja = p.indexOf('/loja/') === 0 && p.indexOf('/loja/atelie-fio-e-alma') !== 0;
       if (isWhiteLabelLoja || q.indexOf('preview=1') !== -1 || q.indexOf('nome=') !== -1) {
         
         try {
-          var params = new URLSearchParams(q);
-          var nome = (params.get('nome') || '').trim();
-          var isEn = false;
-          try { isEn = (params.get('lang') || localStorage.getItem('control4_lang')) === 'en'; } catch (_e) {}
+          var params2 = new URLSearchParams(q);
+          var nome = (params2.get('nome') || '').trim();
           document.title = nome
             ? (nome + (isEn ? ' | Digital Catalog' : ' | Vitrine Digital'))
             : (isEn ? 'Digital Catalog | Control 4 Sistemas' : 'Vitrine Digital | Control 4 Sistemas');
