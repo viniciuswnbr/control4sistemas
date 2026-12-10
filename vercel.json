@@ -42,6 +42,10 @@
       "destination": "/api/ops?fn=generate-copy"
     },
     {
+      "source": "/api/doc/:slug",
+      "destination": "https://control4-hq.vercel.app/api/doc/:slug"
+    },
+    {
       "source": "/kit-parceiro",
       "destination": "/kit-parceiro.html"
     },
