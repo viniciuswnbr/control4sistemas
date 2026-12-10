@@ -1066,9 +1066,8 @@
     'scripts-whatsapp-express': ['WhatsApp Scripts Bank', 'Ready scripts for first contact, quote delivery, follow-up, and reactivation.'],
     'desafio-habitos-express': ['21/30-Day Habit Challenge', 'Structured 21- and 30-day roadmap with simple daily goals to build consistency.'],
     'tracker-habitos-express': ['Habit & Mood Tracker', 'Track energy, mood, sleep, and daily habits in a simple monthly visual map.'],
-    'treino-casa-express': ['Home Workout Plan', 'Practical gym-free workout routines (20–30 min/day) with a weekly split.'],
     'diario-sono-express': ['Sleep & Anxiety Journal', 'Log sleep schedules, daily triggers, and evening wind-down techniques.'],
-    'meditacao-express': ['Guided Meditations Pack', 'Short focus, breathing, and relaxation scripts and sessions (5–12 min) for daily routine.']
+    'meditacao-express': ['Guided Meditations Pack', '7 guided PDF scripts for focus, breathing, and relaxation (5–12 min, PDF only, no audio).']
   };
 
   function translateLabsGrid(lang) {

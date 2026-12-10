@@ -47,7 +47,6 @@ const CORE_ROUTES = [
   '/scripts-whatsapp-express',
   '/desafio-habitos-express',
   '/tracker-habitos-express',
-  '/treino-casa-express',
   '/diario-sono-express',
   '/meditacao-express',
   '/auditoria',

@@ -415,10 +415,6 @@
       "destination": "/app"
     },
     {
-      "source": "/treino-casa-express",
-      "destination": "/app"
-    },
-    {
       "source": "/diario-sono-express",
       "destination": "/app"
     },

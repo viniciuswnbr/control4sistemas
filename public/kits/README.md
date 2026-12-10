@@ -12,6 +12,5 @@
 | Banco de Scripts de WhatsApp Express | `/scripts-whatsapp-express` | `public/kits/scripts-whatsapp-express/banco-scripts-whatsapp.pdf` | PDF (35 scripts em 5 categorias) | v1.0 | Pronto |
 | Desafio de Hábitos 21/30 Dias Express | `/desafio-habitos-express` | `public/kits/desafio-habitos-express/desafio-habitos-21-30-dias.pdf` | PDF (Trilha 30 dias) | v1.0 | Pronto |
 | Tracker de Hábitos e Humor Express | `/tracker-habitos-express` | `public/kits/tracker-habitos-express/tracker-habitos-humor-a4.pdf` | PDF (A4 imprimível) | v1.0 | Pronto |
-| Plano de Treino em Casa Express | `/treino-casa-express` | `public/kits/treino-casa-express/plano-treino-em-casa.pdf` | PDF (Fichas A/B/C) | v1.0 | Pronto |
 | Diário de Sono e Ansiedade Express | `/diario-sono-express` | `public/kits/diario-sono-express/diario-sono-ansiedade-a4.pdf` | PDF (A4 imprimível) | v1.0 | Pronto |
-| Pack de Meditações Guiadas Express | `/meditacao-express` | `public/kits/meditacao-express/roteiros-meditacoes-guiadas.pdf` | PDF (7 roteiros de 5 min) | v1.0 | Parcial (áudios a gravar/gerar por TTS) |
+| Pack de Meditações Guiadas Express | `/meditacao-express` | `public/kits/meditacao-express/roteiros-meditacoes-guiadas.pdf` | PDF (7 roteiros de 5 min, somente PDF) | v1.0 | Pronto |

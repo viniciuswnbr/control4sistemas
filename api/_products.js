@@ -385,9 +385,9 @@ const PRODUCTS = {
   'kit-ebook-express': {
     code: 'kit-ebook-express',
     name: 'Kit E-book + Planner Express',
-    badge: 'Kit Digital • Pré-reserva',
+    badge: 'Kit Digital • Acesso Fundador',
     price: 47,
-    checkoutUrl: '',
+    checkoutUrl: 'https://pay.hotmart.com/B108890329U',
     hotmartOfferCode: '',
     isLabs: true
   },
@@ -421,9 +421,9 @@ const PRODUCTS = {
   'planner-express': {
     code: 'planner-express',
     name: 'Planner Digital Imprimível Express',
-    badge: 'Kit Digital • Pré-reserva',
+    badge: 'Kit Digital • Acesso Fundador',
     price: 47,
-    checkoutUrl: '',
+    checkoutUrl: 'https://pay.hotmart.com/V108890450X',
     hotmartOfferCode: '',
     isLabs: true
   },
@@ -439,36 +439,27 @@ const PRODUCTS = {
   'desafio-habitos-express': {
     code: 'desafio-habitos-express',
     name: 'Desafio de Hábitos 21/30 Dias Express',
-    badge: 'Kit Digital • Pré-reserva',
+    badge: 'Kit Digital • Acesso Fundador',
     price: 47,
-    checkoutUrl: '',
+    checkoutUrl: 'https://pay.hotmart.com/J108890489L',
     hotmartOfferCode: '',
     isLabs: true
   },
   'tracker-habitos-express': {
     code: 'tracker-habitos-express',
     name: 'Tracker de Hábitos e Humor Express',
-    badge: 'Kit Digital • Pré-reserva',
-    price: 47,
-    checkoutUrl: '',
-    hotmartOfferCode: '',
-    isLabs: true
-  },
-  'treino-casa-express': {
-    code: 'treino-casa-express',
-    name: 'Plano de Treino em Casa Express',
     badge: 'Kit Digital • Acesso Fundador',
-    price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
+    price: 47,
+    checkoutUrl: 'https://pay.hotmart.com/D108890530T',
+    hotmartOfferCode: '',
     isLabs: true
   },
   'diario-sono-express': {
     code: 'diario-sono-express',
     name: 'Diário de Sono e Ansiedade Express',
-    badge: 'Kit Digital • Pré-reserva',
+    badge: 'Kit Digital • Acesso Fundador',
     price: 47,
-    checkoutUrl: '',
+    checkoutUrl: 'https://pay.hotmart.com/D108890702G',
     hotmartOfferCode: '',
     isLabs: true
   },
@@ -477,8 +468,8 @@ const PRODUCTS = {
     name: 'Pack de Meditações Guiadas Express',
     badge: 'Kit Digital • Acesso Fundador',
     price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
+    checkoutUrl: 'https://pay.hotmart.com/X108890886W',
+    hotmartOfferCode: '',
     isLabs: true
   }
 };
@@ -488,7 +479,7 @@ const HOTMART_CHECKOUT_BASE = 'https://pay.hotmart.com/T108789332B?checkoutMode=
 
 const HOTMART_OFFER_TO_PRODUCTS = {
   l07vdpwo: ['cofre-whatsapp'],
-  '9sf8dtw1': ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express', 'planilha-financeira-express', 'template-notion-express', 'treino-casa-express', 'meditacao-express'],
+  '9sf8dtw1': ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express', 'planilha-financeira-express', 'template-notion-express'],
   pfnco99l: ['kit-balcao', 'financas-casal', 'kit-posts-express', 'legendas-express', 'carrosseis-express', 'cupons-express', 'certificado-express', 'prompts-express', 'scripts-whatsapp-express'],
   '37n8ytlf': ['contratos-express'],
   '7reglh9l': ['orcamento-express', 'proposta-express', 'captura-leads-express', 'quiz-leads-express', 'metricas-express'],
