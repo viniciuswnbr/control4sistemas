@@ -43,6 +43,57 @@
           st.id = 'ct4-i18n-preload';
           st.textContent = '[data-i18n],[data-i18n-html]{visibility:hidden;}';
           document.head.appendChild(st);
+          var ARIA_PRELOAD = {
+            'Modo Prévia Gratuita': 'Free Preview Mode',
+            'Abrir sacola de encomendas': 'Open order bag',
+            'Acompanhamento do pedido': 'Order tracking',
+            'Filtros do catálogo': 'Catalog filters',
+            'Categorias': 'Categories',
+            'Buscar peça no catálogo': 'Search product in catalog',
+            'Catálogo de peças': 'Product catalog',
+            'Fechar': 'Close',
+            'Fechar sacola': 'Close bag',
+            'Fechar modo admin': 'Close admin mode',
+            'Seções do painel': 'Panel sections',
+            'Ajuda rápida': 'Quick help',
+            'Fechar ajuda': 'Close help',
+            'Novidades da plataforma': 'Platform updates',
+            'Fechar novidades': 'Close updates',
+            'Sugerir melhoria': 'Suggest improvement',
+            'Fechar sugestões': 'Close suggestions',
+            'Fechar modal': 'Close modal',
+            'Imagem ampliada do produto': 'Enlarged product image',
+            'Fechar imagem ampliada': 'Close enlarged image'
+          };
+          var translatePrepaintAria = function (rootNode) {
+            if (!rootNode || rootNode.nodeType !== 1) return;
+            var targets = rootNode.hasAttribute && rootNode.hasAttribute('aria-label') ? [rootNode] : [];
+            if (rootNode.querySelectorAll) {
+              var nested = rootNode.querySelectorAll('[aria-label]');
+              for (var i = 0; i < nested.length; i += 1) targets.push(nested[i]);
+            }
+            for (var j = 0; j < targets.length; j += 1) {
+              var el = targets[j];
+              var cur = el.getAttribute('aria-label') || '';
+              if (ARIA_PRELOAD[cur]) {
+                if (!el.hasAttribute('data-i18n-aria-auto-pt')) el.setAttribute('data-i18n-aria-auto-pt', cur);
+                el.setAttribute('aria-label', ARIA_PRELOAD[cur]);
+              }
+            }
+          };
+          if (typeof MutationObserver === 'function') {
+            var ariaObs = new MutationObserver(function (muts) {
+              for (var m = 0; m < muts.length; m += 1) {
+                var added = muts[m].addedNodes;
+                for (var n = 0; n < added.length; n += 1) translatePrepaintAria(added[n]);
+              }
+            });
+            ariaObs.observe(document.documentElement, { childList: true, subtree: true });
+            document.addEventListener('DOMContentLoaded', function () {
+              translatePrepaintAria(document.body);
+              ariaObs.disconnect();
+            }, { once: true });
+          }
         }
       } catch (_e) {}
       var isWhiteLabelLoja = p.indexOf('/loja/') === 0 && p.indexOf('/loja/atelie-fio-e-alma') !== 0;

@@ -108,13 +108,25 @@
       badge: 'Labs • Founder Access',
       billing: 'Founder Access • One-time payment',
       tagline: 'Generate professional quotes with auto-calculation, 50% Pix deposit, clean PDF, and 1-click WhatsApp send.',
-      ctaLabel: 'Get Founder Access'
+      ctaLabel: 'Get Founder Access',
+      deliverables: [
+        'Automatic calculation of subtotal, discount, and 50% Pix deposit',
+        'Clean Print / PDF layout ready to send to your client',
+        'Formatted message to close the order on WhatsApp in 1 click',
+        'Cloud sync (Client Mode) + lifetime Founder Access'
+      ]
     },
     'calc-pro': {
       badge: 'Labs • Founder Access',
       billing: 'Founder Access • One-time payment',
       tagline: 'Smart pricing calculator: cost, markup, margin, card fees, and instant selling price.',
-      ctaLabel: 'Get Founder Access'
+      ctaLabel: 'Get Founder Access',
+      deliverables: [
+        'Exact pricing via reverse markup (never lose margin to fees)',
+        'Simulation of marketplace commission, tax, and packaging/shipping',
+        'Net profit in BRL (R$) and real margin (%) per unit sold',
+        'Saved comparison to check your price table anytime'
+      ]
     },
     'crm-express': {
       name: 'Simple CRM for Service Providers',
@@ -133,19 +145,317 @@
       badge: 'Labs • Founder Access',
       billing: 'Founder Access • One-time payment',
       tagline: 'High-converting sales page builder with instant WhatsApp or checkout CTA.',
-      ctaLabel: 'Get Founder Access'
+      ctaLabel: 'Get Founder Access',
+      deliverables: [
+        'Complete structure: Promise, Benefits, Offer, Guarantee, and CTA',
+        'Direct link to checkout or closing on WhatsApp',
+        'Ready export to publish or share on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
     },
     'captura-leads-express': {
       badge: 'Labs • Founder Access',
       billing: 'Founder Access • One-time payment',
       tagline: 'Lead capture page with instant qualification and direct WhatsApp handoff.',
-      ctaLabel: 'Get Founder Access'
+      ctaLabel: 'Get Founder Access',
+      deliverables: [
+        'Lean high-converting form (Name + WhatsApp + Interest)',
+        'Lead magnet or direct call to WhatsApp support',
+        'Captured leads list with CSV/JSON export',
+        'Cloud sync + lifetime Founder Access'
+      ]
     },
     'proposta-express': {
       badge: 'Labs • Founder Access',
       billing: 'Founder Access • One-time payment',
       tagline: 'Clean commercial proposals ready to print as PDF or send via WhatsApp in seconds.',
-      ctaLabel: 'Get Founder Access'
+      ctaLabel: 'Get Founder Access',
+      deliverables: [
+        'Structured proposal with scope, timeline, and payment terms',
+        'A4 layout ready to print or save as PDF',
+        'Executive summary ready to send to the decision-maker on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'cardapio-qr': {
+      deliverables: [
+        'Quick registration of dishes, drinks, and combos with promo pricing',
+        'Clean view to print table tents or daily menus',
+        'Automatic average ticket and combo savings calculation',
+        'Send the formatted daily menu on WhatsApp in 1 click'
+      ]
+    },
+    'agenda-express': {
+      deliverables: [
+        'Track date, time, client, and appointment status',
+        'Automatic forecast of confirmed vs. pending revenue',
+        'Reminder and confirmation ready for WhatsApp in 1 click',
+        'Print the daily schedule for reception or staff'
+      ]
+    },
+    'encomendas-express': {
+      deliverables: [
+        'Automatic remaining balance calculation (Total minus Deposit)',
+        'Stage tracking: Received → In Production → Ready → Delivered',
+        'Delivery notice ready to send to the customer on WhatsApp',
+        'Financial summary of payments received and balance due'
+      ]
+    },
+    'consignado-express': {
+      deliverables: [
+        'Instant calculation of sold, returned items, and commission (%)',
+        'Exact net amount due from reseller without spreadsheet errors',
+        'Settlement statement ready to send on WhatsApp in 1 click',
+        'Printable consignment bag settlement receipt'
+      ]
+    },
+    'contratos-express': {
+      deliverables: [
+        'Ready templates: Receipt, Service Contract, and Warranty Term',
+        'Clean A4 layout to print or save as PDF in the browser',
+        'Formal summary ready to send to the client on WhatsApp',
+        'Organized history of all issued receipts and terms'
+      ]
+    },
+    'kit-balcao': {
+      deliverables: [
+        'Fast cash register closing (Cash + Pix/Card - Outflows)',
+        'Log cash drops, counter expenses, and shift notes',
+        '1-click closing report to send to the owner on WhatsApp',
+        'Shift receipt ready to print'
+      ]
+    },
+    'cofre-whatsapp': {
+      deliverables: [
+        'Library organized by stage: First Contact, Follow-up, Pix, and Post-sale',
+        'Direct send to WhatsApp or quick copy to speed up replies',
+        'Standardize team communication without losing a human tone',
+        'Cloud sync to access from any phone or computer'
+      ]
+    },
+    'imob-express': {
+      deliverables: [
+        'Complete property sheet (bedrooms, area, neighborhood, price, HOA)',
+        'Send ready property sheet to the client on WhatsApp in 1 click',
+        'Quick down payment and estimated installment simulation',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'auto-vitrine': {
+      deliverables: [
+        'Fast vehicle entry with make, model, year, mileage, and price',
+        'Inventory comparison and status (Available / Reserved / Sold)',
+        'Vehicle sheet ready to send to the buyer on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'marmita-express': {
+      deliverables: [
+        'Daily menu and weekly combos with S / M / L pricing',
+        'Automatic order summary for kitchen and delivery',
+        'Direct send on WhatsApp with Pix key',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'mensalidade-express': {
+      deliverables: [
+        'Active students list, due date, and status (Paid / Due Soon / Overdue)',
+        'Friendly payment reminder with Pix key ready for WhatsApp',
+        'Monthly summary of expected vs. received revenue',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'os-express': {
+      deliverables: [
+        'Open work orders with client, device, issue, and estimated cost',
+        'Real-time status (Inspecting / Approved / Ready)',
+        'Clean print for counter and WhatsApp delivery',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'obra-express': {
+      deliverables: [
+        'Track by stage/room with planned vs. actual budget',
+        'Log materials, labor, and remaining balance',
+        'Report ready to send to the client on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'estetica-agenda': {
+      deliverables: [
+        'Track completed vs. remaining sessions per patient',
+        'Follow-up reminder and appointment confirmation in 1 click',
+        'Financial summary of packages and procedures',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'locacao-express': {
+      deliverables: [
+        'Track pickup, return, security deposit, and booking balance',
+        'Rental receipt ready to print or send on WhatsApp',
+        'Quick view of reserved items and pending returns',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'financas-casal': {
+      deliverables: [
+        'Simple entry of household, SMB, bills, and goal expenses',
+        'Automatic monthly total summary and split by person',
+        'JSON/CSV export and summary ready to share on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'estoque-express': {
+      deliverables: [
+        'Automatic visual alert when an item hits minimum stock',
+        'Instant calculation of total capital tied up in inventory',
+        'Restock list ready to send to the supplier on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'kit-posts-express': {
+      deliverables: [
+        'Weekly content calendar (Feed, Reels, and Stories)',
+        'Ready scripts with Hook + Body + CTA',
+        'Quick copy to send to your designer or post on Instagram',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'legendas-express': {
+      deliverables: [
+        'Proven structure: Hook + Pain/Desire + Proof + CTA',
+        'Personal bank of reusable captions by campaign',
+        '1-click copy for Instagram, TikTok, or WhatsApp Status',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'carrosseis-express': {
+      deliverables: [
+        'Slide-by-slide script (Cover, Content, and Final CTA)',
+        'Templates for educational, comparison, step-by-step, and offer posts',
+        'Organized text ready to copy into Canva or Figma',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'link-bio-express': {
+      deliverables: [
+        'Unlimited buttons for WhatsApp, Menu, Location, and Instagram',
+        'Priority ordering and highlight on the primary button',
+        'Export link list and ready for counter QR Code',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'cupons-express': {
+      deliverables: [
+        'Create promo codes (% or fixed R$) and minimum order',
+        'Track expiration date and status (Active / Ended)',
+        'Promo message ready for WhatsApp broadcast lists',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'oficina-express': {
+      deliverables: [
+        'Vehicle sheet with license plate, mileage, diagnosis, and parts',
+        'Clear separation of parts cost vs. labor cost',
+        'Quote approval request ready for WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'petshop-express': {
+      deliverables: [
+        'Bath, grooming, and hydration schedule with pet size',
+        'Track owner, phone, and status (In Bath / Ready)',
+        'Automatic "Pet ready for pickup" notice on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'advocacia-express': {
+      deliverables: [
+        'Track clients, practice area, case number, and legal fees',
+        'Log deadlines and next case step',
+        'Formal update ready to send to the client on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'curriculo-express': {
+      deliverables: [
+        'Clean A4 layout optimized for printing and PDF',
+        'Direct structure: Objective, Experience, Education, and Links',
+        'Intro message ready to send on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'certificado-express': {
+      deliverables: [
+        'Fast issuance with student name, course, hours, and date',
+        'A4 layout ready to print or save as PDF',
+        'Immediate certificate delivery on WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'sorteio-express': {
+      deliverables: [
+        'Log campaigns, prizes, draw date, and participants',
+        'Track reserved vs. paid numbers',
+        'Summary ready to promote on WhatsApp and Instagram',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'quiz-leads-express': {
+      deliverables: [
+        '3 to 5 question flow to diagnose the customer profile',
+        'Automatic interest classification before support',
+        'Send formatted answers straight to your WhatsApp',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'chatbot-express': {
+      deliverables: [
+        'Ready support tree (Welcome, Pricing, Hours, and Human)',
+        'Quick replies organized by keyword trigger',
+        'Export ready scripts to paste into WhatsApp Business / API',
+        'Founder Access pre-reserve with no upfront charge'
+      ]
+    },
+    'metricas-express': {
+      deliverables: [
+        'Log reach, likes, saves, and bio link clicks',
+        'Automatic calculation of click-to-WhatsApp conversion rate',
+        'Weekly report ready to send to client or partner',
+        'Cloud sync + lifetime Founder Access'
+      ]
+    },
+    'clube-templates': {
+      deliverables: [
+        'Access to new monthly templates for pages, scripts, and flows',
+        'Organized by niche and sales goal',
+        'Note: monthly subscription subject to producer setup & recurring checkout',
+        'Pre-reserve with no automatic charge at this stage'
+      ]
+    },
+    'prompts-express': {
+      deliverables: [
+        'Prompts categorized by profession and business goal',
+        'Ready-to-paste structure for ChatGPT, Gemini, or Claude',
+        'Organized delivery via WhatsApp / email within 24h',
+        'Founder Access with updates included'
+      ]
+    },
+    'planilha-financeira-express': {
+      deliverables: [
+        'Ready tabs for Inflows, Outflows, Monthly Goal, and Annual Summary',
+        'Compatible with Google Sheets and Microsoft Excel',
+        'Link/file delivery via WhatsApp and email within 24h',
+        '7-day producer guarantee'
+      ]
+    },
+    'scripts-whatsapp-express': {
+      deliverables: [
+        'Templates for First Contact, Quote, Follow-up, and Reactivation',
+        '1-click copy straight to WhatsApp',
+        'Organized delivery via WhatsApp / email within 24h',
+        '7-day producer guarantee'
+      ]
     }
   };
 
@@ -162,7 +472,7 @@
     'nav.portfolio': 'V1 Portfolio',
     'nav.diag': 'Diagnosis',
     'nav.margin': 'Margin Calculator',
-    'nav.lotteries': 'Caixa Lotteries',
+    'nav.lotteries': 'Lottery Tools',
     'nav.partners': 'Partners',
     'nav.quote_cta': 'Request Quote',
     'nav.faq': 'FAQ',
@@ -346,7 +656,8 @@
     if (currentLang !== 'en') return ptFallback;
     var p = PRODUCT_EN[code] || DEFAULT_LABS_EN;
     if (field === 'priceFormatted' && ptFallback) {
-      return ptFallback.indexOf('(BRL)') === -1 ? ptFallback + ' (BRL)' : ptFallback;
+      var enPrice = String(ptFallback).replace(/\/mês/g, '/month');
+      return enPrice.indexOf('(BRL)') === -1 ? enPrice + ' (BRL)' : enPrice;
     }
     if (p[field] !== undefined) return p[field];
     var cardEn = LABS_CARDS_EN[code];
@@ -930,10 +1241,10 @@
     if (/^\d+\s+pessoas$/.test(trimmed)) return trimmed.replace('pessoas', 'people');
     if (/^\d+h\s*\/\s*sem$/.test(trimmed)) return trimmed.replace('sem', 'wk');
     if (/^\d+h\/sem$/.test(trimmed)) return trimmed.replace('h/sem', 'h/wk');
-    if (/^R\$\s*[\d.,]+\s*\/\s*mês$/.test(trimmed)) return trimmed.replace('/ mês', '/ mo (BRL)').replace('/mês', '/mo (BRL)');
+    if (/^R\$\s*[\d.,]+\s*\/\s*mês$/.test(trimmed)) return trimmed.replace('/ mês', '/ month (BRL)').replace('/mês', '/month (BRL)');
     if (/^[\d.,]+\s+horas\/ano$/.test(trimmed)) return trimmed.replace('horas/ano', 'hours/yr');
     if (/^R\$\s*[\d.,]+\s+único$/.test(trimmed)) return trimmed.replace('único', '(BRL) one-time');
-    if (trimmed === 'R$ 47/mês*') return 'R$ 47/mo* (BRL)';
+    if (trimmed === 'R$ 47/mês*') return 'R$ 47/month* (BRL)';
     if (/^\d+\s+registro\(s\)\s+exibido\(s\)$/.test(trimmed)) return trimmed.replace('registro(s) exibido(s)', 'record(s) shown');
     if (trimmed === 'Buscar por cliente ou código...') return 'Search by client or code...';
     return null;
@@ -1003,6 +1314,19 @@
         else if (ariaPt === 'Filtrar por status') ariaEn = 'Filter by status';
         else if (ariaPt === 'Falar com a Control 4 Sistemas no WhatsApp') ariaEn = 'Chat with Control 4 Sistemas on WhatsApp';
         else if (ariaPt === 'Canal Oficial da Control 4 Sistemas no YouTube') ariaEn = 'Control 4 Sistemas Official YouTube Channel';
+        else if (ariaPt === 'Modo Prévia Gratuita') ariaEn = 'Free Preview Mode';
+        else if (ariaPt === 'Acompanhamento do pedido') ariaEn = 'Order tracking';
+        else if (ariaPt === 'Buscar peça no catálogo') ariaEn = 'Search product in catalog';
+        else if (ariaPt === 'Fechar sacola') ariaEn = 'Close bag';
+        else if (ariaPt === 'Fechar modo admin') ariaEn = 'Close admin mode';
+        else if (ariaPt === 'Seções do painel') ariaEn = 'Panel sections';
+        else if (ariaPt === 'Ajuda rápida') ariaEn = 'Quick help';
+        else if (ariaPt === 'Fechar ajuda') ariaEn = 'Close help';
+        else if (ariaPt === 'Novidades da plataforma') ariaEn = 'Platform updates';
+        else if (ariaPt === 'Fechar novidades') ariaEn = 'Close updates';
+        else if (ariaPt === 'Sugerir melhoria') ariaEn = 'Suggest improvement';
+        else if (ariaPt === 'Fechar sugestões') ariaEn = 'Close suggestions';
+        else if (ariaPt === 'Fechar modal') ariaEn = 'Close modal';
         else if (ariaPt === 'Fechar') ariaEn = 'Close';
         else if (ariaPt === 'Imagem ampliada do produto') ariaEn = 'Enlarged product image';
         else if (ariaPt === 'Fechar imagem ampliada') ariaEn = 'Close enlarged image';
@@ -1089,6 +1413,7 @@
         if (lang === 'en') {
           if (ptTxt.indexOf('Ver Prévia') !== -1) a.textContent = 'View Preview';
           else if (ptTxt.indexOf('Testar Demonstração') !== -1) a.textContent = 'Try Demo';
+          else if (ptTxt.indexOf('Testar Agora') !== -1) a.textContent = 'Try Now';
           else if (ptTxt.indexOf('Acesso Fundador') !== -1) a.textContent = 'Founder Access →';
           else if (ptTxt.indexOf('Pré-reserva') !== -1) a.textContent = 'Pre-Reserve →';
           else if (ptTxt.indexOf('Ver Modelos') !== -1) a.textContent = 'View Templates';
@@ -1101,17 +1426,60 @@
           a.textContent = ptTxt;
         }
       }
+      var LABS_SPAN_MAP = {
+        '🧪 Labs • Acesso Fundador': '🧪 Labs • Founder Access',
+        '🧪 Labs • Vendas': '🧪 Labs • Sales',
+        '🧪 Labs • Gestão': '🧪 Labs • Management',
+        '🧪 Labs • Documentos': '🧪 Labs • Documents',
+        '🧪 Labs • Balcão': '🧪 Labs • Counter',
+        '🧪 Labs • Imóveis': '🧪 Labs • Real Estate',
+        '🧪 Labs • Veículos': '🧪 Labs • Vehicles',
+        '🧪 Labs • Food': '🧪 Labs • Food',
+        '🧪 Labs • Assistência': '🧪 Labs • Repair & Support',
+        '🧪 Labs • Obras': '🧪 Labs • Construction',
+        '🧪 Labs • Estética': '🧪 Labs • Beauty & Aesthetics',
+        '🧪 Labs • Locação': '🧪 Labs • Rentals',
+        '🧪 Labs • Finanças': '🧪 Labs • Finance',
+        '🧪 Labs • Prestadores': '🧪 Labs • Service Providers',
+        '🧪 Labs • Estoque': '🧪 Labs • Inventory',
+        '🧪 Labs • Propostas': '🧪 Labs • Proposals',
+        '🧪 Labs • Leads': '🧪 Labs • Leads',
+        '🧪 Labs • Social': '🧪 Labs • Social',
+        '🧪 Labs • Copy': '🧪 Labs • Copy',
+        '🧪 Labs • Conteúdo': '🧪 Labs • Content',
+        '🧪 Labs • Bio & QR': '🧪 Labs • Bio & QR',
+        '🧪 Labs • Promoções': '🧪 Labs • Promotions',
+        '🧪 Labs • Oficina': '🧪 Labs • Auto Shop',
+        '🧪 Labs • Pet Shop': '🧪 Labs • Pet Shop',
+        '🧪 Labs • Advocacia': '🧪 Labs • Legal',
+        '🧪 Labs • Carreira': '🧪 Labs • Career',
+        '🧪 Labs • Certificados': '🧪 Labs • Certificates',
+        '🧪 Labs • Campanhas': '🧪 Labs • Campaigns',
+        '🧪 Labs • Quiz': '🧪 Labs • Quiz',
+        '🧪 Labs • Automação': '🧪 Labs • Automation',
+        '🧪 Labs • Métricas': '🧪 Labs • Metrics',
+        '🧪 Labs • Assinatura': '🧪 Labs • Subscription',
+        '📦 Kit Digital • IA': '📦 Digital Kit • AI',
+        '📦 Kit Digital • Planilha': '📦 Digital Kit • Spreadsheet',
+        '📦 Kit Digital • Scripts': '📦 Digital Kit • Scripts',
+        '📦 Kit Digital • Guia': '📦 Digital Kit • Guide',
+        '📦 Kit Digital • Notion': '📦 Digital Kit • Notion',
+        '📦 Kit Digital • PDF A4': '📦 Digital Kit • PDF A4',
+        'R$ 47/mês*': 'R$ 47/month* (BRL)'
+      };
       var spans = card.querySelectorAll('span');
       for (var s = 0; s < spans.length; s += 1) {
         var sp = spans[s];
         if (sp.children.length > 0) continue;
         if (!sp.hasAttribute('data-i18n-pt')) sp.setAttribute('data-i18n-pt', sp.textContent);
         var spt = sp.getAttribute('data-i18n-pt') || '';
+        var sptTrim = spt.replace(/\s+/g, ' ').trim();
         if (lang === 'en') {
-          if (spt.indexOf('Labs • Acesso Fundador') !== -1) sp.textContent = 'Labs • Founder Access';
+          if (LABS_SPAN_MAP[sptTrim]) sp.textContent = LABS_SPAN_MAP[sptTrim];
+          else if (spt.indexOf('Labs • Acesso Fundador') !== -1) sp.textContent = 'Labs • Founder Access';
           else if (spt.indexOf('Implantação Assistida') !== -1) sp.textContent = '🎙️ Assisted Setup';
           else if (spt.indexOf('Consolidado') !== -1) sp.textContent = '✓ Established';
-          else if (/^R\$\s*\d+/.test(spt.trim()) && spt.indexOf('(BRL)') === -1) sp.textContent = spt.trim().replace('único', '(BRL) one-time');
+          else if (/^R\$\s*\d+/.test(sptTrim) && spt.indexOf('(BRL)') === -1) sp.textContent = sptTrim.replace('/mês', '/month').replace('único', '(BRL) one-time');
         } else {
           sp.textContent = spt;
         }

@@ -23,6 +23,9 @@ jobs:
       - name: Auditar limite de funções serverless (<= 10)
         run: node scripts/check_serverless_limit.mjs
 
+      - name: Validar roteiros de demos e data-testids
+        run: node scripts/check_roteiros.mjs
+
       - name: Validar sintaxe de scripts e APIs
         run: |
           for f in scripts/*.mjs api/*.js api/_handlers/*.js; do
