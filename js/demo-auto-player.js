@@ -3,10 +3,11 @@
  * Regras:
  *  - Vanilla JS puro, reutiliza window.driver.js.driver já carregado no CT4
  *  - Auto-avanço com onHighlightStarted + setTimeout (nunca setInterval)
- *  - Pausa imediata no primeiro pointerdown/keydown fora do popover ({ once: true, capture: true })
+ *  - Pausa imediata no primeiro pointerdown/keydown fora do popover (sem fechar ao clicar no overlay)
+ *  - Botão "Retomar" / "Resume" no balão quando pausado
  *  - Saída visível: showButtons: ['next', 'close'] + badge "Sair do tour" / "Exit tour"
  *  - Limpa timer pendente no onDestroyed
- *  - Mobile (< 768px): usa mobilePosition da cena
+ *  - Mobile (< 768px): usa mobilePosition; Desktop: usa desktopPosition/desktopAlign
  */
 (function (root) {
   'use strict';
@@ -14,6 +15,7 @@
   var activeTimer = null;
   var activeDriver = null;
   var isPaused = false;
+  var currentSceneDuration = 5;
   var exitBadgeEl = null;
   var autoBtnEl = null;
   var cachedRoteiro = null;
@@ -38,6 +40,68 @@
       clearTimeout(activeTimer);
       activeTimer = null;
     }
+  }
+
+  function scheduleNextStep(sec) {
+    clearPendingTimer();
+    var delay = Number(sec) > 0 ? Number(sec) : 5;
+    activeTimer = setTimeout(function () {
+      if (!isPaused && activeDriver && typeof activeDriver.moveNext === 'function') {
+        activeDriver.moveNext();
+      }
+    }, delay * 1000);
+  }
+
+  function removeResumeButton() {
+    var existing = document.querySelector('[data-testid="btn-resume-tour"]');
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+  }
+
+  function ensureCloseButton() {
+    var pop = document.querySelector('.driver-popover');
+    if (!pop || pop.querySelector('.driver-popover-close-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'driver-popover-close-btn';
+    btn.setAttribute('aria-label', getLang() === 'en' ? 'Close' : 'Fechar');
+    btn.innerHTML = '&times;';
+    btn.addEventListener('click', function () {
+      if (activeDriver && typeof activeDriver.destroy === 'function') {
+        activeDriver.destroy();
+      }
+    });
+    pop.appendChild(btn);
+  }
+
+  function showResumeButton() {
+    if (document.querySelector('[data-testid="btn-resume-tour"]')) return;
+    var footer = document.querySelector('.driver-popover-footer');
+    if (!footer) return;
+    var lang = getLang();
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('data-testid', 'btn-resume-tour');
+    btn.textContent = lang === 'en' ? '▶ Resume' : '▶ Retomar';
+    btn.style.cssText = 'background:#f59e0b;color:#0f172a;border:none;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;margin-right:6px;';
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      isPaused = false;
+      removeResumeButton();
+      scheduleNextStep(currentSceneDuration);
+    });
+    var nextBtn = footer.querySelector('.driver-popover-next-btn');
+    if (nextBtn && nextBtn.parentNode) {
+      nextBtn.parentNode.insertBefore(btn, nextBtn);
+    } else {
+      footer.appendChild(btn);
+    }
+  }
+
+  function pauseTour() {
+    if (!activeDriver) return;
+    isPaused = true;
+    clearPendingTimer();
+    showResumeButton();
   }
 
   function removeExitBadge() {
@@ -120,26 +184,37 @@
   function attachPauseListeners() {
     if (cleanupListeners) cleanupListeners();
 
-    function onUserInteract(ev) {
+    function handleInteraction(ev) {
+      if (!activeDriver) return;
       var target = ev && ev.target;
-      if (target && target.closest && (target.closest('.driver-popover') || target.closest('[data-testid="btn-exit-tour"]') || target.closest('[data-testid="btn-auto-demo"]'))) {
-        // Re-arm if interaction was inside popover controls
-        if (!isPaused && activeDriver) {
-          document.addEventListener('pointerdown', onUserInteract, { once: true, capture: true });
-          document.addEventListener('keydown', onUserInteract, { once: true, capture: true });
+      if (target && target.closest) {
+        if (
+          target.closest('.driver-popover') ||
+          target.closest('[data-testid="btn-exit-tour"]') ||
+          target.closest('[data-testid="btn-auto-demo"]') ||
+          target.closest('[data-testid="btn-resume-tour"]')
+        ) {
+          return;
         }
-        return;
+        // Prevent driver.js from closing the tour on darkened overlay click
+        if (target.closest('.driver-overlay')) {
+          ev.stopImmediatePropagation();
+          ev.preventDefault();
+          pauseTour();
+          return;
+        }
       }
-      isPaused = true;
-      clearPendingTimer();
+      pauseTour();
     }
 
-    document.addEventListener('pointerdown', onUserInteract, { once: true, capture: true });
-    document.addEventListener('keydown', onUserInteract, { once: true, capture: true });
+    document.addEventListener('pointerdown', handleInteraction, { capture: true });
+    document.addEventListener('click', handleInteraction, { capture: true });
+    document.addEventListener('keydown', handleInteraction, { capture: true });
 
     cleanupListeners = function () {
-      document.removeEventListener('pointerdown', onUserInteract, { capture: true });
-      document.removeEventListener('keydown', onUserInteract, { capture: true });
+      document.removeEventListener('pointerdown', handleInteraction, { capture: true });
+      document.removeEventListener('click', handleInteraction, { capture: true });
+      document.removeEventListener('keydown', handleInteraction, { capture: true });
       cleanupListeners = null;
     };
   }
@@ -175,6 +250,9 @@
       if (isMobile) {
         popover.side = scene.mobilePosition || 'bottom';
         popover.align = 'center';
+      } else {
+        if (scene.desktopPosition) popover.side = scene.desktopPosition;
+        if (scene.desktopAlign) popover.align = scene.desktopAlign;
       }
 
       return {
@@ -184,18 +262,20 @@
     });
 
     createExitBadge(lang);
+    if (!document.getElementById('ct4-tour-overlay-style')) {
+      var st = document.createElement('style');
+      st.id = 'ct4-tour-overlay-style';
+      st.textContent = '.driver-overlay{pointer-events:auto !important;}';
+      document.head.appendChild(st);
+    }
     attachPauseListeners();
 
     activeDriver = root.driver.js.driver({
       showProgress: true,
-      allowClose: true,
+      allowClose: false,
       showButtons: ['next', 'close'],
       nextBtnText: lang === 'en' ? 'Next →' : 'Próximo →',
       doneBtnText: lang === 'en' ? 'Finish' : 'Concluir',
-      onOverlayClick: function () {
-        isPaused = true;
-        clearPendingTimer();
-      },
       steps: steps,
       onHighlightStarted: function (_element, _step, opts) {
         clearPendingTimer();
@@ -203,21 +283,22 @@
         var scene = scenes[idx];
         if (!scene) return;
 
+        currentSceneDuration = Number(scene.duration) > 0 ? Number(scene.duration) : 5;
         executeSceneAction(scene);
+        setTimeout(ensureCloseButton, 20);
 
-        if (!isPaused) {
-          var sec = Number(scene.duration) > 0 ? Number(scene.duration) : 5;
-          activeTimer = setTimeout(function () {
-            if (!isPaused && activeDriver && typeof activeDriver.moveNext === 'function') {
-              activeDriver.moveNext();
-            }
-          }, sec * 1000);
+        if (isPaused) {
+          setTimeout(showResumeButton, 50);
+        } else {
+          removeResumeButton();
+          scheduleNextStep(currentSceneDuration);
         }
       },
       onDestroyed: function () {
         clearPendingTimer();
         if (cleanupListeners) cleanupListeners();
         removeExitBadge();
+        removeResumeButton();
         activeDriver = null;
       }
     });

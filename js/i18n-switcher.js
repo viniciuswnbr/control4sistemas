@@ -665,6 +665,7 @@
       if (field === 'name' && cardEn[0]) return cardEn[0];
       if (field === 'tagline' && cardEn[1]) return cardEn[1];
     }
+    if (DEFAULT_LABS_EN[field] !== undefined) return DEFAULT_LABS_EN[field];
     return ptFallback;
   }
 

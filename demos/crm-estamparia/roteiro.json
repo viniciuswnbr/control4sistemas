@@ -20,6 +20,8 @@
         "url": "/demo-crm-estamparia"
       },
       "highlight": "[data-testid='tabela-pedidos']",
+      "desktopPosition": "left",
+      "desktopAlign": "start",
       "mobilePosition": "bottom"
     },
     {
@@ -40,6 +42,8 @@
         "value": "Atlética Engenharia (Demo)"
       },
       "highlight": "[data-testid='campo-cliente']",
+      "desktopPosition": "right",
+      "desktopAlign": "start",
       "mobilePosition": "bottom",
       "zoom": 1.3
     },
@@ -61,6 +65,8 @@
         "value": "25 Camisetas Algodão 30.1 (Demo)"
       },
       "highlight": "[data-testid='campo-produto']",
+      "desktopPosition": "right",
+      "desktopAlign": "start",
       "mobilePosition": "bottom",
       "zoom": 1.35
     },
@@ -82,6 +88,8 @@
       },
       "highlight": "[data-testid='novo-pedido']",
       "waitFor": "[data-testid='card-pedido']",
+      "desktopPosition": "right",
+      "desktopAlign": "end",
       "mobilePosition": "bottom"
     },
     {
@@ -101,6 +109,8 @@
         "url": "/demo-crm-estamparia"
       },
       "highlight": "[data-testid='kpi-lucro']",
+      "desktopPosition": "top",
+      "desktopAlign": "center",
       "mobilePosition": "bottom",
       "cta": {
         "label": {

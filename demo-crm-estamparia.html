@@ -385,11 +385,130 @@
         outro: 'Outro'
       };
       var STAGES = [
-        { key: 'arte', label: 'Arte / Aprovação', next: 'producao', nextLabel: 'Enviar p/ Produção', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
-        { key: 'producao', label: 'Em Produção', next: 'pronto', nextLabel: 'Marcar Pronto', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
-        { key: 'pronto', label: 'Pronto p/ Entrega', next: 'entregue', nextLabel: 'Confirmar Entrega', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
-        { key: 'entregue', label: 'Entregue', next: null, nextLabel: null, badge: 'bg-slate-700/60 text-slate-300 border-slate-600' }
+        { key: 'arte', label: 'Arte / Aprovação', enLabel: 'Artwork / Approval', next: 'producao', nextLabel: 'Enviar p/ Produção', enNextLabel: 'Send to Production', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+        { key: 'producao', label: 'Em Produção', enLabel: 'In Production', next: 'pronto', nextLabel: 'Marcar Pronto', enNextLabel: 'Mark Ready', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+        { key: 'pronto', label: 'Pronto p/ Entrega', enLabel: 'Ready for Delivery', next: 'entregue', nextLabel: 'Confirmar Entrega', enNextLabel: 'Confirm Delivery', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+        { key: 'entregue', label: 'Entregue', enLabel: 'Delivered', next: null, nextLabel: null, enNextLabel: null, badge: 'bg-slate-700/60 text-slate-300 border-slate-600' }
       ];
+
+      var DEMO_EN_TEXT = {
+        '← Voltar': '← Back',
+        '🧪 Labs • Simulador Local': '🧪 Labs • Local Simulator',
+        'CRM & Produção Estamparia': 'CRM Estamparia & Production',
+        '🚀 Garantir Acesso Fundador (R$ 247 único)': '🚀 Get Founder Access (R$ 247 BRL)',
+        'Simulador de Pedidos Sob Encomenda': 'Custom Print Order Simulator',
+        'Lance pedidos com cálculo automático de DTF por metragem (rolo 57 cm), custo real da peça, lucro líquido e controle de entrega. Salvo no navegador ou na nuvem.': 'Log orders with automatic DTF meter calculation (57 cm roll), real garment cost, net profit, and delivery tracking. Saved locally or in the cloud.',
+        'Restaurar Exemplos': 'Restore Samples',
+        'Faturamento Previsto': 'Expected Revenue',
+        'Custo de Material': 'Material Cost',
+        'Malha, tinta, DTF, embalagem': 'Garment, ink, DTF, packaging',
+        'Lucro Líquido Estimado': 'Estimated Net Profit',
+        'Controle de Entrega': 'Delivery Control',
+        'Pedidos em produção ou prontos': 'Orders in production or ready',
+        'Parâmetro de Insumo DTF': 'DTF Supply Parameters',
+        'Rolo Padrão: 57 cm': 'Standard Roll: 57 cm',
+        'Sincronizado localmente': 'Synced locally',
+        'Nuvem conectada': 'Cloud connected',
+        'Preço Base Metro Linear (R$)': 'Base Price per Linear Meter (R$)',
+        'Desconto Fornecedor (%)': 'Supplier Discount (%)',
+        '(opcional)': '(optional)',
+        'Custo Líquido por Metro (57 cm)': 'Net Cost per Meter (57 cm)',
+        'Salvar Parâmetro DTF': 'Save DTF Parameter',
+        'Novo Pedido / Orçamento': 'New Order / Quote',
+        'Cliente / Empresa': 'Client / Company',
+        'Ex: Academia Corpo Ativo': 'E.g.: Active Body Gym',
+        'Peça & Personalização': 'Garment & Customization',
+        'Ex: Camiseta Algodão + Estampa DTF': 'E.g.: Cotton T-Shirt + DTF Print',
+        'Quantidade': 'Quantity',
+        'Prazo Entrega': 'Delivery Deadline',
+        'Tipo de Estampa': 'Print Type',
+        'DTF por Metro (57 cm)': 'DTF per Meter (57 cm)',
+        'Sublimação / Silk': 'Sublimation / Screen Print',
+        'Outro': 'Other',
+        'Metragem DTF (m)': 'DTF Meters (m)',
+        'Ex: 0.25, 0.50, 1.50': 'E.g.: 0.25, 0.50, 1.50',
+        'Valor Venda (R$)': 'Sale Price (R$)',
+        'Custo Peça / Malha (R$)': 'Garment / Blank Cost (R$)',
+        'Sinal Pago (R$)': 'Deposit Paid (R$)',
+        'Etapa Inicial': 'Initial Stage',
+        '1. Arte / Aprovação': '1. Artwork / Approval',
+        '2. Em Produção': '2. In Production',
+        '3. Pronto p/ Entrega': '3. Ready for Delivery',
+        '4. Entregue': '4. Delivered',
+        'Custo DTF (57 cm):': 'DTF Cost (57 cm):',
+        'Custo Peça / Malha:': 'Garment / Blank Cost:',
+        'Custo Total Real:': 'Real Total Cost:',
+        'Lucro Líquido do Pedido:': 'Order Net Profit:',
+        'Saldo a Receber na Entrega:': 'Balance Due on Delivery:',
+        '+ Lançar Pedido na Fila': '+ Add Order to Queue',
+        'Controle de Produção & Entrega': 'Production & Delivery Control',
+        'Todos': 'All',
+        'Arte': 'Artwork',
+        'Produção': 'Production',
+        'Pronto': 'Ready',
+        'Entregue': 'Delivered',
+        'Exportar CSV': 'Export CSV',
+        'Backup JSON': 'JSON Backup',
+        'Ex: 15': 'E.g.: 15',
+        '40 Camisetas Algodão + Estampa DTF': '40 Cotton T-Shirts + DTF Print',
+        '15 Aventais Brim + Sublimação/Silk': '15 Canvas Aprons + Sublimation/Silk',
+        '20 Regatas Dry-Fit + Estampa DTF': '20 Dry-Fit Tank Tops + DTF Print',
+        'Sublimação/Silk': 'Sublimation/Silk',
+        'DTF por Metro': 'DTF per Meter'
+      };
+
+      function isDemoEn() {
+        if (window.Control4I18n && typeof window.Control4I18n.getLanguage === 'function') {
+          return window.Control4I18n.getLanguage() === 'en';
+        }
+        return (new URLSearchParams(window.location.search || '').get('lang') || '').toLowerCase() === 'en';
+      }
+
+      function trDemo(str) {
+        if (!isDemoEn() || !str) return str;
+        var norm = String(str).replace(/\s+/g, ' ').trim();
+        return DEMO_EN_TEXT[norm] || str;
+      }
+
+      var demoOriginalTextMap = typeof WeakMap === 'function' ? new WeakMap() : null;
+      function applyDemoI18n() {
+        var en = isDemoEn();
+        document.title = en
+          ? 'CRM Estamparia & Production | Control 4 Labs'
+          : 'CRM & Produção Estamparia — Control 4 Labs';
+        if (document.body && document.createTreeWalker) {
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+          var node;
+          while ((node = walker.nextNode())) {
+            var p = node.parentNode;
+            if (!p || p.nodeType !== 1) continue;
+            var tag = p.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue;
+            if (p.closest && p.closest('#orders-list, .ct4-lang-switch, [data-testid="btn-auto-demo"], [data-testid="btn-exit-tour"], .driver-popover')) continue;
+            if (demoOriginalTextMap && !demoOriginalTextMap.has(node)) {
+              demoOriginalTextMap.set(node, node.nodeValue);
+            }
+            var orig = demoOriginalTextMap ? demoOriginalTextMap.get(node) : node.nodeValue;
+            if (en) {
+              var trimmed = String(orig || '').replace(/\s+/g, ' ').trim();
+              if (DEMO_EN_TEXT[trimmed]) {
+                var lead = (orig.match(/^\s*/) || [''])[0];
+                var trail = (orig.match(/\s*$/) || [''])[0];
+                node.nodeValue = lead + DEMO_EN_TEXT[trimmed] + trail;
+              }
+            } else if (orig !== undefined) {
+              node.nodeValue = orig;
+            }
+          }
+        }
+        var phEls = document.querySelectorAll('input[placeholder]');
+        for (var i = 0; i < phEls.length; i++) {
+          var inp = phEls[i];
+          if (!inp.hasAttribute('data-demo-ph-pt')) inp.setAttribute('data-demo-ph-pt', inp.getAttribute('placeholder') || '');
+          var ptPh = inp.getAttribute('data-demo-ph-pt');
+          inp.setAttribute('placeholder', en && DEMO_EN_TEXT[ptPh] ? DEMO_EN_TEXT[ptPh] : ptPh);
+        }
+      }
 
       function round2(n) {
         return Math.round((Number(n) || 0) * 100) / 100;
@@ -612,10 +731,12 @@
         var avgMargin = totalRev > 0 ? Math.round((totalProfit / totalRev) * 100) : 0;
 
         document.getElementById('kpi-revenue').textContent = formatBRL(totalRev);
-        document.getElementById('kpi-orders-count').textContent = orders.length + ' pedido(s) cadastrado(s)';
+        document.getElementById('kpi-orders-count').textContent = isDemoEn()
+          ? (orders.length + ' order(s) registered')
+          : (orders.length + ' pedido(s) cadastrado(s)');
         document.getElementById('kpi-cost').textContent = formatBRL(totalCost);
         document.getElementById('kpi-profit').textContent = formatBRL(totalProfit);
-        document.getElementById('kpi-margin').textContent = 'Margem média: ' + avgMargin + '%';
+        document.getElementById('kpi-margin').textContent = (isDemoEn() ? 'Avg. margin: ' : 'Margem média: ') + avgMargin + '%';
         document.getElementById('kpi-ready').textContent = String(inProgressOrReady);
 
         var listEl = document.getElementById('orders-list');
@@ -624,24 +745,29 @@
         });
 
         if (visible.length === 0) {
-          listEl.innerHTML = '<div class="rounded-xl border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">Nenhum pedido nesta etapa.</div>';
+          listEl.innerHTML = '<div class="rounded-xl border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">' +
+            (isDemoEn() ? 'No orders in this stage.' : 'Nenhum pedido nesta etapa.') +
+            '</div>';
           return;
         }
 
         listEl.innerHTML = visible.map(function (rawOrder) {
           var o = normalizeOrder(rawOrder);
           var meta = getStageMeta(o.stage);
+          var en = isDemoEn();
+          var stageLabel = en ? (meta.enLabel || meta.label) : meta.label;
+          var nextBtnLabel = en ? (meta.enNextLabel || meta.nextLabel) : meta.nextLabel;
           var profit = (Number(o.price) || 0) - (Number(o.cost) || 0);
           var margin = o.price > 0 ? Math.round((profit / o.price) * 100) : 0;
           var balance = Math.max(0, (Number(o.price) || 0) - (Number(o.deposit) || 0));
-          var printBadge = getPrintBadgeText(o);
+          var printBadge = trDemo(getPrintBadgeText(o));
           var printBadgeClass = o.printType === 'dtf'
             ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
             : 'bg-slate-800 text-slate-300 border-slate-700';
 
           var costDetailHtml = o.printType === 'dtf'
-            ? 'Peça: ' + formatBRL(o.baseCost) + ' + DTF (' + formatMetersBR(o.dtfMeters) + '): ' + formatBRL(o.dtfCost)
-            : 'Peça/Material: ' + formatBRL(o.baseCost);
+            ? (en ? 'Garment: ' : 'Peça: ') + formatBRL(o.baseCost) + ' + DTF (' + formatMetersBR(o.dtfMeters) + '): ' + formatBRL(o.dtfCost)
+            : (en ? 'Garment/Material: ' : 'Peça/Material: ') + formatBRL(o.baseCost);
 
           return (
             '<div data-testid="card-pedido" class="rounded-xl border border-slate-800 bg-slate-950 p-4 space-y-3">' +
@@ -649,34 +775,34 @@
                 '<div>' +
                   '<div class="flex items-center gap-2 flex-wrap">' +
                     '<strong class="text-sm text-white">' + escapeHtml(o.client) + '</strong>' +
-                    '<span class="rounded-full border px-2 py-0.5 text-[11px] font-semibold ' + meta.badge + '">' + meta.label + '</span>' +
+                    '<span class="rounded-full border px-2 py-0.5 text-[11px] font-semibold ' + meta.badge + '">' + stageLabel + '</span>' +
                     '<span class="rounded-full border px-2 py-0.5 text-[11px] font-mono font-semibold ' + printBadgeClass + '">' + escapeHtml(printBadge) + '</span>' +
                   '</div>' +
-                  '<div class="text-xs text-slate-300 mt-1">' + escapeHtml(o.qty + 'x • ' + o.item) + '</div>' +
-                  '<div class="text-[11px] text-slate-400 mt-0.5">' + escapeHtml(costDetailHtml) + ' • Entrega: <strong class="text-slate-200">' + formatDateBR(o.dueDate) + '</strong></div>' +
+                  '<div class="text-xs text-slate-300 mt-1">' + escapeHtml(o.qty + 'x • ' + trDemo(o.item)) + '</div>' +
+                  '<div class="text-[11px] text-slate-400 mt-0.5">' + escapeHtml(costDetailHtml) + (en ? ' • Delivery: ' : ' • Entrega: ') + '<strong class="text-slate-200">' + formatDateBR(o.dueDate) + '</strong></div>' +
                 '</div>' +
                 '<div class="text-right text-xs">' +
-                  '<div class="font-bold text-white">Venda: ' + formatBRL(o.price) + '</div>' +
-                  '<div class="text-rose-400">Custo Total: ' + formatBRL(o.cost) + '</div>' +
-                  '<div class="font-bold text-emerald-400">Lucro: ' + formatBRL(profit) + ' (' + margin + '%)</div>' +
+                  '<div class="font-bold text-white">' + (en ? 'Sale: ' : 'Venda: ') + formatBRL(o.price) + '</div>' +
+                  '<div class="text-rose-400">' + (en ? 'Total Cost: ' : 'Custo Total: ') + formatBRL(o.cost) + '</div>' +
+                  '<div class="font-bold text-emerald-400">' + (en ? 'Profit: ' : 'Lucro: ') + formatBRL(profit) + ' (' + margin + '%)</div>' +
                 '</div>' +
               '</div>' +
               '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">' +
                 '<div class="text-slate-400">' +
-                  'Sinal: <strong class="text-slate-200">' + formatBRL(o.deposit) + '</strong> • ' +
+                  (en ? 'Deposit: ' : 'Sinal: ') + '<strong class="text-slate-200">' + formatBRL(o.deposit) + '</strong> • ' +
                   (balance > 0
-                    ? '<span class="text-amber-300 font-semibold">Falta ' + formatBRL(balance) + '</span>'
-                    : '<span class="text-emerald-400 font-semibold">Quitado (100%)</span>') +
+                    ? '<span class="text-amber-300 font-semibold">' + (en ? 'Due ' : 'Falta ') + formatBRL(balance) + '</span>'
+                    : '<span class="text-emerald-400 font-semibold">' + (en ? 'Paid (100%)' : 'Quitado (100%)') + '</span>') +
                 '</div>' +
                 '<div class="flex flex-wrap items-center gap-2">' +
                   '<button type="button" data-action="whatsapp" data-id="' + o.id + '" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20">📲 WhatsApp</button>' +
                   (balance > 0
-                    ? '<button type="button" data-action="pay" data-id="' + o.id + '" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20">Quitar Saldo</button>'
+                    ? '<button type="button" data-action="pay" data-id="' + o.id + '" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20">' + (en ? 'Settle Balance' : 'Quitar Saldo') + '</button>'
                     : '') +
                   (meta.next
-                    ? '<button type="button" data-action="advance" data-id="' + o.id + '" class="rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-amber-300">' + meta.nextLabel + ' &rarr;</button>'
+                    ? '<button type="button" data-action="advance" data-id="' + o.id + '" class="rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-amber-300">' + nextBtnLabel + ' &rarr;</button>'
                     : '') +
-                  '<button type="button" data-action="delete" data-id="' + o.id + '" class="rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-400 hover:text-rose-400 hover:border-rose-500/40">Excluir</button>' +
+                  '<button type="button" data-action="delete" data-id="' + o.id + '" class="rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-400 hover:text-rose-400 hover:border-rose-500/40">' + (en ? 'Delete' : 'Excluir') + '</button>' +
                 '</div>' +
               '</div>' +
             '</div>'
@@ -990,6 +1116,16 @@
           }
         });
       }
+      document.addEventListener('DOMContentLoaded', function () {
+        applyDemoI18n();
+        render();
+        if (window.Control4I18n && typeof window.Control4I18n.onLanguageChange === 'function') {
+          window.Control4I18n.onLanguageChange(function () {
+            applyDemoI18n();
+            render();
+          });
+        }
+      });
     })();
   </script>
   <script src="/js/i18n-switcher.js"></script>
