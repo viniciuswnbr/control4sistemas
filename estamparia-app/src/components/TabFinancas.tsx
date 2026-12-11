@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
+  Download,
+  FileSpreadsheet,
   Plus,
   Star,
   Store,
@@ -27,6 +29,8 @@ interface TabFinancasProps {
     pedido_id: null;
   }) => Promise<void>;
   onExcluirLancamento: (id: string) => Promise<void>;
+  onExportarCSV: () => void;
+  onExportarJSON: () => void;
 }
 
 const CATEGORIAS_GASTO: CategoriaFinanceira[] = [
@@ -42,6 +46,8 @@ export function TabFinancas({
   fornecedores,
   onCriarGasto,
   onExcluirLancamento,
+  onExportarCSV,
+  onExportarJSON,
 }: TabFinancasProps) {
   const [filtro, setFiltro] = useState<'todos' | 'entrada' | 'saida'>('todos');
   const [modalAberto, setModalAberto] = useState<boolean>(false);
@@ -212,7 +218,7 @@ export function TabFinancas({
         <div className="divide-y divide-slate-100">
           {extratoFiltrado.length === 0 ? (
             <p className="py-4 text-center text-xs text-slate-400">
-              Nenhum lançamento encontrado.
+              Nenhum lançamento ainda — os sinais das OS e gastos lançados aparecem aqui.
             </p>
           ) : (
             extratoFiltrado.map((l) => (
@@ -245,6 +251,31 @@ export function TabFinancas({
               </div>
             ))
           )}
+        </div>
+      </section>
+
+      {/* BACKUP E EXPORTAÇÃO */}
+      <section className="rounded-2xl bg-white border border-slate-200 shadow-xs p-4 space-y-2.5">
+        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+          Garantia dos seus dados
+        </h3>
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={onExportarCSV}
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-2.5 text-xs font-bold text-[#082F49] transition cursor-pointer"
+          >
+            <FileSpreadsheet className="w-4 h-4 text-[#0284C7]" />
+            Exportar CSV
+          </button>
+          <button
+            type="button"
+            onClick={onExportarJSON}
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-2.5 text-xs font-bold text-[#082F49] transition cursor-pointer"
+          >
+            <Download className="w-4 h-4 text-[#0284C7]" />
+            Backup JSON
+          </button>
         </div>
       </section>
 

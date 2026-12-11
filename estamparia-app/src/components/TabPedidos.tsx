@@ -93,7 +93,16 @@ export function TabPedidos({
         })}
       </div>
 
-      {filtrados.length === 0 ? (
+      {pedidos.length === 0 ? (
+        <div className="rounded-2xl bg-slate-50 border border-slate-200 p-8 text-center space-y-1.5">
+          <p className="text-sm font-bold text-[#082F49]">
+            Nenhum pedido ainda — toque em Nova OS para criar o primeiro
+          </p>
+          <p className="text-xs text-slate-500">
+            Assim que você salvar a primeira Ordem de Serviço, ela aparece aqui com grade, checklist e saldo.
+          </p>
+        </div>
+      ) : filtrados.length === 0 ? (
         <div className="rounded-2xl bg-slate-50 border border-slate-200 p-8 text-center">
           <p className="text-sm text-slate-500">
             Nenhuma OS em{' '}

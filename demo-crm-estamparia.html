@@ -627,12 +627,31 @@
         });
       }
 
+      function dedupeOrders(list) {
+        var seen = {};
+        var result = [];
+        for (var i = 0; i < list.length; i++) {
+          var o = list[i];
+          if (!o) continue;
+          var sig = [
+            String(o.client || '').trim().toLowerCase(),
+            String(o.item || '').trim().toLowerCase(),
+            Number(o.qty || 0),
+            Number(o.price || 0)
+          ].join('|');
+          if (seen[sig]) continue;
+          seen[sig] = true;
+          result.push(o);
+        }
+        return result;
+      }
+
       function loadOrders() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return SAMPLE_ORDERS.slice();
           var parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : SAMPLE_ORDERS.slice();
+          return Array.isArray(parsed) ? dedupeOrders(parsed) : SAMPLE_ORDERS.slice();
         } catch (_e) {
           return SAMPLE_ORDERS.slice();
         }
@@ -778,7 +797,10 @@
                     '<span class="rounded-full border px-2 py-0.5 text-[11px] font-semibold ' + meta.badge + '">' + stageLabel + '</span>' +
                     '<span class="rounded-full border px-2 py-0.5 text-[11px] font-mono font-semibold ' + printBadgeClass + '">' + escapeHtml(printBadge) + '</span>' +
                   '</div>' +
-                  '<div class="text-xs text-slate-300 mt-1">' + escapeHtml(o.qty + 'x • ' + trDemo(o.item)) + '</div>' +
+                  '<div class="text-xs text-slate-300 mt-1">' + escapeHtml((function () {
+                    var itemText = trDemo(o.item);
+                    return /^\d+\s+/.test(itemText) ? itemText : (o.qty + 'x • ' + itemText);
+                  })()) + '</div>' +
                   '<div class="text-[11px] text-slate-400 mt-0.5">' + escapeHtml(costDetailHtml) + (en ? ' • Delivery: ' : ' • Entrega: ') + '<strong class="text-slate-200">' + formatDateBR(o.dueDate) + '</strong></div>' +
                 '</div>' +
                 '<div class="text-right text-xs">' +
@@ -987,15 +1009,23 @@
           dueDate: dueDate,
           stage: stage
         };
-        orders.unshift(newOrder);
-        if (cloudClient) {
-          cloudClient.createRecord('order', newOrder).then(function (res) {
-            if (res && res.item && res.item.id) {
-              newOrder._cloudId = res.item.id;
-            }
-          });
+        var isDuplicate = orders.some(function (existing) {
+          return String(existing.client || '').trim().toLowerCase() === client.toLowerCase() &&
+            String(existing.item || '').trim().toLowerCase() === item.toLowerCase() &&
+            Number(existing.qty || 0) === qty &&
+            Number(existing.price || 0) === price;
+        });
+        if (!isDuplicate) {
+          orders.unshift(newOrder);
+          if (cloudClient) {
+            cloudClient.createRecord('order', newOrder).then(function (res) {
+              if (res && res.item && res.item.id) {
+                newOrder._cloudId = res.item.id;
+              }
+            });
+          }
+          saveOrders();
         }
-        saveOrders();
         render();
         ev.target.reset();
         document.getElementById('f-qty').value = 20;
@@ -1106,10 +1136,10 @@
                 return row.record_type !== 'dtf_settings';
               });
               if (cloudOrders.length > 0) {
-                orders = cloudOrders.map(function (row) {
+                orders = dedupeOrders(cloudOrders.map(function (row) {
                   var p = row.payload || {};
                   return normalizeOrder(Object.assign({}, p, { id: p.id || row.id, _cloudId: row.id }));
-                });
+                }));
                 render();
               }
             });
