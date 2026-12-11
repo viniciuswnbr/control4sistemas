@@ -8,6 +8,7 @@ import type {
   LocalEstampa,
   TipoEstampa,
 } from '../types/estamparia';
+import { formatarDescricaoItemOS } from './catalogoProdutos';
 
 export const FATOR_PLUS_SIZE = 1.3;
 export const MARGEM_SUGERIDA_PADRAO = 0.4; // 40% sobre venda
@@ -438,8 +439,13 @@ export function gerarComprovanteWhatsAppOS(
   ].filter(Boolean);
 
   for (const item of pedido.itens) {
+    const desc = item.categoria ? formatarDescricaoItemOS(item) : item.produto_grade;
+    const prefixo =
+      item.categoria && item.categoria !== 'brindes_grafica'
+        ? `• ${desc}`
+        : `• ${item.quantidade}x ${desc}`;
     linhas.push(
-      `• ${item.quantidade}x ${item.produto_grade} — ${formatBRL(item.valor_unitario)}/un = *${formatBRL(item.subtotal)}*`
+      `${prefixo} — ${formatBRL(item.valor_unitario)}/un = *${formatBRL(item.subtotal)}*`
     );
   }
 

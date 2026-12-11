@@ -1,3 +1,17 @@
+export type TamanhoInfantil = '01' | '02' | '04' | '06' | '08' | '10' | '12' | '14' | '16';
+
+export type TamanhoAdulto = 'PP' | 'P' | 'M' | 'G' | 'GG' | 'EG' | 'G1' | 'G2' | 'G3';
+
+export type TamanhoVestuario = TamanhoInfantil | TamanhoAdulto;
+
+export type GradeQuantidades = Partial<Record<TamanhoVestuario, number>>;
+
+export type ProductCategory =
+  | 'vestuario_infantil'
+  | 'vestuario_adulto'
+  | 'moletom'
+  | 'brindes_grafica';
+
 export type TamanhoGrade = 'P' | 'M' | 'G' | 'GG' | 'G1';
 
 export type GradeCamisetas = Record<TamanhoGrade, number>;
@@ -30,6 +44,11 @@ export interface CoresPeca {
 
 export interface ItemPedidoOS {
   id: string;
+  categoria?: ProductCategory;
+  modelo?: string;
+  descricao_livre?: string;
+  especificacao?: string;
+  grade_tamanhos?: GradeQuantidades;
   quantidade: number;
   produto_grade: string;
   valor_unitario: number;

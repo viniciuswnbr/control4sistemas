@@ -7,7 +7,6 @@ import {
   Ruler,
   Save,
   Tag,
-  Trash2,
   TrendingUp,
   X,
 } from 'lucide-react';
@@ -32,6 +31,8 @@ import {
   obterCustoEstampaUnitario,
 } from '../utils/estampariaCalc';
 import { CamisetaLocalVisual } from './CamisetaLocalVisual';
+import { ItemPedidoEditor } from './ItemPedidoEditor';
+import { criarItemCatalogo } from '../utils/catalogoProdutos';
 
 interface TabOrdemServicoProps {
   proximoNumeroOS: number;
@@ -102,14 +103,14 @@ export function TabOrdemServico({
   const [costureira, setCostureira] = useState<string>('');
 
   // Tabela dinâmica de itens
-  const [itens, setItens] = useState<ItemPedidoOS[]>([
-    {
+  const [itens, setItens] = useState<ItemPedidoOS[]>(() => [
+    criarItemCatalogo({
       id: 'item-init-1',
-      quantidade: 20,
-      produto_grade: 'Camiseta Personalizada (P ao G)',
+      categoria: 'vestuario_adulto',
+      modelo: 'Camiseta',
+      grade_tamanhos: { P: 4, M: 8, G: 6, GG: 2 },
       valor_unitario: 42.0,
-      subtotal: 840.0,
-    },
+    }),
   ]);
 
   // Financeiro do Pedido
@@ -175,31 +176,17 @@ export function TabOrdemServico({
   const adicionarItem = () => {
     setItens((prev) => [
       ...prev,
-      {
-        id: `item-${Date.now()}-${Math.random()}`,
-        quantidade: 10,
-        produto_grade: 'Camiseta Personalizada (GG / G1)',
-        valor_unitario: 48.0,
-        subtotal: 480.0,
-      },
+      criarItemCatalogo({
+        categoria: 'vestuario_adulto',
+        modelo: 'Camiseta',
+        grade_tamanhos: {},
+        valor_unitario: 42.0,
+      }),
     ]);
   };
 
-  const atualizarItem = (
-    id: string,
-    campo: 'quantidade' | 'produto_grade' | 'valor_unitario',
-    valor: string | number
-  ) => {
-    setItens((prev) =>
-      prev.map((item) => {
-        if (item.id !== id) return item;
-        const atualizado = { ...item, [campo]: valor };
-        const qtd = Math.max(0, Number(atualizado.quantidade) || 0);
-        const unit = Math.max(0, Number(atualizado.valor_unitario) || 0);
-        atualizado.subtotal = Math.round((qtd * unit + Number.EPSILON) * 100) / 100;
-        return atualizado;
-      })
-    );
+  const atualizarItem = (id: string, atualizado: ItemPedidoOS) => {
+    setItens((prev) => prev.map((item) => (item.id === id ? atualizado : item)));
   };
 
   const removerItem = (id: string) => {
@@ -236,6 +223,21 @@ export function TabOrdemServico({
         embalada: false,
       };
 
+      const gradeLegada = itens.reduce(
+        (acc, it) => {
+          const g = it.grade_tamanhos;
+          if (g) {
+            acc.P += g.P || 0;
+            acc.M += g.M || 0;
+            acc.G += g.G || 0;
+            acc.GG += g.GG || 0;
+            acc.G1 += g.G1 || 0;
+          }
+          return acc;
+        },
+        { P: 0, M: 0, G: 0, GG: 0, G1: 0 }
+      );
+
       const pedidoSalvo = await onSalvarOS(
         {
           cliente_nome: clienteNome.trim(),
@@ -243,13 +245,7 @@ export function TabOrdemServico({
           status: statusInicial,
           data_pedido: dataPedido,
           data_entrega: dataEntrega || null,
-          grade: {
-            P: 0,
-            M: margem.total_pecas,
-            G: 0,
-            GG: 0,
-            G1: 0,
-          },
+          grade: gradeLegada,
           brindes: [],
           custo_malha_kg: 43.09,
           rendimento_kg: 4.5,
@@ -676,77 +672,16 @@ export function TabOrdemServico({
           </button>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {itens.map((item, idx) => (
-            <div
+            <ItemPedidoEditor
               key={item.id}
-              className="rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-2"
-            >
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={item.produto_grade}
-                  onChange={(e) => atualizarItem(item.id, 'produto_grade', e.target.value)}
-                  placeholder={`Produto / Grade #${idx + 1}`}
-                  className="flex-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-[#0284C7] focus:outline-none"
-                />
-                {itens.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => removerItem(item.id)}
-                    aria-label="Remover item"
-                    className="p-1.5 text-slate-400 hover:text-red-600"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-              <div className="grid grid-cols-3 gap-2 items-end">
-                <label className="block">
-                  <span className="text-[10px] font-semibold text-slate-500">Qtd</span>
-                  <input
-                    type="number"
-                    min={0}
-                    inputMode="numeric"
-                    value={item.quantidade || ''}
-                    onChange={(e) =>
-                      atualizarItem(
-                        item.id,
-                        'quantidade',
-                        parseInt(e.target.value || '0', 10) || 0
-                      )
-                    }
-                    className="mt-0.5 w-full rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-[#082F49] focus:border-[#0284C7] focus:outline-none"
-                  />
-                </label>
-                <label className="block">
-                  <span className="text-[10px] font-semibold text-slate-500">
-                    Valor Unit. (R$)
-                  </span>
-                  <input
-                    type="number"
-                    step="0.5"
-                    min={0}
-                    inputMode="decimal"
-                    value={item.valor_unitario || ''}
-                    onChange={(e) =>
-                      atualizarItem(
-                        item.id,
-                        'valor_unitario',
-                        parseFloat(e.target.value) || 0
-                      )
-                    }
-                    className="mt-0.5 w-full rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-[#082F49] focus:border-[#0284C7] focus:outline-none"
-                  />
-                </label>
-                <div className="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 text-right">
-                  <span className="text-[10px] text-slate-400 block">Subtotal</span>
-                  <span className="text-xs font-extrabold text-[#082F49]">
-                    {formatBRL(item.subtotal)}
-                  </span>
-                </div>
-              </div>
-            </div>
+              item={item}
+              index={idx}
+              canRemove={itens.length > 1}
+              onChange={(atualizado) => atualizarItem(item.id, atualizado)}
+              onRemove={() => removerItem(item.id)}
+            />
           ))}
         </div>
 

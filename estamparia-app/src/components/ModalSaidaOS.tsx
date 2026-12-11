@@ -19,6 +19,12 @@ import {
   gerarComprovanteWhatsAppOS,
 } from '../utils/estampariaCalc';
 import { CamisetaLocalVisual } from './CamisetaLocalVisual';
+import {
+  CATALOGO_PRODUTOS,
+  GRADE_TODAS_ORDENADAS,
+  formatarDescricaoItemOS,
+  getNomeProdutoItem,
+} from '../utils/catalogoProdutos';
 
 interface ModalSaidaOSProps {
   pedido: EstampariaPedido;
@@ -194,20 +200,36 @@ export function ModalSaidaOS({
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {pedido.itens.map((item) => (
-                        <tr key={item.id}>
-                          <td className="py-2 px-2.5 font-bold text-slate-900">
-                            {item.quantidade}
-                          </td>
-                          <td className="py-2 px-2 text-slate-700">{item.produto_grade}</td>
-                          <td className="py-2 px-2 text-right text-slate-600">
-                            {formatBRL(item.valor_unitario)}
-                          </td>
-                          <td className="py-2 px-2.5 text-right font-bold text-slate-900">
-                            {formatBRL(item.subtotal)}
-                          </td>
-                        </tr>
-                      ))}
+                      {pedido.itens.map((item) => {
+                        const temCat = Boolean(item.categoria);
+                        const cfg = item.categoria ? CATALOGO_PRODUTOS[item.categoria] : null;
+                        const descFormatada = temCat
+                          ? formatarDescricaoItemOS(item)
+                          : item.produto_grade;
+                        return (
+                          <tr key={item.id}>
+                            <td className="py-2 px-2.5 font-bold text-slate-900 align-top">
+                              {item.quantidade}
+                            </td>
+                            <td className="py-2 px-2 text-slate-700">
+                              <span className="font-semibold text-slate-900 block">
+                                {descFormatada}
+                              </span>
+                              {cfg && (
+                                <span className="text-[10px] font-medium text-slate-400">
+                                  {cfg.label}
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2 px-2 text-right text-slate-600 align-top">
+                              {formatBRL(item.valor_unitario)}
+                            </td>
+                            <td className="py-2 px-2.5 text-right font-bold text-slate-900 align-top">
+                              {formatBRL(item.subtotal)}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -396,20 +418,57 @@ export function ModalSaidaOS({
                 {/* GRADE / ITENS (SEM VALORES) */}
                 <div className="rounded-xl border border-slate-200 overflow-hidden">
                   <div className="bg-slate-100 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-600">
-                    Quantidades & Grade
+                    Quantidades & Grade Discriminada
                   </div>
                   <div className="divide-y divide-slate-100">
-                    {pedido.itens.map((item) => (
-                      <div
-                        key={item.id}
-                        className="px-3 py-2 flex items-center justify-between text-xs"
-                      >
-                        <span className="font-medium text-slate-800">{item.produto_grade}</span>
-                        <span className="font-extrabold text-[#082F49] bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-0.5">
-                          {item.quantidade} un
-                        </span>
-                      </div>
-                    ))}
+                    {pedido.itens.map((item) => {
+                      const cfg = item.categoria ? CATALOGO_PRODUTOS[item.categoria] : null;
+                      const tamanhosAtivos =
+                        cfg?.temGrade && item.grade_tamanhos
+                          ? GRADE_TODAS_ORDENADAS.filter(
+                              (t) => (item.grade_tamanhos?.[t] || 0) > 0
+                            )
+                          : [];
+
+                      return (
+                        <div key={item.id} className="px-3 py-2.5 space-y-1.5 text-xs">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              {cfg && (
+                                <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-500 mr-1.5">
+                                  {cfg.label}
+                                </span>
+                              )}
+                              <span className="font-bold text-slate-900">
+                                {cfg ? getNomeProdutoItem(item) : item.produto_grade}
+                              </span>
+                              {cfg && !cfg.temGrade && item.especificacao?.trim() && (
+                                <p className="text-[11px] text-slate-500 mt-0.5">
+                                  Espec.: {item.especificacao}
+                                </p>
+                              )}
+                            </div>
+                            <span className="shrink-0 font-extrabold text-[#082F49] bg-sky-50 border border-sky-200 rounded-lg px-2.5 py-0.5">
+                              {item.quantidade} un.
+                            </span>
+                          </div>
+
+                          {tamanhosAtivos.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                              {tamanhosAtivos.map((tam) => (
+                                <span
+                                  key={tam}
+                                  className="inline-flex items-center gap-1 rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 text-[11px] font-bold text-[#082F49]"
+                                >
+                                  <span className="text-slate-500">{tam}:</span>
+                                  <span>{item.grade_tamanhos?.[tam]}</span>
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 

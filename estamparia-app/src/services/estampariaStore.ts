@@ -9,6 +9,7 @@ import type {
   StatusPedido,
 } from '../types/estamparia';
 import { DEFAULT_INSUMOS_CONFIG } from '../utils/estampariaCalc';
+import { criarItemCatalogo } from '../utils/catalogoProdutos';
 
 const SUPABASE_URL =
   import.meta.env.VITE_SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
@@ -139,16 +140,16 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         status: 'producao',
         data_pedido: formatDateOffset(-2),
         data_entrega: formatDateOffset(4),
-        grade: { P: 4, M: 10, G: 10, GG: 4, G1: 2 },
+        grade: { P: 1, M: 2, G: 2, GG: 0, G1: 0 },
         brindes: [],
         custo_malha_kg: 43.09,
         rendimento_kg: 4.5,
-        custo_producao_total: 629.4,
-        valor_venda_total: 1260.0,
-        valor_pago: 630.0,
+        custo_producao_total: 495.0,
+        valor_venda_total: 988.0,
+        valor_pago: 494.0,
         created_at: new Date().toISOString(),
         tecido: 'PV',
-        gola: 'V',
+        gola: 'Careca',
         cores_peca: {
           corpo: 'Azul Marinho',
           manga: 'Branca',
@@ -160,20 +161,35 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         obs_costura: 'Gola V mais fechada (padrão atletica) e aumentar 2 dedos no comprimento da barra.',
         costureira: 'Dona Sônia',
         itens: [
-          {
+          criarItemCatalogo({
             id: 'seed-item-1',
-            quantidade: 24,
-            produto_grade: 'Camiseta Raglan PV (P ao G)',
-            valor_unitario: 40.0,
-            subtotal: 960.0,
-          },
-          {
+            categoria: 'vestuario_adulto',
+            modelo: 'Camiseta',
+            grade_tamanhos: { P: 1, M: 2, G: 2, G2: 1 },
+            valor_unitario: 42.0,
+          }),
+          criarItemCatalogo({
             id: 'seed-item-2',
-            quantidade: 6,
-            produto_grade: 'Camiseta Raglan PV (GG / G1)',
-            valor_unitario: 50.0,
-            subtotal: 300.0,
-          },
+            categoria: 'vestuario_infantil',
+            modelo: 'Camiseta',
+            grade_tamanhos: { '06': 2, '08': 3, '10': 2 },
+            valor_unitario: 38.0,
+          }),
+          criarItemCatalogo({
+            id: 'seed-item-3',
+            categoria: 'moletom',
+            modelo: 'Moletom com Capuz e Bolso Canguru',
+            grade_tamanhos: { '12': 1, G2: 1 },
+            valor_unitario: 95.0,
+          }),
+          criarItemCatalogo({
+            id: 'seed-item-4',
+            categoria: 'brindes_grafica',
+            modelo: 'Caneca',
+            especificacao: 'Porcelana 325ml',
+            quantidade: 10,
+            valor_unitario: 28.0,
+          }),
         ],
         forma_pagamento: 'Pix',
         checklist_producao: {
@@ -200,9 +216,9 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         brindes: [],
         custo_malha_kg: 43.09,
         rendimento_kg: 4.5,
-        custo_producao_total: 370.0,
-        valor_venda_total: 840.0,
-        valor_pago: 420.0,
+        custo_producao_total: 420.0,
+        valor_venda_total: 960.0,
+        valor_pago: 480.0,
         created_at: new Date().toISOString(),
         tecido: 'Dry',
         gola: 'Careca',
@@ -217,13 +233,21 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         obs_costura: 'Manga corte reto tradicional. Conferir costura reforçada no ombro.',
         costureira: 'Dona Maria',
         itens: [
-          {
-            id: 'seed-item-3',
-            quantidade: 20,
-            produto_grade: 'Camiseta Dry Fit Treino (P ao GG)',
+          criarItemCatalogo({
+            id: 'seed-item-5',
+            categoria: 'vestuario_adulto',
+            modelo: 'Regata',
+            grade_tamanhos: { P: 3, M: 7, G: 6, GG: 4 },
             valor_unitario: 42.0,
-            subtotal: 840.0,
-          },
+          }),
+          criarItemCatalogo({
+            id: 'seed-item-6',
+            categoria: 'brindes_grafica',
+            modelo: 'Banner',
+            especificacao: 'Lona 90x120cm',
+            quantidade: 1,
+            valor_unitario: 120.0,
+          }),
         ],
         forma_pagamento: 'Cartão',
         checklist_producao: {
@@ -268,7 +292,7 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         tipo: 'entrada',
         categoria: 'Venda Pedido',
         descricao: 'Sinal OS #101 — Atlética Engenharia Vale',
-        valor: 630.0,
+        valor: 494.0,
         data_lancamento: formatDateOffset(-2),
         created_at: new Date().toISOString(),
       },
@@ -279,7 +303,7 @@ function buildSeedSnapshot(slug: string): LocalSnapshot {
         tipo: 'entrada',
         categoria: 'Venda Pedido',
         descricao: 'Sinal OS #102 — CrossFit Taubaté Box',
-        valor: 420.0,
+        valor: 480.0,
         data_lancamento: formatDateOffset(-5),
         created_at: new Date().toISOString(),
       },

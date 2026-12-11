@@ -15,6 +15,7 @@ import type {
   StatusPedido,
 } from '../types/estamparia';
 import { formatBRL, formatDataBR } from '../utils/estampariaCalc';
+import { formatarDescricaoItemOS } from '../utils/catalogoProdutos';
 
 interface TabPedidosProps {
   pedidos: EstampariaPedido[];
@@ -176,6 +177,20 @@ export function TabPedidos({
                     {formatDataBR(pedido.data_entrega)}
                   </span>
                 </div>
+
+                {/* ITENS DO PEDIDO */}
+                {pedido.itens && pedido.itens.length > 0 && (
+                  <div className="rounded-xl bg-slate-50/80 border border-slate-200/80 px-3 py-2 space-y-1">
+                    {pedido.itens.map((item) => (
+                      <p
+                        key={item.id}
+                        className="text-[11px] font-semibold text-slate-700 leading-snug"
+                      >
+                        • {item.categoria ? formatarDescricaoItemOS(item) : `${item.quantidade}x ${item.produto_grade}`}
+                      </p>
+                    ))}
+                  </div>
+                )}
 
                 {/* ALERTA DE COSTURA SE HOUVER */}
                 {pedido.obs_costura && pedido.obs_costura.trim() !== '' && (
