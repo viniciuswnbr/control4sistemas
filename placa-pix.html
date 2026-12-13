@@ -287,6 +287,18 @@
               <span class="text-xs text-emerald-700 font-medium">Pronta para baixar ou imprimir em A4</span>
             </div>
 
+            <div class="no-print max-w-md mx-auto mb-4">
+              <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2" data-i18n-skip>Modelo da placa</span>
+              <div id="pix-model-selector" class="grid grid-cols-2 sm:grid-cols-3 gap-2" role="group" aria-label="Modelo da placa">
+                <button type="button" data-model="premium-dark" aria-pressed="true" class="pix-model-btn rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold bg-slate-900 text-white">Premium Dark</button>
+                <button type="button" data-model="pix-teal" aria-pressed="false" class="pix-model-btn rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold bg-white text-slate-700">Pix Teal</button>
+                <button type="button" data-model="minimal" aria-pressed="false" class="pix-model-btn rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold bg-white text-slate-700">Minimal</button>
+                <button type="button" data-model="com-passos" aria-pressed="false" class="pix-model-btn rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold bg-white text-slate-700">Com Passos</button>
+                <button type="button" data-model="classic" aria-pressed="false" class="pix-model-btn rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold bg-white text-slate-700">Clássico</button>
+              </div>
+              <p class="mt-2 text-[11px] text-slate-500">Cor principal e logo valem para o modelo Clássico.</p>
+            </div>
+
             <div class="print-cut-frame w-full max-w-md mx-auto">
               <canvas
                 id="pix-plaque-canvas"
