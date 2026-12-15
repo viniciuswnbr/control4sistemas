@@ -7,3 +7,4 @@ node_modules/
 produto/
 public/kits/*
 !public/kits/README.md
+preview/factory/
