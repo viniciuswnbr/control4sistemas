@@ -306,7 +306,7 @@
 
         <div data-cw-gallery data-default-index="1" tabindex="0" aria-label="Central Multi-WhatsApp example gallery" class="rounded-2xl border border-slate-800 bg-slate-900/85 p-3 sm:p-5 shadow-2xl focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
           <!-- Clickable tabs + thumbnails -->
-          <div role="tablist" aria-label="Select screenshot" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4">
+          <div role="tablist" aria-label="Select screenshot" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4">
             <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
               <img src="/public/central-whatsapp-exemplo-01-sidebar.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-[#0b141a] shrink-0" loading="lazy" decoding="async" />
               <span class="min-w-0">
@@ -336,6 +336,16 @@
               <span class="min-w-0">
                 <span class="block font-mono text-[10px] font-semibold text-emerald-400">04 / Version</span>
                 <span class="block font-semibold leading-snug">About Control4 modal</span>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <span class="relative w-12 h-9 sm:w-14 sm:h-10 rounded-md overflow-hidden border border-emerald-500/50 bg-[#0b141a] shrink-0 flex items-center justify-center">
+                <img src="/public/central-whatsapp-video-poster.png" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-75" loading="lazy" decoding="async" />
+                <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center text-white text-xs font-bold drop-shadow">&#9654;</span>
+              </span>
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">05 / Video</span>
+                <span class="block font-semibold leading-snug">25s app preview (PT-BR)</span>
               </span>
             </button>
           </div>
@@ -387,6 +397,20 @@
                 decoding="async"
               />
             </div>
+
+            <div data-gallery-slide hidden aria-hidden="true" data-title="5. Faithful 25s app preview video (PT-BR captions)" data-caption="Direct recording of the real v0.3.0 interface with fictional data: live unread badges, Ctrl+1..9 quick switching, manual sleep mode to save RAM, and pricing at R$ 147 + R$ 47/mo." class="hidden p-2 sm:p-4 items-center justify-center min-h-[220px] sm:min-h-[500px] lg:min-h-[560px]">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="/public/central-whatsapp-video-poster.png"
+                aria-label="Central Multi-WhatsApp v0.3.0 preview video showing department sidebar, live badges, Ctrl+1..9 shortcuts, and fictional chat"
+                class="max-h-[480px] sm:max-h-[540px] w-full rounded-lg border border-emerald-500/30 shadow-2xl bg-[#0b141a]"
+              >
+                <source src="/public/central-whatsapp-demo.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
           </div>
 
           <!-- Indicators & mobile swipe hint -->
@@ -396,6 +420,7 @@
               <button type="button" data-gallery-dot aria-label="Go to screenshot 2 (Main)" aria-current="true" class="cursor-pointer h-2.5 w-7 rounded-full bg-emerald-400 transition-all"></button>
               <button type="button" data-gallery-dot aria-label="Go to screenshot 3" aria-current="false" class="cursor-pointer h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all"></button>
               <button type="button" data-gallery-dot aria-label="Go to screenshot 4" aria-current="false" class="cursor-pointer h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all"></button>
+              <button type="button" data-gallery-dot aria-label="Go to demo video 5" aria-current="false" class="cursor-pointer h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all"></button>
             </div>
             <span class="sm:hidden text-[11px] font-mono text-slate-400">Swipe image &harr;</span>
           </div>

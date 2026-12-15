@@ -32,6 +32,12 @@
         slide.classList.toggle('hidden', !active);
         slide.classList.toggle('flex', active);
         slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (!active) {
+          var vid = slide.querySelector('video');
+          if (vid && !vid.paused) {
+            vid.pause();
+          }
+        }
       });
 
       thumbs.forEach(function (thumb, idx) {
