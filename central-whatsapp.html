@@ -300,15 +300,26 @@
               </ul>
             </div>
 
-            <div class="mt-8">
-              <button
-                type="button"
-                data-checkout-plan="mensal"
+            <div class="mt-8 space-y-2.5">
+              <a
+                href="https://pay.hotmart.com/S108971490D"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-checkout-plan="setup"
                 class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors cursor-pointer"
               >
-                Assinar Setup R$ 147 + R$ 47/mês &rarr;
-              </button>
-              <p data-checkout-note="mensal" class="mt-2.5 text-center text-xs text-slate-400"></p>
+                1. Pagar Setup / Ativação R$ 147 &rarr;
+              </a>
+              <a
+                href="https://pay.hotmart.com/U108971654G"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-checkout-plan="mensal"
+                class="w-full inline-flex items-center justify-center rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-5 py-3 text-sm font-bold text-emerald-200 hover:bg-emerald-500 hover:text-slate-950 transition-colors cursor-pointer"
+              >
+                2. Assinar Mensalidade R$ 47/mês &rarr;
+              </a>
+              <p data-checkout-note="setup" class="pt-1 text-center text-xs text-slate-400"></p>
             </div>
           </div>
 
@@ -349,13 +360,15 @@
             </div>
 
             <div class="mt-8">
-              <button
-                type="button"
+              <a
+                href="https://pay.hotmart.com/X108971735P"
+                target="_blank"
+                rel="noopener noreferrer"
                 data-checkout-plan="anual"
                 class="w-full inline-flex items-center justify-center rounded-xl border border-sky-500/60 bg-sky-500/15 px-5 py-3.5 text-sm font-bold text-sky-200 hover:bg-sky-500 hover:text-slate-950 transition-colors cursor-pointer"
               >
                 Garantir 12 Meses por R$ 697 &rarr;
-              </button>
+              </a>
               <p data-checkout-note="anual" class="mt-2.5 text-center text-xs text-slate-400"></p>
             </div>
           </div>
@@ -495,16 +508,17 @@
 
         var hasHotmart = typeof rawUrl === 'string' && rawUrl.indexOf('https://pay.hotmart.com/') === 0;
         if (hasHotmart) {
+          btn.setAttribute('href', rawUrl);
           if (note) note.textContent = 'Checkout seguro via Hotmart • Entrega automática no pós-compra.';
           btn.addEventListener('click', function () {
             if (typeof gtag === 'function') {
               gtag('event', 'begin_checkout', { item_id: 'central-whatsapp-' + planKey });
             }
-            window.open(rawUrl, '_blank', 'noopener,noreferrer');
           });
         } else {
           if (note) note.textContent = 'Link Hotmart configurável • Atendimento direto no WhatsApp enquanto o checkout é vinculado.';
-          btn.addEventListener('click', function () {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
             if (typeof gtag === 'function') {
               gtag('event', 'whatsapp_checkout_fallback', { item_id: 'central-whatsapp-' + planKey });
             }
@@ -515,9 +529,14 @@
       }
 
       bindCheckoutButton(
+        'setup',
+        cfg.setupUrl,
+        'Olá! Quero pagar o Setup/Ativação (R$ 147) da Central Multi-WhatsApp v0.3.0.'
+      );
+      bindCheckoutButton(
         'mensal',
-        cfg.setupMensalUrl,
-        'Olá! Quero ativar a Central Multi-WhatsApp v0.3.0 no plano Setup R$ 147 + R$ 47/mês.'
+        cfg.mensalUrl,
+        'Olá! Quero assinar a mensalidade (R$ 47/mês) da Central Multi-WhatsApp v0.3.0.'
       );
       bindCheckoutButton(
         'anual',
