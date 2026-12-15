@@ -192,8 +192,8 @@
 
     <!-- Plans -->
     <section id="plans" class="py-14 sm:py-20 bg-slate-900/40 border-b border-slate-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
           <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
             Transparent BRL Pricing
           </span>
@@ -205,114 +205,131 @@
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6 items-stretch">
-          <!-- Main Plan -->
-          <div class="rounded-2xl border-2 border-emerald-500/60 bg-slate-900 p-7 flex flex-col justify-between shadow-xl shadow-emerald-500/10">
+        <!-- Subscribe to both: Setup + Monthly side-by-side -->
+        <div class="rounded-2xl border-2 border-emerald-500/60 bg-slate-900 p-6 sm:p-8 shadow-xl shadow-emerald-500/10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-5">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3 py-1 text-xs font-mono font-semibold text-emerald-300">
-                  Main Plan
-                </span>
-                <span class="text-xs font-mono text-slate-400">Setup + Monthly</span>
+              <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3 py-1 text-xs font-mono font-semibold text-emerald-300 mb-2">
+                Get Both &bull; Main Plan
               </div>
-
-              <div class="mt-5">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-3xl sm:text-4xl font-extrabold text-white">R$ 147</span>
-                  <span class="text-sm text-slate-300">(BRL) setup</span>
-                </div>
-                <p class="mt-1 text-base font-bold text-emerald-300">
-                  + R$ 47/mo (BRL) <span class="font-normal text-slate-400 text-sm">(updates &amp; support)</span>
-                </p>
-              </div>
-
-              <ul class="mt-6 space-y-3 text-sm text-slate-200">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-emerald-400 font-bold">&#10003;</span>
-                  <span>Activation + guided onboarding to connect your numbers</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-emerald-400 font-bold">&#10003;</span>
-                  <span>Ongoing updates and direct support if you get stuck</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-emerald-400 font-bold">&#10003;</span>
-                  <span>Automated Hotmart delivery (installer + short tutorial in PT-BR)</span>
-                </li>
-              </ul>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+                Activation R$ 147 + Monthly R$ 47/mo (BRL)
+              </h3>
             </div>
-
-            <div class="mt-8 space-y-2.5">
-              <a
-                href="https://pay.hotmart.com/S108971490D"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-checkout-plan="setup"
-                class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors cursor-pointer"
-              >
-                1. Pay Setup / Activation R$ 147 (BRL) &rarr;
-              </a>
-              <a
-                href="https://pay.hotmart.com/U108971654G"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-checkout-plan="mensal"
-                class="w-full inline-flex items-center justify-center rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-5 py-3 text-sm font-bold text-emerald-200 hover:bg-emerald-500 hover:text-slate-950 transition-colors cursor-pointer"
-              >
-                2. Subscribe Monthly R$ 47/mo (BRL) &rarr;
-              </a>
-              <p data-checkout-note="setup" class="pt-1 text-center text-xs text-slate-400"></p>
+            <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200 max-w-md">
+              <strong class="text-amber-300 block">Important: two separate Hotmart checkouts</strong>
+              To activate this plan, complete <strong>both checkouts below</strong>: the one-time Activation/Setup (R$ 147) and the Monthly subscription (R$ 47/mo).
             </div>
           </div>
 
-          <!-- 12-Month Plan -->
-          <div class="rounded-2xl border border-slate-700 bg-slate-900/90 p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-sky-500/15 border border-sky-500/35 px-3 py-1 text-xs font-mono font-semibold text-sky-300">
-                  12 Months Included
-                </span>
-                <span class="text-xs font-mono text-slate-400">One-time payment</span>
-              </div>
-
-              <div class="mt-5">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-3xl sm:text-4xl font-extrabold text-white">R$ 697</span>
-                  <span class="text-sm text-slate-300">(BRL) one-time</span>
+          <div class="grid md:grid-cols-2 gap-5 items-stretch">
+            <!-- 1. Activation / Setup -->
+            <div class="rounded-xl border border-slate-700 bg-slate-950/70 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                    Checkout 1 of 2
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">One-time fee</span>
                 </div>
-                <p class="mt-1 text-sm text-sky-300 font-medium">
-                  12 months of updates and support included
-                </p>
+                <div class="mt-3 flex items-baseline gap-2">
+                  <span class="text-3xl font-extrabold text-white">R$ 147</span>
+                  <span class="text-sm text-slate-300">(BRL) activation / setup</span>
+                </div>
+                <ul class="mt-4 space-y-2 text-sm text-slate-200">
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">&#10003;</span>
+                    <span>Official Windows installer release (v0.3.0)</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">&#10003;</span>
+                    <span>Guided onboarding to connect your numbers</span>
+                  </li>
+                </ul>
               </div>
-
-              <ul class="mt-6 space-y-3 text-sm text-slate-200">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-sky-400 font-bold">&#10003;</span>
-                  <span>Full year with no monthly billing for updates &amp; support</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-sky-400 font-bold">&#10003;</span>
-                  <span>Optional renewal after 1 year (no lifetime tier)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-sky-400 font-bold">&#10003;</span>
-                  <span>Automated Hotmart delivery (installer + onboarding video in PT-BR)</span>
-                </li>
-              </ul>
+              <div class="mt-6">
+                <a
+                  href="https://pay.hotmart.com/S108971490D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-checkout-plan="setup"
+                  class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors cursor-pointer"
+                >
+                  1. Pay Activation R$ 147 (BRL) &rarr;
+                </a>
+                <p data-checkout-note="setup" class="pt-2 text-center text-xs text-slate-400"></p>
+              </div>
             </div>
 
-            <div class="mt-8">
-              <a
-                href="https://pay.hotmart.com/X108971735P"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-checkout-plan="anual"
-                class="w-full inline-flex items-center justify-center rounded-xl border border-sky-500/60 bg-sky-500/15 px-5 py-3.5 text-sm font-bold text-sky-200 hover:bg-sky-500 hover:text-slate-950 transition-colors cursor-pointer"
-              >
-                Get 12 Months for R$ 697 (BRL) &rarr;
-              </a>
-              <p data-checkout-note="anual" class="mt-2.5 text-center text-xs text-slate-400"></p>
+            <!-- 2. Monthly -->
+            <div class="rounded-xl border border-slate-700 bg-slate-950/70 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                    Checkout 2 of 2
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">Monthly subscription</span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                  <span class="text-3xl font-extrabold text-white">R$ 47</span>
+                  <span class="text-sm text-slate-300">/mo (BRL) updates &amp; support</span>
+                </div>
+                <ul class="mt-4 space-y-2 text-sm text-slate-200">
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">&#10003;</span>
+                    <span>Continuous access to new Central releases</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">&#10003;</span>
+                    <span>Direct support if you get stuck</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-6">
+                <a
+                  href="https://pay.hotmart.com/U108971654G"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-checkout-plan="mensal"
+                  class="w-full inline-flex items-center justify-center rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-5 py-3.5 text-sm font-bold text-emerald-200 hover:bg-emerald-500 hover:text-slate-950 transition-colors cursor-pointer"
+                >
+                  2. Subscribe Monthly R$ 47/mo (BRL) &rarr;
+                </a>
+                <p data-checkout-note="mensal" class="pt-2 text-center text-xs text-slate-400"></p>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Alternative: Single 12-Month Plan -->
+        <div class="rounded-2xl border border-slate-700 bg-slate-900/90 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-sky-500/15 border border-sky-500/35 px-3 py-1 text-xs font-mono font-semibold text-sky-300">
+                Single-Plan Alternative &bull; 12 Months Included
+              </span>
+              <span class="text-xs font-mono text-slate-400">1 single checkout (no monthly fee for 1 year)</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-extrabold text-white">R$ 697</span>
+              <span class="text-sm text-slate-300">(BRL) one-time &bull; 12 months of updates and support included</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Prefer a single payment? The 12-month plan replaces activation + monthly billing for 1 full year, with optional renewal after 12 months (no lifetime tier).
+            </p>
+          </div>
+
+          <div class="md:w-72 shrink-0">
+            <a
+              href="https://pay.hotmart.com/X108971735P"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-checkout-plan="anual"
+              class="w-full inline-flex items-center justify-center rounded-xl border border-sky-500/60 bg-sky-500/15 px-5 py-3.5 text-sm font-bold text-sky-200 hover:bg-sky-500 hover:text-slate-950 transition-colors cursor-pointer"
+            >
+              Get Single Plan R$ 697 (BRL) &rarr;
+            </a>
+            <p data-checkout-note="anual" class="mt-2.5 text-center text-xs text-slate-400"></p>
           </div>
         </div>
       </div>

@@ -94,6 +94,10 @@
       "destination": "/central-whatsapp.html"
     },
     {
+      "source": "/central-whatsapp-entrega",
+      "destination": "/central-whatsapp-entrega.html"
+    },
+    {
       "source": "/en/central-whatsapp",
       "destination": "/en/central-whatsapp.html"
     },
