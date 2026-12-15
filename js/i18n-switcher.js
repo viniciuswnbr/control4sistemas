@@ -468,6 +468,7 @@
 
   var EN_DICT = {
     // Shared Nav & Header
+    'nav.news': 'What’s New',
     'nav.bases': 'Ready Bases',
     'nav.portfolio': 'V1 Portfolio',
     'nav.diag': 'Diagnosis',
@@ -479,7 +480,10 @@
     'nav.back_site': 'Back to site',
     'nav.back_catalog': '← Catalog',
 
-    // Index — Hero
+    // Index — Novidades & Hero
+    'idx.news_badge': 'Latest Releases',
+    'idx.news_title': 'What’s New at Control 4',
+    'idx.news_sub': 'Recent product launches, free tools, and catalog updates.',
     'idx.hero_badge': 'Digital Catalog & WhatsApp Orders',
     'idx.hero_h1_html': 'Your online catalog with direct WhatsApp orders — <span class="text-sky-600">zero per-sale fee.</span>',
     'idx.hero_sub_html': 'Create a free preview with your store name in 10 seconds or activate your full storefront for <strong class="text-slate-900">R$ 397 (BRL)</strong> (one-time payment, no mandatory monthly fee).',

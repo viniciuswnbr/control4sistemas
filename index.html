@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -249,7 +249,7 @@
         <!-- Logo -->
         <a
           href="#hero"
-          class="inline-flex items-center gap-2 font-mono text-sm sm:text-base font-bold tracking-wider text-slate-900 focus:outline-none"
+          class="shrink-0 inline-flex items-center gap-2 font-mono text-sm sm:text-base font-bold tracking-wider text-slate-900 focus:outline-none whitespace-nowrap"
           aria-label="Control 4 Sistemas - Ir para o topo"
         >
           <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
@@ -257,33 +257,36 @@
         </a>
 
         <!-- Navegação Desktop -->
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
-          <a href="#bases" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.bases">
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="Navegação principal">
+          <a href="#novidades" class="whitespace-nowrap text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.news">
+            Novidades
+          </a>
+          <a href="#bases" class="whitespace-nowrap text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.bases">
             Bases Prontas
           </a>
-          <a href="#projetos" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.portfolio">
+          <a href="#projetos" class="whitespace-nowrap text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.portfolio">
             Portfólio V1
           </a>
-          <a href="/diagnostico" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.diag">
+          <a href="/diagnostico" class="whitespace-nowrap text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.diag">
             Diagnóstico
           </a>
-          <a href="/calculadora-margem" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.margin">
+          <a href="/calculadora-margem" class="whitespace-nowrap text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.margin">
             Calculadora de Margem
           </a>
-          <a href="/loterias" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.lotteries">
+          <a href="/loterias" class="whitespace-nowrap text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.lotteries">
             Loterias Caixa
           </a>
-          <a href="/parceiros" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.partners">
+          <a href="/parceiros" class="whitespace-nowrap text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.partners">
             Parceiros
           </a>
         </nav>
 
         <!-- CTA Desktop + Botão Mobile -->
-        <div class="flex items-center gap-3">
+        <div class="shrink-0 flex items-center gap-3">
           <a
             href="#contato"
             onclick="registrarConversao('navbar')"
-            class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 transition-colors"
+            class="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-sky-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-700 transition-colors"
           >
             <span data-i18n="nav.quote_cta">Solicitar Orçamento</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -307,6 +310,9 @@
     <!-- Menu Mobile -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white">
       <div class="px-4 py-4 space-y-1.5">
+        <a href="#novidades" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600" data-i18n="nav.news">
+          Novidades
+        </a>
         <a href="#bases" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600">
           Bases Prontas
         </a>
@@ -543,6 +549,32 @@
               </p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3A. SEÇÃO NOVIDADES (LANÇAMENTOS E ATUALIZAÇÕES RECENTES)
+         =================================================================== -->
+    <section id="novidades" data-wa-section="novidades" class="py-12 md:py-16 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              <span data-i18n="idx.news_badge">Lançamentos Recentes</span>
+            </span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900" data-i18n="idx.news_title">
+              Novidades na Control 4
+            </h2>
+            <p class="mt-1.5 text-sm sm:text-base text-slate-600" data-i18n="idx.news_sub">
+              Acompanhe os lançamentos recentes, ferramentas gratuitas e atualizações do catálogo.
+            </p>
+          </div>
+        </div>
+
+        <div id="novidades-grid" class="grid md:grid-cols-3 gap-5">
+          <!-- Renderizado dinamicamente por /config/novidades.js (PT/EN) -->
         </div>
       </div>
     </section>
@@ -3131,6 +3163,7 @@
 
   <!-- Script Principal -->
   <script src="/js/i18n-switcher.js"></script>
+  <script src="/config/novidades.js"></script>
   <script src="/config/products-registry.js"></script>
   <script src="/js/referral-tracker.js"></script>
   <script src="app.js"></script>
