@@ -293,86 +293,118 @@
           </span>
         </div>
 
-        <div data-cw-gallery tabindex="0" aria-label="Galeria de exemplos da Central Multi-WhatsApp" class="rounded-2xl border border-slate-800 bg-slate-900/85 p-3 sm:p-5 shadow-2xl focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
-          <!-- Abas / miniaturas rápidas -->
-          <div role="tablist" aria-label="Selecionar captura" class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
-            <button type="button" role="tab" aria-selected="true" data-gallery-thumb class="rounded-xl border border-emerald-400 bg-slate-800/90 px-3 py-2.5 text-left text-xs font-medium text-white transition-colors">
-              <span class="block font-mono text-[10px] text-emerald-400">01 / Setores</span>
-              Sidebar por setor e RAM
+        <div data-cw-gallery data-default-index="1" tabindex="0" aria-label="Galeria de exemplos da Central Multi-WhatsApp" class="rounded-2xl border border-slate-800 bg-slate-900/85 p-3 sm:p-5 shadow-2xl focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+          <!-- Abas / miniaturas clicáveis -->
+          <div role="tablist" aria-label="Selecionar captura" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4">
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-whatsapp-exemplo-01-sidebar.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-[#0b141a] shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">01 / Setores</span>
+                <span class="block font-semibold leading-snug">Sidebar por setor e RAM</span>
+              </span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:text-white transition-colors">
-              <span class="block font-mono text-[10px] text-emerald-400">02 / Atendimento</span>
-              Conversa fictícia aberta
+            <button type="button" role="tab" aria-selected="true" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-emerald-400 bg-emerald-500/15 px-3 py-2.5 text-left text-xs font-medium text-white ring-2 ring-emerald-400/40 shadow-lg shadow-emerald-500/10 transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-whatsapp-exemplo-02-conversa.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-emerald-400/60 bg-[#0b141a] shrink-0" decoding="async" />
+              <span class="min-w-0">
+                <span class="flex flex-wrap items-center gap-1.5 font-mono text-[10px] font-semibold text-emerald-400">
+                  <span>02 / Atendimento</span>
+                  <span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-emerald-200">Principal</span>
+                </span>
+                <span class="block font-semibold leading-snug">Conversa fictícia aberta</span>
+              </span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:text-white transition-colors">
-              <span class="block font-mono text-[10px] text-emerald-400">03 / Atalhos</span>
-              Troca rápida e badge total
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-whatsapp-exemplo-03-troca.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-[#0b141a] shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">03 / Atalhos</span>
+                <span class="block font-semibold leading-snug">Troca rápida e badge total</span>
+              </span>
             </button>
-            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:text-white transition-colors">
-              <span class="block font-mono text-[10px] text-emerald-400">04 / Versão</span>
-              Tela Sobre Control4
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-whatsapp-exemplo-04-sobre.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-[#0b141a] shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">04 / Versão</span>
+                <span class="block font-semibold leading-snug">Tela Sobre Control4</span>
+              </span>
             </button>
           </div>
 
           <!-- Palco do carrossel -->
-          <div class="relative rounded-xl border border-slate-800 bg-[#0b141a] overflow-hidden">
-            <div data-gallery-slide data-title="1. Barra lateral por setor (Vendas, Suporte, Financeiro, Loja 1 e Loja 2)" data-caption="Exemplo com dados fictícios: 5 números organizados por setor com cores distintas, badges individuais (4, 2, 7, 1), badge total 14 no topo e medidor de RAM por sessão e total (948 MB)." class="p-3 sm:p-5 flex items-center justify-center min-h-[300px] sm:min-h-[420px]">
+          <div data-gallery-stage class="relative rounded-xl border border-slate-800 bg-[#0b141a] overflow-hidden touch-pan-y">
+            <button type="button" data-gallery-prev aria-label="Imagem anterior" class="cursor-pointer absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-slate-600/90 bg-slate-900/90 text-white shadow-lg backdrop-blur-sm flex items-center justify-center hover:bg-emerald-500 hover:text-slate-950 hover:border-emerald-400 active:scale-95 transition-all">
+              <span aria-hidden="true" class="text-base sm:text-lg font-bold leading-none">&lsaquo;</span>
+            </button>
+            <button type="button" data-gallery-next aria-label="Próxima imagem" class="cursor-pointer absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-slate-600/90 bg-slate-900/90 text-white shadow-lg backdrop-blur-sm flex items-center justify-center hover:bg-emerald-500 hover:text-slate-950 hover:border-emerald-400 active:scale-95 transition-all">
+              <span aria-hidden="true" class="text-base sm:text-lg font-bold leading-none">&rsaquo;</span>
+            </button>
+
+            <div data-gallery-slide hidden aria-hidden="true" data-title="1. Barra lateral por setor (Vendas, Suporte, Financeiro, Loja 1 e Loja 2)" data-caption="Exemplo com dados fictícios: 5 números organizados por setor com cores distintas, badges individuais (4, 2, 7, 1), badge total 14 no topo e medidor de RAM por sessão e total (948 MB)." class="hidden p-3 sm:p-5 items-center justify-center min-h-[220px] sm:min-h-[500px] lg:min-h-[560px]">
               <img
                 src="/public/central-whatsapp-exemplo-01-sidebar.png"
                 alt="Exemplo com dados fictícios da barra lateral da Central Multi-WhatsApp v0.3.0 com cinco setores coloridos (Vendas, Suporte, Financeiro, Loja 1 e Loja 2), badges de mensagens não lidas (4, 2, 7 e 1), total 14 no topo e medidor de RAM total de 948 MB"
-                class="max-h-[460px] w-auto max-w-full rounded-lg border border-slate-800 shadow-lg"
+                class="max-h-[400px] sm:max-h-[450px] w-auto max-w-full rounded-lg border border-slate-800 shadow-lg"
                 loading="lazy"
                 decoding="async"
               />
             </div>
 
-            <div data-gallery-slide hidden aria-hidden="true" data-title="2. Conversa aberta em Vendas (atendimento fictício)" data-caption="Exemplo com dados fictícios: cliente fictício perguntando preço de kit e horário de atendimento, com resposta rápida do atendente dentro da janela única do WhatsApp Web oficial." class="hidden p-3 sm:p-5 items-center justify-center min-h-[300px] sm:min-h-[420px]">
+            <div data-gallery-slide aria-hidden="false" data-title="2. Conversa aberta em Vendas (atendimento fictício)" data-caption="Exemplo com dados fictícios: cliente fictício perguntando preço de kit e horário de atendimento, com resposta rápida do atendente dentro da janela única do WhatsApp Web oficial." class="flex p-2 sm:p-4 items-center justify-center min-h-[220px] sm:min-h-[500px] lg:min-h-[560px]">
               <img
                 src="/public/central-whatsapp-exemplo-02-conversa.png"
                 alt="Exemplo com dados fictícios de conversa aberta no setor Vendas da Central Multi-WhatsApp v0.3.0, mostrando cliente perguntando valor de kit e horário de atendimento e resposta do atendente"
-                class="max-h-[460px] w-full object-contain rounded-lg border border-slate-800 shadow-lg"
-                loading="lazy"
+                class="max-h-[480px] sm:max-h-[560px] w-full object-contain rounded-lg border border-emerald-500/30 shadow-2xl"
                 decoding="async"
               />
             </div>
 
-            <div data-gallery-slide hidden aria-hidden="true" data-title="3. Troca rápida com Ctrl+1..9 e badge total no topo" data-caption="Exemplo com dados fictícios: alternância instantânea para Loja 1 via Ctrl+4, badge total 14 no topo e setor Financeiro colocado em espera manual para economizar RAM." class="hidden p-3 sm:p-5 items-center justify-center min-h-[300px] sm:min-h-[420px]">
+            <div data-gallery-slide hidden aria-hidden="true" data-title="3. Troca rápida com Ctrl+1..9 e badge total no topo" data-caption="Exemplo com dados fictícios: alternância instantânea para Loja 1 via Ctrl+4, badge total 14 no topo e setor Financeiro colocado em espera manual para economizar RAM." class="hidden p-3 sm:p-5 items-center justify-center min-h-[220px] sm:min-h-[500px] lg:min-h-[560px]">
               <img
                 src="/public/central-whatsapp-exemplo-03-troca.png"
                 alt="Exemplo com dados fictícios mostrando troca rápida para o setor Loja 1 via atalho Ctrl+4, badge total 14 no topo da barra lateral e sessão Financeiro em espera manual"
-                class="max-h-[460px] w-full object-contain rounded-lg border border-slate-800 shadow-lg"
+                class="max-h-[400px] sm:max-h-[450px] w-full object-contain rounded-lg border border-slate-800 shadow-lg"
                 loading="lazy"
                 decoding="async"
               />
             </div>
 
-            <div data-gallery-slide hidden aria-hidden="true" data-title="4. Tela Sobre Control4 Sistemas (v0.3.0)" data-caption="Exemplo com dados fictícios: janela Sobre oficial da Central WhatsApp v0.3.0 detalhando privacidade local, uso exclusivo do WhatsApp Web oficial e upgrade seguro que preserva logins." class="hidden p-3 sm:p-5 items-center justify-center min-h-[300px] sm:min-h-[420px]">
+            <div data-gallery-slide hidden aria-hidden="true" data-title="4. Tela Sobre Control4 Sistemas (v0.3.0)" data-caption="Exemplo com dados fictícios: janela Sobre oficial da Central WhatsApp v0.3.0 detalhando privacidade local, uso exclusivo do WhatsApp Web oficial e upgrade seguro que preserva logins." class="hidden p-3 sm:p-5 items-center justify-center min-h-[220px] sm:min-h-[500px] lg:min-h-[560px]">
               <img
                 src="/public/central-whatsapp-exemplo-04-sobre.png"
                 alt="Exemplo com dados fictícios exibindo a janela Sobre da Central WhatsApp v0.3.0 da Control4 Sistemas com informações de privacidade local e preservação de logins"
-                class="max-h-[460px] w-full object-contain rounded-lg border border-slate-800 shadow-lg"
+                class="max-h-[400px] sm:max-h-[450px] w-full object-contain rounded-lg border border-slate-800 shadow-lg"
                 loading="lazy"
                 decoding="async"
               />
             </div>
           </div>
 
+          <!-- Indicadores e dica de swipe mobile -->
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2" role="group" aria-label="Indicadores de slide">
+              <button type="button" data-gallery-dot aria-label="Ir para imagem 1" aria-current="false" class="cursor-pointer h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all"></button>
+              <button type="button" data-gallery-dot aria-label="Ir para imagem 2 (Principal)" aria-current="true" class="cursor-pointer h-2.5 w-7 rounded-full bg-emerald-400 transition-all"></button>
+              <button type="button" data-gallery-dot aria-label="Ir para imagem 3" aria-current="false" class="cursor-pointer h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all"></button>
+              <button type="button" data-gallery-dot aria-label="Ir para imagem 4" aria-current="false" class="cursor-pointer h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all"></button>
+            </div>
+            <span class="sm:hidden text-[11px] font-mono text-slate-400">Deslize a imagem &harr;</span>
+          </div>
+
           <!-- Rodapé do carrossel: legenda + controles -->
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span data-gallery-counter class="font-mono text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">1 / 4</span>
-                <h3 data-gallery-title class="text-sm font-semibold text-white">1. Barra lateral por setor (Vendas, Suporte, Financeiro, Loja 1 e Loja 2)</h3>
+                <span data-gallery-counter class="font-mono text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">2 / 4</span>
+                <h3 data-gallery-title class="text-sm font-semibold text-white">2. Conversa aberta em Vendas (atendimento fictício)</h3>
               </div>
               <p data-gallery-caption class="text-xs text-slate-400 leading-relaxed">
-                Exemplo com dados fictícios: 5 números organizados por setor com cores distintas, badges individuais (4, 2, 7, 1), badge total 14 no topo e medidor de RAM por sessão e total (948 MB).
+                Exemplo com dados fictícios: cliente fictício perguntando preço de kit e horário de atendimento, com resposta rápida do atendente dentro da janela única do WhatsApp Web oficial.
               </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-gallery-prev aria-label="Imagem anterior" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:text-white transition-colors">
+              <button type="button" data-gallery-prev aria-label="Imagem anterior" class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:bg-slate-700 hover:text-white active:scale-95 transition-all">
                 &larr; Anterior
               </button>
-              <button type="button" data-gallery-next aria-label="Próxima imagem" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:text-white transition-colors">
+              <button type="button" data-gallery-next aria-label="Próxima imagem" class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:bg-slate-700 hover:text-white active:scale-95 transition-all">
                 Próxima &rarr;
               </button>
             </div>

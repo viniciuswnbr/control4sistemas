@@ -2,14 +2,27 @@
   function initGallery(root) {
     var slides = Array.prototype.slice.call(root.querySelectorAll('[data-gallery-slide]'));
     var thumbs = Array.prototype.slice.call(root.querySelectorAll('[data-gallery-thumb]'));
-    var prevBtn = root.querySelector('[data-gallery-prev]');
-    var nextBtn = root.querySelector('[data-gallery-next]');
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-gallery-dot]'));
+    var prevBtns = Array.prototype.slice.call(root.querySelectorAll('[data-gallery-prev]'));
+    var nextBtns = Array.prototype.slice.call(root.querySelectorAll('[data-gallery-next]'));
+    var stageEl = root.querySelector('[data-gallery-stage]') || root;
     var counterEl = root.querySelector('[data-gallery-counter]');
     var titleEl = root.querySelector('[data-gallery-title]');
     var captionEl = root.querySelector('[data-gallery-caption]');
 
     if (!slides.length) return;
-    var index = 0;
+
+    var rawDefault = parseInt(root.getAttribute('data-default-index') || '1', 10);
+    var defaultIndex = !isNaN(rawDefault) && rawDefault >= 0 && rawDefault < slides.length ? rawDefault : 0;
+    var index = defaultIndex;
+
+    var activeThumbClasses = ['border-emerald-400', 'bg-emerald-500/15', 'text-white', 'ring-2', 'ring-emerald-400/40', 'shadow-lg', 'shadow-emerald-500/10'];
+    var inactiveThumbClasses = ['border-slate-700', 'bg-slate-800/80', 'text-slate-300'];
+
+    function setClasses(el, addList, removeList) {
+      removeList.forEach(function (cls) { el.classList.remove(cls); });
+      addList.forEach(function (cls) { el.classList.add(cls); });
+    }
 
     function render(nextIndex) {
       index = (nextIndex + slides.length) % slides.length;
@@ -20,15 +33,24 @@
         slide.classList.toggle('flex', active);
         slide.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
+
       thumbs.forEach(function (thumb, idx) {
         var active = idx === index;
         thumb.setAttribute('aria-selected', active ? 'true' : 'false');
-        thumb.classList.toggle('border-emerald-400', active);
-        thumb.classList.toggle('bg-slate-800/90', active);
-        thumb.classList.toggle('text-white', active);
-        thumb.classList.toggle('border-slate-800', !active);
-        thumb.classList.toggle('bg-slate-900/70', !active);
-        thumb.classList.toggle('text-slate-400', !active);
+        if (active) {
+          setClasses(thumb, activeThumbClasses, inactiveThumbClasses);
+        } else {
+          setClasses(thumb, inactiveThumbClasses, activeThumbClasses);
+        }
+      });
+
+      dots.forEach(function (dot, idx) {
+        var active = idx === index;
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+        dot.classList.toggle('w-7', active);
+        dot.classList.toggle('bg-emerald-400', active);
+        dot.classList.toggle('w-2.5', !active);
+        dot.classList.toggle('bg-slate-600', !active);
       });
 
       var activeSlide = slides[index];
@@ -37,18 +59,26 @@
       if (captionEl) captionEl.textContent = activeSlide.getAttribute('data-caption') || '';
     }
 
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function () {
+    prevBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
         render(index - 1);
       });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
+    });
+
+    nextBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
         render(index + 1);
       });
-    }
+    });
+
     thumbs.forEach(function (thumb, idx) {
       thumb.addEventListener('click', function () {
+        render(idx);
+      });
+    });
+
+    dots.forEach(function (dot, idx) {
+      dot.addEventListener('click', function () {
         render(idx);
       });
     });
@@ -64,21 +94,26 @@
     });
 
     var touchStartX = null;
-    root.addEventListener('touchstart', function (e) {
+    var touchStartY = null;
+    stageEl.addEventListener('touchstart', function (e) {
       if (e.touches && e.touches.length === 1) {
         touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
       }
     }, { passive: true });
-    root.addEventListener('touchend', function (e) {
-      if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+
+    stageEl.addEventListener('touchend', function (e) {
+      if (touchStartX === null || touchStartY === null || !e.changedTouches || !e.changedTouches.length) return;
       var deltaX = e.changedTouches[0].clientX - touchStartX;
+      var deltaY = e.changedTouches[0].clientY - touchStartY;
       touchStartX = null;
-      if (Math.abs(deltaX) > 40) {
+      touchStartY = null;
+      if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
         render(deltaX < 0 ? index + 1 : index - 1);
       }
     }, { passive: true });
 
-    render(0);
+    render(defaultIndex);
   }
 
   document.querySelectorAll('[data-cw-gallery]').forEach(initGallery);
