@@ -14,7 +14,7 @@
       "text": "#F8FAFC"
     }
   },
-  "updated_at": "2026-12-15T16:29:46-03:00",
+  "updated_at": "2026-12-15T17:54:43-03:00",
   "items": [
     {
       "id": "vitrine-express",
@@ -44,7 +44,7 @@
       "price": "R$ 247",
       "route": "/sistema-por-audio",
       "cta_url": "https://control4sistemas.com.br/sistema-por-audio",
-      "status": "recorded",
+      "status": "scheduled",
       "thumbnail_headline": "SISTEMA POR ÁUDIO",
       "thumbnail_sub": "Seu controle em 24h • Sem mensalidade",
       "narration_text": "Cansado de perder tempo com planilhas travadas ou caderno de papel? Com o Sistema Sob Medida por Áudio da Control 4 Sistemas, você envia um áudio explicando como sua empresa trabalha, e em até 24 horas recebe seu sistema web pronto para celular e computador. Sem mensalidade, com pagamento único de 247 reais. Acesse control4sistemas.com.br e peça o seu hoje.",
@@ -61,11 +61,11 @@
         "Micro SaaS",
         "Automacao Pequenas Empresas"
       ],
-      "youtube_long_id": null,
-      "youtube_long_url": null,
-      "youtube_short_id": null,
-      "youtube_short_url": null,
-      "scheduled_for": null,
+      "youtube_long_id": "KyOs51pAvrw",
+      "youtube_long_url": "https://youtu.be/KyOs51pAvrw",
+      "youtube_short_id": "N84wjUdn36w",
+      "youtube_short_url": "https://youtube.com/shorts/N84wjUdn36w",
+      "scheduled_for": "2026-12-16T11:00:00-03:00",
       "files": {
         "horizontal_raw": "preview/factory/sistema-por-audio-horizontal-raw.mp4",
         "vertical_raw": "preview/factory/sistema-por-audio-vertical-raw.mp4",
@@ -74,7 +74,8 @@
         "narration_mp3": "preview/factory/sistema-por-audio-narration.mp3",
         "narration_srt": "preview/factory/sistema-por-audio-narration.srt",
         "thumbnail_png": "preview/factory/sistema-por-audio-thumb.png"
-      }
+      },
+      "scheduled_short_for": "2026-12-16T13:00:00-03:00"
     },
     {
       "id": "crm-estamparia",
