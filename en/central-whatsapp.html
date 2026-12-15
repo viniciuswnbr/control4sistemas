@@ -284,6 +284,114 @@
       </div>
     </section>
 
+    <!-- Example Gallery with Fictional Data -->
+    <section id="example-gallery" class="py-14 sm:py-16 border-b border-slate-800/80 bg-slate-950/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+              Example Gallery · Fictional Data
+            </span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+              See Central Multi-WhatsApp in action
+            </h2>
+            <p class="mt-2 text-sm text-slate-400">
+              Illustrative <strong class="text-slate-200">v0.3.0</strong> captures (Portuguese UI) populated strictly with fictional departments and test messages — no real customer numbers or chats are shown.
+            </p>
+          </div>
+          <span class="inline-flex items-center self-start sm:self-auto gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-mono text-amber-300">
+            Example with fictional data
+          </span>
+        </div>
+
+        <div data-cw-gallery tabindex="0" aria-label="Central Multi-WhatsApp example gallery" class="rounded-2xl border border-slate-800 bg-slate-900/85 p-3 sm:p-5 shadow-2xl focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+          <!-- Quick tabs -->
+          <div role="tablist" aria-label="Select screenshot" class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+            <button type="button" role="tab" aria-selected="true" data-gallery-thumb class="rounded-xl border border-emerald-400 bg-slate-800/90 px-3 py-2.5 text-left text-xs font-medium text-white transition-colors">
+              <span class="block font-mono text-[10px] text-emerald-400">01 / Departments</span>
+              Sidebar by sector &amp; RAM
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:text-white transition-colors">
+              <span class="block font-mono text-[10px] text-emerald-400">02 / Active Chat</span>
+              Fictional test conversation
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:text-white transition-colors">
+              <span class="block font-mono text-[10px] text-emerald-400">03 / Shortcuts</span>
+              Quick switch &amp; total badge
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:text-white transition-colors">
+              <span class="block font-mono text-[10px] text-emerald-400">04 / Version</span>
+              About Control4 modal
+            </button>
+          </div>
+
+          <!-- Carousel stage -->
+          <div class="relative rounded-xl border border-slate-800 bg-[#0b141a] overflow-hidden">
+            <div data-gallery-slide data-title="1. Department sidebar (Vendas, Suporte, Financeiro, Loja 1 & Loja 2)" data-caption="Example with fictional data: 5 numbers organized by department with distinct colors, per-number unread badges (4, 2, 7, 1), total badge 14 at the top, and per-session + total RAM meter (948 MB)." class="p-3 sm:p-5 flex items-center justify-center min-h-[300px] sm:min-h-[420px]">
+              <img
+                src="/public/central-whatsapp-exemplo-01-sidebar.png"
+                alt="Example with fictional data showing the Central Multi-WhatsApp v0.3.0 sidebar with five color-coded departments (Vendas, Suporte, Financeiro, Loja 1, Loja 2), unread badges (4, 2, 7, 1), top total badge 14, and 948 MB RAM meter"
+                class="max-h-[460px] w-auto max-w-full rounded-lg border border-slate-800 shadow-lg"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div data-gallery-slide hidden aria-hidden="true" data-title="2. Open chat in Vendas (fictional test conversation)" data-caption="Example with fictional data: a fictional customer asking about kit pricing and business hours, with the agent replying inside the official WhatsApp Web single-window view." class="hidden p-3 sm:p-5 items-center justify-center min-h-[300px] sm:min-h-[420px]">
+              <img
+                src="/public/central-whatsapp-exemplo-02-conversa.png"
+                alt="Example with fictional data showing an open conversation in the Vendas department of Central Multi-WhatsApp v0.3.0 with a customer asking price and business hours and an agent reply"
+                class="max-h-[460px] w-full object-contain rounded-lg border border-slate-800 shadow-lg"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div data-gallery-slide hidden aria-hidden="true" data-title="3. Quick switch with Ctrl+1..9 and top total badge" data-caption="Example with fictional data: instant switch to Loja 1 via Ctrl+4, total badge 14 at the top, and Financeiro manually placed in sleep mode to save RAM." class="hidden p-3 sm:p-5 items-center justify-center min-h-[300px] sm:min-h-[420px]">
+              <img
+                src="/public/central-whatsapp-exemplo-03-troca.png"
+                alt="Example with fictional data showing quick switching to Loja 1 via Ctrl+4, top total badge 14, and the Financeiro session in manual sleep mode"
+                class="max-h-[460px] w-full object-contain rounded-lg border border-slate-800 shadow-lg"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div data-gallery-slide hidden aria-hidden="true" data-title="4. About Control4 Sistemas screen (v0.3.0)" data-caption="Example with fictional data: official About dialog of Central WhatsApp v0.3.0 highlighting local privacy, official WhatsApp Web execution, and login-preserving upgrades." class="hidden p-3 sm:p-5 items-center justify-center min-h-[300px] sm:min-h-[420px]">
+              <img
+                src="/public/central-whatsapp-exemplo-04-sobre.png"
+                alt="Example with fictional data showing the About dialog of Central WhatsApp v0.3.0 by Control4 Sistemas detailing local privacy and login-preserving updates"
+                class="max-h-[460px] w-full object-contain rounded-lg border border-slate-800 shadow-lg"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <!-- Carousel footer -->
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span data-gallery-counter class="font-mono text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">1 / 4</span>
+                <h3 data-gallery-title class="text-sm font-semibold text-white">1. Department sidebar (Vendas, Suporte, Financeiro, Loja 1 &amp; Loja 2)</h3>
+              </div>
+              <p data-gallery-caption class="text-xs text-slate-400 leading-relaxed">
+                Example with fictional data: 5 numbers organized by department with distinct colors, per-number unread badges (4, 2, 7, 1), total badge 14 at the top, and per-session + total RAM meter (948 MB).
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-gallery-prev aria-label="Previous screenshot" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:text-white transition-colors">
+                &larr; Prev
+              </button>
+              <button type="button" data-gallery-next aria-label="Next screenshot" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:text-white transition-colors">
+                Next &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Plans -->
     <section id="plans" class="py-14 sm:py-20 bg-slate-900/40 border-b border-slate-800/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
@@ -607,5 +715,6 @@
       );
     })();
   </script>
+  <script src="/js/central-whatsapp-gallery.js" defer></script>
 </body>
 </html>
