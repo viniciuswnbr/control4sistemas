@@ -90,6 +90,14 @@
       "destination": "/sistema-por-audio.html"
     },
     {
+      "source": "/central-whatsapp",
+      "destination": "/central-whatsapp.html"
+    },
+    {
+      "source": "/en/central-whatsapp",
+      "destination": "/en/central-whatsapp.html"
+    },
+    {
       "source": "/duvidas",
       "destination": "/duvidas.html"
     },

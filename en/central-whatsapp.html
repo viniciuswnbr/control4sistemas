@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central Multi-WhatsApp v0.3.0 — Multiple Numbers in One Window | Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Stop losing leads to forgotten messages. Organize each WhatsApp number by name and color in a single Windows app with real-time badges. Official WhatsApp Web, zero ban risk."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/en/central-whatsapp" />
+  <link rel="alternate" hreflang="pt-BR" href="https://control4sistemas.com.br/central-whatsapp" />
+  <link rel="alternate" hreflang="en" href="https://control4sistemas.com.br/en/central-whatsapp" />
+  <link rel="alternate" hreflang="x-default" href="https://control4sistemas.com.br/central-whatsapp" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://control4sistemas.com.br/en/central-whatsapp" />
+  <meta property="og:title" content="Central Multi-WhatsApp v0.3.0 — All Your Numbers in One Window" />
+  <meta
+    property="og:description"
+    content="Never miss a lead again. Separate numbers by name and color without 15 browser windows, with real-time unread badges across all accounts."
+  />
+  <meta property="og:image" content="https://control4sistemas.com.br/public/central-whatsapp-v03.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <script src="/config/central-whatsapp-checkout.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <script>try{localStorage.setItem('control4_lang','en');}catch(_e){}</script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/en#ecossistema-labs" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors shrink-0">
+          &larr; Control 4
+        </a>
+        <span class="h-4 w-px bg-slate-800 shrink-0"></span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300 shrink-0">
+          v0.3.0 • Windows
+        </span>
+        <strong class="text-sm sm:text-base text-white truncate">Central Multi-WhatsApp</strong>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a
+          href="/central-whatsapp"
+          class="inline-flex items-center rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-mono font-semibold text-slate-300 hover:border-sky-400 hover:text-white transition-colors"
+          title="Versão em Português"
+        >
+          PT
+        </a>
+        <a
+          href="#plans"
+          class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+        >
+          View Plans &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Language & Currency Notice -->
+  <div class="border-b border-amber-500/30 bg-amber-500/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 text-xs sm:text-sm text-amber-200 flex flex-wrap items-center justify-between gap-2">
+      <span>
+        <strong>Language &amp; Currency Notice:</strong> The Windows app interface and onboarding tutorials are in <strong>Portuguese (PT-BR)</strong>. All prices are billed in <strong>BRL (R$)</strong>.
+      </span>
+      <span class="font-mono text-[11px] text-amber-300">PT-BR App • BRL Pricing</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-mono font-semibold text-emerald-300">
+              Official WhatsApp Web • No Unofficial API
+            </span>
+            <span class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1 text-xs font-mono text-slate-300">
+              Tested in real pilot
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.12]">
+            Stop losing leads to forgotten messages across 15 browser tabs.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            Bring all your WhatsApp numbers into <strong class="text-white">one clean Windows window</strong>.
+            Label each number by <strong class="text-emerald-300">name and color</strong>, get real-time unread alerts across every account, and switch in 1 second with <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-sky-300">Ctrl+1..9</code>.
+          </p>
+
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>Zero missed leads:</strong> real-time red unread badge per number in the sidebar + total count overlay on the Windows taskbar icon.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>Instant visual separation:</strong> name and color-code each chip (e.g., <em>Sales</em>, <em>Support</em>, <em>Store 2</em>) without juggling 15 browser profiles.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>100% official WhatsApp Web:</strong> isolated sessions per number, no bulk blasting, no unofficial API, and no ban risk.</span>
+            </li>
+          </ul>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <a
+              href="#plans"
+              class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20"
+            >
+              Start for R$ 147 + R$ 47/mo (BRL) &rarr;
+            </a>
+            <a
+              href="#real-ui"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-5 py-3.5 text-sm font-semibold text-slate-200 hover:border-sky-400 hover:text-white transition-colors"
+            >
+              See Real UI (v0.3.0)
+            </a>
+          </div>
+        </div>
+
+        <!-- Real Screenshot -->
+        <div id="real-ui" class="lg:col-span-6">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-3 shadow-2xl">
+            <div class="flex items-center justify-between px-2 pb-2.5 border-b border-slate-800/80 mb-3">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-2 text-xs font-mono text-slate-400">Central Multi-WhatsApp v0.3.0 — Real screenshot (PT-BR UI)</span>
+              </div>
+              <span class="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full">
+                Privacy-safe
+              </span>
+            </div>
+            <img
+              src="/public/central-whatsapp-v03.png"
+              alt="Real screenshot of Central Multi-WhatsApp v0.3.0 showing color-coded numbers, real-time unread badges, RAM meter, and cache cap"
+              class="w-full rounded-xl border border-slate-800 object-cover"
+              loading="eager"
+            />
+            <p class="mt-2.5 px-1 text-xs text-slate-400 leading-relaxed">
+              Actual <strong class="text-slate-200">v0.3.0</strong> capture (Portuguese UI): total unread badge (<strong class="text-rose-300">15</strong>),
+              per-number badges (<strong class="text-rose-300">3</strong> and <strong class="text-rose-300">12</strong>), custom colors,
+              <code class="font-mono text-slate-300">Ctrl+1..9</code> shortcuts, manual sleep toggle, and per-session RAM meter.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section id="plans" class="py-14 sm:py-20 bg-slate-900/40 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Transparent BRL Pricing
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+            Choose your Central Multi-WhatsApp plan
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300">
+            Automated Hotmart delivery (Windows installer + Portuguese onboarding video).
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 items-stretch">
+          <!-- Main Plan -->
+          <div class="rounded-2xl border-2 border-emerald-500/60 bg-slate-900 p-7 flex flex-col justify-between shadow-xl shadow-emerald-500/10">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3 py-1 text-xs font-mono font-semibold text-emerald-300">
+                  Main Plan
+                </span>
+                <span class="text-xs font-mono text-slate-400">Setup + Monthly</span>
+              </div>
+
+              <div class="mt-5">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl sm:text-4xl font-extrabold text-white">R$ 147</span>
+                  <span class="text-sm text-slate-300">(BRL) setup</span>
+                </div>
+                <p class="mt-1 text-base font-bold text-emerald-300">
+                  + R$ 47/mo (BRL) <span class="font-normal text-slate-400 text-sm">(updates &amp; support)</span>
+                </p>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-bold">&#10003;</span>
+                  <span>Activation + guided onboarding to connect your numbers</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-bold">&#10003;</span>
+                  <span>Ongoing updates and direct support if you get stuck</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-bold">&#10003;</span>
+                  <span>Automated Hotmart delivery (installer + short tutorial in PT-BR)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <button
+                type="button"
+                data-checkout-plan="mensal"
+                class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors cursor-pointer"
+              >
+                Get Setup R$ 147 + R$ 47/mo (BRL) &rarr;
+              </button>
+              <p data-checkout-note="mensal" class="mt-2.5 text-center text-xs text-slate-400"></p>
+            </div>
+          </div>
+
+          <!-- 12-Month Plan -->
+          <div class="rounded-2xl border border-slate-700 bg-slate-900/90 p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-sky-500/15 border border-sky-500/35 px-3 py-1 text-xs font-mono font-semibold text-sky-300">
+                  12 Months Included
+                </span>
+                <span class="text-xs font-mono text-slate-400">One-time payment</span>
+              </div>
+
+              <div class="mt-5">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl sm:text-4xl font-extrabold text-white">R$ 697</span>
+                  <span class="text-sm text-slate-300">(BRL) one-time</span>
+                </div>
+                <p class="mt-1 text-sm text-sky-300 font-medium">
+                  12 months of updates and support included
+                </p>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sky-400 font-bold">&#10003;</span>
+                  <span>Full year with no monthly billing for updates &amp; support</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sky-400 font-bold">&#10003;</span>
+                  <span>Optional renewal after 1 year (no lifetime tier)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sky-400 font-bold">&#10003;</span>
+                  <span>Automated Hotmart delivery (installer + onboarding video in PT-BR)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <button
+                type="button"
+                data-checkout-plan="anual"
+                class="w-full inline-flex items-center justify-center rounded-xl border border-sky-500/60 bg-sky-500/15 px-5 py-3.5 text-sm font-bold text-sky-200 hover:bg-sky-500 hover:text-slate-950 transition-colors cursor-pointer"
+              >
+                Get 12 Months for R$ 697 (BRL) &rarr;
+              </button>
+              <p data-checkout-note="anual" class="mt-2.5 text-center text-xs text-slate-400"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post-purchase & Updates -->
+    <section class="py-14 sm:py-16 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-300">
+            Automated Hotmart Delivery
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">
+            Instant download &amp; onboarding video
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Right after Hotmart confirms your payment, you automatically receive the Windows installer (<code class="font-mono text-xs text-slate-200">.exe</code>) and a <strong class="text-white">short onboarding video</strong> (in Portuguese). Support is available if you get stuck.
+          </p>
+
+          <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 space-y-2">
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
+              Windows SmartScreen Notice
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              On first install, Windows may display <em>"Windows protected your PC"</em>. Click
+              <strong class="text-white bg-slate-800 px-1.5 py-0.5 rounded">More info</strong> (<em>Mais informações</em>) &rarr;
+              <strong class="text-emerald-300 bg-slate-800 px-1.5 py-0.5 rounded">Run anyway</strong> (<em>Executar assim mesmo</em>).
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+            Safe In-Place Updates
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">
+            Download the new version and install over the old one
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Whenever a new release is available, simply download the new installer and run it over your existing installation.
+            <strong class="text-white">Your logins and number settings are preserved</strong> (verified in real upgrade testing).
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-white">Note:</strong> updates are installed manually by running the new installer on top of the current version (no silent background auto-update).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Requirements (dedicated section only) -->
+    <section id="requirements" class="py-14 sm:py-16 bg-slate-900/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="mb-8">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-400">
+            System Requirements
+          </span>
+          <h2 class="mt-2 text-2xl font-bold text-white">
+            What your computer needs
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Operating System</div>
+            <div class="mt-1.5 text-lg font-bold text-white">Windows</div>
+            <p class="mt-1 text-xs text-slate-300">Windows 10 or 11 (64-bit) desktop.</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Memory per Active Chip</div>
+            <div class="mt-1.5 text-lg font-bold text-white">~200 MB RAM</div>
+            <p class="mt-1 text-xs text-slate-300">Per awake number. Idle chips can be put to sleep manually.</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Recommended RAM</div>
+            <div class="mt-1.5 text-lg font-bold text-white">8 GB+ RAM</div>
+            <p class="mt-1 text-xs text-slate-300">Recommended for running multiple active numbers smoothly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>Control 4 Sistemas &bull; Central Multi-WhatsApp v0.3.0 (PT-BR App • BRL Pricing)</div>
+      <div class="flex items-center gap-4">
+        <a href="/privacidade" class="hover:text-white transition-colors">Privacy</a>
+        <a href="/termos" class="hover:text-white transition-colors">Terms</a>
+        <a href="/central-whatsapp" class="hover:text-white transition-colors">Português</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cfg = window.CENTRAL_WHATSAPP_CHECKOUT || {};
+      var waNum = cfg.whatsappNumber || '5512988600746';
+
+      function bindCheckoutButton(planKey, rawUrl, messageText) {
+        var btn = document.querySelector('[data-checkout-plan="' + planKey + '"]');
+        var note = document.querySelector('[data-checkout-note="' + planKey + '"]');
+        if (!btn) return;
+
+        var hasHotmart = typeof rawUrl === 'string' && rawUrl.indexOf('https://pay.hotmart.com/') === 0;
+        if (hasHotmart) {
+          if (note) note.textContent = 'Secure Hotmart checkout • Automated delivery after purchase.';
+          btn.addEventListener('click', function () {
+            if (typeof gtag === 'function') {
+              gtag('event', 'begin_checkout', { item_id: 'central-whatsapp-' + planKey });
+            }
+            window.open(rawUrl, '_blank', 'noopener,noreferrer');
+          });
+        } else {
+          if (note) note.textContent = 'Configurable Hotmart link • Direct WhatsApp activation while checkout link is being attached.';
+          btn.addEventListener('click', function () {
+            if (typeof gtag === 'function') {
+              gtag('event', 'whatsapp_checkout_fallback', { item_id: 'central-whatsapp-' + planKey });
+            }
+            var waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(messageText);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+          });
+        }
+      }
+
+      bindCheckoutButton(
+        'mensal',
+        cfg.setupMensalUrl,
+        'Hi! I want to activate Central Multi-WhatsApp v0.3.0 (Setup R$ 147 + R$ 47/mo BRL).'
+      );
+      bindCheckoutButton(
+        'anual',
+        cfg.anual12MesesUrl,
+        'Hi! I want to activate Central Multi-WhatsApp v0.3.0 (12-month plan R$ 697 BRL).'
+      );
+    })();
+  </script>
+</body>
+</html>

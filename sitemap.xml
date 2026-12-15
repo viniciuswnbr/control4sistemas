@@ -997,6 +997,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://control4sistemas.com.br/central-whatsapp</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://control4sistemas.com.br/en/central-whatsapp</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://control4sistemas.com.br/en/crm-express</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
