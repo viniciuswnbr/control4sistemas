@@ -2787,7 +2787,7 @@
       price: 67,
       priceFormatted: 'R$ 67',
       billing: 'Kit Digital • Pagamento único',
-      tagline: 'Modelo pronto de fluxo de caixa, entradas, saídas fixas/variáveis e meta mensal para Excel e Google Sheets.',
+      tagline: 'Fluxo de caixa, entradas, saídas fixas/variáveis, meta mensal e alerta automático de vencimento para Excel e Google Sheets.',
       route: '/planilha-financeira-express',
       checkoutUrl: 'https://pay.hotmart.com/T108891225H',
       hotmartOfferCode: '',
@@ -2795,35 +2795,73 @@
       primaryLabel: 'Simular Lançamento',
       deliverables: [
         'Abas prontas de Entradas, Saídas, Meta Mensal e Resumo Anual',
+        'Alerta visual de contas a vencer e vencidas para não perder prazos',
         'Compatível com Google Sheets e Microsoft Excel',
-        'Entrega do link/arquivo via WhatsApp e e-mail em até 24h',
-        'Garantia do produtor de 7 dias'
+        'Entrega do link/arquivo via WhatsApp e e-mail em até 24h'
       ],
       fields: [
         { id: 'desc', label: 'Descrição', type: 'text', placeholder: 'Ex: Receita Serviços Semana 1', required: true },
-        { id: 'type', label: 'Tipo', type: 'select', options: ['Entrada', 'Saída Fixa', 'Saída Variável'], defaultValue: 'Entrada' },
-        { id: 'amount', label: 'Valor (R$)', type: 'number', defaultValue: 850, step: '10', required: true }
+        { id: 'type', label: 'Tipo', type: 'select', options: ['Entrada', 'Saída Fixa', 'Saída Variável'], defaultValue: 'Saída Fixa' },
+        { id: 'amount', label: 'Valor (R$)', type: 'number', defaultValue: 850, step: '10', required: true },
+        { id: 'dueDate', label: 'Data de Vencimento', type: 'date' },
+        { id: 'status', label: 'Situação', type: 'select', options: ['A vencer', 'Pago'], defaultValue: 'A vencer' }
       ],
       sampleRecords: [
-        { id: 'sample-plf-1', desc: 'Fechamento Contratos Semana 1', type: 'Entrada', amount: 3200 },
-        { id: 'sample-plf-2', desc: 'Aluguel + Internet', type: 'Saída Fixa', amount: 1150 }
+        { id: 'sample-plf-1', desc: 'Fechamento Contratos Semana 1', type: 'Entrada', amount: 3200, dueDate: '2026-12-10', status: 'Pago' },
+        { id: 'sample-plf-2', desc: 'Aluguel + Internet', type: 'Saída Fixa', amount: 1150, dueDate: '2026-12-16', status: 'A vencer' },
+        { id: 'sample-plf-3', desc: 'Fornecedor Embalagens', type: 'Saída Variável', amount: 480, dueDate: '2026-12-12', status: 'A vencer' }
       ],
       computeRecord: function (r) {
         var val = Math.max(0, toNum(r.amount));
-        return { val: val, isIncome: r.type === 'Entrada', badgeText: r.type || 'Entrada', headline: r.desc || 'Lançamento', subline: 'Fluxo de Caixa', highlightValue: brl(val), detailLine: 'Compatível com Excel / Sheets' };
+        var isIncome = r.type === 'Entrada';
+        var isPaid = r.status === 'Pago';
+        var dueStr = String(r.dueDate || '').trim();
+        var alertLabel = isPaid ? 'Pago' : 'Em dia';
+        var isDueAlert = false;
+        if (!isIncome && !isPaid && dueStr) {
+          var todayIso = new Date().toISOString().slice(0, 10);
+          var diffDays = Math.ceil((new Date(dueStr + 'T12:00:00') - new Date(todayIso + 'T12:00:00')) / 86400000);
+          if (diffDays < 0) {
+            alertLabel = 'VENCIDO (' + dueStr + ')';
+            isDueAlert = true;
+          } else if (diffDays <= 3) {
+            alertLabel = 'VENCE EM BREVE (' + dueStr + ')';
+            isDueAlert = true;
+          } else {
+            alertLabel = 'Vence ' + dueStr;
+          }
+        }
+        return {
+          val: val,
+          isIncome: isIncome,
+          isDueAlert: isDueAlert,
+          badgeText: (r.type || 'Entrada') + (isDueAlert ? ' • ' + alertLabel : ''),
+          headline: r.desc || 'Lançamento',
+          subline: dueStr ? 'Vencimento: ' + dueStr + ' • ' + (r.status || 'A vencer') : 'Fluxo de Caixa',
+          highlightValue: brl(val),
+          detailLine: isDueAlert ? '⚠ Alerta de vencimento ativo' : 'Compatível com Excel / Sheets'
+        };
       },
       computeSummary: function (records) {
         var inc = 0;
         var out = 0;
+        var alerts = 0;
         for (var i = 0; i < records.length; i += 1) {
           var c = APPS['planilha-financeira-express'].computeRecord(records[i]);
           if (c.isIncome) inc += c.val;
           else out += c.val;
+          if (c.isDueAlert) alerts += 1;
         }
-        return [{ label: 'Entradas', value: brl(inc), tone: 'emerald' }, { label: 'Saídas', value: brl(out), tone: 'amber' }, { label: 'Saldo', value: brl(inc - out), tone: 'sky' }];
+        return [
+          { label: 'Entradas', value: brl(inc), tone: 'emerald' },
+          { label: 'Saídas', value: brl(out), tone: 'amber' },
+          { label: 'Saldo', value: brl(inc - out), tone: 'sky' },
+          { label: 'Alertas Vencimento', value: String(alerts), tone: alerts > 0 ? 'rose' : 'emerald' }
+        ];
       },
       formatWhatsApp: function (r) {
-        return ['*PLANILHA FINANCEIRA*', (r.desc || '-') + ' (' + (r.type || '-') + ')', 'Valor: *' + brl(r.amount) + '*'].join('\n');
+        var c = APPS['planilha-financeira-express'].computeRecord(r);
+        return ['*PLANILHA FINANCEIRA*', (r.desc || '-') + ' (' + (r.type || '-') + ')', 'Valor: *' + brl(r.amount) + '*', c.subline, c.isDueAlert ? '⚠ ' + c.badgeText : ''].filter(Boolean).join('\n');
       }
     },
 

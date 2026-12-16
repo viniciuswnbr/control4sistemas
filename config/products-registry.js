@@ -16,7 +16,7 @@
       price: 397,
       priceFormatted: 'R$ 397',
       billing: 'Pagamento único • Sem taxa por venda',
-      tagline: 'Catálogo digital com pedidos no WhatsApp, Pix automático e painel próprio em 24h.',
+      tagline: 'Catálogo digital com pedidos no WhatsApp, Pix automático, painel próprio e setup de perfil em 24h.',
       checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=iz12wh6q',
       hotmartOfferCode: 'iz12wh6q',
       testUrl: '/testar',
@@ -24,7 +24,7 @@
       ctaLabel: 'Ativar Vitrine Express',
       isLabs: false,
       deliverables: [
-        'Loja publicada em control4sistemas.com.br/loja/sua-marca',
+        'Loja publicada em control4sistemas.com.br/loja/sua-marca + setup de perfil',
         'Painel Admin com PIN exclusivo + importador rápido de catálogo',
         'Pedidos estruturados direto no WhatsApp + QR Code Pix automático',
         'Garantia Hotmart 7 dias + zero comissão por venda'
@@ -1005,7 +1005,7 @@
       price: 67,
       priceFormatted: 'R$ 67',
       billing: 'Kit Digital • Pagamento único',
-      tagline: 'Modelo pronto de fluxo de caixa, entradas, saídas fixas/variáveis e meta mensal para Excel e Google Sheets.',
+      tagline: 'Fluxo de caixa, entradas, saídas fixas/variáveis, meta mensal e alerta de vencimento para Excel e Google Sheets.',
       checkoutUrl: 'https://pay.hotmart.com/T108891225H',
       hotmartOfferCode: '',
       testUrl: '/planilha-financeira-express',
@@ -1014,9 +1014,9 @@
       isLabs: true,
       deliverables: [
         'Abas prontas de Entradas, Saídas, Meta Mensal e Resumo Anual',
+        'Alerta visual de contas a vencer e vencidas para não perder prazos',
         'Compatível com Google Sheets e Microsoft Excel',
-        'Entrega do link/arquivo via WhatsApp e e-mail em até 24h',
-        'Garantia do produtor de 7 dias'
+        'Entrega do link/arquivo via WhatsApp e e-mail em até 24h'
       ]
     },
     'scripts-whatsapp-express': {

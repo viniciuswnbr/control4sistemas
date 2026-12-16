@@ -20,10 +20,13 @@
       titleEn: 'Central Multi-WhatsApp',
       summaryPt: 'Atendimento multi-atendente no WhatsApp em app desktop: setup R$ 147 + R$ 47/mês ou R$ 697 único.',
       summaryEn: 'Multi-agent WhatsApp desktop desk: R$ 147 setup + R$ 47/mo (BRL) or R$ 697 one-time (BRL).',
-      ctaPt: 'Ver lançamento',
-      ctaEn: 'See launch',
+      ctaPt: 'Ver detalhes',
+      ctaEn: 'See details',
       hrefPt: '/central-whatsapp',
-      hrefEn: '/en/central-whatsapp'
+      hrefEn: '/en/central-whatsapp',
+      buyCtaPt: 'Contratar agora',
+      buyCtaEn: 'Hire now',
+      buyHref: 'https://pay.hotmart.com/S108971490D'
     },
     {
       id: 'placa-pix-5-modelos',
@@ -56,8 +59,8 @@
       summaryEn: 'Explore 53 Express systems and digital catalogs ready to activate with no mandatory monthly fee.',
       ctaPt: 'Explorar vitrine',
       ctaEn: 'Explore catalog',
-      hrefPt: '#ecossistema-labs',
-      hrefEn: '#ecossistema-labs'
+      hrefPt: '#catalogo-completo',
+      hrefEn: '#catalogo-completo'
     }
   ];
 
@@ -98,6 +101,8 @@
       var summary = isEn ? item.summaryEn : item.summaryPt;
       var cta = isEn ? item.ctaEn : item.ctaPt;
       var href = isEn ? (item.hrefEn || item.hrefPt) : item.hrefPt;
+      var buyCta = isEn ? item.buyCtaEn : item.buyCtaPt;
+      var buyHref = item.buyHref || '';
 
       var cardClass = item.highlight
         ? 'group rounded-2xl border-2 border-emerald-500/70 bg-gradient-to-br from-emerald-50/80 via-white to-white p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-emerald-600 transition-all flex flex-col justify-between'
@@ -110,6 +115,21 @@
       var linkClass = item.highlight
         ? 'mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 group-hover:text-emerald-800 transition-colors'
         : 'mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 group-hover:text-sky-700 transition-colors';
+
+      var footerHtml = buyHref
+        ? '<div class="mt-4 flex flex-wrap items-center gap-2">' +
+            '<a href="' + escapeHtml(buyHref) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-emerald-700 transition-colors">' +
+              '<span>' + escapeHtml(buyCta) + '</span>' +
+              '<span aria-hidden="true">&rarr;</span>' +
+            '</a>' +
+            '<a href="' + escapeHtml(href) + '" class="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">' +
+              '<span>' + escapeHtml(cta) + '</span>' +
+            '</a>' +
+          '</div>'
+        : '<a href="' + escapeHtml(href) + '" class="' + linkClass + '">' +
+            '<span>' + escapeHtml(cta) + '</span>' +
+            '<span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>' +
+          '</a>';
 
       return (
         '<article class="' + cardClass + '" data-novidade-id="' + escapeHtml(item.id) + '">' +
@@ -124,10 +144,7 @@
             '<h3 class="text-lg font-extrabold text-slate-900 leading-snug">' + escapeHtml(title) + '</h3>' +
             '<p class="mt-2 text-sm text-slate-600 leading-relaxed">' + escapeHtml(summary) + '</p>' +
           '</div>' +
-          '<a href="' + escapeHtml(href) + '" class="' + linkClass + '">' +
-            '<span>' + escapeHtml(cta) + '</span>' +
-            '<span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>' +
-          '</a>' +
+          footerHtml +
         '</article>'
       );
     }).join('');

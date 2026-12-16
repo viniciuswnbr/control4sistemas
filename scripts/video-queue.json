@@ -298,6 +298,94 @@
         "thumbnail_png": "preview/factory/encomendas-express-thumb.png"
       },
       "scheduled_short_for": "2026-12-22T13:00:00-03:00"
+    },
+    {
+      "id": "planilha-financeira-express",
+      "priority": 9,
+      "name": "Planilha Financeira Inteligente + Alerta de Vencimento",
+      "price": "R$ 67",
+      "route": "/app.html?app=planilha-financeira-express",
+      "cta_url": "https://control4sistemas.com.br/planilha-financeira-express",
+      "status": "pending",
+      "thumbnail_headline": "CAIXA & VENCIMENTOS",
+      "thumbnail_sub": "Fluxo de Caixa + Alerta de Contas",
+      "narration_text": "Caixa sem visibilidade e conta vencendo sem aviso? A Planilha Financeira Inteligente da Control 4 Sistemas organiza entradas, saídas fixas e variáveis, meta mensal e alerta de vencimento em um só lugar. Pagamento único de 67 reais. Teste e garanta em control4sistemas.com.br.",
+      "title_long": "Planilha Financeira Inteligente com Alerta de Vencimento | Control 4 Sistemas",
+      "title_short": "Controle Seu Caixa e Vencimentos Sem Dor de Cabeça! #Shorts",
+      "description_long": "Organize seu fluxo de caixa, entradas, saídas e contas a vencer sem complicação.\n\n✅ Entradas, saídas fixas e variáveis + meta mensal\n✅ Alerta visual de vencimento para não pagar multa\n✅ Pagamento único: R$ 67 (sem mensalidade)\n\n👉 Veja e garanta: https://control4sistemas.com.br/planilha-financeira-express",
+      "description_short": "Caixa organizado e alerta de vencimento por R$ 67 pagamento único! 💰\n👉 https://control4sistemas.com.br/planilha-financeira-express #Shorts",
+      "tags": [
+        "Planilha Financeira",
+        "Fluxo de Caixa",
+        "Alerta de Vencimento",
+        "Control 4 Sistemas"
+      ]
+    },
+    {
+      "id": "calc-pro",
+      "priority": 10,
+      "name": "Calculadora Pro de Precificação",
+      "price": "R$ 67",
+      "route": "/app.html?app=calc-pro",
+      "cta_url": "https://control4sistemas.com.br/calc-pro",
+      "status": "pending",
+      "thumbnail_headline": "PREÇO COM LUCRO REAL",
+      "thumbnail_sub": "Custo, Taxa, Imposto e Margem",
+      "narration_text": "Vender muito e não ver a cor do dinheiro quase sempre é precificação errada. A Calculadora Pro da Control 4 Sistemas calcula o preço ideal considerando custo, embalagem, frete, taxa do cartão ou marketplace, imposto e margem líquida desejada. Pagamento único de 67 reais.",
+      "title_long": "Calculadora de Preço de Venda com Custo, Taxa, Imposto e Margem | Control 4 Sistemas",
+      "title_short": "Pare de Perder Margem nas Taxas e Impostos! #Shorts",
+      "description_long": "Calcule seu preço de venda exato sem perder lucro para taxas de cartão, marketplace ou impostos.\n\n✅ Markup reverso com custo, frete, taxa e imposto\n✅ Lucro líquido real em reais e porcentagem\n✅ Pagamento único: R$ 67\n\n👉 Teste agora: https://control4sistemas.com.br/calc-pro",
+      "description_short": "Descubra o preço certo com custo, taxa, imposto e margem real! 📊\n👉 https://control4sistemas.com.br/calc-pro #Shorts",
+      "tags": [
+        "Calculadora de Preco",
+        "Precificacao",
+        "Margem de Lucro",
+        "Control 4 Sistemas"
+      ]
+    },
+    {
+      "id": "crm-express",
+      "priority": 11,
+      "name": "CRM Leve com Follow-up no WhatsApp",
+      "price": "R$ 247",
+      "route": "/app.html?app=crm-express",
+      "cta_url": "https://control4sistemas.com.br/crm-express",
+      "status": "pending",
+      "thumbnail_headline": "ZERO ORÇAMENTO ESQUECIDO",
+      "thumbnail_sub": "CRM Leve + Follow-up WhatsApp",
+      "narration_text": "Quantos orçamentos você já perdeu só porque esqueceu de responder o cliente? O CRM Express da Control 4 Sistemas organiza cada lead por etapa, mostra os retornos pendentes e gera mensagem de follow-up no WhatsApp em um clique. Pagamento único de 247 reais, sem mensalidade.",
+      "title_long": "CRM Leve com Follow-up em 1 Clique no WhatsApp | Control 4 Sistemas",
+      "title_short": "Nunca Mais Esqueça Um Orçamento no WhatsApp! #Shorts",
+      "description_long": "Acompanhe leads, orçamentos enviados e retornos pendentes sem CRM pesado.\n\n✅ Funil simples: Novo Lead → Orçamento → Negociação → Fechado\n✅ Follow-up pronto no WhatsApp em 1 clique\n✅ Pagamento único: R$ 247 (sem mensalidade)\n\n👉 Teste agora: https://control4sistemas.com.br/crm-express",
+      "description_short": "Orçamento esquecido nunca mais! CRM leve com follow-up no WhatsApp 🚀\n👉 https://control4sistemas.com.br/crm-express #Shorts",
+      "tags": [
+        "CRM WhatsApp",
+        "Follow-up",
+        "Orcamentos",
+        "Control 4 Sistemas"
+      ]
+    },
+    {
+      "id": "estoque-express",
+      "priority": 12,
+      "name": "Estoque Simples com Alerta de Mínimo",
+      "price": "R$ 197",
+      "route": "/app.html?app=estoque-express",
+      "cta_url": "https://control4sistemas.com.br/estoque-express",
+      "status": "pending",
+      "thumbnail_headline": "ESTOQUE SOB CONTROLE",
+      "thumbnail_sub": "Alerta de Mínimo + Capital Parado",
+      "narration_text": "Produto faltando na hora da venda ou dinheiro parado na prateleira? O Estoque Express da Control 4 Sistemas controla entradas, saídas, valor imobilizado e dispara alerta visual automático quando o item atinge o estoque mínimo. Pagamento único de 197 reais, sem mensalidade.",
+      "title_long": "Controle de Estoque Simples com Alerta de Estoque Mínimo | Control 4 Sistemas",
+      "title_short": "Controle Seu Estoque e Receba Alerta de Mínimo! #Shorts",
+      "description_long": "Evite ruptura de estoque e dinheiro parado sem planilhas confusas.\n\n✅ Alerta visual automático de estoque mínimo\n✅ Cálculo do capital total parado em mercadorias\n✅ Lista de reposição pronta para o WhatsApp do fornecedor\n✅ Pagamento único: R$ 197\n\n👉 Teste agora: https://control4sistemas.com.br/estoque-express",
+      "description_short": "Estoque simples com alerta de mínimo e lista de reposição no WhatsApp 📦\n👉 https://control4sistemas.com.br/estoque-express #Shorts",
+      "tags": [
+        "Controle de Estoque",
+        "Estoque Minimo",
+        "Gestao de Estoque",
+        "Control 4 Sistemas"
+      ]
     }
   ]
 }

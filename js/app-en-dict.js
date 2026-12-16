@@ -910,6 +910,12 @@
     'Cópia Rápida': 'Quick Copy',
     'Retorno leve sem parecer insistente': 'Light follow-up without sounding pushy',
     'Olá! Conseguiu dar uma olhada no orçamento que enviei? Se tiver alguma dúvida sobre prazos ou pagamento, estou por aqui.': 'Hi! Did you get a chance to look at the quote I sent? If you have any questions about timelines or payment, I am here to help.',
-    'Pronto para copiar no WhatsApp': 'Ready to copy on WhatsApp'
+    'Pronto para copiar no WhatsApp': 'Ready to copy on WhatsApp',
+    'Data de Vencimento': 'Due Date',
+    'Situação': 'Status',
+    'A vencer': 'Due',
+    'Alertas Vencimento': 'Due Alerts',
+    '⚠ Alerta de vencimento ativo': '⚠ Due-date alert active',
+    'Fornecedor Embalagens': 'Packaging Supplier'
   };
 })(window);
