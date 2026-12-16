@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de E-mails v0.1.0 — Abrir Vários Gmail, Outlook e Webmail em 1 Janela | Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Gerencie várias contas de Gmail, Outlook, Yahoo e Webmail em uma única janela no Windows. Filtro por provedor, sessões isoladas com login oficial e controle de RAM."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/central-emails" />
+  <link rel="alternate" hreflang="pt-BR" href="https://control4sistemas.com.br/central-emails" />
+  <link rel="alternate" hreflang="en" href="https://control4sistemas.com.br/en/central-emails" />
+  <link rel="alternate" hreflang="x-default" href="https://control4sistemas.com.br/central-emails" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://control4sistemas.com.br/central-emails" />
+  <meta property="og:title" content="Central de E-mails v0.1.0 — Vários E-mails em Uma Janela no Windows" />
+  <meta
+    property="og:description"
+    content="Gerenciador desktop multi-conta para Gmail, Outlook, Yahoo e Webmail personalizado. Sessões isoladas, filtro por provedor, atalhos Ctrl+1..9 e medidor de RAM."
+  />
+  <meta property="og:image" content="https://control4sistemas.com.br/public/central-emails-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Central de E-mails v0.1.0 para Windows — barra lateral com Outlook, Gmail e Yahoo, filtro por provedor e medidor de RAM" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Central de E-mails v0.1.0 — Vários E-mails em 1 Janela no PC" />
+  <meta name="twitter:description" content="Gmail, Outlook, Yahoo e Webmail corporativo em uma única janela no Windows com sessões isoladas e login oficial." />
+  <meta name="twitter:image" content="https://control4sistemas.com.br/public/central-emails-og.png" />
+  <meta name="twitter:image:alt" content="Central de E-mails v0.1.0 para Windows — gerenciador multi-conta de e-mail" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <script src="/config/central-emails-checkout.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Central de E-mails v0.1.0 — Control 4 Sistemas",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+      "softwareVersion": "0.1.0",
+      "url": "https://control4sistemas.com.br/central-emails",
+      "image": "https://control4sistemas.com.br/public/central-emails-og.png",
+      "screenshot": "https://control4sistemas.com.br/public/central-emails-exemplo-01-outlook.png",
+      "description": "Gerenciador desktop multi-conta para Gmail, Outlook, Yahoo e Webmail personalizado no Windows. Reúne várias caixas de entrada em uma única janela com sessões isoladas, filtro por provedor, atalhos Ctrl+1..9 e medidor de RAM.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Ativação / Setup Único",
+          "price": "147.00",
+          "priceCurrency": "BRL",
+          "url": "https://control4sistemas.com.br/central-emails#planos"
+        },
+        {
+          "@type": "Offer",
+          "name": "Mensalidade (Atualizações e Suporte)",
+          "price": "47.00",
+          "priceCurrency": "BRL",
+          "url": "https://control4sistemas.com.br/central-emails#planos"
+        },
+        {
+          "@type": "Offer",
+          "name": "Plano 12 Meses (Pagamento Único + Renovação Opcional)",
+          "price": "697.00",
+          "priceCurrency": "BRL",
+          "url": "https://control4sistemas.com.br/central-emails#planos"
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como abrir vários e-mails (Gmail, Outlook, Yahoo e Webmail) em uma janela no PC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na Central de E-mails, cada caixa de entrada roda em uma partição local isolada (persist:email_<id>), com filtro por provedor e atalhos Ctrl+1..9 para alternar instantaneamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona o login do Gmail na Central de E-mails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Como o Google bloqueia login em navegadores embutidos, contas Gmail usam o fluxo oficial OAuth 2.0 (PKCE + loopback no navegador padrão) e a Gmail API com tokens criptografados localmente via safeStorage, sem guardar senhas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Links clicados dentro dos e-mails abrem dentro do app ou no navegador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Por segurança, links externos clicados dentro dos e-mails abrem automaticamente no navegador padrão do seu Windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Em quais versões do Windows funciona e quanta RAM consome?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Funciona em Windows 10 e Windows 11 (64-bit). Cada sessão acordada consome cerca de 60 a 200 MB de RAM e você pode colocar contas pouco usadas em espera manual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Se eu atualizar o app, perco os logins salvos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Ao instalar uma nova versão por cima, o instalador preserva config.json e as sessões locais em %APPDATA%\\central-emails\\."
+          }
+        }
+      ]
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/#ecossistema-labs" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors shrink-0">
+          &larr; Control 4
+        </a>
+        <span class="h-4 w-px bg-slate-800 shrink-0"></span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300 shrink-0">
+          v0.1.0 • Windows
+        </span>
+        <strong class="text-sm sm:text-base text-white truncate">Central de E-mails</strong>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a
+          href="/en/central-emails"
+          class="inline-flex items-center rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-mono font-semibold text-slate-300 hover:border-sky-400 hover:text-white transition-colors"
+          title="English version"
+        >
+          EN
+        </a>
+        <a
+          href="#planos"
+          class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+        >
+          Ver Planos &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Largo -->
+    <section class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 py-8 sm:py-12 lg:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+        <div class="lg:col-span-5 min-w-0 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300">
+              Gmail, Outlook, Yahoo &amp; Webmail • Login Oficial
+            </span>
+            <span class="rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] font-mono text-slate-300">
+              Sessões isoladas locais
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold tracking-tight text-white leading-[1.12]">
+            Reúna vários e-mails de trabalho e pessoais em uma única janela no Windows.
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Chega de confundir caixas do <strong class="text-white">Gmail, Outlook, Yahoo e Webmail</strong> em dezenas de abas. Filtre por provedor, organize por cor e alterne em 1 segundo com <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-sky-300">Ctrl+1..9</code>.
+          </p>
+
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>4 provedores em 1 janela:</strong> Outlook, Yahoo e Webmail personalizado em sessões isoladas + Gmail com OAuth 2.0 oficial.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>Filtro por provedor e busca rápida:</strong> encontre qualquer conta mantendo sua ordem manual.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>Sem guardar senhas + links seguros:</strong> links externos abrem no navegador padrão e o medidor controla a RAM por conta.</span>
+            </li>
+          </ul>
+
+          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="#planos"
+              class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20 whitespace-nowrap"
+            >
+              Começar por R$ 147 + R$ 47/mês &rarr;
+            </a>
+            <a
+              href="#galeria-exemplos"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:border-sky-400 hover:text-white transition-colors whitespace-nowrap"
+            >
+              Ver Galeria e Vídeo
+            </a>
+          </div>
+        </div>
+
+        <!-- Mockup largo da janela real do app -->
+        <div id="interface-real" class="lg:col-span-7 min-w-0">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-2.5 sm:p-3 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 px-2 pb-2 border-b border-slate-800/80 mb-2.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80 shrink-0"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80 shrink-0"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80 shrink-0"></span>
+                <span class="ml-1.5 text-[11px] sm:text-xs font-mono text-slate-400 truncate">Central de E-mails v0.1.0 — Janela única</span>
+              </div>
+              <span class="text-[10px] sm:text-[11px] font-mono text-sky-300 bg-sky-500/10 border border-sky-500/25 px-2 py-0.5 rounded-full shrink-0">
+                Sidebar + Caixa de Entrada
+              </span>
+            </div>
+            <img
+              src="/public/central-emails-exemplo-01-outlook.png"
+              alt="Janela completa da Central de E-mails v0.1.0 mostrando barra lateral com filtros por provedor, contas Outlook e Yahoo, badges de não lidos e medidor de RAM"
+              class="w-full h-auto block rounded-xl border border-slate-800/90"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="mt-2.5 px-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+              <p class="leading-relaxed">
+                <strong class="text-slate-200">Print real (dados fictícios):</strong> filtro por provedor (<strong class="text-sky-300">Outlook / Yahoo</strong>),
+                badges em tempo real, atalhos <code class="font-mono text-slate-300">Ctrl+1..9</code> e RAM (<strong class="text-slate-200">516 MB</strong>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria de exemplos + Vídeo -->
+    <section id="galeria-exemplos" class="py-14 sm:py-16 border-b border-slate-800/80 bg-slate-950/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+              Galeria de exemplos · Dados fictícios
+            </span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+              Veja a Central de E-mails em operação
+            </h2>
+            <p class="mt-2 text-sm text-slate-400">
+              Capturas reais da versão <strong class="text-slate-200">v0.1.0</strong> preenchidas com caixas de teste fictícias e vídeo demonstrativo narrado.
+            </p>
+          </div>
+          <span class="inline-flex items-center self-start sm:self-auto gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-mono text-amber-300">
+            Exemplo com dados fictícios
+          </span>
+        </div>
+
+        <div data-cw-gallery data-default-index="0" tabindex="0" aria-label="Galeria de exemplos da Central de E-mails" class="rounded-2xl border border-slate-800 bg-slate-900/85 p-3 sm:p-5 shadow-2xl focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+          <!-- Abas / miniaturas clicáveis -->
+          <div role="tablist" aria-label="Selecionar captura" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4">
+            <button type="button" role="tab" aria-selected="true" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-emerald-400 bg-emerald-500/15 px-3 py-2.5 text-left text-xs font-medium text-white ring-2 ring-emerald-400/40 shadow-lg shadow-emerald-500/10 transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-emails-exemplo-01-outlook.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-emerald-400/60 bg-slate-900 shrink-0" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">01 / Outlook</span>
+                <span class="block font-semibold leading-snug">Filtro e Outlook</span>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-emails-exemplo-02-gmail.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-slate-900 shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">02 / Gmail</span>
+                <span class="block font-semibold leading-snug">Gmail integrado</span>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-emails-exemplo-03-yahoo.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-slate-900 shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">03 / Yahoo</span>
+                <span class="block font-semibold leading-snug">Yahoo &amp; Webmail</span>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-emails-exemplo-04-sobre.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-slate-900 shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">04 / Segurança</span>
+                <span class="block font-semibold leading-snug">Links e upgrade</span>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-emails-video-poster.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover border border-slate-600/80 bg-slate-900 shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-sky-400">05 / Vídeo Demo</span>
+                <span class="block font-semibold leading-snug">Tour narrado (25s)</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Palco principal -->
+          <div data-gallery-stage class="relative overflow-hidden rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center min-h-[260px] sm:min-h-[420px]">
+            <div data-gallery-slide data-title="1. Outlook com filtro por provedor e busca rápida" data-caption="Barra lateral com busca de conta, filtro por provedor (Todos, Outlook, Yahoo), badges de não lidos e medidor de RAM por sessão." class="flex w-full items-center justify-center p-2 sm:p-4">
+              <img src="/public/central-emails-exemplo-01-outlook.png" alt="Print da Central de E-mails mostrando Outlook e filtro por provedor" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90" loading="eager" decoding="async" />
+            </div>
+            <div data-gallery-slide data-title="2. Gmail com fluxo oficial OAuth 2.0 + Gmail API" data-caption="Contas Gmail usam autenticação oficial do Google (PKCE + loopback) sem guardar senhas no app." class="hidden w-full items-center justify-center p-2 sm:p-4" hidden aria-hidden="true">
+              <img src="/public/central-emails-exemplo-02-gmail.png" alt="Print da Central de E-mails mostrando Gmail fictício integrado" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90" loading="lazy" decoding="async" />
+            </div>
+            <div data-gallery-slide data-title="3. Yahoo e Webmail personalizado no mesmo painel" data-caption="Alterne entre Outlook, Yahoo e qualquer Webmail corporativo (https://...) em uma única janela." class="hidden w-full items-center justify-center p-2 sm:p-4" hidden aria-hidden="true">
+              <img src="/public/central-emails-exemplo-03-yahoo.png" alt="Print da Central de E-mails mostrando Yahoo Mail fictício" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90" loading="lazy" decoding="async" />
+            </div>
+            <div data-gallery-slide data-title="4. Segurança de links externos e upgrade preservando sessões" data-caption="Links clicados dentro dos e-mails abrem no navegador padrão e atualizações preservam suas contas e sessões salvas." class="hidden w-full items-center justify-center p-2 sm:p-4" hidden aria-hidden="true">
+              <img src="/public/central-emails-exemplo-04-sobre.png" alt="Print da Central de E-mails mostrando modal Sobre com regras de segurança" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90" loading="lazy" decoding="async" />
+            </div>
+            <div data-gallery-slide data-title="5. Vídeo demonstrativo narrado da Central de E-mails (25s)" data-caption="Resumo em vídeo mostrando Outlook, Gmail, Yahoo, sessões isoladas e atalhos Ctrl+1..9." class="hidden w-full items-center justify-center p-2 sm:p-4" hidden aria-hidden="true">
+              <video controls playsinline preload="metadata" poster="/public/central-emails-video-poster.png" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90 bg-slate-950">
+                <source src="/public/central-emails-demo.mp4" type="video/mp4" />
+                Seu navegador não suporta vídeo HTML5.
+              </video>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span data-gallery-counter class="font-mono text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">1 / 5</span>
+                <h3 data-gallery-title class="text-sm font-semibold text-white">1. Outlook com filtro por provedor e busca rápida</h3>
+              </div>
+              <p data-gallery-caption class="text-xs text-slate-400 leading-relaxed">
+                Barra lateral com busca de conta, filtro por provedor (Todos, Outlook, Yahoo), badges de não lidos e medidor de RAM por sessão.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-gallery-prev aria-label="Imagem anterior" class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:bg-slate-700 hover:text-white active:scale-95 transition-all">
+                &larr; Anterior
+              </button>
+              <button type="button" data-gallery-next aria-label="Próxima imagem" class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:bg-slate-700 hover:text-white active:scale-95 transition-all">
+                Próxima &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como resolve a dor -->
+    <section class="py-14 sm:py-16 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Produtividade sem abas perdidas
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+            Feito para quem trabalha com várias caixas de e-mail ao mesmo tempo
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+            <div class="text-2xl mb-3">&#128231;</div>
+            <h3 class="text-lg font-bold text-white">Gmail, Outlook, Yahoo e Webmail</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Adicione quantas contas quiser com selo por provedor (<code class="font-mono text-xs text-sky-300">GM</code>, <code class="font-mono text-xs text-sky-300">OL</code>, <code class="font-mono text-xs text-sky-300">YH</code>, <code class="font-mono text-xs text-sky-300">WM</code>), cor personalizada e filtro instantâneo.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+            <div class="text-2xl mb-3">&#128274;</div>
+            <h3 class="text-lg font-bold text-white">Login oficial sem guardar senhas</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Outlook, Yahoo e Webmail entram direto na tela oficial em partições isoladas. Para Gmail, usa fluxo oficial OAuth 2.0 (PKCE) + Gmail API com tokens criptografados via <code class="font-mono text-xs text-sky-300">safeStorage</code>.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+            <div class="text-2xl mb-3">&#128737;&#65039;</div>
+            <h3 class="text-lg font-bold text-white">Links externos seguros e RAM sob controle</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Qualquer link clicado dentro de um e-mail abre no navegador padrão do Windows. Sessões ociosas podem ser colocadas para dormir com 1 clique.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Oferta / Planos (Hotmart reaproveitado) -->
+    <section id="planos" class="py-14 sm:py-20 bg-slate-900/40 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Planos transparentes
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+            Escolha como ativar a Central de E-mails
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300">
+            Entrega automatizada no pós-compra pela Hotmart (instalador Windows + instruções de configuração).
+          </p>
+        </div>
+
+        <!-- Bloco Principal: Ativação + Mensalidade -->
+        <div class="rounded-2xl border-2 border-emerald-500/60 bg-slate-900 p-6 sm:p-8 shadow-xl shadow-emerald-500/10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-5">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3 py-1 text-xs font-mono font-semibold text-emerald-300 mb-2">
+                Contrate os dois &bull; Plano Principal
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+                Ativação Inicial + Mensalidade Contínua
+              </h3>
+              <p class="mt-1 text-sm text-slate-300">
+                Para ativar neste formato, você conclui os <strong>2 checkouts abaixo</strong> na Hotmart: a Ativação única (R$ 147) e a Assinatura mensal (R$ 47/mês).
+              </p>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">R$ 147 + R$ 47/mês</div>
+              <div class="text-xs font-mono text-slate-400">1x ativação + recorrência mensal</div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Passo 1: Setup -->
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1">Passo 1 &bull; Pagamento único</div>
+                <div class="text-lg font-bold text-white">Ativação / Setup — R$ 147</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
+                  Liberação da licença inicial e acesso imediato ao instalador Windows (<code class="font-mono text-slate-200">.exe</code>) da Central de E-mails v0.1.0.
+                </p>
+              </div>
+              <div>
+                <a
+                  href="https://pay.hotmart.com/S108971490D"
+                  data-checkout-plan="setup"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+                >
+                  1. Pagar Ativação (R$ 147) &rarr;
+                </a>
+                <p data-checkout-note="setup" class="mt-2 text-[11px] text-slate-400 text-center">
+                  Checkout seguro via Hotmart.
+                </p>
+              </div>
+            </div>
+
+            <!-- Passo 2: Mensalidade -->
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1">Passo 2 &bull; Assinatura mensal</div>
+                <div class="text-lg font-bold text-white">Mensalidade — R$ 47/mês</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
+                  Atualizações contínuas de compatibilidade e suporte técnico pela nossa equipe.
+                </p>
+              </div>
+              <div>
+                <a
+                  href="https://pay.hotmart.com/U108971654G"
+                  data-checkout-plan="mensal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-5 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition-colors"
+                >
+                  2. Assinar Mensalidade (R$ 47/mês) &rarr;
+                </a>
+                <p data-checkout-note="mensal" class="mt-2 text-[11px] text-slate-400 text-center">
+                  Checkout seguro via Hotmart.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opção Alternativa: 12 meses pagamento único -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 rounded-full bg-sky-500/10 border border-sky-500/30 px-3 py-1 text-xs font-mono font-semibold text-sky-300">
+              Opção Anual &bull; Pagamento Único
+            </div>
+            <h3 class="text-xl font-bold text-white">
+              Plano 12 Meses — R$ 697 único
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Prefere pagar tudo de uma vez sem cobrança mensal? Garanta <strong>12 meses completos</strong> de acesso e atualizações em um único pagamento (com renovação opcional após 1 ano).
+            </p>
+            <p class="text-xs text-slate-400">
+              Nota: não trabalhamos com plano vitalício.
+            </p>
+          </div>
+
+          <div class="shrink-0 w-full md:w-64">
+            <a
+              href="https://pay.hotmart.com/X108971735P"
+              data-checkout-plan="anual"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center rounded-xl bg-sky-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 transition-colors"
+            >
+              Pagar R$ 697 (12 Meses) &rarr;
+            </a>
+            <p data-checkout-note="anual" class="mt-2 text-[11px] text-slate-400 text-center">
+              Checkout único via Hotmart.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pós-compra + SmartScreen + Atualizações -->
+    <section class="py-14 sm:py-16 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-300">
+            Pós-compra automático na Hotmart
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">
+            Receba na hora, instale em 2 minutos
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Assim que o pagamento é aprovado na Hotmart, você acessa a página de entrega com o instalador (<code class="font-mono text-xs text-slate-200">.exe</code>) e as instruções de login oficial. Se precisar de ajuda, a Juliana e nossa equipe dão suporte.
+          </p>
+
+          <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 space-y-2">
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
+              Aviso visual do Windows (SmartScreen)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Na primeira instalação no Windows, pode aparecer a tela azul <em>"O Windows protegeu o computador"</em>.
+              É normal em instaladores novos sem certificado corporativo pago: clique em
+              <strong class="text-white bg-slate-800 px-1.5 py-0.5 rounded">Mais informações</strong> &rarr;
+              <strong class="text-emerald-300 bg-slate-800 px-1.5 py-0.5 rounded">Executar assim mesmo</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+            Atualizações sem perder sessões
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">
+            Baixe a nova versão e instale por cima
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Quando sair uma atualização, você baixa o novo instalador e executa por cima da versão atual.
+            <strong class="text-white">Suas contas, URLs de webmail e partições locais são preservadas</strong> em <code class="font-mono text-xs text-slate-200">%APPDATA%\central-emails\</code>.
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-white">Transparência:</strong> não há auto-update silencioso em segundo plano nem armazenamento de senhas. Você mantém controle total sobre suas caixas de entrada.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requisitos Técnicos -->
+    <section id="requisitos" class="py-14 sm:py-16 border-b border-slate-800/80 bg-slate-900/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="mb-8">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-400">
+            Requisitos do Sistema
+          </span>
+          <h2 class="mt-2 text-2xl font-bold text-white">
+            O que você precisa no computador
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Sistema Operacional</div>
+            <div class="mt-1.5 text-lg font-bold text-white">Windows</div>
+            <p class="mt-1 text-xs text-slate-300">Windows 10 ou 11 (64-bit) com instalador padrão.</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Consumo por Caixa</div>
+            <div class="mt-1.5 text-lg font-bold text-white">~60 a 200 MB RAM</div>
+            <p class="mt-1 text-xs text-slate-300">Por sessão acordada. Contas pouco usadas podem dormir com 1 clique.</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Memória Recomendada</div>
+            <div class="mt-1.5 text-lg font-bold text-white">8 GB+ de RAM</div>
+            <p class="mt-1 text-xs text-slate-300">Para manter vários e-mails de trabalho e pessoais ativos juntos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-14 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl font-bold text-white mb-6">Dúvidas frequentes</h2>
+        <div class="space-y-4">
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5" open>
+            <summary class="font-semibold text-white cursor-pointer">Como abrir vários e-mails (Gmail, Outlook, Yahoo e Webmail) em uma janela no PC?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Na Central de E-mails, cada caixa de entrada roda em uma partição local isolada (<code class="font-mono text-xs text-sky-300">persist:email_&lt;id&gt;</code>), com filtro por provedor e atalhos <code class="font-mono text-xs text-sky-300">Ctrl+1..9</code>.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Como funciona o login do Gmail na Central de E-mails?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Como o Google bloqueia login em navegadores embutidos, contas Gmail usam o fluxo oficial OAuth 2.0 (PKCE + loopback no navegador padrão) e a Gmail API com tokens criptografados localmente via <code class="font-mono text-xs text-sky-300">safeStorage</code>, sem guardar senhas.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Links clicados dentro dos e-mails abrem dentro do app ou no navegador?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Por segurança, links externos clicados dentro dos e-mails abrem automaticamente no navegador padrão do seu Windows.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Em quais versões do Windows funciona e quanta RAM consome?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Funciona em Windows 10 e Windows 11 (64-bit). Cada sessão acordada consome cerca de 60 a 200 MB de RAM e você pode colocar contas pouco usadas em espera manual.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Se eu atualizar o app, perco os logins salvos?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Não. Ao baixar a nova versão e instalar por cima, os logins, URLs de webmail e configurações salvos localmente continuam preservados.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>Control 4 Sistemas &bull; Central de E-mails v0.1.0</div>
+      <div class="flex items-center gap-4">
+        <a href="/privacidade" class="hover:text-white transition-colors">Privacidade</a>
+        <a href="/termos" class="hover:text-white transition-colors">Termos</a>
+        <a href="/en/central-emails" class="hover:text-white transition-colors">English</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cfg = window.CENTRAL_EMAILS_CHECKOUT || {};
+      var waNum = cfg.whatsappNumber || '5512988600746';
+
+      function bindCheckoutButton(planKey, rawUrl, messageText) {
+        var btn = document.querySelector('[data-checkout-plan="' + planKey + '"]');
+        var note = document.querySelector('[data-checkout-note="' + planKey + '"]');
+        if (!btn) return;
+
+        var hasHotmart = typeof rawUrl === 'string' && rawUrl.indexOf('https://pay.hotmart.com/') === 0;
+        if (hasHotmart) {
+          btn.setAttribute('href', rawUrl);
+          if (note) note.textContent = 'Checkout seguro via Hotmart • Entrega automática no pós-compra.';
+          btn.addEventListener('click', function () {
+            if (typeof gtag === 'function') {
+              gtag('event', 'begin_checkout', { item_id: 'central-emails-' + planKey });
+            }
+          });
+        } else {
+          if (note) note.textContent = 'Atendimento direto no WhatsApp enquanto o checkout é vinculado.';
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(messageText);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+          });
+        }
+      }
+
+      bindCheckoutButton('setup', cfg.setupUrl, 'Olá! Quero pagar o Setup/Ativação (R$ 147) da Central de E-mails v0.1.0.');
+      bindCheckoutButton('mensal', cfg.mensalUrl, 'Olá! Quero assinar a mensalidade (R$ 47/mês) da Central de E-mails v0.1.0.');
+      bindCheckoutButton('anual', cfg.anual12MesesUrl, 'Olá! Quero ativar a Central de E-mails v0.1.0 no plano de 12 meses (R$ 697).');
+    })();
+  </script>
+  <script src="/js/central-whatsapp-gallery.js" defer></script>
+</body>
+</html>

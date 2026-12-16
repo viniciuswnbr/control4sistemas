@@ -102,6 +102,30 @@
       "destination": "/en/central-whatsapp.html"
     },
     {
+      "source": "/central-social",
+      "destination": "/central-social.html"
+    },
+    {
+      "source": "/central-social-entrega",
+      "destination": "/central-social-entrega.html"
+    },
+    {
+      "source": "/en/central-social",
+      "destination": "/en/central-social.html"
+    },
+    {
+      "source": "/central-emails",
+      "destination": "/central-emails.html"
+    },
+    {
+      "source": "/central-emails-entrega",
+      "destination": "/central-emails-entrega.html"
+    },
+    {
+      "source": "/en/central-emails",
+      "destination": "/en/central-emails.html"
+    },
+    {
       "source": "/duvidas",
       "destination": "/duvidas.html"
     },

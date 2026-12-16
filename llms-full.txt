@@ -1,5 +1,10 @@
 # Control 4 Sistemas — Catálogo Técnico Completo (llms-full.txt)
 
+## Apps Desktop Windows (Centrais Multi-Conta)
+- **Central Multi-WhatsApp** (`/central-whatsapp`, `/en/central-whatsapp`): Gerenciador multi-conta para WhatsApp Web oficial no Windows 10/11 (64-bit). Setup R$ 147 + R$ 47/mês ou R$ 697 (12 meses).
+- **Central Social** (`/central-social`, `/en/central-social`): Gerenciador multi-conta para Instagram e Facebook no Windows 10/11 (64-bit) em partições locais isoladas (`persist:social_<id>`), login oficial sem guardar senhas, sem automação invasiva, atalhos `Ctrl+1..9` e medidor de RAM. Setup R$ 147 + R$ 47/mês ou R$ 697 (12 meses).
+- **Central de E-mails** (`/central-emails`, `/en/central-emails`): Gerenciador multi-conta para Gmail (OAuth 2.0 PKCE + Gmail API), Outlook, Yahoo e Webmail personalizado no Windows 10/11 (64-bit) em partições isoladas (`persist:email_<id>`), filtro por provedor, links externos no navegador padrão e medidor de RAM. Setup R$ 147 + R$ 47/mês ou R$ 697 (12 meses).
+
 > Documentação estruturada de todos os 22 produtos ativos da Control 4 Sistemas e das páginas de solução por segmento. Todos os sistemas operam no navegador e como PWA no celular, com pagamento único em BRL e zero comissão sobre vendas.
 
 ## Informações Gerais da Empresa

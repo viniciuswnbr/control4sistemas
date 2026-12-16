@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrega Pós-Compra — Central Social v0.1.0 | Control 4 Sistemas</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <script src="/config/central-social-checkout.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300 shrink-0">
+          Área do Comprador • v0.1.0
+        </span>
+        <strong class="text-sm sm:text-base text-white truncate">Central Social</strong>
+      </div>
+      <a
+        href="/central-social"
+        class="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:text-white transition-colors shrink-0"
+      >
+        Página do Produto &rarr;
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+    <!-- Boas-vindas + Download -->
+    <section class="rounded-2xl border-2 border-emerald-500/50 bg-slate-900/90 p-6 sm:p-8 shadow-xl shadow-emerald-500/10 space-y-6">
+      <div class="space-y-2">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+          Compra Confirmada &bull; Entrega Oficial
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">
+          Baixe o instalador e ative sua Central Social v0.1.0
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Siga as instruções abaixo: baixe o instalador oficial para Windows, libere o aviso padrão do Windows SmartScreen e faça login oficial nas suas contas de Instagram e Facebook.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          id="download-exe-btn"
+          href="https://github.com/viniciuswnbr/central-social-releases/releases/download/v0.1.0/Central-Social-Setup-0.1.0.exe"
+          class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20"
+        >
+          1. Baixar Instalador Windows (.exe) &darr;
+        </a>
+        <a
+          id="release-notes-link"
+          href="https://github.com/viniciuswnbr/central-social-releases/releases/tag/v0.1.0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-950 px-5 py-3.5 text-sm font-semibold text-slate-200 hover:border-sky-400 hover:text-white transition-colors"
+        >
+          Ver Release Oficial v0.1.0 &rarr;
+        </a>
+      </div>
+
+      <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Arquivo: <strong id="meta-filename" class="font-mono text-slate-200">Central-Social-Setup-0.1.0.exe</strong></span>
+          <span>Tamanho: <strong id="meta-size" class="font-mono text-slate-200">78,2 MB (81.960.994 bytes)</strong></span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+          <div class="text-xs text-slate-400 break-all">
+            SHA256: <code id="meta-sha256" class="font-mono text-emerald-300">DCE9E048AA67FDE5C35AC354F48FCF89CB73C9E03A8C5A6A87F309B61893F7DA</code>
+          </div>
+          <button
+            id="copy-sha-btn"
+            type="button"
+            class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-mono text-slate-300 hover:border-emerald-400 hover:text-white transition-colors cursor-pointer"
+          >
+            Copiar SHA256
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aviso SmartScreen obrigatório -->
+    <section class="rounded-2xl border-2 border-amber-500/45 bg-amber-500/10 p-6 sm:p-7 space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
+          Passo Obrigatório na 1ª Instalação
+        </span>
+      </div>
+      <h2 class="text-xl font-bold text-white">
+        Como passar pelo aviso do Windows SmartScreen
+      </h2>
+      <p class="text-sm text-slate-200 leading-relaxed">
+        Ao executar o <code class="font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded">.exe</code> pela primeira vez, o Windows pode exibir a tela azul <em>"O Windows protegeu o computador"</em>. Isso acontece porque instaladores novos ainda não possuem assinatura digital corporativa paga. Para instalar normalmente:
+      </p>
+      <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-100">
+        <li>Clique em <strong class="bg-slate-900 px-2 py-0.5 rounded">Mais informações</strong>;</li>
+        <li>Em seguida clique em <strong class="text-emerald-300 bg-slate-900 px-2 py-0.5 rounded">Executar assim mesmo</strong>.</li>
+      </ol>
+    </section>
+
+    <!-- Login Oficial, Sessão Salva e Limites -->
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider text-emerald-400">1. Login Oficial</div>
+        <h3 class="text-base font-bold text-white">Sem guardar senhas</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          O login é feito diretamente na tela oficial do Instagram ou do Facebook dentro de cada sessão. O aplicativo não coleta nem armazena sua senha.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider text-sky-400">2. Sessão Salva</div>
+        <h3 class="text-base font-bold text-white">Partições locais isoladas</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Cada conta usa <code class="font-mono text-xs text-slate-200">persist:social_&lt;id&gt;</code> em <code class="font-mono text-xs text-slate-200">%APPDATA%\central-social\</code>. Ao atualizar por cima, seus logins e cores continuam salvos.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider text-amber-300">3. Limites e Uso Legítimo</div>
+        <h3 class="text-base font-bold text-white">Sem automação invasiva</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Use apenas em contas próprias ou de clientes com autorização. Não há postagem em massa nem burla de limites das plataformas. Use o botão de dormir para economizar RAM.
+        </p>
+      </div>
+    </section>
+
+    <!-- Suporte Juliana -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider text-emerald-400">Suporte Pós-Compra • Juliana &amp; Equipe Control 4</div>
+        <h2 class="text-lg sm:text-xl font-bold text-white">Precisa de ajuda para instalar ou organizar suas contas?</h2>
+        <p class="text-sm text-slate-300">
+          Fale com a Juliana no WhatsApp oficial da Control 4 Sistemas informando seu e-mail de compra na Hotmart.
+        </p>
+      </div>
+      <a
+        id="suporte-wa-btn"
+        href="https://wa.me/5512988600746?text=Ol%C3%A1%20Juliana!%20Comprei%20a%20Central%20Social%20v0.1.0%20e%20preciso%20de%20ajuda%20na%20instala%C3%A7%C3%A3o."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+      >
+        Chamar Suporte (Juliana) &rarr;
+      </a>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-8 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>Control 4 Sistemas &bull; Entrega Central Social v0.1.0</div>
+      <div class="flex items-center gap-4">
+        <a href="/central-social" class="hover:text-white transition-colors">Página do Produto</a>
+        <a href="/privacidade" class="hover:text-white transition-colors">Privacidade</a>
+        <a href="/termos" class="hover:text-white transition-colors">Termos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById('copy-sha-btn');
+      var shaEl = document.getElementById('meta-sha256');
+      if (copyBtn && shaEl) {
+        copyBtn.addEventListener('click', function () {
+          navigator.clipboard.writeText(shaEl.textContent.trim()).then(function () {
+            copyBtn.textContent = 'SHA256 copiado!';
+            setTimeout(function () { copyBtn.textContent = 'Copiar SHA256'; }, 2000);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

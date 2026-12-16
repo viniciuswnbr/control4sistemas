@@ -386,6 +386,66 @@
         "Gestao de Estoque",
         "Control 4 Sistemas"
       ]
+    },
+    {
+      "id": "central-social",
+      "priority": 13,
+      "name": "Central Social",
+      "price": "R$ 147 + R$ 47/mês (ou R$ 697 12m)",
+      "route": "/central-social",
+      "cta_url": "https://control4sistemas.com.br/central-social",
+      "status": "ready",
+      "thumbnail_headline": "CENTRAL SOCIAL WINDOWS",
+      "thumbnail_sub": "Várias contas Instagram e Facebook em 1 janela",
+      "narration_text": "Chega de trocar de perfil ou abrir quinze abas para responder Instagram e Facebook. Com a Central Social da Control 4 Sistemas, você reúne várias contas em uma única janela no Windows, com sessões isoladas, login oficial sem guardar senhas, badges em tempo real e atalhos Control 1 a 9. Acesse control4sistemas.com.br barra central-social.",
+      "title_long": "Como Gerenciar Várias Contas de Instagram e Facebook no PC em 1 Janela | Central Social",
+      "title_short": "Várias Contas de Instagram e Facebook no PC em 1 Janela! #Shorts",
+      "description_long": "Gerencie várias contas de Instagram e Facebook no Windows sem ficar trocando de perfil ou abrindo dezenas de abas.\n\n✅ Sessões isoladas locais para cada marca ou cliente\n✅ Login direto na tela oficial, sem guardar senhas e sem automação invasiva\n✅ Badges em tempo real, atalhos Ctrl+1..9 e controle de RAM por sessão\n✅ Setup R$ 147 + R$ 47/mês ou R$ 697 único (12 meses)\n\n👉 Conheça agora: https://control4sistemas.com.br/central-social\n\n#Control4Sistemas #CentralSocial #InstagramMultiConta #FacebookBusiness #SocialMedia",
+      "description_short": "Várias contas de Instagram e Facebook organizadas em 1 janela no Windows! 🚀\n👉 https://control4sistemas.com.br/central-social #Shorts",
+      "tags": [
+        "Gerenciar Varias Contas Instagram PC",
+        "Central Social",
+        "Multi Conta Instagram Facebook",
+        "Social Media Windows",
+        "Control 4 Sistemas"
+      ],
+      "files": {
+        "horizontal_final": "preview/factory/central-social-horizontal-final.mp4",
+        "vertical_final": "preview/factory/central-social-vertical-final.mp4",
+        "narration_mp3": "preview/factory/central-social-narration.mp3",
+        "narration_srt": "preview/factory/central-social-narration.srt",
+        "thumbnail_png": "preview/factory/central-social-thumb.png"
+      }
+    },
+    {
+      "id": "central-emails",
+      "priority": 14,
+      "name": "Central de E-mails",
+      "price": "R$ 147 + R$ 47/mês (ou R$ 697 12m)",
+      "route": "/central-emails",
+      "cta_url": "https://control4sistemas.com.br/central-emails",
+      "status": "ready",
+      "thumbnail_headline": "CENTRAL DE E-MAILS",
+      "thumbnail_sub": "Gmail, Outlook, Yahoo e Webmail em 1 janela",
+      "narration_text": "Cansado de perder e-mails importantes entre várias abas do Gmail, Outlook, Yahoo e Webmail? Com a Central de E-mails da Control 4 Sistemas, você organiza todas as suas caixas de entrada em uma única janela no Windows, com filtro por provedor, sessões isoladas, login oficial e controle de memória RAM. Acesse control4sistemas.com.br barra central-emails.",
+      "title_long": "Como Abrir Vários E-mails (Gmail, Outlook, Yahoo e Webmail) em 1 Janela no PC | Central de E-mails",
+      "title_short": "Gmail, Outlook, Yahoo e Webmail em 1 Janela no Windows! #Shorts",
+      "description_long": "Reúna todas as suas caixas de e-mail em uma única janela no Windows, com filtro por provedor e sessões isoladas.\n\n✅ Suporte a Gmail (OAuth oficial), Outlook, Yahoo e Webmail personalizado\n✅ Filtro por provedor, busca rápida e atalhos Ctrl+1..9\n✅ Links externos abrem no navegador padrão do sistema\n✅ Setup R$ 147 + R$ 47/mês ou R$ 697 único (12 meses)\n\n👉 Conheça agora: https://control4sistemas.com.br/central-emails\n\n#Control4Sistemas #CentralDeEmails #MultiContaEmail #GmailOutlook #Produtividade",
+      "description_short": "Todas as suas caixas de Gmail, Outlook, Yahoo e Webmail em 1 janela no PC! 📧\n👉 https://control4sistemas.com.br/central-emails #Shorts",
+      "tags": [
+        "Gerenciar Varios Emails no PC",
+        "Central de Emails",
+        "Abrir Varios Gmail Outlook Windows",
+        "Webmail Multi Conta",
+        "Control 4 Sistemas"
+      ],
+      "files": {
+        "horizontal_final": "preview/factory/central-emails-horizontal-final.mp4",
+        "vertical_final": "preview/factory/central-emails-vertical-final.mp4",
+        "narration_mp3": "preview/factory/central-emails-narration.mp3",
+        "narration_srt": "preview/factory/central-emails-narration.srt",
+        "thumbnail_png": "preview/factory/central-emails-thumb.png"
+      }
     }
   ]
 }

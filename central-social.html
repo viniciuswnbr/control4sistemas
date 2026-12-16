@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central Social v0.1.0 — Gerenciar Várias Contas Instagram e Facebook no PC | Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Gerencie várias contas de Instagram e Facebook em uma única janela no Windows. Sessões isoladas com login oficial sem guardar senhas, badges em tempo real, atalhos Ctrl+1..9 e medidor de RAM."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/central-social" />
+  <link rel="alternate" hreflang="pt-BR" href="https://control4sistemas.com.br/central-social" />
+  <link rel="alternate" hreflang="en" href="https://control4sistemas.com.br/en/central-social" />
+  <link rel="alternate" hreflang="x-default" href="https://control4sistemas.com.br/central-social" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://control4sistemas.com.br/central-social" />
+  <meta property="og:title" content="Central Social v0.1.0 — Várias Contas de Instagram e Facebook em 1 Janela" />
+  <meta
+    property="og:description"
+    content="Gerenciador desktop multi-conta para Instagram e Facebook no Windows. Sessões isoladas locais, login oficial sem guardar senhas, cores por marca e medidor de RAM."
+  />
+  <meta property="og:image" content="https://control4sistemas.com.br/public/central-social-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Central Social v0.1.0 para Windows — barra lateral com múltiplas contas de Instagram e Facebook, badges e controle de RAM" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Central Social v0.1.0 — Gerenciar Várias Contas Instagram e Facebook no PC" />
+  <meta name="twitter:description" content="Várias contas de Instagram e Facebook em uma única janela no Windows com sessões isoladas, login oficial e atalhos Ctrl+1..9." />
+  <meta name="twitter:image" content="https://control4sistemas.com.br/public/central-social-og.png" />
+  <meta name="twitter:image:alt" content="Central Social v0.1.0 para Windows — gerenciador multi-conta para Instagram e Facebook" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <script src="/config/central-social-checkout.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Central Social v0.1.0 — Control 4 Sistemas",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+      "softwareVersion": "0.1.0",
+      "url": "https://control4sistemas.com.br/central-social",
+      "image": "https://control4sistemas.com.br/public/central-social-og.png",
+      "screenshot": "https://control4sistemas.com.br/public/central-social-exemplo-01-instagram.png",
+      "description": "Gerenciador desktop multi-conta para Instagram e Facebook no Windows. Reúne várias contas em sessões isoladas persistentes com login oficial sem guardar senhas, badges, atalhos Ctrl+1..9 e medidor de RAM.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Ativação / Setup Único",
+          "price": "147.00",
+          "priceCurrency": "BRL",
+          "url": "https://control4sistemas.com.br/central-social#planos"
+        },
+        {
+          "@type": "Offer",
+          "name": "Mensalidade (Atualizações e Suporte)",
+          "price": "47.00",
+          "priceCurrency": "BRL",
+          "url": "https://control4sistemas.com.br/central-social#planos"
+        },
+        {
+          "@type": "Offer",
+          "name": "Plano 12 Meses (Pagamento Único + Renovação Opcional)",
+          "price": "697.00",
+          "priceCurrency": "BRL",
+          "url": "https://control4sistemas.com.br/central-social#planos"
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como gerenciar várias contas de Instagram e Facebook no PC sem misturar logins?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Na Central Social, cada conta roda em sua própria partição local isolada (persist:social_<id>), mantendo cookies e sessões separados dentro de uma única janela no Windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O aplicativo guarda minha senha do Instagram ou Facebook?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O login é feito diretamente por você na tela oficial do Instagram ou do Facebook dentro da sessão isolada, sem armazenar senhas no aplicativo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A Central Social faz postagem automática em massa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Ela foi projetada exclusivamente para operação legítima de contas próprias ou de clientes com autorização, sem automação de postagem em massa e sem burlar limites das plataformas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Em quais versões do Windows funciona e quanta RAM consome?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Funciona em Windows 10 e Windows 11 (64-bit). Cada sessão acordada consome cerca de 200 MB de RAM e contas pouco usadas podem ser colocadas em espera manual para economizar memória."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Se eu atualizar o app, perco os logins salvos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O instalador Windows preserva config.json e a pasta de partições locais em %APPDATA%\\central-social\\ ao instalar uma nova versão por cima."
+          }
+        }
+      ]
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/#ecossistema-labs" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors shrink-0">
+          &larr; Control 4
+        </a>
+        <span class="h-4 w-px bg-slate-800 shrink-0"></span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300 shrink-0">
+          v0.1.0 • Windows
+        </span>
+        <strong class="text-sm sm:text-base text-white truncate">Central Social</strong>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a
+          href="/en/central-social"
+          class="inline-flex items-center rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-mono font-semibold text-slate-300 hover:border-sky-400 hover:text-white transition-colors"
+          title="English version"
+        >
+          EN
+        </a>
+        <a
+          href="#planos"
+          class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+        >
+          Ver Planos &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Largo -->
+    <section class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 py-8 sm:py-12 lg:py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+        <div class="lg:col-span-5 min-w-0 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300">
+              Instagram &amp; Facebook Oficial • Sem Guardar Senhas
+            </span>
+            <span class="rounded-full bg-slate-800 border border-slate-700 px-2.5 py-0.5 text-[11px] font-mono text-slate-300">
+              Uso legítimo • Sessões isoladas
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold tracking-tight text-white leading-[1.12]">
+            Gerencie várias contas de Instagram e Facebook em uma única janela no Windows.
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Chega de sair e entrar de conta toda hora ou abrir 15 janelas anônimas. Separe cada marca por <strong class="text-emerald-300">nome e cor</strong>, veja badges na barra lateral e alterne em 1 segundo com <code class="font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded text-sky-300">Ctrl+1..9</code>.
+          </p>
+
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>Sessões isoladas locais:</strong> cada conta tem partição própria (<code class="font-mono text-xs text-sky-300">persist:social_&lt;id&gt;</code>) preservando cookies no seu PC.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>Login oficial sem guardar senhas:</strong> você entra direto na tela oficial do Instagram ou Facebook.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+              <span><strong>Controle de RAM e espera manual:</strong> coloque contas ociosas para dormir e economize memória.</span>
+            </li>
+          </ul>
+
+          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="#planos"
+              class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20 whitespace-nowrap"
+            >
+              Começar por R$ 147 + R$ 47/mês &rarr;
+            </a>
+            <a
+              href="#galeria-exemplos"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:border-sky-400 hover:text-white transition-colors whitespace-nowrap"
+            >
+              Ver Galeria e Vídeo
+            </a>
+          </div>
+        </div>
+
+        <!-- Mockup largo da janela real do app -->
+        <div id="interface-real" class="lg:col-span-7 min-w-0">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-2.5 sm:p-3 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 px-2 pb-2 border-b border-slate-800/80 mb-2.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80 shrink-0"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80 shrink-0"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80 shrink-0"></span>
+                <span class="ml-1.5 text-[11px] sm:text-xs font-mono text-slate-400 truncate">Central Social v0.1.0 — Janela única</span>
+              </div>
+              <span class="text-[10px] sm:text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full shrink-0">
+                Sidebar + Rede Social
+              </span>
+            </div>
+            <img
+              src="/public/central-social-exemplo-01-instagram.png"
+              alt="Janela completa da Central Social v0.1.0 mostrando barra lateral com contas Instagram e Facebook (Marca Aurora, Padaria Sol, Studio Vértice), badges e medidor de RAM"
+              class="w-full h-auto block rounded-xl border border-slate-800/90"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="mt-2.5 px-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+              <p class="leading-relaxed">
+                <strong class="text-slate-200">Print real (dados fictícios):</strong> tags <strong class="text-pink-300">IG</strong> / <strong class="text-sky-300">FB</strong>,
+                cores por marca, atalhos <code class="font-mono text-slate-300">Ctrl+1..9</code> e RAM por sessão (<strong class="text-slate-200">665 MB</strong>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria de exemplos com dados fictícios + Vídeo -->
+    <section id="galeria-exemplos" class="py-14 sm:py-16 border-b border-slate-800/80 bg-slate-950/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+              Galeria de exemplos · Dados fictícios
+            </span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+              Veja a Central Social em operação
+            </h2>
+            <p class="mt-2 text-sm text-slate-400">
+              Capturas reais da versão <strong class="text-slate-200">v0.1.0</strong> preenchidas com marcas fictícias e vídeo demonstrativo narrado.
+            </p>
+          </div>
+          <span class="inline-flex items-center self-start sm:self-auto gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-mono text-amber-300">
+            Exemplo com dados fictícios
+          </span>
+        </div>
+
+        <div data-cw-gallery data-default-index="0" tabindex="0" aria-label="Galeria de exemplos da Central Social" class="rounded-2xl border border-slate-800 bg-slate-900/85 p-3 sm:p-5 shadow-2xl focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+          <!-- Abas / miniaturas clicáveis -->
+          <div role="tablist" aria-label="Selecionar captura" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4">
+            <button type="button" role="tab" aria-selected="true" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-emerald-400 bg-emerald-500/15 px-3 py-2.5 text-left text-xs font-medium text-white ring-2 ring-emerald-400/40 shadow-lg shadow-emerald-500/10 transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-social-exemplo-01-instagram.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-emerald-400/60 bg-[#0b141a] shrink-0" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">01 / Instagram</span>
+                <span class="block font-semibold leading-snug">Contas IG por marca</span>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-social-exemplo-02-facebook.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-[#0b141a] shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">02 / Facebook</span>
+                <span class="block font-semibold leading-snug">Páginas e Messenger</span>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-social-exemplo-03-sobre.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover object-top border border-slate-600/80 bg-[#0b141a] shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-emerald-400">03 / Transparência</span>
+                <span class="block font-semibold leading-snug">Uso legítimo e RAM</span>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gallery-thumb class="cursor-pointer flex items-center gap-3 rounded-xl border-2 border-slate-700 bg-slate-800/80 px-3 py-2.5 text-left text-xs font-medium text-slate-300 shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-800 hover:text-white active:translate-y-0">
+              <img src="/public/central-social-video-poster.png" alt="" aria-hidden="true" class="w-12 h-9 sm:w-14 sm:h-10 rounded-md object-cover border border-slate-600/80 bg-slate-900 shrink-0" loading="lazy" decoding="async" />
+              <span class="min-w-0">
+                <span class="block font-mono text-[10px] font-semibold text-sky-400">04 / Vídeo Demo</span>
+                <span class="block font-semibold leading-snug">Tour narrado (24s)</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Palco principal -->
+          <div data-gallery-stage class="relative overflow-hidden rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center min-h-[260px] sm:min-h-[420px]">
+            <div data-gallery-slide data-title="1. Instagram multi-conta com dados fictícios" data-caption="Barra lateral com Marca Aurora (IG), Padaria Sol (FB) e Studio Vértice (IG), badges de mensagens, atalhos Ctrl+1..9 e medidor de RAM por sessão." class="flex w-full items-center justify-center p-2 sm:p-4">
+              <img src="/public/central-social-exemplo-01-instagram.png" alt="Print da Central Social mostrando Instagram de marca fictícia e barra lateral multi-conta" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90" loading="eager" decoding="async" />
+            </div>
+            <div data-gallery-slide data-title="2. Facebook e Messenger na mesma janela" data-caption="Troque em 1 segundo para a página do Facebook de outra marca ou cliente sem deslogar do Instagram." class="hidden w-full items-center justify-center p-2 sm:p-4" hidden aria-hidden="true">
+              <img src="/public/central-social-exemplo-02-facebook.png" alt="Print da Central Social mostrando Facebook de empresa fictícia na mesma janela" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90" loading="lazy" decoding="async" />
+            </div>
+            <div data-gallery-slide data-title="3. Uso legítimo, login oficial e upgrade seguro" data-caption="Tela Sobre explicando login oficial sem guardar senhas, zero automação invasiva e preservação de sessões ao atualizar." class="hidden w-full items-center justify-center p-2 sm:p-4" hidden aria-hidden="true">
+              <img src="/public/central-social-exemplo-03-sobre.png" alt="Print da Central Social mostrando modal Sobre com regras de uso legítimo e upgrade seguro" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90" loading="lazy" decoding="async" />
+            </div>
+            <div data-gallery-slide data-title="4. Vídeo demonstrativo narrado da Central Social (24s)" data-caption="Resumo em vídeo mostrando Instagram, Facebook, sessões isoladas, controle de RAM e atalhos Ctrl+1..9." class="hidden w-full items-center justify-center p-2 sm:p-4" hidden aria-hidden="true">
+              <video controls playsinline preload="metadata" poster="/public/central-social-video-poster.png" class="w-full max-w-4xl rounded-lg shadow-2xl border border-slate-800/90 bg-slate-950">
+                <source src="/public/central-social-demo.mp4" type="video/mp4" />
+                Seu navegador não suporta vídeo HTML5.
+              </video>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span data-gallery-counter class="font-mono text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">1 / 4</span>
+                <h3 data-gallery-title class="text-sm font-semibold text-white">1. Instagram multi-conta com dados fictícios</h3>
+              </div>
+              <p data-gallery-caption class="text-xs text-slate-400 leading-relaxed">
+                Barra lateral com Marca Aurora (IG), Padaria Sol (FB) e Studio Vértice (IG), badges de mensagens, atalhos Ctrl+1..9 e medidor de RAM por sessão.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-gallery-prev aria-label="Imagem anterior" class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:bg-slate-700 hover:text-white active:scale-95 transition-all">
+                &larr; Anterior
+              </button>
+              <button type="button" data-gallery-next aria-label="Próxima imagem" class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:bg-slate-700 hover:text-white active:scale-95 transition-all">
+                Próxima &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como resolve a dor -->
+    <section class="py-14 sm:py-16 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Operação organizada
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+            Feito para quem administra várias marcas no Instagram e Facebook
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+            <div class="text-2xl mb-3">&#128274;</div>
+            <h3 class="text-lg font-bold text-white">Sessões isoladas, sem misturar cookies</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Cada conta roda em partição separada no seu Windows. Você entra na tela oficial do Instagram ou Facebook uma única vez e a sessão fica salva localmente.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+            <div class="text-2xl mb-3">&#127912;</div>
+            <h3 class="text-lg font-bold text-white">Tag IG/FB, cor própria e Ctrl+1..9</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Identifique cada cliente ou loja na hora pela cor, reordene os cartões arrastando na barra lateral e troque rapidamente pelo teclado.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+            <div class="text-2xl mb-3">&#128737;&#65039;</div>
+            <h3 class="text-lg font-bold text-white">Uso legítimo e zero automação invasiva</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Sem robôs de postagem em massa, sem coleta de senha e sem burlar limites das plataformas. Projetada para atendimento e gestão autorizada.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Oferta / Planos (Hotmart reaproveitado) -->
+    <section id="planos" class="py-14 sm:py-20 bg-slate-900/40 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Planos transparentes
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+            Escolha como ativar a Central Social
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300">
+            Entrega automatizada no pós-compra pela Hotmart (instalador Windows + instruções de uso).
+          </p>
+        </div>
+
+        <!-- Bloco Principal: Ativação + Mensalidade -->
+        <div class="rounded-2xl border-2 border-emerald-500/60 bg-slate-900 p-6 sm:p-8 shadow-xl shadow-emerald-500/10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-5">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3 py-1 text-xs font-mono font-semibold text-emerald-300 mb-2">
+                Contrate os dois &bull; Plano Principal
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+                Ativação Inicial + Mensalidade Contínua
+              </h3>
+              <p class="mt-1 text-sm text-slate-300">
+                Para ativar neste formato, você conclui os <strong>2 checkouts abaixo</strong> na Hotmart: a Ativação única (R$ 147) e a Assinatura mensal (R$ 47/mês).
+              </p>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">R$ 147 + R$ 47/mês</div>
+              <div class="text-xs font-mono text-slate-400">1x ativação + recorrência mensal</div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Passo 1: Setup -->
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1">Passo 1 &bull; Pagamento único</div>
+                <div class="text-lg font-bold text-white">Ativação / Setup — R$ 147</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
+                  Liberação da licença inicial e acesso imediato ao instalador Windows (<code class="font-mono text-slate-200">.exe</code>) da Central Social v0.1.0.
+                </p>
+              </div>
+              <div>
+                <a
+                  href="https://pay.hotmart.com/S108971490D"
+                  data-checkout-plan="setup"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+                >
+                  1. Pagar Ativação (R$ 147) &rarr;
+                </a>
+                <p data-checkout-note="setup" class="mt-2 text-[11px] text-slate-400 text-center">
+                  Checkout seguro via Hotmart.
+                </p>
+              </div>
+            </div>
+
+            <!-- Passo 2: Mensalidade -->
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1">Passo 2 &bull; Assinatura mensal</div>
+                <div class="text-lg font-bold text-white">Mensalidade — R$ 47/mês</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
+                  Atualizações contínuas de compatibilidade e suporte técnico pela nossa equipe.
+                </p>
+              </div>
+              <div>
+                <a
+                  href="https://pay.hotmart.com/U108971654G"
+                  data-checkout-plan="mensal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-5 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition-colors"
+                >
+                  2. Assinar Mensalidade (R$ 47/mês) &rarr;
+                </a>
+                <p data-checkout-note="mensal" class="mt-2 text-[11px] text-slate-400 text-center">
+                  Checkout seguro via Hotmart.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opção Alternativa: 12 meses pagamento único -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 rounded-full bg-sky-500/10 border border-sky-500/30 px-3 py-1 text-xs font-mono font-semibold text-sky-300">
+              Opção Anual &bull; Pagamento Único
+            </div>
+            <h3 class="text-xl font-bold text-white">
+              Plano 12 Meses — R$ 697 único
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Prefere pagar tudo de uma vez sem cobrança mensal? Garanta <strong>12 meses completos</strong> de acesso e atualizações em um único pagamento (com renovação opcional após 1 ano).
+            </p>
+            <p class="text-xs text-slate-400">
+              Nota: não trabalhamos com plano vitalício.
+            </p>
+          </div>
+
+          <div class="shrink-0 w-full md:w-64">
+            <a
+              href="https://pay.hotmart.com/X108971735P"
+              data-checkout-plan="anual"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center rounded-xl bg-sky-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 transition-colors"
+            >
+              Pagar R$ 697 (12 Meses) &rarr;
+            </a>
+            <p data-checkout-note="anual" class="mt-2 text-[11px] text-slate-400 text-center">
+              Checkout único via Hotmart.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pós-compra + SmartScreen + Atualizações -->
+    <section class="py-14 sm:py-16 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-300">
+            Pós-compra automático na Hotmart
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">
+            Receba na hora, instale em 2 minutos
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Assim que o pagamento é aprovado na Hotmart, você acessa a página de entrega com o instalador (<code class="font-mono text-xs text-slate-200">.exe</code>) e o passo a passo completo. Se precisar de ajuda, a Juliana e nossa equipe dão suporte.
+          </p>
+
+          <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 space-y-2">
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
+              Aviso visual do Windows (SmartScreen)
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Na primeira instalação no Windows, pode aparecer a tela azul <em>"O Windows protegeu o computador"</em>.
+              É normal em instaladores novos sem certificado corporativo pago: clique em
+              <strong class="text-white bg-slate-800 px-1.5 py-0.5 rounded">Mais informações</strong> &rarr;
+              <strong class="text-emerald-300 bg-slate-800 px-1.5 py-0.5 rounded">Executar assim mesmo</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+            Atualizações sem perder sessões
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">
+            Baixe a nova versão e instale por cima
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Quando sair uma atualização, você baixa o novo instalador e executa por cima da versão atual.
+            <strong class="text-white">Suas contas, cores e partições locais são preservadas</strong> em <code class="font-mono text-xs text-slate-200">%APPDATA%\central-social\</code>.
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-white">Transparência:</strong> não há auto-update silencioso em segundo plano nem armazenamento de senhas. Você mantém controle total sobre suas sessões oficiais.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requisitos Técnicos -->
+    <section id="requisitos" class="py-14 sm:py-16 border-b border-slate-800/80 bg-slate-900/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="mb-8">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-400">
+            Requisitos do Sistema
+          </span>
+          <h2 class="mt-2 text-2xl font-bold text-white">
+            O que você precisa no computador
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Sistema Operacional</div>
+            <div class="mt-1.5 text-lg font-bold text-white">Windows</div>
+            <p class="mt-1 text-xs text-slate-300">Windows 10 ou 11 (64-bit) com instalador padrão.</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Consumo por Conta</div>
+            <div class="mt-1.5 text-lg font-bold text-white">~200 MB RAM</div>
+            <p class="mt-1 text-xs text-slate-300">Por sessão acordada. Contas pouco usadas podem dormir com 1 clique.</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Memória Recomendada</div>
+            <div class="mt-1.5 text-lg font-bold text-white">8 GB+ de RAM</div>
+            <p class="mt-1 text-xs text-slate-300">Para manter várias contas de Instagram e Facebook ativas juntas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-14 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl font-bold text-white mb-6">Dúvidas frequentes</h2>
+        <div class="space-y-4">
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5" open>
+            <summary class="font-semibold text-white cursor-pointer">Como gerenciar várias contas de Instagram e Facebook no PC sem misturar logins?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Na Central Social, cada conta usa uma partição local isolada (<code class="font-mono text-xs text-sky-300">persist:social_&lt;id&gt;</code>), separando cookies e sessões dentro de uma única janela no Windows.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">O aplicativo guarda minha senha do Instagram ou Facebook?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Não. O login é feito diretamente por você na tela oficial do Instagram ou do Facebook dentro da sessão isolada, sem armazenar senhas no aplicativo.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">A Central Social faz postagem automática em massa?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Não. Ela foi feita exclusivamente para operação legítima de contas próprias ou de clientes com autorização, sem automação de postagem em massa e sem burlar limites das plataformas.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Em quais versões do Windows funciona e quanta RAM consome?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Funciona em Windows 10 e Windows 11 (64-bit). Cada sessão acordada consome cerca de 200 MB de RAM e você pode colocar contas pouco usadas em espera manual para economizar memória.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Se eu atualizar o app, perco os logins salvos?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Não. Ao baixar a nova versão e instalar por cima, os logins e configurações salvos localmente continuam preservados.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>Control 4 Sistemas &bull; Central Social v0.1.0</div>
+      <div class="flex items-center gap-4">
+        <a href="/privacidade" class="hover:text-white transition-colors">Privacidade</a>
+        <a href="/termos" class="hover:text-white transition-colors">Termos</a>
+        <a href="/en/central-social" class="hover:text-white transition-colors">English</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cfg = window.CENTRAL_SOCIAL_CHECKOUT || {};
+      var waNum = cfg.whatsappNumber || '5512988600746';
+
+      function bindCheckoutButton(planKey, rawUrl, messageText) {
+        var btn = document.querySelector('[data-checkout-plan="' + planKey + '"]');
+        var note = document.querySelector('[data-checkout-note="' + planKey + '"]');
+        if (!btn) return;
+
+        var hasHotmart = typeof rawUrl === 'string' && rawUrl.indexOf('https://pay.hotmart.com/') === 0;
+        if (hasHotmart) {
+          btn.setAttribute('href', rawUrl);
+          if (note) note.textContent = 'Checkout seguro via Hotmart • Entrega automática no pós-compra.';
+          btn.addEventListener('click', function () {
+            if (typeof gtag === 'function') {
+              gtag('event', 'begin_checkout', { item_id: 'central-social-' + planKey });
+            }
+          });
+        } else {
+          if (note) note.textContent = 'Atendimento direto no WhatsApp enquanto o checkout é vinculado.';
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(messageText);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+          });
+        }
+      }
+
+      bindCheckoutButton('setup', cfg.setupUrl, 'Olá! Quero pagar o Setup/Ativação (R$ 147) da Central Social v0.1.0.');
+      bindCheckoutButton('mensal', cfg.mensalUrl, 'Olá! Quero assinar a mensalidade (R$ 47/mês) da Central Social v0.1.0.');
+      bindCheckoutButton('anual', cfg.anual12MesesUrl, 'Olá! Quero ativar a Central Social v0.1.0 no plano de 12 meses (R$ 697).');
+    })();
+  </script>
+  <script src="/js/central-whatsapp-gallery.js" defer></script>
+</body>
+</html>

@@ -27,6 +27,11 @@
 - [Auditoria Gratuita PageSpeed](https://control4sistemas.com.br/auditoria): Diagnóstico rápido de presença digital e velocidade mobile.
 - [Onboarding Guiado](https://control4sistemas.com.br/comecar): Fluxo rápido para escolher a melhor solução para o seu negócio.
 
+## Apps Desktop Windows (Centrais Multi-Conta)
+- [Central Multi-WhatsApp](https://control4sistemas.com.br/central-whatsapp): Gerencie vários números de WhatsApp Web oficial em uma janela no Windows com cores por chip, badges e atalhos Ctrl+1..9 (Setup R$ 147 + R$ 47/mês ou R$ 697 por 12 meses).
+- [Central Social](https://control4sistemas.com.br/central-social): Gerencie várias contas de Instagram e Facebook no PC em uma janela com sessões isoladas locais, login oficial sem guardar senhas, badges e controle de RAM (Setup R$ 147 + R$ 47/mês ou R$ 697 por 12 meses).
+- [Central de E-mails](https://control4sistemas.com.br/central-emails): Abra várias caixas de Gmail (OAuth 2.0 oficial), Outlook, Yahoo e Webmail personalizado em uma janela no Windows com filtro por provedor e links seguros no navegador padrão (Setup R$ 147 + R$ 47/mês ou R$ 697 por 12 meses).
+
 ## Catálogo dos 45 Produtos (Pagamento Único)
 - **Vitrine Express** (`vitrine-express`) — R$ 397 (Pagamento único • Sem taxa por venda): Catálogo digital com pedidos no WhatsApp, Pix automático e painel próprio em 24h. [Testar/Ver](https://control4sistemas.com.br/testar)
 - **Sistema Sob Medida por Áudio** (`sistema-por-audio`) — R$ 247 (Implantação Assistida • Pagamento único): Mande um áudio de 1 minuto no WhatsApp explicando como você trabalha e receba seu painel pronto no celular em 24h. [Testar/Ver](https://control4sistemas.com.br/sistema-por-audio)
