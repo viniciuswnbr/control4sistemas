@@ -42,6 +42,18 @@
       "destination": "/api/ops?fn=generate-copy"
     },
     {
+      "source": "/api/license/verify",
+      "destination": "/api/ops?fn=license&action=verify"
+    },
+    {
+      "source": "/api/license/admin",
+      "destination": "/api/ops?fn=license&action=admin"
+    },
+    {
+      "source": "/api/license",
+      "destination": "/api/ops?fn=license"
+    },
+    {
       "source": "/api/doc/:slug",
       "destination": "https://control4-hq.vercel.app/api/doc/:slug"
     },

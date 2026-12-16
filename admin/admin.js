@@ -287,6 +287,9 @@
       btn.classList.toggle('shadow-sm', isCurrent);
       btn.classList.toggle('text-slate-600', !isCurrent);
     });
+    if (tabName === 'licencas' && typeof window.__c4LoadLicenses === 'function') {
+      window.__c4LoadLicenses();
+    }
     refreshIcons();
   }
 
@@ -1383,6 +1386,151 @@
   }
 
   // --------------------------------------------------------------------------
+  // ABA 4: GESTÃO DE LICENÇAS
+  // --------------------------------------------------------------------------
+  function getLicenseHeaders() {
+    const passHash = localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH) || DEFAULT_PASSWORD_HASH;
+    const token = localStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) || '';
+    const headers = {
+      'Content-Type': 'application/json',
+      'x-admin-hash': passHash,
+    };
+    if (token) headers['x-admin-token'] = token;
+    return headers;
+  }
+
+  function initLicenses() {
+    const tbody = $('#lic-table-body');
+    const badge = $('#lic-count-badge');
+    const form = $('#lic-create-form');
+    const refreshBtn = $('#lic-refresh-btn');
+    const filterProduct = $('#lic-filter-product');
+    const filterStatus = $('#lic-filter-status');
+    if (!tbody || !form) return;
+
+    async function loadLicenses() {
+      const p = filterProduct ? filterProduct.value : 'all_filter';
+      const s = filterStatus ? filterStatus.value : 'all';
+      tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-6 text-center text-brand-muted">Carregando licenças...</td></tr>';
+      try {
+        const res = await fetch(`/api/license/admin?product_code=${encodeURIComponent(p)}&status=${encodeURIComponent(s)}`, {
+          headers: getLicenseHeaders(),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        const list = Array.isArray(data.licenses) ? data.licenses : [];
+        if (badge) badge.textContent = String(list.length);
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-6 text-center text-brand-muted">Nenhuma licença encontrada.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map((lic) => {
+          const isRevoked = lic.status === 'revoked';
+          const statusBadge = isRevoked
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Revogada</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Ativa</span>';
+          const expLabel = lic.expires_at ? new Date(lic.expires_at).toLocaleDateString('pt-BR') : 'Vitalícia';
+          const usedMachines = Array.isArray(lic.machine_ids) ? lic.machine_ids.length : 0;
+          return `
+            <tr class="hover:bg-brand-subtle/50">
+              <td class="px-4 py-3 font-mono font-semibold text-slate-900">
+                <span>${escapeHtml(lic.license_key)}</span>
+                <button type="button" data-copy-key="${escapeHtml(lic.license_key)}" class="ml-1.5 text-brand-cyan hover:underline text-[11px] font-sans">Copiar</button>
+              </td>
+              <td class="px-4 py-3">
+                <div class="font-semibold text-slate-900">${escapeHtml(lic.customer_name)}</div>
+                <div class="text-[11px] text-brand-muted">${escapeHtml(lic.customer_email)}</div>
+              </td>
+              <td class="px-4 py-3 font-mono">${escapeHtml(lic.product_code)}</td>
+              <td class="px-4 py-3">${escapeHtml(lic.plan)}</td>
+              <td class="px-4 py-3 font-mono">${lic.max_sessions} sess. / ${usedMachines}/${lic.max_machines} máq.</td>
+              <td class="px-4 py-3">${escapeHtml(expLabel)}</td>
+              <td class="px-4 py-3">${statusBadge}</td>
+              <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+                <button type="button" data-toggle-id="${escapeHtml(lic.id)}" data-next-status="${isRevoked ? 'active' : 'revoked'}" class="px-2.5 py-1 rounded-md border text-[11px] font-semibold ${isRevoked ? 'border-emerald-200 text-emerald-700 hover:bg-emerald-50' : 'border-rose-200 text-rose-700 hover:bg-rose-50'}">
+                  ${isRevoked ? 'Reativar' : 'Revogar'}
+                </button>
+                <button type="button" data-reset-machines="${escapeHtml(lic.id)}" class="px-2.5 py-1 rounded-md border border-brand-border text-slate-700 hover:bg-brand-subtle text-[11px] font-semibold">
+                  Zerar Máq.
+                </button>
+              </td>
+            </tr>`;
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-rose-600">Erro ao carregar licenças: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    window.__c4LoadLicenses = loadLicenses;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await fetch('/api/license/admin', {
+          method: 'POST',
+          headers: getLicenseHeaders(),
+          body: JSON.stringify({
+            customer_name: $('#lic-name').value.trim(),
+            customer_email: $('#lic-email').value.trim(),
+            product_code: $('#lic-product').value,
+            plan: $('#lic-plan').value,
+            max_sessions: Number($('#lic-max-sessions').value) || 30,
+            max_machines: Number($('#lic-max-machines').value) || 2,
+            notes: $('#lic-notes').value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        form.reset();
+        $('#lic-max-sessions').value = '30';
+        $('#lic-max-machines').value = '2';
+        showToast(`Licença gerada: ${data.license?.license_key || 'OK'}`);
+        await loadLicenses();
+      } catch (err) {
+        showToast(`Erro ao gerar licença: ${err.message}`);
+      }
+    });
+
+    tbody.addEventListener('click', async (e) => {
+      const copyBtn = e.target.closest('[data-copy-key]');
+      if (copyBtn) {
+        navigator.clipboard?.writeText(copyBtn.dataset.copyKey).catch(() => {});
+        showToast(`Chave copiada: ${copyBtn.dataset.copyKey}`);
+        return;
+      }
+      const toggleBtn = e.target.closest('[data-toggle-id]');
+      if (toggleBtn) {
+        const res = await fetch('/api/license/admin', {
+          method: 'PATCH',
+          headers: getLicenseHeaders(),
+          body: JSON.stringify({ id: toggleBtn.dataset.toggleId, status: toggleBtn.dataset.nextStatus }),
+        });
+        if (res.ok) {
+          showToast(`Licença ${toggleBtn.dataset.nextStatus === 'revoked' ? 'revogada' : 'reativada'}.`);
+          await loadLicenses();
+        }
+        return;
+      }
+      const resetBtn = e.target.closest('[data-reset-machines]');
+      if (resetBtn) {
+        const res = await fetch('/api/license/admin', {
+          method: 'PATCH',
+          headers: getLicenseHeaders(),
+          body: JSON.stringify({ id: resetBtn.dataset.resetMachines, machine_ids: [] }),
+        });
+        if (res.ok) {
+          showToast('Máquinas vinculadas zeradas.');
+          await loadLicenses();
+        }
+      }
+    });
+
+    refreshBtn?.addEventListener('click', loadLicenses);
+    filterProduct?.addEventListener('change', loadLicenses);
+    filterStatus?.addEventListener('change', loadLicenses);
+  }
+
+  // --------------------------------------------------------------------------
   // INICIALIZAÇÃO DO PAINEL
   // --------------------------------------------------------------------------
   let modulesInitialized = false;
@@ -1398,6 +1546,7 @@
     initCrm();
     initProposalGenerator();
     initProspector();
+    initLicenses();
     initSettingsModal();
     switchTab('crm');
   }

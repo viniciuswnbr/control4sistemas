@@ -59,6 +59,176 @@ const ABANDONED_HOTMART_EVENTS = new Set([
   'CART_ABANDONMENT'
 ]);
 
+const REVOCATION_HOTMART_EVENTS = new Set([
+  'PURCHASE_CANCELED',
+  'PURCHASE_REFUNDED',
+  'PURCHASE_CHARGEBACK',
+  'PURCHASE_PROTESTED',
+  'SUBSCRIPTION_CANCELLATION'
+]);
+
+const REVOCATION_HOTMART_STATUSES = new Set([
+  'CANCELED',
+  'CANCELLED',
+  'REFUNDED',
+  'CHARGEBACK',
+  'PROTESTED'
+]);
+
+const CENTRAL_HOTMART_PLANS = {
+  S108971490D: { plan: 'setup', maxSessions: 15, durationDays: null },
+  U108971654G: { plan: 'mensal', maxSessions: 30, durationDays: 35 },
+  X108971735P: { plan: 'anual', maxSessions: 30, durationDays: 365 }
+};
+
+function detectCentralProductCode(parsed) {
+  const name = String(parsed.productName || '').toLowerCase();
+  if (name.includes('social')) return 'central-social';
+  if (name.includes('e-mail') || name.includes('email')) return 'central-emails';
+  if (name.includes('whatsapp')) return 'central-whatsapp';
+  const prodId = String(parsed.productId || '').toUpperCase();
+  if (CENTRAL_HOTMART_PLANS[prodId]) return 'central-whatsapp';
+  const offer = String(parsed.offerCode || '').toUpperCase();
+  if (CENTRAL_HOTMART_PLANS[offer]) return 'central-whatsapp';
+  return '';
+}
+
+function generateCentralLicenseKey(productCode) {
+  const prefixMap = {
+    'central-whatsapp': 'W',
+    'central-social': 'S',
+    'central-emails': 'E'
+  };
+  const prefix = prefixMap[productCode] || 'C';
+  const rand = () => crypto.randomBytes(2).toString('hex').toUpperCase();
+  return `CT4${prefix}-${rand()}-${rand()}-${rand()}`;
+}
+
+async function revokeCentralLicenses(parsed) {
+  if (!parsed.transactionId && !parsed.email) return { revoked: 0 };
+  try {
+    let matches = [];
+    if (parsed.transactionId) {
+      matches = await supabaseFetch(
+        `ct4_licenses?select=id,license_key,status,notes&hotmart_transaction=eq.${encodeURIComponent(parsed.transactionId)}`,
+        { method: 'GET' }
+      );
+    }
+    if ((!Array.isArray(matches) || matches.length === 0) && parsed.email) {
+      matches = await supabaseFetch(
+        `ct4_licenses?select=id,license_key,status,notes&customer_email=eq.${encodeURIComponent(parsed.email)}&status=eq.active`,
+        { method: 'GET' }
+      );
+    }
+    if (!Array.isArray(matches) || matches.length === 0) return { revoked: 0 };
+
+    let revoked = 0;
+    const nowIso = new Date().toISOString();
+    for (const lic of matches) {
+      if (lic.status === 'revoked') continue;
+      const reasonNote = `Revogada via Hotmart (${parsed.eventName || 'CANCEL/REFUND'}) em ${nowIso}`;
+      const nextNotes = lic.notes ? `${lic.notes} | ${reasonNote}` : reasonNote;
+      await supabaseFetch(`ct4_licenses?id=eq.${encodeURIComponent(lic.id)}`, {
+        method: 'PATCH',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          status: 'revoked',
+          notes: nextNotes.slice(0, 500),
+          updated_at: nowIso
+        })
+      });
+      revoked += 1;
+    }
+    return { revoked };
+  } catch (_err) {
+    return { revoked: 0, error: true };
+  }
+}
+
+async function provisionCentralLicenseIfApplicable(parsed, payload) {
+  const productCode = detectCentralProductCode(parsed);
+  if (!productCode || !parsed.email) return null;
+
+  const prodIdUpper = String(parsed.productId || '').toUpperCase();
+  const offerUpper = String(parsed.offerCode || '').toUpperCase();
+  const planMeta =
+    CENTRAL_HOTMART_PLANS[prodIdUpper] ||
+    CENTRAL_HOTMART_PLANS[offerUpper] ||
+    { plan: 'mensal', maxSessions: 30, durationDays: 35 };
+
+  const buyerName = String(
+    (payload && payload.data && payload.data.buyer && payload.data.buyer.name) ||
+      (payload && payload.Customer && payload.Customer.full_name) ||
+      parsed.email.split('@')[0] ||
+      'Cliente'
+  )
+    .trim()
+    .slice(0, 120);
+
+  const subscriberCode = String(
+    (payload && payload.data && payload.data.subscription && payload.data.subscription.subscriber && payload.data.subscription.subscriber.code) ||
+      ''
+  ).trim();
+
+  const expiresAt = planMeta.durationDays
+    ? new Date(Date.now() + planMeta.durationDays * 24 * 60 * 60 * 1000).toISOString()
+    : null;
+
+  if (parsed.transactionId) {
+    const existingByTx = await supabaseFetch(
+      `ct4_licenses?select=id,license_key&hotmart_transaction=eq.${encodeURIComponent(parsed.transactionId)}&limit=1`,
+      { method: 'GET' }
+    );
+    if (Array.isArray(existingByTx) && existingByTx[0]) {
+      return { license_key: existingByTx[0].license_key, renewed: false, existing: true };
+    }
+  }
+
+  const existingByEmail = await supabaseFetch(
+    `ct4_licenses?select=id,license_key&customer_email=eq.${encodeURIComponent(parsed.email)}&product_code=eq.${encodeURIComponent(productCode)}&limit=1`,
+    { method: 'GET' }
+  );
+
+  const nowIso = new Date().toISOString();
+  if (Array.isArray(existingByEmail) && existingByEmail[0]) {
+    await supabaseFetch(`ct4_licenses?id=eq.${encodeURIComponent(existingByEmail[0].id)}`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        status: 'active',
+        plan: planMeta.plan,
+        max_sessions: planMeta.maxSessions,
+        expires_at: expiresAt,
+        hotmart_transaction: parsed.transactionId || null,
+        hotmart_subscriber_code: subscriberCode || null,
+        updated_at: nowIso
+      })
+    });
+    return { license_key: existingByEmail[0].license_key, renewed: true };
+  }
+
+  const licenseKey = generateCentralLicenseKey(productCode);
+  await supabaseFetch('ct4_licenses', {
+    method: 'POST',
+    headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({
+      license_key: licenseKey,
+      customer_name: buyerName,
+      customer_email: parsed.email,
+      product_code: productCode,
+      plan: planMeta.plan,
+      status: 'active',
+      max_sessions: planMeta.maxSessions,
+      max_machines: 2,
+      expires_at: expiresAt,
+      hotmart_transaction: parsed.transactionId || null,
+      hotmart_subscriber_code: subscriberCode || null,
+      notes: 'Gerada automaticamente via webhook Hotmart'
+    })
+  });
+  return { license_key: licenseKey, created: true };
+}
+
 function parsePaymentApproval(payload, query) {
   const p = payload && typeof payload === 'object' ? payload : {};
 
@@ -74,6 +244,11 @@ function parsePaymentApproval(payload, query) {
     hotmartEvent === 'PURCHASE_APPROVED' ||
     hotmartStatus === 'APPROVED';
 
+  const isHotmartRevocation =
+    !isHotmart &&
+    (REVOCATION_HOTMART_EVENTS.has(hotmartEvent) ||
+      REVOCATION_HOTMART_STATUSES.has(hotmartStatus));
+
   const isHotmartAbandoned =
     !isHotmart &&
     (ABANDONED_HOTMART_EVENTS.has(hotmartEvent) ||
@@ -87,7 +262,7 @@ function parsePaymentApproval(payload, query) {
 
   const provider = isKiwify
     ? 'kiwify'
-    : isHotmart || isHotmartAbandoned
+    : isHotmart || isHotmartAbandoned || isHotmartRevocation
       ? 'hotmart'
       : isMercadoPago
         ? 'mercadopago'
@@ -180,8 +355,9 @@ function parsePaymentApproval(payload, query) {
   ).trim();
 
   return {
-    approved: Boolean(provider) && !isHotmartAbandoned,
+    approved: Boolean(provider) && !isHotmartAbandoned && !isHotmartRevocation,
     abandoned: isHotmartAbandoned,
+    revoked: isHotmartRevocation,
     provider,
     slug,
     email,
@@ -279,6 +455,19 @@ module.exports = async function handler(req, res) {
   const parsed = parsePaymentApproval(payload, req.query);
   await recordSalesEvent(parsed, payload);
 
+  if (parsed.revoked) {
+    const licenseRevocation = await revokeCentralLicenses(parsed);
+    if (!parsed.abandoned) {
+      res.status(200).json({
+        ok: true,
+        recorded: true,
+        status: 'revoked',
+        licenseRevocation
+      });
+      return;
+    }
+  }
+
   if (parsed.abandoned) {
     let brandName = '';
     let resolvedSlug = parsed.slug;
@@ -345,6 +534,17 @@ module.exports = async function handler(req, res) {
     }
 
     if (!Array.isArray(pendingRows) || pendingRows.length === 0) {
+      const centralLicense = await provisionCentralLicenseIfApplicable(parsed, payload);
+      if (centralLicense) {
+        res.status(200).json({
+          ok: true,
+          recorded: true,
+          provisioned: true,
+          license_provisioned: true,
+          ...centralLicense
+        });
+        return;
+      }
       if (!parsed.slug && (parsed.productId || parsed.offerCode)) {
         const fallbackProduct = getProductByOfferCode(parsed.offerCode);
         res.status(200).json({

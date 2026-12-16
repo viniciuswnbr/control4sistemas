@@ -6,6 +6,7 @@ const HANDLERS = {
   'feature-request': require('./_handlers/feature-request'),
   'reset-pin': require('./_handlers/reset-pin'),
   'generate-copy': require('./_handlers/generate-copy'),
+  'license': require('./_handlers/license'),
 };
 
 module.exports = async function handler(req, res) {
