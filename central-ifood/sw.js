@@ -1,4 +1,4 @@
-const CACHE_NAME = 'central-ifood-v1';
+const CACHE_NAME = 'central-ifood-v2';
 const ASSETS = [
   '/central-ifood/',
   '/central-ifood/index.html',
