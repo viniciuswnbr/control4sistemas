@@ -14,7 +14,7 @@
       "text": "#F8FAFC"
     }
   },
-  "updated_at": "2026-12-15T18:15:28-03:00",
+  "updated_at": "2026-12-17T16:10:16-03:00",
   "items": [
     {
       "id": "vitrine-express",
@@ -448,6 +448,441 @@
         "narration_srt": "preview/factory/central-emails-narration.srt",
         "thumbnail_png": "preview/factory/central-emails-thumb.png"
       }
+    },
+    {
+      "id": "cw-short-01-varias-abas",
+      "kind": "short",
+      "priority": 15,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Cansado de abrir dez abas ou vários navegadores só para responder seus números de WhatsApp? Com a Central Multi WhatsApp da Control 4 Sistemas, você reúne todos os seus chips em uma única janela no Windows, com sessões isoladas e resposta rápida. Ativação de 147 reais mais 47 por mês. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Chega de 10 Abas de WhatsApp Travando Seu PC! #Shorts",
+      "description_short": "Chega de 10 abas de WhatsApp abertas no navegador!\n\nCom a Central Multi-WhatsApp da Control 4 Sistemas, você reúne todos os seus números em 1 janela no Windows com sessões isoladas.\n\n✅ Ativação R$ 147 + R$ 47/mês (ou R$ 697 por 12 meses)\n👉 Conheça: https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #CentralWhatsApp #MultiWhatsApp",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-17T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-01-varias-abas-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-01-varias-abas-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-01-varias-abas-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-01-varias-abas-narration.srt"
+      },
+      "youtube_short_id": "lC3C_A_fQu8",
+      "youtube_short_url": "https://youtube.com/shorts/lC3C_A_fQu8"
+    },
+    {
+      "id": "cw-short-02-mensagem-perdida",
+      "kind": "short",
+      "priority": 16,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Cliente mandou mensagem em outro número e ninguém viu porque a aba estava escondida? A Central Multi WhatsApp da Control 4 Sistemas mostra alertas com badge vermelho e som em tempo real para cada número, sem você precisar trocar de janela. Ative em control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Nunca Mais Perca Mensagem de Cliente em Outro WhatsApp! #Shorts",
+      "description_short": "Nunca mais deixe cliente esperando sem resposta em outro número!\n\nA Central Multi-WhatsApp alerta em tempo real com badge e som por setor.\n\n👉 Saiba mais: https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #WhatsAppComercial #Atendimento",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-18T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-02-mensagem-perdida-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-02-mensagem-perdida-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-02-mensagem-perdida-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-02-mensagem-perdida-narration.srt"
+      },
+      "youtube_short_id": "xetJXVOW70s",
+      "youtube_short_url": "https://youtube.com/shorts/xetJXVOW70s"
+    },
+    {
+      "id": "cw-short-03-badge-tempo-real",
+      "kind": "short",
+      "priority": 17,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Quer saber na hora quantos clientes aguardam atendimento em cada setor? Na Central Multi WhatsApp da Control 4 Sistemas, cada número exibe o badge de mensagens não lidas em tempo real, com contador total no topo. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Badge em Tempo Real Para Cada Número de WhatsApp! #Shorts",
+      "description_short": "Saiba exatamente quantas mensagens aguardam em cada setor com badges em tempo real e soma total no topo!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #CentralWhatsApp #Produtividade",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-19T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-03-badge-tempo-real-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-03-badge-tempo-real-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-03-badge-tempo-real-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-03-badge-tempo-real-narration.srt"
+      },
+      "youtube_short_id": "W_GEH21_smA",
+      "youtube_short_url": "https://youtube.com/shorts/W_GEH21_smA"
+    },
+    {
+      "id": "cw-short-04-nome-cor-numero",
+      "kind": "short",
+      "priority": 18,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Já confundiu o WhatsApp de Vendas com o do Suporte ou Financeiro? Na Central Multi WhatsApp da Control 4 Sistemas, você dá nome e cor exclusiva para cada número conectado, identificando cada setor só de bater o olho. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Coloque Nome e Cor em Cada Número de WhatsApp! #Shorts",
+      "description_short": "Dê nome e cor exclusiva para cada número (Vendas, Suporte, Loja 1, Financeiro) e nunca mais confunda conversas!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #MultiWhatsApp #Organizacao",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-20T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-04-nome-cor-numero-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-04-nome-cor-numero-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-04-nome-cor-numero-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-04-nome-cor-numero-narration.srt"
+      },
+      "youtube_short_id": "qP_YuPUSZBk",
+      "youtube_short_url": "https://youtube.com/shorts/qP_YuPUSZBk"
+    },
+    {
+      "id": "cw-short-05-ctrl-1-a-9",
+      "kind": "short",
+      "priority": 19,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Pare de perder tempo caçando janela com o mouse no meio do atendimento. Na Central Multi WhatsApp da Control 4 Sistemas, você troca entre seus números em milissegundos usando os atalhos Control 1 até Control 9. Conheça em control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Alterne Entre Vários WhatsApps Usando Ctrl+1 a Ctrl+9! #Shorts",
+      "description_short": "Troque entre todos os seus números de WhatsApp em milissegundos usando Ctrl+1 até Ctrl+9!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #Atalhos #WhatsAppWindows",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-21T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-05-ctrl-1-a-9-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-05-ctrl-1-a-9-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-05-ctrl-1-a-9-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-05-ctrl-1-a-9-narration.srt"
+      },
+      "youtube_short_id": "3B9wB0nu9NQ",
+      "youtube_short_url": "https://youtube.com/shorts/3B9wB0nu9NQ"
+    },
+    {
+      "id": "cw-short-06-reordenar-arrastando",
+      "kind": "short",
+      "priority": 20,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Quer deixar seus números mais importantes sempre no topo? Na Central Multi WhatsApp da Control 4 Sistemas, você fixa os chips prioritários e reordena a lista arrastando como quiser, atualizando os atalhos na hora. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Fixe e Reordene Seus Números de WhatsApp Arrastando! #Shorts",
+      "description_short": "Fixe os números prioritários no topo e reordene sua lista arrastando na barra lateral!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #CentralWhatsApp #Gestao",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-22T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-06-reordenar-arrastando-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-06-reordenar-arrastando-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-06-reordenar-arrastando-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-06-reordenar-arrastando-narration.srt"
+      },
+      "youtube_short_id": "Qnii6s4iIpc",
+      "youtube_short_url": "https://youtube.com/shorts/Qnii6s4iIpc"
+    },
+    {
+      "id": "cw-short-07-oficial-sem-ban",
+      "kind": "short",
+      "priority": 21,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Tem medo de ferramentas piratas bloquearem o WhatsApp da sua empresa? A Central Multi WhatsApp da Control 4 Sistemas roda exclusivamente o WhatsApp Web oficial em sessões isoladas, sem automação invasiva e com dados salvos no seu computador. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Vários WhatsApps no PC Usando o Oficial Sem Banimento! #Shorts",
+      "description_short": "WhatsApp Web oficial em sessões isoladas, sem bots invasivos e com dados locais no seu Windows — zero risco de banimento!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #WhatsAppOficial #Seguranca",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-23T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-07-oficial-sem-ban-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-07-oficial-sem-ban-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-07-oficial-sem-ban-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-07-oficial-sem-ban-narration.srt"
+      },
+      "youtube_short_id": "gPbA1kaXHjY",
+      "youtube_short_url": "https://youtube.com/shorts/gPbA1kaXHjY"
+    },
+    {
+      "id": "cw-short-08-preco-transparente",
+      "kind": "short",
+      "priority": 22,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Chega de pagar caro por atendente ou taxa por mensagem enviada. A Central Multi WhatsApp da Control 4 Sistemas custa 147 reais de ativação mais 47 reais por mês, ou 697 reais no plano de doze meses. Confira em control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Central Multi-WhatsApp por R$ 147 + R$ 47/mês Sem Surpresa! #Shorts",
+      "description_short": "Todos os seus números em 1 janela por R$ 147 de ativação + R$ 47/mês (ou R$ 697 único para 12 meses), sem taxa por mensagem!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #MultiWhatsApp #MicroSaaS",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-24T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-08-preco-transparente-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-08-preco-transparente-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-08-preco-transparente-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-08-preco-transparente-narration.srt"
+      },
+      "youtube_short_id": "MDLOXOtCO04",
+      "youtube_short_url": "https://youtube.com/shorts/MDLOXOtCO04"
+    },
+    {
+      "id": "cw-short-09-teste-pratico",
+      "kind": "short",
+      "priority": 23,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "PC pesado com vários WhatsApps abertos ao mesmo tempo? Na Central Multi WhatsApp da Control 4 Sistemas, você coloca setores ociosos em modo espera com um clique, economiza memória RAM e acorda quando precisar sem perder o login. Veja em control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Economize Memória RAM Com Vários WhatsApps Abertos! #Shorts",
+      "description_short": "Coloque números ociosos em modo espera com 1 clique para economizar RAM e acorde quando precisar sem perder o login!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #EconomiaDeRAM #Windows",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-25T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-09-teste-pratico-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-09-teste-pratico-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-09-teste-pratico-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-09-teste-pratico-narration.srt"
+      },
+      "youtube_short_id": "WcbwjKgIfrQ",
+      "youtube_short_url": "https://youtube.com/shorts/WcbwjKgIfrQ"
+    },
+    {
+      "id": "cw-short-10-nicho-loja",
+      "kind": "short",
+      "priority": 24,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Tem loja física ou e-commerce com vários números de atendimento? Com a Central Multi WhatsApp da Control 4 Sistemas, você organiza Loja Centro, Loja Shopping, Trocas e Caixa em uma só janela, com cor e badge para cada setor. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Várias Lojas e Filiais no Mesmo WhatsApp Sem Confusão! #Shorts",
+      "description_short": "Ideal para lojas e filiais: separe Loja Centro, Shopping, SAC e Caixa em 1 janela no Windows!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #Loja #Ecommerce #WhatsApp",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-26T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-10-nicho-loja-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-10-nicho-loja-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-10-nicho-loja-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-10-nicho-loja-narration.srt"
+      },
+      "youtube_short_id": "DpaLrtZC6_Y",
+      "youtube_short_url": "https://youtube.com/shorts/DpaLrtZC6_Y"
+    },
+    {
+      "id": "cw-short-11-nicho-delivery",
+      "kind": "short",
+      "priority": 25,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "No horário de pico do delivery, cada segundo conta. Com a Central Multi WhatsApp da Control 4 Sistemas, você separa Pedidos, Balcão, Retirada e Entregadores na mesma tela, com alertas ao vivo para não perder nenhuma venda. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Delivery Sem Perder Nenhum Pedido no Pico pelo WhatsApp! #Shorts",
+      "description_short": "Delivery, hamburgueria e pizzaria: organize Pedidos, Balcão, Retirada e Entregadores em 1 tela sem perder pedido no pico!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #Delivery #Restaurante",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-27T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-11-nicho-delivery-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-11-nicho-delivery-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-11-nicho-delivery-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-11-nicho-delivery-narration.srt"
+      },
+      "youtube_short_id": "ZUT8_QAvVP0",
+      "youtube_short_url": "https://youtube.com/shorts/ZUT8_QAvVP0"
+    },
+    {
+      "id": "cw-short-12-nicho-clinica",
+      "kind": "short",
+      "priority": 26,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Sua clínica usa um celular para recepção, outro para agendamentos e outro para convênios? Reúna todos os números na Central Multi WhatsApp da Control 4 Sistemas com privacidade local e troca instantânea entre setores. Saiba mais em control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Clínica e Consultório Organizados no WhatsApp em 1 Tela! #Shorts",
+      "description_short": "Clínicas e consultórios: centralize Recepção, Agendamentos, Convênios e Exames em 1 janela com privacidade local!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #Clinica #Consultorio",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-28T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-12-nicho-clinica-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-12-nicho-clinica-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-12-nicho-clinica-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-12-nicho-clinica-narration.srt"
+      },
+      "youtube_short_id": "sNUie1hnnNw",
+      "youtube_short_url": "https://youtube.com/shorts/sNUie1hnnNw"
+    },
+    {
+      "id": "cw-short-13-nicho-salao",
+      "kind": "short",
+      "priority": 27,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Salão de beleza ou barbearia com WhatsApp separado para cabelo, manicure e confirmações? A Central Multi WhatsApp da Control 4 Sistemas junta tudo em uma janela organizada por cores e atalhos rápidos. Conheça em control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Salão e Barbearia: Organize Todos os WhatsApps em 1 Janela! #Shorts",
+      "description_short": "Salão de beleza e barbearia: organize Cabelo, Manicure, Noivas e Financeiro por cor em uma única janela!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #SalaoDeBeleza #Barbearia",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-29T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-13-nicho-salao-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-13-nicho-salao-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-13-nicho-salao-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-13-nicho-salao-narration.srt"
+      },
+      "youtube_short_id": "_lExV_0MGaU",
+      "youtube_short_url": "https://youtube.com/shorts/_lExV_0MGaU"
+    },
+    {
+      "id": "cw-short-14-nicho-oficina",
+      "kind": "short",
+      "priority": 28,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Oficina mecânica misturando orçamento de cliente, fornecedor de peças e entrega de veículo? Separe cada setor por cor na Central Multi WhatsApp da Control 4 Sistemas e responda muito mais rápido no computador. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Oficina Mecânica: Orçamentos, Peças e Pátio em 1 WhatsApp! #Shorts",
+      "description_short": "Oficina mecânica e auto center: separe Orçamentos, Peças, Pátio e Entrega em 1 janela no Windows!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #OficinaMecanica #AutoCenter",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-30T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-14-nicho-oficina-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-14-nicho-oficina-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-14-nicho-oficina-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-14-nicho-oficina-narration.srt"
+      },
+      "youtube_short_id": "JOc3Rog3GCw",
+      "youtube_short_url": "https://youtube.com/shorts/JOc3Rog3GCw"
+    },
+    {
+      "id": "cw-short-15-nicho-vendas",
+      "kind": "short",
+      "priority": 29,
+      "name": "Central Multi-WhatsApp",
+      "price": "R$ 147 + R$ 47/mês",
+      "route": "/central-whatsapp",
+      "cta_url": "https://control4sistemas.com.br/central-whatsapp",
+      "status": "scheduled",
+      "narration_text": "Sua equipe comercial perde vendas esperando carregar várias contas de WhatsApp? Com a Central Multi WhatsApp da Control 4 Sistemas, você organiza Pré-venda, Fechamento, Carteira VIP e Pós-venda em uma janela leve no Windows. Acesse control4sistemas.com.br barra central-whatsapp.",
+      "title_short": "Equipe de Vendas: Feche Mais Pelo WhatsApp Sem Trocar Abas! #Shorts",
+      "description_short": "Time comercial e vendas: centralize Pré-Venda, Fechamento, Carteira VIP e Pós-Venda em 1 janela leve no Windows!\n\n👉 https://control4sistemas.com.br/central-whatsapp\n\n#Shorts #Control4Sistemas #Vendas #Comercial",
+      "tags": [
+        "Central Multi WhatsApp",
+        "Control 4 Sistemas",
+        "Varios WhatsApps no PC",
+        "WhatsApp Web Multi Conta",
+        "Atendimento WhatsApp"
+      ],
+      "scheduled_short_for": "2026-12-31T18:00:00-03:00",
+      "files": {
+        "vertical_raw": "preview/factory/cw-short-15-nicho-vendas-vertical-raw.mp4",
+        "vertical_final": "preview/factory/cw-short-15-nicho-vendas-vertical-final.mp4",
+        "narration_mp3": "preview/factory/cw-short-15-nicho-vendas-narration.mp3",
+        "narration_srt": "preview/factory/cw-short-15-nicho-vendas-narration.srt"
+      },
+      "youtube_short_id": "KHT8-6BYO78",
+      "youtube_short_url": "https://youtube.com/shorts/KHT8-6BYO78"
     }
   ]
 }
