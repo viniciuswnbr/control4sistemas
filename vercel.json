@@ -46,6 +46,10 @@
       "destination": "/api/ops?fn=license&action=verify"
     },
     {
+      "source": "/api/license/reset",
+      "destination": "/api/ops?fn=license&action=reset"
+    },
+    {
       "source": "/api/license/admin",
       "destination": "/api/ops?fn=license&action=admin"
     },

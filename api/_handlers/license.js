@@ -1,6 +1,7 @@
 'use strict';
 
 const crypto = require('crypto');
+const { sendResendEmail, escapeHtml } = require('../_email');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
 const SUPABASE_SERVICE_KEY =
@@ -349,6 +350,117 @@ async function handleAdmin(req, res) {
   return res.status(405).json({ error: 'Method Not Allowed' });
 }
 
+async function handleReset(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+  }
+
+  const body = parseBody(req);
+  const email = String(body.email || '').trim().toLowerCase().slice(0, 160);
+  const productCode = String(body.productCode || 'central-whatsapp').trim().toLowerCase().slice(0, 64);
+
+  if (!email || !email.includes('@')) {
+    return res.status(400).json({ ok: false, error: 'Informe um e-mail válido.' });
+  }
+
+  const rows = await supabaseFetch(
+    `ct4_licenses?customer_email=eq.${encodeURIComponent(email)}&product_code=eq.${encodeURIComponent(productCode)}&status=eq.active&order=created_at.desc`,
+    { method: 'GET' }
+  );
+
+  const genericOk =
+    'Se houver uma licença ativa para este e-mail, enviamos uma nova chave e revogamos a anterior.';
+
+  if (!Array.isArray(rows) || rows.length === 0) {
+    return res.status(200).json({ ok: true, message: genericOk });
+  }
+
+  const latest = rows[0];
+  if (latest.expires_at) {
+    const expMs = new Date(latest.expires_at).getTime();
+    if (Number.isFinite(expMs) && expMs < Date.now()) {
+      return res.status(403).json({
+        ok: false,
+        reason: 'expired',
+        error: 'Sua licença está expirada. Renove sua assinatura para receber uma nova chave.'
+      });
+    }
+  }
+
+  const newKey = generateLicenseKey(latest.product_code);
+  const nowIso = new Date().toISOString();
+
+  await supabaseFetch('ct4_licenses', {
+    method: 'POST',
+    headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({
+      license_key: newKey,
+      customer_name: latest.customer_name,
+      customer_email: latest.customer_email,
+      product_code: latest.product_code,
+      plan: latest.plan,
+      status: 'active',
+      max_sessions: Number(latest.max_sessions) > 0 ? Number(latest.max_sessions) : 15,
+      max_machines: Number(latest.max_machines) > 0 ? Number(latest.max_machines) : 2,
+      machine_ids: [],
+      expires_at: latest.expires_at || null,
+      hotmart_transaction: latest.hotmart_transaction || null,
+      hotmart_subscriber_code: latest.hotmart_subscriber_code || null,
+      notes: `Reset por e-mail em ${nowIso} (substituiu ${latest.license_key})`.slice(0, 500)
+    })
+  });
+
+  for (const oldRow of rows) {
+    const prevNote = oldRow.notes ? `${oldRow.notes} | ` : '';
+    await supabaseFetch(`ct4_licenses?id=eq.${encodeURIComponent(oldRow.id)}`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        status: 'revoked',
+        notes: `${prevNote}Revogada por reset em ${nowIso} (nova: ${newKey})`.slice(0, 500),
+        updated_at: nowIso
+      })
+    });
+  }
+
+  const customerName = escapeHtml(latest.customer_name || 'Cliente');
+  const emailResult = await sendResendEmail({
+    to: latest.customer_email,
+    replyTo: 'contato@control4sistemas.com.br',
+    subject: 'Nova chave de acesso — Central WhatsApp',
+    html: `
+      <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0f172a;background:#ffffff;">
+        <p style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#0284c7;text-transform:uppercase;margin:0 0 10px;">CONTROL 4 SISTEMAS</p>
+        <h1 style="font-size:20px;margin:0 0 12px;color:#0f172a;">Sua nova chave de acesso</h1>
+        <p style="font-size:14px;line-height:1.6;color:#334155;">
+          Olá, ${customerName}. Conforme solicitado, geramos uma nova chave de acesso para o aplicativo <strong>Central WhatsApp</strong>.
+        </p>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:18px 0;text-align:center;">
+          <span style="display:block;font-size:12px;color:#64748b;margin-bottom:6px;">NOVA CHAVE DE LICENÇA</span>
+          <strong style="font-size:22px;letter-spacing:0.08em;font-family:monospace;color:#0f172a;">${escapeHtml(newKey)}</strong>
+        </div>
+        <p style="font-size:13px;line-height:1.6;color:#475569;">
+          Por segurança, a chave anterior foi revogada. Basta colar esta nova chave no aplicativo — suas conversas, logins e configurações locais continuam preservados.
+        </p>
+        <p style="font-size:12px;color:#64748b;margin-top:20px;">
+          Em caso de dúvidas, responda este e-mail ou fale com <a href="mailto:contato@control4sistemas.com.br" style="color:#0284c7;">contato@control4sistemas.com.br</a>.
+        </p>
+      </div>
+    `,
+    text: `Olá, ${latest.customer_name || 'Cliente'}.\n\nSua nova chave de acesso para o Central WhatsApp é: ${newKey}\n\nPor segurança, a chave anterior foi revogada. Basta colar esta nova chave no aplicativo — suas conversas, logins e configurações locais continuam preservados.\n\nDúvidas: contato@control4sistemas.com.br`
+  });
+
+  if (!emailResult.sent) {
+    return res.status(502).json({
+      ok: false,
+      error: 'Não foi possível enviar o e-mail no momento. Tente novamente em instantes.',
+      reason: emailResult.reason || emailResult.error || 'email_failed'
+    });
+  }
+
+  return res.status(200).json({ ok: true, message: genericOk });
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
@@ -368,6 +480,9 @@ module.exports = async function handler(req, res) {
   try {
     if (action === 'admin' || url.includes('/api/license/admin')) {
       return await handleAdmin(req, res);
+    }
+    if (action === 'reset' || url.includes('/api/license/reset')) {
+      return await handleReset(req, res);
     }
     return await handleVerify(req, res);
   } catch (err) {

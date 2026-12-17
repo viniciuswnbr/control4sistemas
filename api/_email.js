@@ -13,7 +13,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-async function sendResendEmail({ to, subject, html, text }) {
+async function sendResendEmail({ to, cc, replyTo, subject, html, text }) {
   const recipient = String(to || '').trim().toLowerCase();
   if (!recipient || !recipient.includes('@')) {
     return { sent: false, skipped: true, reason: 'invalid_recipient' };
@@ -24,6 +24,23 @@ async function sendResendEmail({ to, subject, html, text }) {
     return { sent: false, skipped: true, reason: 'missing_resend_api_key' };
   }
 
+  const payload = {
+    from: RESEND_FROM_EMAIL,
+    to: [recipient],
+    subject,
+    html,
+    text
+  };
+  if (cc) {
+    const ccList = (Array.isArray(cc) ? cc : [cc])
+      .map((item) => String(item || '').trim().toLowerCase())
+      .filter((item) => item && item.includes('@'));
+    if (ccList.length > 0) payload.cc = ccList;
+  }
+  if (replyTo && String(replyTo).includes('@')) {
+    payload.reply_to = String(replyTo).trim().toLowerCase();
+  }
+
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -31,13 +48,7 @@ async function sendResendEmail({ to, subject, html, text }) {
         Authorization: `Bearer ${RESEND_API_KEY}`,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({
-        from: RESEND_FROM_EMAIL,
-        to: [recipient],
-        subject,
-        html,
-        text
-      })
+      body: JSON.stringify(payload)
     });
 
     const bodyText = await res.text();
