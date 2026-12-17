@@ -1,0 +1,32 @@
+{
+  "name": "Central iFood — Control4",
+  "short_name": "Central iFood",
+  "description": "Lançador pessoal Control4 para organizar contas da família e abrir cupons e promoções no iFood oficial.",
+  "start_url": "/central-ifood/",
+  "scope": "/central-ifood/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7F7",
+  "theme_color": "#EA1D2C",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/central-ifood/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/central-ifood/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/central-ifood/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

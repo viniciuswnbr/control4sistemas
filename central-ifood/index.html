@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#EA1D2C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Central iFood" />
+  <meta name="description" content="Lançador pessoal Control4 para organizar contas da família e abrir cupons e promoções no iFood oficial." />
+  <title>Central iFood — Lançador Control4</title>
+  <link rel="manifest" href="/central-ifood/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/central-ifood/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/central-ifood/icons/icon-192.png" />
+  <link rel="stylesheet" href="/central-ifood/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">C4</div>
+        <div>
+          <h1>Central iFood</h1>
+          <p class="subtitle">Lançador pessoal Control4 · abre o iFood oficial</p>
+        </div>
+      </div>
+      <button id="btn-add-top" class="btn btn-primary btn-sm" type="button">+ Conta</button>
+    </header>
+
+    <section id="install-banner" class="install-banner hidden" aria-live="polite">
+      <div class="install-text">
+        <strong>Instalar na tela inicial</strong>
+        <span id="install-hint">Tenha o lançador da família como ícone no celular.</span>
+      </div>
+      <div class="install-actions">
+        <button id="btn-install" class="btn btn-primary btn-sm" type="button">Instalar</button>
+        <button id="btn-dismiss-install" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar aviso">✕</button>
+      </div>
+    </section>
+
+    <section class="notice-card" aria-label="Como funciona">
+      <div class="notice-title">
+        <span class="dot-info" aria-hidden="true"></span>
+        <strong>Como funciona no celular (sem senha salva)</strong>
+      </div>
+      <p>
+        Esta Central organiza os atalhos das contas da família e abre o site oficial do iFood
+        em nova aba. O navegador do celular compartilha uma sessão por vez — ao trocar de pessoa,
+        entre na conta escolhida direto na tela oficial do iFood.
+      </p>
+    </section>
+
+    <main>
+      <div class="section-header">
+        <h2>Contas da família</h2>
+        <span id="accounts-count" class="count-pill">0 contas</span>
+      </div>
+
+      <div id="accounts-list" class="accounts-list" role="list"></div>
+
+      <button id="btn-add-bottom" class="btn btn-outline btn-block" type="button">
+        + Adicionar conta da família
+      </button>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>Control4 Sistemas</strong> · Lançador independente para organização pessoal.
+        Não armazenamos senhas, não fazemos automação de compra nem leitura de cupons fora do iFood oficial.
+      </p>
+      <button id="btn-reset-defaults" class="link-btn" type="button">Restaurar exemplos de fábrica</button>
+    </footer>
+  </div>
+
+  <!-- Modal Adicionar / Editar Conta -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Nova conta</h3>
+        <button id="btn-close-modal" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <form id="account-form">
+        <input type="hidden" id="field-id" />
+        <label class="field">
+          <span>Nome da conta</span>
+          <input id="field-name" type="text" maxlength="32" placeholder="Ex.: Eu, Namorada, Filha" required />
+        </label>
+
+        <div class="field">
+          <span>Cor de identificação</span>
+          <div id="color-picker" class="color-picker" role="radiogroup" aria-label="Cor da conta"></div>
+        </div>
+
+        <label class="field">
+          <span>Lembrete visual (opcional — nunca coloque senha)</span>
+          <input id="field-note" type="text" maxlength="48" placeholder="Ex.: E-mail pessoal ou telefone final 1234" />
+        </label>
+
+        <div class="modal-actions">
+          <button id="btn-delete-account" class="btn btn-danger hidden" type="button">Excluir</button>
+          <div class="modal-actions-right">
+            <button id="btn-cancel-modal" class="btn btn-ghost" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/central-ifood/app.js"></script>
+</body>
+</html>

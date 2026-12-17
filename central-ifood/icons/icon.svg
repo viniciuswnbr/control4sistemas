@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Central iFood Control4">
+  <rect width="512" height="512" rx="112" fill="#EA1D2C"/>
+  <rect x="44" y="44" width="424" height="424" rx="88" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="8"/>
+  <g fill="#FFFFFF">
+    <circle cx="176" cy="196" r="38"/>
+    <circle cx="336" cy="196" r="38" fill-opacity="0.88"/>
+    <circle cx="256" cy="316" r="38" fill-opacity="0.76"/>
+    <path d="M176 234c-40 0-72 24-72 54v14h144v-14c0-30-32-54-72-54z" fill-opacity="0.92"/>
+    <path d="M336 234c-40 0-72 24-72 54v14h144v-14c0-30-32-54-72-54z" fill-opacity="0.8"/>
+    <path d="M256 354c-46 0-84 26-84 58v16h168v-16c0-32-38-58-84-58z"/>
+  </g>
+</svg>
