@@ -1,3 +1,4 @@
+import json
 import math
 import os
 import subprocess
@@ -9,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 FPS = 25
 FACTORY_DIR = r"C:\Users\shev\Documents\ct4\preview\factory"
 AUDIO_PATH = os.path.join(FACTORY_DIR, "cw-divulgacao-central-whatsapp-narration.mp3")
+TIMING_PATH = os.path.join(FACTORY_DIR, "cw-divulgacao-central-whatsapp-timing.json")
 MODEL_PATH = os.path.join(FACTORY_DIR, "_models", "wav2lip_gan.onnx")
 
 OUT_FULL = os.path.join(FACTORY_DIR, "_tmp_presenter_full.mp4")
@@ -43,17 +45,19 @@ SHOT_CONFIGS = {
     },
 }
 
-# Timeline of presenter shots matching narration beats:
-# - 0.00 - 3.00s: open (fullscreen hook)
-# - 3.00 - 15.50s: closer (PiP during Central UI demo)
-# - 15.50 - 19.40s: closer (fullscreen happy relief)
-# - 19.40 - 30.50s: cta (PiP / closing card with welcoming hands)
-TIMELINE = [
-    (0.00, 3.00, "open"),
-    (3.00, 15.50, "closer"),
-    (15.50, 19.40, "closer"),
-    (19.40, 60.00, "cta"),
-]
+def load_timeline_and_duration() -> tuple[list[tuple[float, float, str]], float]:
+    with open(TIMING_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    beats = data["beats"]
+    tl = []
+    for idx, b in enumerate(beats):
+        t0 = float(b["start"]) if idx > 0 else 0.0
+        t1 = float(beats[idx + 1]["start"]) if idx + 1 < len(beats) else float(data["total_duration"]) + 1.0
+        tl.append((t0, t1, b["shot"]))
+    return tl, float(data["total_duration"])
+
+
+TIMELINE, DEFAULT_DURATION = load_timeline_and_duration()
 
 
 def hz_to_mel_slaney(freqs: np.ndarray) -> np.ndarray:
@@ -208,7 +212,7 @@ def pick_shot(t: float) -> tuple[str, float]:
 
 
 def main():
-    duration_sec = float(sys.argv[1]) if len(sys.argv) > 1 else 30.40
+    duration_sec = float(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_DURATION
     total_frames = int(round(duration_sec * FPS))
     ensure_pip_assets()
 

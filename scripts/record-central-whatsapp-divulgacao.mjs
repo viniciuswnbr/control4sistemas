@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire('C:/Users/shev/Documents/_orchestrator/package.json');
@@ -10,16 +10,19 @@ const ct4Dir = 'C:/Users/shev/Documents/ct4';
 const cwDir = 'C:/Users/shev/Documents/central-whatsapp';
 const stylesCss = fs.readFileSync(path.join(cwDir, 'renderer', 'styles.css'), 'utf8');
 const factoryDir = path.join(ct4Dir, 'preview', 'factory');
-const tmpVideoDir = path.join(factoryDir, '_tmp_cw_divulgacao');
-fs.mkdirSync(factoryDir, { recursive: true });
-fs.mkdirSync(tmpVideoDir, { recursive: true });
+const timingPath = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-timing.json');
+const timing = JSON.parse(fs.readFileSync(timingPath, 'utf8'));
+
+const FPS = 25;
+const TOTAL_DURATION = timing.total_duration;
+const TOTAL_FRAMES = Math.round(TOTAL_DURATION * FPS);
 
 const SESSIONS = [
-  { id: 's1', name: 'Vendas', color: '#25d366', unread: 3, ram: 168, pinned: true, sleeping: false },
-  { id: 's2', name: 'Suporte', color: '#38bdf8', unread: 2, ram: 154, pinned: false, sleeping: false },
-  { id: 's3', name: 'Financeiro', color: '#f59e0b', unread: 1, ram: 142, pinned: false, sleeping: false },
-  { id: 's4', name: 'Loja 1', color: '#a855f7', unread: 5, ram: 176, pinned: false, sleeping: false },
-  { id: 's5', name: 'Loja 2', color: '#ec4899', unread: 1, ram: 138, pinned: false, sleeping: false },
+  { id: 's1', name: 'Vendas', initials: 'VE', color: '#25d366', unread: 3, ram: 168, pinned: true, sleeping: false },
+  { id: 's2', name: 'Suporte', initials: 'SU', color: '#38bdf8', unread: 2, ram: 154, pinned: false, sleeping: false },
+  { id: 's3', name: 'Financeiro', initials: 'FI', color: '#f59e0b', unread: 1, ram: 142, pinned: false, sleeping: false },
+  { id: 's4', name: 'Loja 1', initials: 'L1', color: '#a855f7', unread: 2, ram: 176, pinned: false, sleeping: false },
+  { id: 's5', name: 'Loja 2', initials: 'L2', color: '#ec4899', unread: 1, ram: 138, pinned: false, sleeping: false },
 ];
 
 const CHATS = {
@@ -29,8 +32,8 @@ const CHATS = {
     selectedInitials: 'MC',
     selectedColor: '#059669',
     messages: [
-      { dir: 'in', text: 'Olá! Qual o valor do kit com 10 unidades e o prazo?', time: '10:14' },
-      { dir: 'out', text: 'Olá, Mariana! Sai por R$ 490,00 com entrega em 3 dias úteis.', time: '10:15' },
+      { dir: 'in', text: 'Olá! Qual o valor do kit com 10 unidades?', time: '10:14' },
+      { dir: 'out', text: 'Oi, Mariana! Sai por R$ 490 com entrega em 3 dias.', time: '10:15' },
       { dir: 'in', text: 'Perfeito! Pode mandar o Pix para fechar hoje?', time: '10:16' },
     ],
   },
@@ -40,8 +43,8 @@ const CHATS = {
     selectedInitials: 'LO',
     selectedColor: '#0284c7',
     messages: [
-      { dir: 'in', text: 'Oi! Preciso atualizar o CNPJ da nota fiscal antes do envio.', time: '10:20' },
-      { dir: 'out', text: 'Claro, Lucas! Já alterei no cadastro e emiti a nova guia.', time: '10:21' },
+      { dir: 'in', text: 'Oi! Preciso atualizar o CNPJ da nota fiscal.', time: '10:20' },
+      { dir: 'out', text: 'Claro, Lucas! Já alterei e emiti a nova guia.', time: '10:21' },
       { dir: 'in', text: 'Show, atendimento muito rápido! Obrigado!', time: '10:22' },
     ],
   },
@@ -51,7 +54,7 @@ const CHATS = {
     selectedInitials: 'RA',
     selectedColor: '#9333ea',
     messages: [
-      { dir: 'in', text: 'Bom dia! Meu pedido da Loja 1 já está pronto para retirada?', time: '10:19' },
+      { dir: 'in', text: 'Bom dia! Meu pedido da Loja 1 já está pronto?', time: '10:19' },
       { dir: 'out', text: 'Já está separado no balcão! Pode retirar até as 18h.', time: '10:20' },
     ],
   },
@@ -63,13 +66,94 @@ const EXTRA_CSS = `
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background: #041e2b;
-    color: #f8fafc;
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     width: 720px;
     height: 1280px;
+    background: radial-gradient(circle at 50% 18%, rgba(20, 184, 166, 0.22), transparent 55%),
+                linear-gradient(165deg, #041e2b 0%, #07273b 55%, #041e2b 100%);
+    color: #f8fafc;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   }
 
+  .top-brand-bar {
+    position: fixed;
+    top: 28px;
+    left: 20px;
+    right: 20px;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hook-pill {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #041e2b;
+    background: #2dd4bf;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .live-chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    background: rgba(4, 30, 43, 0.92);
+    border: 1.5px solid #2dd4bf;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  /* Faithful desktop window container */
+  .stage-wrap {
+    position: fixed;
+    top: 96px;
+    left: 14px;
+    width: 692px;
+    height: 520px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(45, 212, 191, 0.55);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    background: #0b141a;
+    z-index: 20;
+  }
+  .desktop-titlebar {
+    height: 30px;
+    background: #111b21;
+    border-bottom: 1px solid #26313a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 11.5px;
+    color: #8696a0;
+  }
+  .win-dots { display: flex; gap: 6px; }
+  .win-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .desktop-viewport {
+    width: 692px;
+    height: 490px;
+    overflow: hidden;
+    position: relative;
+  }
+  .desktop-canvas {
+    width: 900px;
+    height: 636px;
+    transform-origin: 0 0;
+    transform: scale(0.7688);
+  }
+  .desktop-canvas #app {
+    height: 636px !important;
+    width: 900px !important;
+  }
+  /* Make sure real styles.css rules apply cleanly inside desktop-canvas */
+  .desktop-canvas #sidebar {
+    min-width: 170px;
+    max-width: 440px;
+  }
+
+  /* WhatsApp Web mock inside #main-pane */
   .wa-shell {
     display: flex;
     height: 100%;
@@ -77,66 +161,95 @@ const EXTRA_CSS = `
     background: #111b21;
     color: #e9edef;
   }
+  .wa-chatlist {
+    width: 225px;
+    flex: 0 0 225px;
+    background: #111b21;
+    border-right: 1px solid #222e35;
+    display: flex;
+    flex-direction: column;
+  }
+  .wa-chatlist-head {
+    height: 52px;
+    padding: 0 12px;
+    background: #202c33;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 14px;
+    border-bottom: 1px solid #222e35;
+  }
+  .wa-search {
+    margin: 8px 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #202c33;
+    color: #8696a0;
+    font-size: 12px;
+  }
+  .wa-chat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(34, 46, 53, 0.6);
+  }
+  .wa-chat-item.selected { background: #2a3942; }
   .wa-thread {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     background: #0b141a;
     background-image: radial-gradient(rgba(134, 150, 160, 0.08) 1px, transparent 1px);
     background-size: 18px 18px;
-    position: relative;
   }
   .wa-thread-header {
-    height: 58px;
-    padding: 0 18px;
+    height: 52px;
+    padding: 0 14px;
     background: #202c33;
     border-bottom: 1px solid #222e35;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
   .wa-avatar {
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 12px;
     color: #fff;
     flex: 0 0 auto;
   }
-  .wa-thread-sub { font-size: 12px; color: #8696a0; }
+  .wa-thread-sub { font-size: 11px; color: #8696a0; }
   .wa-messages {
     flex: 1;
-    padding: 16px 20px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 10px;
     overflow: hidden;
   }
   .wa-day {
     align-self: center;
     background: #182229;
     color: #8696a0;
-    font-size: 11.5px;
-    padding: 4px 12px;
+    font-size: 11px;
+    padding: 3px 10px;
     border-radius: 8px;
-    margin-bottom: 2px;
   }
   .wa-msg {
     max-width: 82%;
-    padding: 11px 14px 8px;
-    border-radius: 12px;
-    font-size: 15.5px;
-    line-height: 1.4;
+    padding: 9px 12px 6px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.35;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    animation: msgIn 0.3s ease;
-  }
-  @keyframes msgIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
   }
   .wa-msg.in { align-self: flex-start; background: #202c33; color: #e9edef; border-top-left-radius: 2px; }
   .wa-msg.out { align-self: flex-end; background: #005c4b; color: #e9edef; border-top-right-radius: 2px; }
@@ -145,113 +258,107 @@ const EXTRA_CSS = `
     justify-content: flex-end;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
-    color: rgba(233, 237, 239, 0.72);
-    margin-top: 4px;
+    font-size: 10.5px;
+    color: rgba(233, 237, 239, 0.7);
+    margin-top: 3px;
   }
   .wa-ticks { color: #53bdeb; font-weight: 700; }
   .wa-composer {
-    height: 50px;
-    padding: 6px 14px;
+    height: 46px;
+    padding: 6px 12px;
     background: #202c33;
     border-top: 1px solid #222e35;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
   .wa-input {
     flex: 1;
     background: #2a3942;
     color: #94a3b8;
     border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 13.5px;
+    padding: 7px 12px;
+    font-size: 12.5px;
   }
   .wa-send {
-    background: #14b8a6;
-    color: #041e2b;
-    font-weight: 800;
+    background: #00a884;
+    color: #062e26;
+    font-weight: 700;
     border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 13px;
+    padding: 7px 12px;
+    font-size: 12.5px;
   }
 
-  .badge-pulse { animation: pulsePop 0.65s ease; }
-  @keyframes pulsePop {
-    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.9); }
-    50% { transform: scale(1.4); box-shadow: 0 0 0 12px rgba(20, 184, 166, 0); }
-    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
-  }
-
-  .top-brand-bar {
+  /* Visual callouts below the app window (clear of PiP at bottom-right!) */
+  .hud-area {
     position: fixed;
-    top: 12px;
-    left: 16px;
-    right: 16px;
-    z-index: 70;
+    top: 636px;
+    left: 20px;
+    right: 20px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    pointer-events: none;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 30;
   }
-  .hook-pill {
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #041e2b;
-    background: #2dd4bf;
-    padding: 5px 12px;
-    border-radius: 999px;
-  }
-  .live-chip {
-    font-size: 12px;
-    font-weight: 700;
-    color: #f8fafc;
-    background: #041e2b;
-    border: 1.5px solid #2dd4bf;
-    padding: 5px 12px;
-    border-radius: 999px;
-  }
-
   .hud-pill {
-    position: fixed;
-    top: 412px;
-    right: 16px;
-    z-index: 45;
-    display: flex;
+    align-self: flex-start;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     background: rgba(4, 30, 43, 0.96);
-    border: 1.5px solid rgba(45, 212, 191, 0.75);
+    border: 1.5px solid rgba(45, 212, 191, 0.8);
     color: #f8fafc;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 13.5px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 16px;
     font-weight: 700;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     opacity: 0;
-    transform: translateY(-8px);
-    transition: opacity 0.22s ease, transform 0.22s ease;
-    pointer-events: none;
   }
-  .hud-pill.visible { opacity: 1; transform: translateY(0); }
+  .hud-pill.visible { opacity: 1; }
   .kbd-chip {
     background: #082f49;
     border: 1.5px solid #2dd4bf;
     border-radius: 6px;
-    padding: 2px 8px;
+    padding: 2px 9px;
     font-family: ui-monospace, monospace;
-    font-size: 12.5px;
+    font-size: 14px;
     color: #2dd4bf;
     font-weight: 800;
+  }
+  .feature-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 430px;
+  }
+  .feature-card {
+    background: rgba(17, 27, 33, 0.88);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .feature-card.active {
+    border-color: #2dd4bf;
+    background: rgba(20, 184, 166, 0.14);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .highlight-ring {
+    box-shadow: 0 0 0 2px #2dd4bf, 0 0 16px rgba(45, 212, 191, 0.55) !important;
   }
 
   .subtitle-wrap {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 18px;
+    bottom: 22px;
     z-index: 80;
     display: flex;
     justify-content: center;
@@ -259,12 +366,12 @@ const EXTRA_CSS = `
     pointer-events: none;
   }
   .subtitle-box {
-    background: #041e2b;
+    background: rgba(4, 30, 43, 0.96);
     border: 1.5px solid #2dd4bf;
     color: #f8fafc;
-    padding: 10px 16px;
+    padding: 10px 18px;
     border-radius: 14px;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 700;
     text-align: center;
     max-width: 96%;
@@ -272,35 +379,29 @@ const EXTRA_CSS = `
   }
   .subtitle-box strong { color: #2dd4bf; }
 
-  /* Chroma-keyed fullscreen presenter scenes (composited with talking woman track) */
+  /* Chroma-keyed fullscreen presenter scenes */
   .photo-scene {
     position: fixed;
     inset: 0;
     z-index: 55;
-    overflow: hidden;
     background: #ff00ff;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.18s ease;
+    display: none;
   }
-  .photo-scene.visible { opacity: 1; }
+  .photo-scene.visible { display: block; }
 
-  /* Closing overlay (Offer + Contact, balanced right below presenter PiP) */
+  /* Closing overlay */
   .closing-overlay {
     position: fixed;
     inset: 0;
     z-index: 60;
     background: radial-gradient(circle at top center, rgba(20, 184, 166, 0.25), transparent 55%),
                 linear-gradient(155deg, #041e2b 0%, #082f49 65%, #0c4a6e 100%);
-    display: flex;
+    display: none;
     align-items: flex-start;
     justify-content: center;
     padding: 392px 24px 96px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
   }
-  .closing-overlay.visible { opacity: 1; }
+  .closing-overlay.visible { display: flex; }
   .closing-card {
     width: 100%;
     max-width: 650px;
@@ -325,19 +426,12 @@ const EXTRA_CSS = `
     border-radius: 999px;
     margin-bottom: 12px;
   }
-  .closing-title {
-    margin: 0;
-    font-size: 26px;
-    font-weight: 800;
-    color: #f8fafc;
-    line-height: 1.18;
-  }
+  .closing-title { margin: 0; font-size: 26px; font-weight: 800; color: #f8fafc; line-height: 1.18; }
   .closing-price-row {
     margin: 18px auto 12px;
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    flex-wrap: wrap;
     justify-content: center;
     background: rgba(20, 184, 166, 0.12);
     border: 1px solid rgba(45, 212, 191, 0.45);
@@ -355,14 +449,11 @@ const EXTRA_CSS = `
     border-radius: 16px;
     background: rgba(37, 211, 102, 0.12);
     border: 1.5px solid rgba(37, 211, 102, 0.55);
-    opacity: 0.4;
-    transform: scale(0.98);
-    transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0.55;
   }
   .closing-cta-box.highlight {
     opacity: 1;
-    transform: scale(1.03);
-    box-shadow: 0 0 32px rgba(37, 211, 102, 0.35);
+    box-shadow: 0 0 32px rgba(37, 211, 102, 0.4);
     border-color: #25d366;
   }
   .closing-cta-label {
@@ -373,12 +464,7 @@ const EXTRA_CSS = `
     letter-spacing: 0.05em;
     margin-bottom: 6px;
   }
-  .closing-cta-phone {
-    font-size: 27px;
-    font-weight: 900;
-    color: #ffffff;
-    letter-spacing: 0.02em;
-  }
+  .closing-cta-phone { font-size: 27px; font-weight: 900; color: #ffffff; letter-spacing: 0.02em; }
   .closing-link {
     display: inline-block;
     margin-top: 14px;
@@ -390,49 +476,6 @@ const EXTRA_CSS = `
     padding: 10px 18px;
     border-radius: 10px;
   }
-
-  /* Vertical layout overrides (fix max-width on #sidebar so it fills 720px cleanly!) */
-  body.vertical #app {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    width: 100%;
-    padding-top: 52px;
-    padding-bottom: 84px;
-    background: #0b141a;
-  }
-  body.vertical #sidebar {
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    flex: 0 0 auto;
-    height: 336px;
-    border-right: none;
-    border-bottom: 2px solid #26313a;
-    padding: 10px 16px;
-    gap: 8px;
-  }
-  body.vertical #add-form,
-  body.vertical .cache-row,
-  body.vertical .sidebar-footer { display: none !important; }
-  body.vertical #session-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  body.vertical .session-item { margin: 0; }
-  body.vertical .controls-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 6px 12px;
-  }
-  body.vertical #main-pane {
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-  }
 `;
 
 function buildHtml() {
@@ -442,64 +485,119 @@ function buildHtml() {
   <meta charset="UTF-8" />
   <style>${stylesCss}\n${EXTRA_CSS}</style>
 </head>
-<body class="vertical">
+<body>
   <div class="top-brand-bar">
     <span class="hook-pill">CONTROL 4 SISTEMAS</span>
-    <span class="live-chip" id="live-chip">WhatsApp Web Oficial</span>
+    <span class="live-chip" id="live-chip">Central WhatsApp v0.3.0</span>
   </div>
 
-  <div id="app">
-    <aside id="sidebar">
-      <header class="brand">
-        <div class="brand-top">
-          <h1>Central WhatsApp</h1>
-          <span class="version-pill">v0.3.0</span>
-          <span id="total-badge" class="badge">12</span>
-        </div>
-        <p>Ctrl+1..9 alterna entre os números</p>
-      </header>
+  <div class="stage-wrap">
+    <div class="desktop-titlebar">
+      <div class="win-dots">
+        <span class="win-dot" style="background:#ef4444"></span>
+        <span class="win-dot" style="background:#f59e0b"></span>
+        <span class="win-dot" style="background:#22c55e"></span>
+      </div>
+      <span>Central WhatsApp — Control4 Sistemas</span>
+      <span style="width:42px"></span>
+    </div>
+    <div class="desktop-viewport">
+      <div id="desktop-canvas" class="desktop-canvas">
+        <div id="app">
+          <aside id="sidebar">
+            <header class="brand">
+              <div class="brand-top">
+                <h1>Central WhatsApp</h1>
+                <span id="app-version" class="version-pill">v0.3.0</span>
+                <span id="total-badge" class="badge">9</span>
+              </div>
+              <p>Control4 Sistemas · Ctrl+1..9 alterna</p>
+            </header>
 
-      <nav id="session-nav">
-        <ul id="session-list"></ul>
-      </nav>
+            <form id="add-form">
+              <label for="session-name">Nome do número</label>
+              <div class="row">
+                <input id="session-name" type="text" value="Atendimento" readonly />
+                <input id="session-color" type="color" value="#25d366" />
+              </div>
+              <button id="add-button" type="button">+ Adicionar número</button>
+            </form>
 
-      <section class="controls-box">
-        <label class="toggle-row">
-          <input type="checkbox" checked />
-          <span>Som ao chegar mensagem</span>
-        </label>
-        <div class="ram-row">
-          <span>RAM total (app):</span>
-          <strong id="ram-total">938 MB</strong>
-        </div>
-      </section>
-    </aside>
+            <nav id="session-nav">
+              <ul id="session-list"></ul>
+            </nav>
 
-    <main id="main-pane">
-      <div class="wa-shell">
-        <div class="wa-thread">
-          <div class="wa-thread-header">
-            <div id="wa-active-avatar" class="wa-avatar" style="background:#059669">MC</div>
-            <div>
-              <div id="wa-active-name" style="font-weight:700;font-size:15px;">Mariana Costa</div>
-              <div id="wa-active-sub" class="wa-thread-sub">online · vendas</div>
+            <section class="controls-box">
+              <label class="toggle-row">
+                <input type="checkbox" checked />
+                <span>Som ao chegar mensagem</span>
+              </label>
+              <div class="cache-row">
+                <label>Teto cache/sessão (MB)</label>
+                <input id="cache-limit" type="number" value="50" readonly />
+                <button id="trim-cache-button" type="button">Limpar</button>
+              </div>
+              <div class="ram-row">
+                <span>RAM total (app):</span>
+                <strong id="ram-total">938 MB</strong>
+              </div>
+            </section>
+
+            <footer class="sidebar-footer">
+              <div class="footer-actions">
+                <button id="reload-button" type="button">Recarregar ativa</button>
+                <button id="about-button" type="button">Sobre</button>
+              </div>
+              <p class="hint">5 sessões · 5 ativas</p>
+            </footer>
+          </aside>
+
+          <div id="sidebar-splitter" class="splitter">
+            <span id="splitter-badge" class="splitter-badge" hidden>0</span>
+            <button id="sidebar-toggle" class="splitter-toggle" type="button">‹</button>
+          </div>
+
+          <main id="main-pane">
+            <div class="wa-shell">
+              <div class="wa-chatlist">
+                <div class="wa-chatlist-head">
+                  <span id="wa-account-title">Vendas</span>
+                  <span style="font-size:11px;color:#00a884;">WhatsApp Web</span>
+                </div>
+                <div class="wa-search">Pesquisar ou começar conversa</div>
+                <div id="wa-chat-items"></div>
+              </div>
+              <div class="wa-thread">
+                <div class="wa-thread-header">
+                  <div id="wa-active-avatar" class="wa-avatar" style="background:#059669">MC</div>
+                  <div>
+                    <div id="wa-active-name" style="font-weight:700;font-size:14px;">Mariana Costa</div>
+                    <div id="wa-active-sub" class="wa-thread-sub">online · vendas</div>
+                  </div>
+                </div>
+                <div id="wa-messages" class="wa-messages"></div>
+                <div class="wa-composer">
+                  <div class="wa-input">Digite uma mensagem...</div>
+                  <div class="wa-send">Enviar</div>
+                </div>
+              </div>
             </div>
-          </div>
-          <div id="wa-messages" class="wa-messages"></div>
-          <div class="wa-composer">
-            <div class="wa-input">Digite uma mensagem...</div>
-            <div class="wa-send">Enviar</div>
-          </div>
+          </main>
         </div>
       </div>
-    </main>
+    </div>
   </div>
 
-  <!-- Fullscreen talking presenter cuts (chromakeyed to presenter_full.mp4) -->
-  <div id="photo-1" class="photo-scene visible"></div>
-  <div id="photo-2" class="photo-scene"></div>
+  <div class="hud-area">
+    <div id="hud-pill" class="hud-pill visible"></div>
+    <div class="feature-cards">
+      <div id="fc-1" class="feature-card">💬 Todos os números oficiais em 1 janela</div>
+      <div id="fc-2" class="feature-card">🔔 Nome, cor própria e badge em tempo real</div>
+      <div id="fc-3" class="feature-card">⚡ Ctrl+1..9, divisória ajustável e barra recolhível</div>
+    </div>
+  </div>
 
-  <div id="hud-pill" class="hud-pill"></div>
+  <div id="photo-1" class="photo-scene visible"></div>
 
   <div id="closing-overlay" class="closing-overlay">
     <div class="closing-card">
@@ -517,7 +615,7 @@ function buildHtml() {
         </div>
       </div>
       <div class="closing-bullets">
-        WhatsApp Web oficial · Badge em tempo real · Ctrl+1..9
+        WhatsApp Web oficial · Badge em tempo real · Ctrl+1..9 · Divisória recolhível
       </div>
       <div id="closing-cta-box" class="closing-cta-box">
         <div class="closing-cta-label">Fale com a Juliana no WhatsApp</div>
@@ -532,37 +630,54 @@ function buildHtml() {
   </div>
 
   <script>
-    const state = {
-      activeId: 's1',
-      sessions: ${JSON.stringify(SESSIONS)},
-      chatsBySession: ${JSON.stringify(CHATS)},
-    };
+    const TIMING = ${JSON.stringify(timing)};
+    const BASE_SESSIONS = ${JSON.stringify(SESSIONS)};
+    const BASE_CHATS = ${JSON.stringify(CHATS)};
 
-    function renderAll(pulseId = null) {
-      const totalUnread = state.sessions.reduce((acc, s) => acc + (s.sleeping ? 0 : s.unread), 0);
+    function renderApp({ activeId, sessions, extraMsg, collapsed, sidebarWidth, highlightSplitter, highlightSessionId, zoomSidebar }) {
+      const appEl = document.getElementById('app');
+      appEl.classList.toggle('sidebar-collapsed', !!collapsed);
+      document.documentElement.style.setProperty('--sidebar-width', sidebarWidth + 'px');
+
+      const splitterEl = document.getElementById('sidebar-splitter');
+      splitterEl.classList.toggle('dragging', !!highlightSplitter);
+      document.getElementById('sidebar-toggle').textContent = collapsed ? '›' : '‹';
+
+      const canvas = document.getElementById('desktop-canvas');
+      if (zoomSidebar) {
+        canvas.style.transform = 'scale(0.95)';
+      } else {
+        canvas.style.transform = 'scale(0.7688)';
+      }
+
+      const totalUnread = sessions.reduce((acc, s) => acc + (s.sleeping ? 0 : s.unread), 0);
       const totalEl = document.getElementById('total-badge');
       totalEl.textContent = String(totalUnread);
       totalEl.hidden = totalUnread <= 0;
-      if (pulseId) {
-        totalEl.classList.remove('badge-pulse');
-        void totalEl.offsetWidth;
-        totalEl.classList.add('badge-pulse');
+
+      const splitterBadge = document.getElementById('splitter-badge');
+      if (collapsed && totalUnread > 0) {
+        splitterBadge.hidden = false;
+        splitterBadge.textContent = String(totalUnread);
+      } else {
+        splitterBadge.hidden = true;
       }
 
-      const ramTotal = 160 + state.sessions.reduce((acc, s) => acc + (s.sleeping ? 0 : s.ram), 0);
-      document.getElementById('ram-total').textContent = ramTotal + ' MB';
-
       const listEl = document.getElementById('session-list');
-      listEl.innerHTML = state.sessions.map((s, idx) => {
+      listEl.innerHTML = sessions.map((s, idx) => {
         const shortcut = 'Ctrl+' + (idx + 1);
         const meta = shortcut + ' · ' + s.ram + ' MB';
-        const cls = 'session-item' + (s.id === state.activeId ? ' active' : '');
+        const isActive = s.id === activeId;
+        const isHi = s.id === highlightSessionId;
+        const cls = 'session-item' + (isActive ? ' active' : '') + (isHi ? ' highlight-ring' : '');
         const badge = s.unread > 0
-          ? '<span class="badge session-badge' + (s.id === pulseId ? ' badge-pulse' : '') + '">' + s.unread + '</span>'
+          ? '<span class="badge session-badge">' + s.unread + '</span>'
           : '';
         return '<li class="' + cls + '">'
           + '<button type="button" class="session-main">'
-          + '<span class="session-dot" style="background-color:' + s.color + '"></span>'
+          + '<span class="session-dot" style="background-color:' + s.color + '">'
+          + '<span class="session-initials">' + s.initials + '</span>'
+          + '</span>'
           + '<span class="session-label">' + s.name + '</span>'
           + badge
           + '</button>'
@@ -571,63 +686,149 @@ function buildHtml() {
           + '<span class="session-actions">'
           + '<button type="button" class="icon-btn ' + (s.pinned ? 'pinned' : '') + '">📌</button>'
           + '<button type="button" class="icon-btn">☾</button>'
+          + '<button type="button" class="icon-btn">✎</button>'
+          + '<button type="button" class="icon-btn session-remove">×</button>'
           + '</span></div></li>';
       }).join('');
 
-      const chat = state.chatsBySession[state.activeId] || Object.values(state.chatsBySession)[0];
+      const chat = BASE_CHATS[activeId] || BASE_CHATS.s1;
+      document.getElementById('wa-account-title').textContent = chat.label;
       const av = document.getElementById('wa-active-avatar');
       av.style.background = chat.selectedColor;
       av.textContent = chat.selectedInitials;
       document.getElementById('wa-active-name').textContent = chat.selectedName;
       document.getElementById('wa-active-sub').textContent = 'online · ' + chat.label.toLowerCase();
 
-      document.getElementById('wa-messages').innerHTML = '<div class="wa-day">Hoje</div>' + chat.messages.map((m) =>
+      const msgs = [...chat.messages];
+      if (extraMsg && activeId === extraMsg.sessionId) {
+        msgs.push(extraMsg.msg);
+      }
+
+      document.getElementById('wa-chat-items').innerHTML = [
+        { name: chat.selectedName, init: chat.selectedInitials, col: chat.selectedColor, sub: msgs[msgs.length - 1].text, sel: true },
+        { name: 'Ana Paula', init: 'AP', col: '#0284c7', sub: 'Combinado, fico aguardando!', sel: false },
+        { name: 'Carlos Mendes', init: 'CM', col: '#9333ea', sub: 'Obrigado pelo retorno.', sel: false },
+      ].map((c) => (
+        '<div class="wa-chat-item' + (c.sel ? ' selected' : '') + '">'
+        + '<div class="wa-avatar" style="background:' + c.col + ';width:30px;height:30px;font-size:11px;">' + c.init + '</div>'
+        + '<div style="min-width:0;flex:1;">'
+        + '<div style="font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + c.name + '</div>'
+        + '<div style="font-size:11px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + c.sub + '</div>'
+        + '</div></div>'
+      )).join('');
+
+      document.getElementById('wa-messages').innerHTML = '<div class="wa-day">Hoje</div>' + msgs.map((m) =>
         '<div class="wa-msg ' + m.dir + '"><div>' + m.text + '</div><div class="wa-msg-meta"><span>' + m.time + '</span>'
         + (m.dir === 'out' ? '<span class="wa-ticks">✓✓</span>' : '') + '</div></div>'
       ).join('');
     }
 
-    window.setSubtitle = (html) => {
-      document.getElementById('subtitle-box').innerHTML = html;
-    };
-    window.setChip = (text) => {
-      document.getElementById('live-chip').textContent = text;
-    };
-    window.showHud = (html) => {
-      const el = document.getElementById('hud-pill');
-      el.innerHTML = html;
-      el.classList.add('visible');
-    };
-    window.hideHud = () => {
-      document.getElementById('hud-pill').classList.remove('visible');
-    };
-    window.bumpUnread = (id, delta) => {
-      const s = state.sessions.find((x) => x.id === id);
-      if (s) s.unread += delta;
-      renderAll(id);
-    };
-    window.pushMessage = (id, msg) => {
-      if (state.chatsBySession[id]) {
-        state.chatsBySession[id].messages.push(msg);
+    window.setTime = (t) => {
+      const beats = TIMING.beats;
+      let beat = beats[beats.length - 1];
+      for (let i = 0; i < beats.length; i++) {
+        const b = beats[i];
+        const nextStart = i + 1 < beats.length ? beats[i + 1].start : TIMING.total_duration + 1;
+        if (t >= b.start && t < nextStart) {
+          beat = b;
+          break;
+        }
       }
-      if (state.activeId === id) renderAll();
-    };
-    window.switchSession = (id) => {
-      state.activeId = id;
-      renderAll();
-    };
-    window.showPhoto1 = (on) => {
-      document.getElementById('photo-1').classList.toggle('visible', on);
-    };
-    window.showPhoto2 = (on) => {
-      document.getElementById('photo-2').classList.toggle('visible', on);
-    };
-    window.showClosing = (highlightCta = false) => {
-      document.getElementById('closing-overlay').classList.add('visible');
-      document.getElementById('closing-cta-box').classList.toggle('highlight', highlightCta);
+
+      document.getElementById('subtitle-box').innerHTML = beat.subtitle;
+
+      const isPresenterFull = beat.mode === 'fullscreen_presenter';
+      const isClosing = beat.mode === 'closing';
+      document.getElementById('photo-1').classList.toggle('visible', isPresenterFull);
+      document.getElementById('closing-overlay').classList.toggle('visible', isClosing);
+
+      if (beat.id === 'hook_15_abas') {
+        document.getElementById('live-chip').textContent = 'Chega de 15 abas';
+      } else if (beat.id === 'solucao_central') {
+        document.getElementById('live-chip').textContent = 'Central WhatsApp v0.3.0';
+      } else if (beat.id === 'badge_nome_cor') {
+        document.getElementById('live-chip').textContent = 'Badge ao vivo · Cor própria';
+      } else if (beat.id === 'ctrl_divisorias_recolher') {
+        document.getElementById('live-chip').textContent = 'Ctrl+1..9 · Divisória recolhível';
+      } else if (beat.id === 'uso_feliz') {
+        document.getElementById('live-chip').textContent = 'Atendimento organizado';
+      } else {
+        document.getElementById('live-chip').textContent = 'Fale com a Juliana';
+      }
+
+      // Feature cards
+      document.getElementById('fc-1').classList.toggle('active', beat.id === 'solucao_central');
+      document.getElementById('fc-2').classList.toggle('active', beat.id === 'badge_nome_cor');
+      document.getElementById('fc-3').classList.toggle('active', beat.id === 'ctrl_divisorias_recolher');
+
+      // Closing CTA highlight right when Juliana is spoken
+      const ctaStart = beat.start + (beat.dur * 0.45);
+      document.getElementById('closing-cta-box').classList.toggle('highlight', isClosing && t >= ctaStart);
+
+      // Deterministic app state based on exact time t
+      const sessions = BASE_SESSIONS.map((s) => ({ ...s }));
+      let activeId = 's1';
+      let collapsed = false;
+      let sidebarWidth = 240;
+      let highlightSplitter = false;
+      let highlightSessionId = null;
+      let zoomSidebar = false;
+      let hudHtml = '✨ <strong>5 números oficiais</strong> em 1 janela';
+      let extraMsg = null;
+
+      if (beat.id === 'badge_nome_cor') {
+        const local = t - beat.start;
+        zoomSidebar = true;
+        if (local < 2.3) {
+          highlightSessionId = 's4';
+          hudHtml = '🎨 <strong>Nome e cor própria</strong> por conta';
+        } else {
+          sessions[3].unread = 4; // Loja 1 badge jumps from 2 -> 4!
+          highlightSessionId = 's4';
+          hudHtml = '🔔 <strong>+2 mensagens</strong> em <strong>Loja 1</strong>';
+          extraMsg = { sessionId: 's4', msg: { dir: 'in', text: 'Estou chegando agora para retirar!', time: '10:23' } };
+        }
+      } else if (beat.id === 'ctrl_divisorias_recolher') {
+        const local = t - beat.start;
+        sessions[3].unread = 4;
+        extraMsg = { sessionId: 's4', msg: { dir: 'in', text: 'Estou chegando agora para retirar!', time: '10:23' } };
+        if (local < 1.5) {
+          activeId = 's4';
+          hudHtml = '<span class="kbd-chip">Ctrl + 4</span> Abriu <strong>Loja 1</strong>';
+        } else if (local < 2.9) {
+          activeId = 's2';
+          hudHtml = '<span class="kbd-chip">Ctrl + 2</span> Abriu <strong>Suporte</strong>';
+        } else if (local < 4.8) {
+          // Drag splitter wider smoothly
+          activeId = 's2';
+          const p = (local - 2.9) / 1.9;
+          sidebarWidth = Math.round(240 + 70 * Math.sin(p * Math.PI));
+          highlightSplitter = true;
+          hudHtml = '↔ <strong>Divisória arrastável</strong> salva seu tamanho';
+        } else {
+          // Collapse sidebar showing icons + initials + badges!
+          activeId = 's1';
+          collapsed = true;
+          highlightSplitter = true;
+          hudHtml = '‹ <strong>Barra recolhida</strong> com ícones e badges';
+        }
+      }
+
+      document.getElementById('hud-pill').innerHTML = hudHtml;
+
+      renderApp({
+        activeId,
+        sessions,
+        extraMsg,
+        collapsed,
+        sidebarWidth,
+        highlightSplitter,
+        highlightSessionId,
+        zoomSidebar,
+      });
     };
 
-    renderAll();
+    window.setTime(0);
   </script>
 </body>
 </html>`;
@@ -636,127 +837,70 @@ function buildHtml() {
 async function run() {
   const width = 720;
   const height = 1280;
-  const browser = await chromium.launch({ headless: true });
-  let videoPath = null;
-
-  try {
-    const context = await browser.newContext({
-      viewport: { width, height },
-      deviceScaleFactor: 1,
-      recordVideo: { dir: tmpVideoDir, size: { width, height } },
-    });
-    const page = await context.newPage();
-    await page.setContent(buildHtml());
-
-    // Beat 1 (0.00s -> 2.95s): Hook fullscreen presenter Shot 1
-    await page.evaluate(() => {
-      window.showPhoto1(true);
-      window.setChip('Multi-WhatsApp no PC');
-      window.setSubtitle('Cansado de perder mensagem em <strong>vários WhatsApps</strong>?');
-    });
-    await page.waitForTimeout(2950);
-
-    // Beat 2 (2.95s -> 6.75s): Large Central UI + Presenter PiP
-    await page.evaluate(() => {
-      window.showPhoto1(false);
-      window.setChip('5 contas · 1 janela');
-      window.showHud('✨ 5 números oficiais em <strong>1 app</strong>');
-      window.setSubtitle('Conheça a <strong>Central Multi-WhatsApp</strong> da CONTROL 4 SISTEMAS!');
-    });
-    await page.waitForTimeout(3800);
-
-    // Beat 3 (6.75s -> 10.30s): Live badge arriving on Loja 1 + Ctrl+4 switch
-    await page.evaluate(() => {
-      window.bumpUnread('s4', 2);
-      window.pushMessage('s4', { dir: 'in', text: 'Estou chegando agora para retirar, tudo certo?', time: '10:23' });
-      window.showHud('🔔 +2 mensagens em <strong>Loja 1</strong>');
-      window.setSubtitle('Todos os seus números oficiais em <strong>um só aplicativo</strong>.');
-    });
-    await page.waitForTimeout(1600);
-    await page.evaluate(() => {
-      window.switchSession('s4');
-      window.showHud('<span class="kbd-chip">Ctrl + 4</span> Abriu <strong>Loja 1</strong>');
-    });
-    await page.waitForTimeout(1950);
-
-    // Beat 4 (10.30s -> 15.50s): Ctrl+2 Suporte -> Ctrl+1 Vendas closing Pix
-    await page.evaluate(() => {
-      window.switchSession('s2');
-      window.showHud('<span class="kbd-chip">Ctrl + 2</span> Abriu <strong>Suporte</strong>');
-      window.setSubtitle('Nome, cor própria, <strong>badge ao vivo</strong> e troca com <strong>Ctrl+1 a 9</strong>.');
-    });
-    await page.waitForTimeout(2600);
-    await page.evaluate(() => {
-      window.switchSession('s1');
-      window.pushMessage('s1', { dir: 'out', text: 'Pix enviado! Pedido confirmado ✅', time: '10:17' });
-      window.showHud('<span class="kbd-chip">Ctrl + 1</span> Abriu <strong>Vendas</strong>');
-    });
-    await page.waitForTimeout(2600);
-
-    // Beat 5 (15.50s -> 19.40s): Fullscreen Presenter Shot 2 (closer happy relief)
-    await page.evaluate(() => {
-      window.hideHud();
-      window.showPhoto2(true);
-      window.setChip('Atendimento organizado');
-      window.setSubtitle('Atendimento <strong>organizado, ágil</strong> e sem estresse!');
-    });
-    await page.waitForTimeout(3900);
-
-    // Beat 6 (19.40s -> 24.00s): Closing Beat A — Pricing
-    await page.evaluate(() => {
-      window.showPhoto2(false);
-      window.setChip('Preço transparente');
-      window.showClosing(false);
-      window.setSubtitle('Ativação única de <strong>R$ 147</strong> + <strong>R$ 47/mês</strong>.');
-    });
-    await page.waitForTimeout(4600);
-
-    // Beat 7 (24.00s -> 30.40s): Closing Beat B — Short Punchy CTA (ends right with audio)
-    await page.evaluate(() => {
-      window.setChip('Chame no WhatsApp');
-      window.showClosing(true);
-      window.setSubtitle('Fale com a <strong>Juliana</strong>: <strong>+55 12 98860-0746</strong>!');
-    });
-    await page.waitForTimeout(6400);
-
-    videoPath = await page.video().path();
-    await context.close();
-  } finally {
-    await browser.close();
-  }
-
   const outRaw = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-vertical-raw.mp4');
-  const narrationMp3 = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-narration.mp3');
-  const outFinal = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-vertical-final.mp4');
-  const presenterFull = path.join(factoryDir, '_tmp_presenter_full.mp4');
-  const presenterPip = path.join(factoryDir, '_tmp_presenter_pip.mp4');
-  const pipMask = path.join(factoryDir, '_tmp_pip_mask.png');
-  const pipBorder = path.join(factoryDir, '_tmp_pip_border.png');
 
-  if (!fs.existsSync(presenterFull) || !fs.existsSync(presenterPip)) {
-    execFileSync('python', [path.join(ct4Dir, 'scripts', 'generate_presenter_tracks.py'), '30.40'], { stdio: 'inherit' });
-  }
-
-  execFileSync('ffmpeg', [
+  const ffmpegRaw = spawn('ffmpeg', [
     '-y',
-    '-i', videoPath,
-    '-vf', 'fps=25,scale=720:1280',
+    '-f', 'image2pipe',
+    '-vcodec', 'png',
+    '-r', String(FPS),
+    '-i', '-',
     '-c:v', 'libx264',
     '-preset', 'medium',
     '-crf', '18',
     '-pix_fmt', 'yuv420p',
     '-an',
     outRaw,
-  ], { stdio: 'pipe' });
+  ], { stdio: ['pipe', 'ignore', 'pipe'] });
+
+  let ffmpegErr = '';
+  ffmpegRaw.stderr.on('data', (d) => { ffmpegErr += d.toString(); });
+
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    await page.setContent(buildHtml());
+
+    for (let f = 0; f < TOTAL_FRAMES; f++) {
+      const t = f / FPS;
+      await page.evaluate((time) => window.setTime(time), t);
+      const pngBuf = await page.screenshot({ type: 'png' });
+      if (!ffmpegRaw.stdin.write(pngBuf)) {
+        await new Promise((r) => ffmpegRaw.stdin.once('drain', r));
+      }
+    }
+    await context.close();
+  } finally {
+    await browser.close();
+  }
+
+  ffmpegRaw.stdin.end();
+  const exitCode = await new Promise((resolve) => ffmpegRaw.on('close', resolve));
+  if (exitCode !== 0) {
+    throw new Error(`ffmpeg raw failed (${exitCode}): ${ffmpegErr}`);
+  }
+
+  const outFinal = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-vertical-final.mp4');
+  const presenterFull = path.join(factoryDir, '_tmp_presenter_full.mp4');
+  const presenterPip = path.join(factoryDir, '_tmp_presenter_pip.mp4');
+  const pipMask = path.join(factoryDir, '_tmp_pip_mask.png');
+  const pipBorder = path.join(factoryDir, '_tmp_pip_border.png');
+  const narrationMp3 = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-narration.mp3');
+
+  const tAppStart = timing.beats[1].start.toFixed(3);
+  const tAppEnd = timing.beats[4].start.toFixed(3);
+  const tCloseStart = timing.beats[5].start.toFixed(3);
+  const tEnd = TOTAL_DURATION.toFixed(3);
 
   const filterComplex = [
-    '[1:v]colorkey=0xFF00FF:0.22:0.06[ui]',
+    '[1:v]colorkey=0xFF00FF:0.18:0.04[ui]',
     '[0:v][ui]overlay=0:0:shortest=1[with_ui]',
     '[2:v][3:v]alphamerge[pip_alpha]',
     '[pip_alpha][4:v]overlay=0:0[pip_card]',
     '[pip_card]split=2[pip_a][pip_b]',
-    "[with_ui][pip_a]overlay=478:830:enable='between(t,2.95,15.50)'[with_pip1]",
-    "[with_pip1][pip_b]overlay=248:76:enable='between(t,19.40,30.40)'[vout]",
+    `[with_ui][pip_a]overlay=478:840:enable='between(t,${tAppStart},${tAppEnd})'[with_pip1]`,
+    `[with_pip1][pip_b]overlay=248:76:enable='between(t,${tCloseStart},${tEnd})'[vout]`,
     '[5:a]apad[aout]',
   ].join(';');
 
@@ -782,21 +926,11 @@ async function run() {
     outFinal,
   ], { stdio: 'pipe' });
 
-  fs.rmSync(tmpVideoDir, { recursive: true, force: true });
-
   const durRaw = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', outRaw], { encoding: 'utf8' }).trim();
   const durFinal = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', outFinal], { encoding: 'utf8' }).trim();
   const durAudio = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', narrationMp3], { encoding: 'utf8' }).trim();
 
-  console.log(JSON.stringify({
-    ok: true,
-    raw: outRaw,
-    final: outFinal,
-    audio: narrationMp3,
-    durRaw,
-    durAudio,
-    durFinal,
-  }, null, 2));
+  console.log(JSON.stringify({ ok: true, raw: outRaw, final: outFinal, durRaw, durAudio, durFinal, totalFrames: TOTAL_FRAMES }));
 }
 
 run().catch((err) => {
