@@ -14,8 +14,7 @@ const tmpVideoDir = path.join(factoryDir, '_tmp_cw_divulgacao');
 fs.mkdirSync(factoryDir, { recursive: true });
 fs.mkdirSync(tmpVideoDir, { recursive: true });
 
-const img1B64 = fs.readFileSync(path.join(factoryDir, 'cw-divulgacao-feliz-1.jpg')).toString('base64');
-const img2B64 = fs.readFileSync(path.join(factoryDir, 'cw-divulgacao-feliz-2.jpg')).toString('base64');
+// Base presenter image is rendered via generate_presenter_tracks.py (same woman talking the entire video)
 
 const SESSIONS = [
   { id: 's1', name: 'Vendas', color: '#25d366', unread: 3, ram: 168, pinned: true, sleeping: false },
@@ -193,15 +192,14 @@ const EXTRA_CSS = `
     left: 16px;
     right: 16px;
     z-index: 70;
-    background: linear-gradient(135deg, rgba(4, 30, 43, 0.96), rgba(8, 47, 73, 0.96));
-    border: 1.5px solid rgba(45, 212, 191, 0.65);
+    background: #041e2b;
+    border: 1.5px solid rgba(45, 212, 191, 0.75);
     border-radius: 14px;
     padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
   }
   .hook-pill {
     font-size: 11px;
@@ -267,8 +265,8 @@ const EXTRA_CSS = `
     pointer-events: none;
   }
   .subtitle-box {
-    background: rgba(4, 30, 43, 0.94);
-    border: 1px solid rgba(45, 212, 191, 0.55);
+    background: #041e2b;
+    border: 1.5px solid rgba(45, 212, 191, 0.75);
     color: #f8fafc;
     padding: 12px 18px;
     border-radius: 14px;
@@ -276,60 +274,37 @@ const EXTRA_CSS = `
     font-weight: 600;
     text-align: center;
     max-width: 94%;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     line-height: 1.35;
   }
   .subtitle-box strong { color: #2dd4bf; }
 
-  /* Lifestyle photo overlays */
+  /* Chroma-keyed fullscreen presenter scenes (composited with talking woman track) */
   .photo-scene {
     position: fixed;
     inset: 0;
     z-index: 55;
     overflow: hidden;
-    background: #041e2b;
+    background: #ff00ff;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.45s ease;
+    transition: opacity 0.25s ease;
   }
   .photo-scene.visible { opacity: 1; }
-  .photo-scene img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.0);
-    transition: transform 5.5s ease-out;
-  }
-  .photo-scene.zooming img {
-    transform: scale(1.08);
-  }
-  .photo-vignette {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(4, 30, 43, 0.72) 0%,
-      rgba(4, 30, 43, 0.08) 26%,
-      rgba(4, 30, 43, 0.10) 68%,
-      rgba(4, 30, 43, 0.85) 100%
-    );
-  }
   .photo-float-badge {
     position: absolute;
     top: 86px;
     left: 20px;
-    background: rgba(4, 30, 43, 0.90);
+    background: #041e2b;
     border: 1.5px solid #2dd4bf;
     color: #f8fafc;
     padding: 8px 14px;
     border-radius: 999px;
     font-size: 13.5px;
     font-weight: 700;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
   }
   .photo-float-badge span { color: #2dd4bf; }
 
-  /* Closing overlay (Offer + Contact) */
+  /* Closing overlay (Offer + Contact, leaving top space for presenter PiP) */
   .closing-overlay {
     position: fixed;
     inset: 0;
@@ -337,12 +312,12 @@ const EXTRA_CSS = `
     background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.28), transparent 55%),
                 linear-gradient(145deg, #041e2b 0%, #082f49 65%, #0c4a6e 100%);
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    padding: 24px;
+    padding: 24px 24px 170px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.45s ease;
+    transition: opacity 0.35s ease;
   }
   .closing-overlay.visible { opacity: 1; }
   .closing-card {
@@ -528,17 +503,13 @@ function buildHtml() {
     </main>
   </div>
 
-  <!-- Scene 1: Happy user opening -->
+  <!-- Scene 1: Talking presenter opening -->
   <div id="photo-1" class="photo-scene visible">
-    <img src="data:image/jpeg;base64,${img1B64}" alt="Empreendedora feliz usando a Central Multi-WhatsApp" />
-    <div class="photo-vignette"></div>
     <div class="photo-float-badge">✨ <span>Zero estresse</span> no atendimento</div>
   </div>
 
-  <!-- Scene 4: Happy attendant relief -->
+  <!-- Scene 4: Same talking presenter relief (no man) -->
   <div id="photo-2" class="photo-scene">
-    <img src="data:image/jpeg;base64,${img2B64}" alt="Atendente satisfeito com o fluxo de WhatsApp" />
-    <div class="photo-vignette"></div>
     <div class="photo-float-badge">✅ <span>5 números</span> · 1 janela · Tranquilidade</div>
   </div>
 
@@ -750,13 +721,13 @@ async function run() {
     });
     await page.waitForTimeout(5100);
 
-    // Segment 6 (31.2s -> 38.5s): Final Contact WhatsApp Juliana
+    // Segment 6 (31.2s -> 39.0s): Final Contact WhatsApp Juliana
     await page.evaluate(() => {
       window.setHook('Fale agora pelo WhatsApp');
       window.showClosing(true);
       window.setSubtitle('Fale agora com a <strong>Juliana</strong> no WhatsApp <strong>+55 12 98860-0746</strong>!');
     });
-    await page.waitForTimeout(7300);
+    await page.waitForTimeout(7800);
 
     videoPath = await page.video().path();
     await context.close();
@@ -767,27 +738,59 @@ async function run() {
   const outRaw = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-vertical-raw.mp4');
   const narrationMp3 = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-narration.mp3');
   const outFinal = path.join(factoryDir, 'cw-divulgacao-central-whatsapp-vertical-final.mp4');
+  const presenterFull = path.join(factoryDir, '_tmp_presenter_full.mp4');
+  const presenterPip = path.join(factoryDir, '_tmp_presenter_pip.mp4');
+  const pipMask = path.join(factoryDir, '_tmp_pip_mask.png');
+  const pipBorder = path.join(factoryDir, '_tmp_pip_border.png');
 
+  if (!fs.existsSync(presenterFull) || !fs.existsSync(presenterPip)) {
+    execFileSync('python', [path.join(ct4Dir, 'scripts', 'generate_presenter_tracks.py'), '39.08'], { stdio: 'inherit' });
+  }
+
+  // Normalize Playwright UI recording to 30fps
   execFileSync('ffmpeg', [
     '-y',
     '-i', videoPath,
+    '-vf', 'fps=30,scale=720:1280',
     '-c:v', 'libx264',
     '-preset', 'medium',
-    '-crf', '20',
+    '-crf', '18',
     '-pix_fmt', 'yuv420p',
-    '-movflags', '+faststart',
     '-an',
     outRaw,
   ], { stdio: 'pipe' });
 
+  // Composite:
+  // - Base: fullscreen talking woman (Segments 1 & 4 show through #FF00FF colorkey)
+  // - UI layer: Central Multi-WhatsApp UI, hook banner, closing offer, subtitles
+  // - PiP layer: same talking woman in rounded teal-bordered frame (Segments 2-3 bottom-right, Segments 5-6 top-center)
+  // - Audio: Portuguese narration synced to mouth movement
+  const filterComplex = [
+    '[1:v]colorkey=0xFF00FF:0.12:0.04[ui]',
+    '[0:v][ui]overlay=0:0:shortest=1[with_ui]',
+    '[2:v][3:v]alphamerge[pip_alpha]',
+    '[pip_alpha][4:v]overlay=0:0[pip_card]',
+    '[pip_card]split=2[pip_a][pip_b]',
+    "[with_ui][pip_a]overlay=478:790:enable='between(t,5.20,21.00)'[with_pip1]",
+    "[with_pip1][pip_b]overlay=248:82:enable='between(t,26.10,40.00)'[vout]",
+    '[5:a]apad[aout]',
+  ].join(';');
+
   execFileSync('ffmpeg', [
     '-y',
+    '-i', presenterFull,
     '-i', outRaw,
+    '-i', presenterPip,
+    '-i', pipMask,
+    '-i', pipBorder,
     '-i', narrationMp3,
-    '-filter_complex', '[1:a]apad[a]',
-    '-map', '0:v',
-    '-map', '[a]',
-    '-c:v', 'copy',
+    '-filter_complex', filterComplex,
+    '-map', '[vout]',
+    '-map', '[aout]',
+    '-c:v', 'libx264',
+    '-preset', 'medium',
+    '-crf', '19',
+    '-pix_fmt', 'yuv420p',
     '-c:a', 'aac',
     '-b:a', '192k',
     '-shortest',
