@@ -747,11 +747,11 @@ async function run() {
     execFileSync('python', [path.join(ct4Dir, 'scripts', 'generate_presenter_tracks.py'), '39.08'], { stdio: 'inherit' });
   }
 
-  // Normalize Playwright UI recording to 30fps
+  // Normalize Playwright UI recording to 25fps (matching Wav2Lip native fps)
   execFileSync('ffmpeg', [
     '-y',
     '-i', videoPath,
-    '-vf', 'fps=30,scale=720:1280',
+    '-vf', 'fps=25,scale=720:1280',
     '-c:v', 'libx264',
     '-preset', 'medium',
     '-crf', '18',
