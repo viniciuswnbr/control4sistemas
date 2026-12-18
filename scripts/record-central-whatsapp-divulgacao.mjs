@@ -14,8 +14,6 @@ const tmpVideoDir = path.join(factoryDir, '_tmp_cw_divulgacao');
 fs.mkdirSync(factoryDir, { recursive: true });
 fs.mkdirSync(tmpVideoDir, { recursive: true });
 
-// Base presenter image is rendered via generate_presenter_tracks.py (same woman talking the entire video)
-
 const SESSIONS = [
   { id: 's1', name: 'Vendas', color: '#25d366', unread: 3, ram: 168, pinned: true, sleeping: false },
   { id: 's2', name: 'Suporte', color: '#38bdf8', unread: 2, ram: 154, pinned: false, sleeping: false },
@@ -55,7 +53,6 @@ const CHATS = {
     messages: [
       { dir: 'in', text: 'Bom dia! Meu pedido da Loja 1 já está pronto para retirada?', time: '10:19' },
       { dir: 'out', text: 'Já está separado no balcão! Pode retirar até as 18h.', time: '10:20' },
-      { dir: 'in', text: 'Maravilha, estou indo buscar agora!', time: '10:21' },
     ],
   },
 };
@@ -90,55 +87,55 @@ const EXTRA_CSS = `
     position: relative;
   }
   .wa-thread-header {
-    height: 54px;
-    padding: 0 16px;
+    height: 58px;
+    padding: 0 18px;
     background: #202c33;
     border-bottom: 1px solid #222e35;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
   .wa-avatar {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 14px;
     color: #fff;
     flex: 0 0 auto;
   }
-  .wa-thread-sub { font-size: 11px; color: #8696a0; }
+  .wa-thread-sub { font-size: 12px; color: #8696a0; }
   .wa-messages {
     flex: 1;
-    padding: 14px 18px;
+    padding: 16px 20px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 11px;
     overflow: hidden;
   }
   .wa-day {
     align-self: center;
     background: #182229;
     color: #8696a0;
-    font-size: 10.5px;
-    padding: 3px 10px;
-    border-radius: 7px;
+    font-size: 11.5px;
+    padding: 4px 12px;
+    border-radius: 8px;
     margin-bottom: 2px;
   }
   .wa-msg {
     max-width: 82%;
-    padding: 9px 12px 7px;
-    border-radius: 10px;
-    font-size: 13.5px;
+    padding: 11px 14px 8px;
+    border-radius: 12px;
+    font-size: 15.5px;
     line-height: 1.4;
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
-    animation: msgIn 0.35s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    animation: msgIn 0.3s ease;
   }
   @keyframes msgIn {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
   .wa-msg.in { align-self: flex-start; background: #202c33; color: #e9edef; border-top-left-radius: 2px; }
@@ -148,13 +145,13 @@ const EXTRA_CSS = `
     justify-content: flex-end;
     align-items: center;
     gap: 4px;
-    font-size: 10px;
-    color: rgba(233, 237, 239, 0.68);
-    margin-top: 3px;
+    font-size: 11px;
+    color: rgba(233, 237, 239, 0.72);
+    margin-top: 4px;
   }
   .wa-ticks { color: #53bdeb; font-weight: 700; }
   .wa-composer {
-    height: 48px;
+    height: 50px;
     padding: 6px 14px;
     background: #202c33;
     border-top: 1px solid #222e35;
@@ -165,116 +162,113 @@ const EXTRA_CSS = `
   .wa-input {
     flex: 1;
     background: #2a3942;
-    color: #8696a0;
+    color: #94a3b8;
     border-radius: 8px;
-    padding: 7px 12px;
-    font-size: 12.5px;
+    padding: 8px 14px;
+    font-size: 13.5px;
   }
   .wa-send {
     background: #14b8a6;
     color: #041e2b;
-    font-weight: 700;
+    font-weight: 800;
     border-radius: 8px;
-    padding: 7px 12px;
-    font-size: 12px;
+    padding: 8px 14px;
+    font-size: 13px;
   }
 
   .badge-pulse { animation: pulsePop 0.65s ease; }
   @keyframes pulsePop {
-    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.85); }
-    50% { transform: scale(1.35); box-shadow: 0 0 0 10px rgba(20, 184, 166, 0); }
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.9); }
+    50% { transform: scale(1.4); box-shadow: 0 0 0 12px rgba(20, 184, 166, 0); }
     100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
   }
 
-  .hook-banner {
+  .top-brand-bar {
     position: fixed;
-    top: 14px;
+    top: 12px;
     left: 16px;
     right: 16px;
     z-index: 70;
-    background: #041e2b;
-    border: 1.5px solid rgba(45, 212, 191, 0.75);
-    border-radius: 14px;
-    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    pointer-events: none;
   }
   .hook-pill {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #041e2b;
     background: #2dd4bf;
-    padding: 3px 9px;
+    padding: 5px 12px;
     border-radius: 999px;
-    white-space: nowrap;
   }
-  .hook-text {
-    font-size: 14.5px;
-    font-weight: 800;
+  .live-chip {
+    font-size: 12px;
+    font-weight: 700;
     color: #f8fafc;
-    flex: 1;
-    text-align: right;
+    background: #041e2b;
+    border: 1.5px solid #2dd4bf;
+    padding: 5px 12px;
+    border-radius: 999px;
   }
 
   .hud-pill {
     position: fixed;
-    top: 486px;
+    top: 412px;
     right: 16px;
-    z-index: 40;
+    z-index: 45;
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(4, 30, 43, 0.95);
-    border: 1px solid rgba(45, 212, 191, 0.6);
+    background: rgba(4, 30, 43, 0.96);
+    border: 1.5px solid rgba(45, 212, 191, 0.75);
     color: #f8fafc;
     padding: 8px 14px;
     border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     opacity: 0;
     transform: translateY(-8px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.22s ease, transform 0.22s ease;
     pointer-events: none;
   }
   .hud-pill.visible { opacity: 1; transform: translateY(0); }
   .kbd-chip {
     background: #082f49;
-    border: 1px solid #14b8a6;
+    border: 1.5px solid #2dd4bf;
     border-radius: 6px;
     padding: 2px 8px;
     font-family: ui-monospace, monospace;
-    font-size: 12px;
+    font-size: 12.5px;
     color: #2dd4bf;
-    font-weight: 700;
+    font-weight: 800;
   }
 
   .subtitle-wrap {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 24px;
+    bottom: 18px;
     z-index: 80;
     display: flex;
     justify-content: center;
-    padding: 0 22px;
+    padding: 0 20px;
     pointer-events: none;
   }
   .subtitle-box {
     background: #041e2b;
-    border: 1.5px solid rgba(45, 212, 191, 0.75);
+    border: 1.5px solid #2dd4bf;
     color: #f8fafc;
-    padding: 12px 18px;
+    padding: 10px 16px;
     border-radius: 14px;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 17px;
+    font-weight: 700;
     text-align: center;
-    max-width: 94%;
-    line-height: 1.35;
+    max-width: 96%;
+    line-height: 1.3;
   }
   .subtitle-box strong { color: #2dd4bf; }
 
@@ -287,46 +281,33 @@ const EXTRA_CSS = `
     background: #ff00ff;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.18s ease;
   }
   .photo-scene.visible { opacity: 1; }
-  .photo-float-badge {
-    position: absolute;
-    top: 86px;
-    left: 20px;
-    background: #041e2b;
-    border: 1.5px solid #2dd4bf;
-    color: #f8fafc;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 13.5px;
-    font-weight: 700;
-  }
-  .photo-float-badge span { color: #2dd4bf; }
 
-  /* Closing overlay (Offer + Contact, leaving top space for presenter PiP) */
+  /* Closing overlay (Offer + Contact, balanced right below presenter PiP) */
   .closing-overlay {
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.28), transparent 55%),
-                linear-gradient(145deg, #041e2b 0%, #082f49 65%, #0c4a6e 100%);
+    background: radial-gradient(circle at top center, rgba(20, 184, 166, 0.25), transparent 55%),
+                linear-gradient(155deg, #041e2b 0%, #082f49 65%, #0c4a6e 100%);
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: center;
-    padding: 24px 24px 170px;
+    padding: 392px 24px 96px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.25s ease;
   }
   .closing-overlay.visible { opacity: 1; }
   .closing-card {
     width: 100%;
-    max-width: 640px;
+    max-width: 650px;
     border-radius: 24px;
-    border: 2px solid rgba(45, 212, 191, 0.6);
+    border: 2px solid rgba(45, 212, 191, 0.65);
     background: rgba(4, 30, 43, 0.94);
-    padding: 32px 26px;
+    padding: 28px 24px;
     text-align: center;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   }
@@ -342,17 +323,17 @@ const EXTRA_CSS = `
     border: 1px solid rgba(45, 212, 191, 0.45);
     padding: 5px 14px;
     border-radius: 999px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .closing-title {
     margin: 0;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 800;
     color: #f8fafc;
     line-height: 1.18;
   }
   .closing-price-row {
-    margin: 20px auto 14px;
+    margin: 18px auto 12px;
     display: inline-flex;
     align-items: center;
     gap: 14px;
@@ -364,24 +345,25 @@ const EXTRA_CSS = `
     padding: 14px 22px;
   }
   .closing-price-item { display: flex; flex-direction: column; align-items: center; }
-  .closing-price-val { font-size: 32px; font-weight: 800; color: #2dd4bf; line-height: 1; }
+  .closing-price-val { font-size: 34px; font-weight: 900; color: #2dd4bf; line-height: 1; }
   .closing-price-lbl { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
   .closing-plus { font-size: 24px; font-weight: 700; color: #94a3b8; }
-  .closing-bullets { margin: 10px 0 18px; font-size: 14px; color: #cbd5e1; }
+  .closing-bullets { margin: 8px 0 16px; font-size: 14px; color: #cbd5e1; }
   .closing-cta-box {
     margin-top: 8px;
     padding: 16px 18px;
     border-radius: 16px;
     background: rgba(37, 211, 102, 0.12);
     border: 1.5px solid rgba(37, 211, 102, 0.55);
-    opacity: 0.35;
-    transform: scale(0.97);
-    transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    opacity: 0.4;
+    transform: scale(0.98);
+    transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   }
   .closing-cta-box.highlight {
     opacity: 1;
-    transform: scale(1.02);
-    box-shadow: 0 0 28px rgba(37, 211, 102, 0.28);
+    transform: scale(1.03);
+    box-shadow: 0 0 32px rgba(37, 211, 102, 0.35);
+    border-color: #25d366;
   }
   .closing-cta-label {
     font-size: 13px;
@@ -392,14 +374,14 @@ const EXTRA_CSS = `
     margin-bottom: 6px;
   }
   .closing-cta-phone {
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 900;
     color: #ffffff;
     letter-spacing: 0.02em;
   }
   .closing-link {
     display: inline-block;
-    margin-top: 16px;
+    margin-top: 14px;
     background: #14b8a6;
     color: #041e2b;
     font-family: ui-monospace, monospace;
@@ -409,28 +391,34 @@ const EXTRA_CSS = `
     border-radius: 10px;
   }
 
-  /* Vertical layout overrides */
+  /* Vertical layout overrides (fix max-width on #sidebar so it fills 720px cleanly!) */
   body.vertical #app {
+    display: flex;
     flex-direction: column;
     height: 100vh;
-    padding-top: 60px;
+    width: 100%;
+    padding-top: 52px;
+    padding-bottom: 84px;
+    background: #0b141a;
   }
   body.vertical #sidebar {
-    width: 100%;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
     flex: 0 0 auto;
-    height: 410px;
+    height: 336px;
     border-right: none;
     border-bottom: 2px solid #26313a;
-    padding: 10px 14px;
+    padding: 10px 16px;
     gap: 8px;
   }
   body.vertical #add-form,
   body.vertical .cache-row,
-  body.vertical .sidebar-footer { display: none; }
+  body.vertical .sidebar-footer { display: none !important; }
   body.vertical #session-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 7px;
+    gap: 8px;
   }
   body.vertical .session-item { margin: 0; }
   body.vertical .controls-box {
@@ -438,9 +426,13 @@ const EXTRA_CSS = `
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 6px 10px;
+    padding: 6px 12px;
   }
-  body.vertical #main-pane { flex: 1; min-height: 0; }
+  body.vertical #main-pane {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
 `;
 
 function buildHtml() {
@@ -451,9 +443,9 @@ function buildHtml() {
   <style>${stylesCss}\n${EXTRA_CSS}</style>
 </head>
 <body class="vertical">
-  <div class="hook-banner">
+  <div class="top-brand-bar">
     <span class="hook-pill">CONTROL 4 SISTEMAS</span>
-    <span class="hook-text" id="hook-text">Atendimento leve e organizado</span>
+    <span class="live-chip" id="live-chip">WhatsApp Web Oficial</span>
   </div>
 
   <div id="app">
@@ -464,7 +456,7 @@ function buildHtml() {
           <span class="version-pill">v0.3.0</span>
           <span id="total-badge" class="badge">12</span>
         </div>
-        <p>CONTROL 4 SISTEMAS · Ctrl+1..9 alterna</p>
+        <p>Ctrl+1..9 alterna entre os números</p>
       </header>
 
       <nav id="session-nav">
@@ -489,7 +481,7 @@ function buildHtml() {
           <div class="wa-thread-header">
             <div id="wa-active-avatar" class="wa-avatar" style="background:#059669">MC</div>
             <div>
-              <div id="wa-active-name" style="font-weight:700;font-size:14px;">Mariana Costa</div>
+              <div id="wa-active-name" style="font-weight:700;font-size:15px;">Mariana Costa</div>
               <div id="wa-active-sub" class="wa-thread-sub">online · vendas</div>
             </div>
           </div>
@@ -503,15 +495,9 @@ function buildHtml() {
     </main>
   </div>
 
-  <!-- Scene 1: Talking presenter opening -->
-  <div id="photo-1" class="photo-scene visible">
-    <div class="photo-float-badge">✨ <span>Zero estresse</span> no atendimento</div>
-  </div>
-
-  <!-- Scene 4: Same talking presenter relief (no man) -->
-  <div id="photo-2" class="photo-scene">
-    <div class="photo-float-badge">✅ <span>5 números</span> · 1 janela · Tranquilidade</div>
-  </div>
+  <!-- Fullscreen talking presenter cuts (chromakeyed to presenter_full.mp4) -->
+  <div id="photo-1" class="photo-scene visible"></div>
+  <div id="photo-2" class="photo-scene"></div>
 
   <div id="hud-pill" class="hud-pill"></div>
 
@@ -604,8 +590,8 @@ function buildHtml() {
     window.setSubtitle = (html) => {
       document.getElementById('subtitle-box').innerHTML = html;
     };
-    window.setHook = (text) => {
-      document.getElementById('hook-text').textContent = text;
+    window.setChip = (text) => {
+      document.getElementById('live-chip').textContent = text;
     };
     window.showHud = (html) => {
       const el = document.getElementById('hud-pill');
@@ -620,19 +606,21 @@ function buildHtml() {
       if (s) s.unread += delta;
       renderAll(id);
     };
+    window.pushMessage = (id, msg) => {
+      if (state.chatsBySession[id]) {
+        state.chatsBySession[id].messages.push(msg);
+      }
+      if (state.activeId === id) renderAll();
+    };
     window.switchSession = (id) => {
       state.activeId = id;
       renderAll();
     };
     window.showPhoto1 = (on) => {
-      const el = document.getElementById('photo-1');
-      el.classList.toggle('visible', on);
-      if (on) setTimeout(() => el.classList.add('zooming'), 50);
+      document.getElementById('photo-1').classList.toggle('visible', on);
     };
     window.showPhoto2 = (on) => {
-      const el = document.getElementById('photo-2');
-      el.classList.toggle('visible', on);
-      if (on) setTimeout(() => el.classList.add('zooming'), 50);
+      document.getElementById('photo-2').classList.toggle('visible', on);
     };
     window.showClosing = (highlightCta = false) => {
       document.getElementById('closing-overlay').classList.add('visible');
@@ -660,74 +648,76 @@ async function run() {
     const page = await context.newPage();
     await page.setContent(buildHtml());
 
-    // Segment 1 (0.0s -> 5.2s): Happy user opening
+    // Beat 1 (0.00s -> 2.95s): Hook fullscreen presenter Shot 1
     await page.evaluate(() => {
       window.showPhoto1(true);
-      window.setHook('Atendimento leve e sem estresse');
-      window.setSubtitle('Atender vários números de WhatsApp ao mesmo tempo pode ser <strong>leve e sem estresse!</strong>');
+      window.setChip('Multi-WhatsApp no PC');
+      window.setSubtitle('Cansado de perder mensagem em <strong>vários WhatsApps</strong>?');
     });
-    await page.waitForTimeout(5200);
+    await page.waitForTimeout(2950);
 
-    // Segment 2 (5.2s -> 13.7s): Real Central Multi-WhatsApp UI
+    // Beat 2 (2.95s -> 6.75s): Large Central UI + Presenter PiP
     await page.evaluate(() => {
       window.showPhoto1(false);
-      window.setHook('Todos os números em 1 aplicativo');
-      window.setSubtitle('Com a <strong>Central Multi-WhatsApp</strong> da <strong>CONTROL 4 SISTEMAS</strong>, você reúne contas oficiais em 1 app.');
+      window.setChip('5 contas · 1 janela');
+      window.showHud('✨ 5 números oficiais em <strong>1 app</strong>');
+      window.setSubtitle('Conheça a <strong>Central Multi-WhatsApp</strong> da CONTROL 4 SISTEMAS!');
     });
-    await page.waitForTimeout(3500);
-    await page.evaluate(() => {
-      window.showHud('✨ 5 números oficiais em <strong>1 janela</strong> no PC');
-    });
-    await page.waitForTimeout(5000);
+    await page.waitForTimeout(3800);
 
-    // Segment 3 (13.7s -> 21.0s): Name/Color + Real-time Badge + Ctrl+1..9
-    await page.evaluate(() => {
-      window.setHook('Nome, cor, badge ao vivo e Ctrl+1..9');
-      window.setSubtitle('Cada número tem <strong>nome e cor própria</strong>, badge em tempo real e troca com <strong>Ctrl+1 a 9</strong>.');
-      window.showHud('🎨 Vendas · Suporte · Financeiro · Loja 1 · Loja 2');
-    });
-    await page.waitForTimeout(2100);
+    // Beat 3 (6.75s -> 10.30s): Live badge arriving on Loja 1 + Ctrl+4 switch
     await page.evaluate(() => {
       window.bumpUnread('s4', 2);
-      window.showHud('🔔 +2 mensagens em <strong>Loja 1</strong> · Badge ao vivo');
+      window.pushMessage('s4', { dir: 'in', text: 'Estou chegando agora para retirar, tudo certo?', time: '10:23' });
+      window.showHud('🔔 +2 mensagens em <strong>Loja 1</strong>');
+      window.setSubtitle('Todos os seus números oficiais em <strong>um só aplicativo</strong>.');
     });
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(1600);
     await page.evaluate(() => {
       window.switchSession('s4');
-      window.showHud('<span class="kbd-chip">Ctrl + 4</span> Abrindo <strong>Loja 1</strong>');
+      window.showHud('<span class="kbd-chip">Ctrl + 4</span> Abriu <strong>Loja 1</strong>');
     });
-    await page.waitForTimeout(1600);
+    await page.waitForTimeout(1950);
+
+    // Beat 4 (10.30s -> 15.50s): Ctrl+2 Suporte -> Ctrl+1 Vendas closing Pix
     await page.evaluate(() => {
       window.switchSession('s2');
-      window.showHud('<span class="kbd-chip">Ctrl + 2</span> Abrindo <strong>Suporte</strong>');
+      window.showHud('<span class="kbd-chip">Ctrl + 2</span> Abriu <strong>Suporte</strong>');
+      window.setSubtitle('Nome, cor própria, <strong>badge ao vivo</strong> e troca com <strong>Ctrl+1 a 9</strong>.');
     });
-    await page.waitForTimeout(1600);
+    await page.waitForTimeout(2600);
+    await page.evaluate(() => {
+      window.switchSession('s1');
+      window.pushMessage('s1', { dir: 'out', text: 'Pix enviado! Pedido confirmado ✅', time: '10:17' });
+      window.showHud('<span class="kbd-chip">Ctrl + 1</span> Abriu <strong>Vendas</strong>');
+    });
+    await page.waitForTimeout(2600);
 
-    // Segment 4 (21.0s -> 26.1s): Happy attendant / relief
+    // Beat 5 (15.50s -> 19.40s): Fullscreen Presenter Shot 2 (closer happy relief)
     await page.evaluate(() => {
       window.hideHud();
       window.showPhoto2(true);
-      window.setHook('Organização e tranquilidade no dia a dia');
-      window.setSubtitle('Mais <strong>organização</strong>, atendimento rápido e <strong>tranquilidade</strong> no seu dia a dia.');
+      window.setChip('Atendimento organizado');
+      window.setSubtitle('Atendimento <strong>organizado, ágil</strong> e sem estresse!');
     });
-    await page.waitForTimeout(5100);
+    await page.waitForTimeout(3900);
 
-    // Segment 5 (26.1s -> 31.2s): Pricing on screen
+    // Beat 6 (19.40s -> 24.00s): Closing Beat A — Pricing
     await page.evaluate(() => {
       window.showPhoto2(false);
-      window.setHook('Preço transparente · Sem complicação');
+      window.setChip('Preço transparente');
       window.showClosing(false);
-      window.setSubtitle('Ativação por apenas <strong>R$ 147</strong> mais <strong>R$ 47/mês</strong>.');
+      window.setSubtitle('Ativação única de <strong>R$ 147</strong> + <strong>R$ 47/mês</strong>.');
     });
-    await page.waitForTimeout(5100);
+    await page.waitForTimeout(4600);
 
-    // Segment 6 (31.2s -> 39.0s): Final Contact WhatsApp Juliana
+    // Beat 7 (24.00s -> 30.40s): Closing Beat B — Short Punchy CTA (ends right with audio)
     await page.evaluate(() => {
-      window.setHook('Fale agora pelo WhatsApp');
+      window.setChip('Chame no WhatsApp');
       window.showClosing(true);
-      window.setSubtitle('Fale agora com a <strong>Juliana</strong> no WhatsApp <strong>+55 12 98860-0746</strong>!');
+      window.setSubtitle('Fale com a <strong>Juliana</strong>: <strong>+55 12 98860-0746</strong>!');
     });
-    await page.waitForTimeout(7800);
+    await page.waitForTimeout(6400);
 
     videoPath = await page.video().path();
     await context.close();
@@ -744,10 +734,9 @@ async function run() {
   const pipBorder = path.join(factoryDir, '_tmp_pip_border.png');
 
   if (!fs.existsSync(presenterFull) || !fs.existsSync(presenterPip)) {
-    execFileSync('python', [path.join(ct4Dir, 'scripts', 'generate_presenter_tracks.py'), '39.08'], { stdio: 'inherit' });
+    execFileSync('python', [path.join(ct4Dir, 'scripts', 'generate_presenter_tracks.py'), '30.40'], { stdio: 'inherit' });
   }
 
-  // Normalize Playwright UI recording to 25fps (matching Wav2Lip native fps)
   execFileSync('ffmpeg', [
     '-y',
     '-i', videoPath,
@@ -760,19 +749,14 @@ async function run() {
     outRaw,
   ], { stdio: 'pipe' });
 
-  // Composite:
-  // - Base: fullscreen talking woman (Segments 1 & 4 show through #FF00FF colorkey)
-  // - UI layer: Central Multi-WhatsApp UI, hook banner, closing offer, subtitles
-  // - PiP layer: same talking woman in rounded teal-bordered frame (Segments 2-3 bottom-right, Segments 5-6 top-center)
-  // - Audio: Portuguese narration synced to mouth movement
   const filterComplex = [
-    '[1:v]colorkey=0xFF00FF:0.12:0.04[ui]',
+    '[1:v]colorkey=0xFF00FF:0.22:0.06[ui]',
     '[0:v][ui]overlay=0:0:shortest=1[with_ui]',
     '[2:v][3:v]alphamerge[pip_alpha]',
     '[pip_alpha][4:v]overlay=0:0[pip_card]',
     '[pip_card]split=2[pip_a][pip_b]',
-    "[with_ui][pip_a]overlay=478:790:enable='between(t,5.20,21.00)'[with_pip1]",
-    "[with_pip1][pip_b]overlay=248:82:enable='between(t,26.10,40.00)'[vout]",
+    "[with_ui][pip_a]overlay=478:830:enable='between(t,2.95,15.50)'[with_pip1]",
+    "[with_pip1][pip_b]overlay=248:76:enable='between(t,19.40,30.40)'[vout]",
     '[5:a]apad[aout]',
   ].join(';');
 
