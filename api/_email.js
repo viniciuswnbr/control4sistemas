@@ -247,6 +247,7 @@ function buildOnboardingNoEdit72hEmail({ slug, email, brandName, productCode }) 
 }
 
 module.exports = {
+  escapeHtml,
   sendResendEmail,
   buildAbandonedCartEmail,
   buildOnboardingDay1Email,

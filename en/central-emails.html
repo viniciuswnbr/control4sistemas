@@ -151,9 +151,12 @@
             <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold mt-0.5">&#10003;</span><span><strong>Safe external links &amp; RAM meter:</strong> links open in your default browser and idle sessions sleep in 1 click.</span></li>
           </ul>
 
-          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
-            <a href="#plans" class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20 whitespace-nowrap">
-              Start for R$ 147 + R$ 47/mo &rarr;
+          <div class="pt-1 flex flex-col sm:flex-row flex-wrap gap-2.5">
+            <a href="#free-trial" class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20 whitespace-nowrap">
+              Start 7-day free trial &rarr;
+            </a>
+            <a href="#plans" class="inline-flex items-center justify-center rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition-colors whitespace-nowrap">
+              Plans: R$ 147 + R$ 47/mo
             </a>
             <a href="#gallery" class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:border-sky-400 hover:text-white transition-colors whitespace-nowrap">
               Gallery &amp; Demo Video
@@ -247,6 +250,48 @@
       </div>
     </section>
 
+    <!-- 7-Day Free Trial -->
+    <section id="free-trial" class="py-12 sm:py-16 border-b border-slate-800/80 bg-slate-950">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="rounded-2xl border-2 border-sky-500/50 bg-slate-900/90 p-6 sm:p-8 shadow-xl shadow-sky-500/10 space-y-5">
+          <div class="space-y-2 text-center">
+            <span class="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-500/35 px-3 py-1 text-xs font-mono font-semibold text-sky-300">
+              7-day free trial &bull; No card required
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              Try Central de E-mails free for 7 days
+            </h2>
+            <p class="text-sm text-slate-300">
+              Receive the Windows installer (<code class="font-mono text-xs text-sky-300">.exe</code>) and a temporary 7-day license key in your inbox. When it expires, your local accounts and settings stay saved.
+            </p>
+          </div>
+
+          <form data-central-trial-form data-product-code="central-emails" data-lang="en" class="grid sm:grid-cols-2 gap-3">
+            <input type="text" name="name" placeholder="Your name" required class="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none" />
+            <input type="email" name="email" placeholder="you@company.com" required class="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none" />
+            <button type="submit" class="sm:col-span-2 cursor-pointer inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors">
+              Send installer + 7-day trial key by email &rarr;
+            </button>
+            <p data-trial-feedback class="sm:col-span-2 text-xs text-center font-medium" hidden></p>
+          </form>
+
+          <div data-trial-success hidden class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-center space-y-3">
+            <p class="text-xs sm:text-sm text-emerald-200">
+              All set! Check your inbox (and spam folder) for your temporary 7-day key.
+            </p>
+            <a data-trial-download href="https://github.com/viniciuswnbr/central-emails-releases/releases/download/v0.1.0/Central-Emails-Setup-0.1.0.exe" class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors">
+              Download Windows Installer (.exe) now &darr;
+            </a>
+          </div>
+
+          <p class="text-[11px] text-slate-400 text-center">
+            1 free trial per email. After 7 days, subscribe for R$ 147 + R$ 47/mo or R$ 697 (12 months). WhatsApp support:
+            <a href="https://wa.me/5512988600746" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-semibold">(12) 98860-0746</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Plans -->
     <section id="plans" class="py-14 sm:py-20 bg-slate-900/40 border-b border-slate-800/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
@@ -299,5 +344,6 @@
   </footer>
 
   <script src="/js/central-whatsapp-gallery.js" defer></script>
+  <script src="/js/central-trial.js" defer></script>
 </body>
 </html>

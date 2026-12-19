@@ -19,6 +19,36 @@ const PRODUCT_PREFIX = {
   all: 'A'
 };
 
+const CENTRAL_PRODUCTS = {
+  'central-whatsapp': {
+    namePt: 'Central WhatsApp',
+    nameEn: 'WhatsApp Hub',
+    installerUrl:
+      'https://github.com/viniciuswnbr/central-whatsapp-releases/releases/download/v0.3.0/Central-WhatsApp-Setup-0.3.0.exe',
+    deliveryUrl: 'https://control4sistemas.com.br/central-whatsapp-entrega',
+    pageUrlPt: 'https://control4sistemas.com.br/central-whatsapp',
+    pageUrlEn: 'https://control4sistemas.com.br/en/central-whatsapp'
+  },
+  'central-social': {
+    namePt: 'Central Social',
+    nameEn: 'Social Hub',
+    installerUrl:
+      'https://github.com/viniciuswnbr/central-social-releases/releases/download/v0.1.0/Central-Social-Setup-0.1.0.exe',
+    deliveryUrl: 'https://control4sistemas.com.br/central-social-entrega',
+    pageUrlPt: 'https://control4sistemas.com.br/central-social',
+    pageUrlEn: 'https://control4sistemas.com.br/en/central-social'
+  },
+  'central-emails': {
+    namePt: 'Central de E-mails',
+    nameEn: 'Email Hub',
+    installerUrl:
+      'https://github.com/viniciuswnbr/central-emails-releases/releases/download/v0.1.0/Central-Emails-Setup-0.1.0.exe',
+    deliveryUrl: 'https://control4sistemas.com.br/central-emails-entrega',
+    pageUrlPt: 'https://control4sistemas.com.br/central-emails',
+    pageUrlEn: 'https://control4sistemas.com.br/en/central-emails'
+  }
+};
+
 function getSigningPrivateKey() {
   const raw = String(process.env.LICENSE_SIGNING_PRIVATE_KEY || '').trim();
   if (!raw) return '';
@@ -163,10 +193,14 @@ async function handleVerify(req, res) {
   if (row.expires_at) {
     const expMs = new Date(row.expires_at).getTime();
     if (Number.isFinite(expMs) && expMs < Date.now()) {
+      const isTrial = row.plan === 'trial';
       return res.status(403).json({
         valid: false,
-        reason: 'expired',
-        message: 'Licença expirada. Renove sua assinatura para continuar.'
+        reason: isTrial ? 'trial_expired' : 'expired',
+        plan: row.plan,
+        message: isTrial
+          ? 'Seu teste grátis de 7 dias expirou. Suas sessões e configurações continuam salvas — contrate um plano para continuar usando.'
+          : 'Licença expirada. Renove sua assinatura para continuar.'
       });
     }
   }
@@ -376,6 +410,13 @@ async function handleReset(req, res) {
   }
 
   const latest = rows[0];
+  if (latest.plan === 'trial') {
+    return res.status(403).json({
+      ok: false,
+      reason: 'trial_no_reset',
+      error: 'O reset automático por e-mail é exclusivo para licenças pagas.'
+    });
+  }
   if (latest.expires_at) {
     const expMs = new Date(latest.expires_at).getTime();
     if (Number.isFinite(expMs) && expMs < Date.now()) {
@@ -423,17 +464,19 @@ async function handleReset(req, res) {
     });
   }
 
+  const productMeta = CENTRAL_PRODUCTS[latest.product_code] || CENTRAL_PRODUCTS['central-whatsapp'];
+  const productLabel = productMeta.namePt;
   const customerName = escapeHtml(latest.customer_name || 'Cliente');
   const emailResult = await sendResendEmail({
     to: latest.customer_email,
     replyTo: 'contato@control4sistemas.com.br',
-    subject: 'Nova chave de acesso — Central WhatsApp',
+    subject: `Nova chave de acesso — ${productLabel}`,
     html: `
       <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0f172a;background:#ffffff;">
         <p style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#0284c7;text-transform:uppercase;margin:0 0 10px;">CONTROL 4 SISTEMAS</p>
         <h1 style="font-size:20px;margin:0 0 12px;color:#0f172a;">Sua nova chave de acesso</h1>
         <p style="font-size:14px;line-height:1.6;color:#334155;">
-          Olá, ${customerName}. Conforme solicitado, geramos uma nova chave de acesso para o aplicativo <strong>Central WhatsApp</strong>.
+          Olá, ${customerName}. Conforme solicitado, geramos uma nova chave de acesso para o aplicativo <strong>${escapeHtml(productLabel)}</strong>.
         </p>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:18px 0;text-align:center;">
           <span style="display:block;font-size:12px;color:#64748b;margin-bottom:6px;">NOVA CHAVE DE LICENÇA</span>
@@ -447,7 +490,7 @@ async function handleReset(req, res) {
         </p>
       </div>
     `,
-    text: `Olá, ${latest.customer_name || 'Cliente'}.\n\nSua nova chave de acesso para o Central WhatsApp é: ${newKey}\n\nPor segurança, a chave anterior foi revogada. Basta colar esta nova chave no aplicativo — suas conversas, logins e configurações locais continuam preservados.\n\nDúvidas: contato@control4sistemas.com.br`
+    text: `Olá, ${latest.customer_name || 'Cliente'}.\n\nSua nova chave de acesso para o ${productLabel} é: ${newKey}\n\nPor segurança, a chave anterior foi revogada. Basta colar esta nova chave no aplicativo — suas conversas, logins e configurações locais continuam preservados.\n\nDúvidas: contato@control4sistemas.com.br`
   });
 
   if (!emailResult.sent) {
@@ -459,6 +502,198 @@ async function handleReset(req, res) {
   }
 
   return res.status(200).json({ ok: true, message: genericOk });
+}
+
+async function handleTrial(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+  }
+
+  const body = parseBody(req);
+  const name = String(body.name || '').trim().slice(0, 120);
+  const email = String(body.email || '').trim().toLowerCase().slice(0, 160);
+  const productCode = String(body.productCode || 'central-whatsapp').trim().toLowerCase().slice(0, 64);
+  const lang = String(body.lang || 'pt').trim().toLowerCase() === 'en' ? 'en' : 'pt';
+  const maxSessions =
+    productCode === 'central-whatsapp' && Number(body.maxSessions) === 30 ? 30 : 15;
+
+  const productMeta = CENTRAL_PRODUCTS[productCode];
+  if (!productMeta) {
+    return res.status(400).json({
+      ok: false,
+      reason: 'invalid_product',
+      error: lang === 'en' ? 'Invalid product.' : 'Produto inválido para teste grátis.'
+    });
+  }
+
+  if (!name || name.length < 2) {
+    return res.status(400).json({
+      ok: false,
+      reason: 'invalid_name',
+      error: lang === 'en' ? 'Please enter your name.' : 'Informe seu nome.'
+    });
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({
+      ok: false,
+      reason: 'invalid_email',
+      error: lang === 'en' ? 'Please enter a valid email address.' : 'Informe um e-mail válido.'
+    });
+  }
+
+  const existing = await supabaseFetch(
+    `ct4_licenses?select=id,plan,status,expires_at&customer_email=eq.${encodeURIComponent(email)}&product_code=eq.${encodeURIComponent(productCode)}&limit=1`,
+    { method: 'GET' }
+  );
+
+  if (Array.isArray(existing) && existing.length > 0) {
+    const row = existing[0];
+    const isTrial = row.plan === 'trial';
+    return res.status(409).json({
+      ok: false,
+      reason: isTrial ? 'trial_already_used' : 'license_already_exists',
+      error: isTrial
+        ? lang === 'en'
+          ? 'This email has already used the 7-day free trial for this app. Choose a plan to continue (your local sessions remain saved).'
+          : 'Este e-mail já utilizou o teste grátis de 7 dias para este aplicativo. Contrate um plano para continuar usando (suas sessões locais ficam preservadas).'
+        : lang === 'en'
+          ? 'This email already has a license for this app.'
+          : 'Este e-mail já possui uma licença cadastrada para este aplicativo.'
+    });
+  }
+
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+  const expiresAt = new Date(nowMs + 7 * 24 * 60 * 60 * 1000).toISOString();
+  const licenseKey = generateLicenseKey(productCode);
+
+  const inserted = await supabaseFetch('ct4_licenses', {
+    method: 'POST',
+    headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({
+      license_key: licenseKey,
+      customer_name: name,
+      customer_email: email,
+      product_code: productCode,
+      plan: 'trial',
+      status: 'active',
+      max_sessions: maxSessions,
+      max_machines: 2,
+      machine_ids: [],
+      expires_at: expiresAt,
+      notes: `Teste grátis 7 dias (${lang}) solicitado via site em ${nowIso}`
+    })
+  });
+
+  const createdRow = Array.isArray(inserted) ? inserted[0] : inserted;
+  const createdId = createdRow && createdRow.id ? createdRow.id : null;
+
+  const productLabel = lang === 'en' ? productMeta.nameEn : productMeta.namePt;
+  const pageUrl = lang === 'en' ? productMeta.pageUrlEn : productMeta.pageUrlPt;
+  const formattedExp = new Date(expiresAt).toLocaleDateString(lang === 'en' ? 'en-US' : 'pt-BR', {
+    timeZone: 'America/Sao_Paulo'
+  });
+
+  const subject =
+    lang === 'en'
+      ? `Your 7-day free trial — ${productLabel}`
+      : `Seu teste grátis de 7 dias — ${productLabel}`;
+
+  const html =
+    lang === 'en'
+      ? `
+      <div style="font-family:Inter,Arial,sans-serif;max-width:580px;margin:0 auto;padding:24px;color:#0f172a;background:#ffffff;">
+        <p style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#10b981;text-transform:uppercase;margin:0 0 10px;">CONTROL 4 SISTEMAS • 7-DAY FREE TRIAL</p>
+        <h1 style="font-size:21px;margin:0 0 12px;color:#0f172a;">Welcome, ${escapeHtml(name)}!</h1>
+        <p style="font-size:14px;line-height:1.6;color:#334155;">
+          Here is your temporary 7-day license key and Windows installer for <strong>${escapeHtml(productLabel)}</strong> (valid until <strong>${escapeHtml(formattedExp)}</strong>).
+        </p>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:18px 0;text-align:center;">
+          <span style="display:block;font-size:12px;color:#64748b;margin-bottom:6px;">TEMPORARY LICENSE KEY (7 DAYS)</span>
+          <strong style="font-size:22px;letter-spacing:0.08em;font-family:monospace;color:#0f172a;">${escapeHtml(licenseKey)}</strong>
+        </div>
+        <div style="margin:20px 0;">
+          <a href="${productMeta.installerUrl}" style="display:inline-block;background:#10b981;color:#022c22;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:14px;">
+            Download Windows Installer (.exe) &rarr;
+          </a>
+        </div>
+        <p style="font-size:13px;line-height:1.6;color:#475569;">
+          Install the app, paste the key above, and start using it. When the 7-day trial ends, your local sessions and settings remain saved — simply choose a plan (R$ 147 setup + R$ 47/mo or R$ 697 12-month) at <a href="${pageUrl}" style="color:#0284c7;">${pageUrl}</a>.
+        </p>
+        <p style="font-size:12px;color:#64748b;margin-top:20px;">
+          Questions? Reply to this email or message us on WhatsApp: <a href="https://wa.me/5512988600746" style="color:#0284c7;">(12) 98860-0746</a>.
+        </p>
+      </div>
+    `
+      : `
+      <div style="font-family:Inter,Arial,sans-serif;max-width:580px;margin:0 auto;padding:24px;color:#0f172a;background:#ffffff;">
+        <p style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#10b981;text-transform:uppercase;margin:0 0 10px;">CONTROL 4 SISTEMAS • TESTE GRÁTIS 7 DIAS</p>
+        <h1 style="font-size:21px;margin:0 0 12px;color:#0f172a;">Olá, ${escapeHtml(name)}! Seu teste de 7 dias está liberado</h1>
+        <p style="font-size:14px;line-height:1.6;color:#334155;">
+          Abaixo estão o instalador Windows e a sua chave temporária para testar o <strong>${escapeHtml(productLabel)}</strong> por 7 dias (válida até <strong>${escapeHtml(formattedExp)}</strong>).
+        </p>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:18px 0;text-align:center;">
+          <span style="display:block;font-size:12px;color:#64748b;margin-bottom:6px;">CHAVE TEMPORÁRIA DE TESTE (7 DIAS)</span>
+          <strong style="font-size:22px;letter-spacing:0.08em;font-family:monospace;color:#0f172a;">${escapeHtml(licenseKey)}</strong>
+        </div>
+        <div style="margin:20px 0;">
+          <a href="${productMeta.installerUrl}" style="display:inline-block;background:#10b981;color:#022c22;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:14px;">
+            Baixar Instalador Windows (.exe) &rarr;
+          </a>
+        </div>
+        <p style="font-size:13px;line-height:1.6;color:#475569;">
+          Guia de instalação: <a href="${productMeta.deliveryUrl}" style="color:#0284c7;">${productMeta.deliveryUrl}</a>.<br />
+          Após os 7 dias, suas sessões e configurações ficam preservadas no computador — basta contratar um plano (R$ 147 + R$ 47/mês ou R$ 697 por 12 meses) em <a href="${pageUrl}" style="color:#0284c7;">${pageUrl}</a> para continuar.
+        </p>
+        <p style="font-size:12px;color:#64748b;margin-top:20px;">
+          Dúvidas? Responda este e-mail ou chame no WhatsApp: <a href="https://wa.me/5512988600746" style="color:#0284c7;">(12) 98860-0746</a>.
+        </p>
+      </div>
+    `;
+
+  const text =
+    lang === 'en'
+      ? `Hello ${name}! Your 7-day free trial key for ${productLabel} (valid until ${formattedExp}) is: ${licenseKey}\n\nWindows Installer (.exe): ${productMeta.installerUrl}\nPlans (R$ 147 + R$ 47/mo or R$ 697): ${pageUrl}\nWhatsApp: (12) 98860-0746`
+      : `Olá ${name}! Sua chave de teste grátis de 7 dias para ${productLabel} (válida até ${formattedExp}) é: ${licenseKey}\n\nInstalador Windows (.exe): ${productMeta.installerUrl}\nGuia de instalação: ${productMeta.deliveryUrl}\nPlanos (R$ 147 + R$ 47/mês ou R$ 697): ${pageUrl}\nWhatsApp: (12) 98860-0746`;
+
+  const emailResult = await sendResendEmail({
+    to: email,
+    cc: 'contato@control4sistemas.com.br',
+    replyTo: 'contato@control4sistemas.com.br',
+    subject,
+    html,
+    text
+  });
+
+  if (!emailResult.sent) {
+    if (createdId) {
+      await supabaseFetch(`ct4_licenses?id=eq.${encodeURIComponent(createdId)}`, {
+        method: 'DELETE',
+        headers: { Prefer: 'return=minimal' }
+      }).catch(() => {});
+    }
+    return res.status(502).json({
+      ok: false,
+      reason: emailResult.reason || emailResult.error || 'email_failed',
+      error:
+        lang === 'en'
+          ? 'Could not send the trial email right now. Please try again shortly.'
+          : 'Não foi possível enviar o e-mail do teste agora. Tente novamente em instantes.'
+    });
+  }
+
+  return res.status(201).json({
+    ok: true,
+    productCode,
+    expiresAt,
+    installerUrl: productMeta.installerUrl,
+    deliveryUrl: productMeta.deliveryUrl,
+    message:
+      lang === 'en'
+        ? 'Trial key and installer link sent to your email! Check your inbox (and spam folder).'
+        : 'Chave temporária e link do instalador enviados para o seu e-mail! Confira sua caixa de entrada (ou spam).'
+  });
 }
 
 module.exports = async function handler(req, res) {
@@ -478,6 +713,9 @@ module.exports = async function handler(req, res) {
   const url = String(req.url || '');
 
   try {
+    if (action === 'trial' || url.includes('/api/license/trial')) {
+      return await handleTrial(req, res);
+    }
     if (action === 'admin' || url.includes('/api/license/admin')) {
       return await handleAdmin(req, res);
     }

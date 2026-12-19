@@ -185,13 +185,17 @@ async function provisionCentralLicenseIfApplicable(parsed, payload) {
   }
 
   const existingByEmail = await supabaseFetch(
-    `ct4_licenses?select=id,license_key&customer_email=eq.${encodeURIComponent(parsed.email)}&product_code=eq.${encodeURIComponent(productCode)}&limit=1`,
+    `ct4_licenses?select=id,license_key,plan,notes&customer_email=eq.${encodeURIComponent(parsed.email)}&product_code=eq.${encodeURIComponent(productCode)}&limit=1`,
     { method: 'GET' }
   );
 
   const nowIso = new Date().toISOString();
   if (Array.isArray(existingByEmail) && existingByEmail[0]) {
-    await supabaseFetch(`ct4_licenses?id=eq.${encodeURIComponent(existingByEmail[0].id)}`, {
+    const prev = existingByEmail[0];
+    const upgradeNote = prev.plan === 'trial'
+      ? `${prev.notes ? `${prev.notes} | ` : ''}Convertida de trial para ${planMeta.plan} em ${nowIso}`.slice(0, 500)
+      : prev.notes || null;
+    await supabaseFetch(`ct4_licenses?id=eq.${encodeURIComponent(prev.id)}`, {
       method: 'PATCH',
       headers: { Prefer: 'return=minimal' },
       body: JSON.stringify({
@@ -201,10 +205,11 @@ async function provisionCentralLicenseIfApplicable(parsed, payload) {
         expires_at: expiresAt,
         hotmart_transaction: parsed.transactionId || null,
         hotmart_subscriber_code: subscriberCode || null,
+        notes: upgradeNote,
         updated_at: nowIso
       })
     });
-    return { license_key: existingByEmail[0].license_key, renewed: true };
+    return { license_key: prev.license_key, renewed: true };
   }
 
   const licenseKey = generateCentralLicenseKey(productCode);
