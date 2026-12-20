@@ -35,6 +35,41 @@ const CHECKOUT_TARGETS = [
     name: 'Vitrine Express (Contratação 100% Online)',
     url: 'https://pay.hotmart.com/T108789332B',
     price: 397.0
+  },
+  {
+    id: 'faixa-47',
+    brand: 'Control 4 Sistemas',
+    name: 'Control4 Express Faixa 47',
+    url: 'https://pay.hotmart.com/E109083120U',
+    price: 47.0
+  },
+  {
+    id: 'faixa-67',
+    brand: 'Control 4 Sistemas',
+    name: 'Control4 Express Faixa 67',
+    url: 'https://pay.hotmart.com/T109083135G',
+    price: 67.0
+  },
+  {
+    id: 'faixa-97',
+    brand: 'Control 4 Sistemas',
+    name: 'Control4 Express Faixa 97',
+    url: 'https://pay.hotmart.com/X109083145S',
+    price: 97.0
+  },
+  {
+    id: 'faixa-147',
+    brand: 'Control 4 Sistemas',
+    name: 'Control4 Express Faixa 147',
+    url: 'https://pay.hotmart.com/S108971490D',
+    price: 147.0
+  },
+  {
+    id: 'faixa-247',
+    brand: 'Control 4 Sistemas',
+    name: 'Control4 Express Faixa 247',
+    url: 'https://pay.hotmart.com/U109083161O',
+    price: 247.0
   }
 ];
 

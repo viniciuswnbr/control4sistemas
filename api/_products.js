@@ -18,8 +18,8 @@ const PRODUCTS = {
     name: 'Sistema Sob Medida por Áudio',
     badge: 'Implantação Assistida',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=sistema-por-audio&sck=sistema-por-audio',
+    hotmartOfferCode: 'U109083161O',
     isLabs: false
   },
   'crm-estamparia': {
@@ -27,8 +27,8 @@ const PRODUCTS = {
     name: 'CRM & Produção Estamparia',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=crm-estamparia&sck=crm-estamparia',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'controle-revendas': {
@@ -45,8 +45,8 @@ const PRODUCTS = {
     name: 'Orçamento Express PDF + Pix',
     badge: 'Labs • Acesso Fundador',
     price: 147,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
-    hotmartOfferCode: '7reglh9l',
+    checkoutUrl: 'https://pay.hotmart.com/S108971490D?s1=orcamento-express&sck=orcamento-express',
+    hotmartOfferCode: 'S108971490D',
     isLabs: true
   },
   'cardapio-qr': {
@@ -63,8 +63,8 @@ const PRODUCTS = {
     name: 'Agenda Rápida de Serviços',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=agenda-express&sck=agenda-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'encomendas-express': {
@@ -99,8 +99,8 @@ const PRODUCTS = {
     name: 'Calculadora Pro de Marketplace & Precificação',
     badge: 'Labs • Acesso Fundador',
     price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
+    checkoutUrl: 'https://pay.hotmart.com/T109083135G?s1=calc-pro&sck=calc-pro',
+    hotmartOfferCode: 'T109083135G',
     isLabs: true
   },
   'kit-balcao': {
@@ -108,8 +108,8 @@ const PRODUCTS = {
     name: 'Kit Operação Balcão Digital',
     badge: 'Labs • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/X109083145S?s1=kit-balcao&sck=kit-balcao',
+    hotmartOfferCode: 'X109083145S',
     isLabs: true
   },
   'cofre-whatsapp': {
@@ -135,8 +135,8 @@ const PRODUCTS = {
     name: 'Catálogo de Veículos & Seminovos',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=auto-vitrine&sck=auto-vitrine',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'marmita-express': {
@@ -171,8 +171,8 @@ const PRODUCTS = {
     name: 'Controle de Obras & Reformas',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=obra-express&sck=obra-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'estetica-agenda': {
@@ -198,8 +198,8 @@ const PRODUCTS = {
     name: 'Controle Financeiro Casal & PME',
     badge: 'Labs • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/X109083145S?s1=financas-casal&sck=financas-casal',
+    hotmartOfferCode: 'X109083145S',
     isLabs: true
   },
   'crm-express': {
@@ -207,8 +207,8 @@ const PRODUCTS = {
     name: 'CRM Simples para Prestadores',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=crm-express&sck=crm-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'estoque-express': {
@@ -225,8 +225,8 @@ const PRODUCTS = {
     name: 'Página de Vendas Express',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=pagina-vendas-express&sck=pagina-vendas-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'proposta-express': {
@@ -234,8 +234,8 @@ const PRODUCTS = {
     name: 'Gerador de Propostas Comerciais',
     badge: 'Labs • Acesso Fundador',
     price: 147,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
-    hotmartOfferCode: '7reglh9l',
+    checkoutUrl: 'https://pay.hotmart.com/S108971490D?s1=proposta-express&sck=proposta-express',
+    hotmartOfferCode: 'S108971490D',
     isLabs: true
   },
   'captura-leads-express': {
@@ -243,8 +243,8 @@ const PRODUCTS = {
     name: 'Página de Captura de Leads Express',
     badge: 'Labs • Acesso Fundador',
     price: 147,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
-    hotmartOfferCode: '7reglh9l',
+    checkoutUrl: 'https://pay.hotmart.com/S108971490D?s1=captura-leads-express&sck=captura-leads-express',
+    hotmartOfferCode: 'S108971490D',
     isLabs: true
   },
   'kit-posts-express': {
@@ -252,8 +252,8 @@ const PRODUCTS = {
     name: 'Kit de Posts para Instagram Express',
     badge: 'Labs • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/X109083145S?s1=kit-posts-express&sck=kit-posts-express',
+    hotmartOfferCode: 'X109083145S',
     isLabs: true
   },
   'legendas-express': {
@@ -261,8 +261,8 @@ const PRODUCTS = {
     name: 'Gerador de Legendas com IA Express',
     badge: 'Labs • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/X109083145S?s1=legendas-express&sck=legendas-express',
+    hotmartOfferCode: 'X109083145S',
     isLabs: true
   },
   'carrosseis-express': {
@@ -270,8 +270,8 @@ const PRODUCTS = {
     name: 'Pack de Carrosséis Prontos Express',
     badge: 'Labs • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/X109083145S?s1=carrosseis-express&sck=carrosseis-express',
+    hotmartOfferCode: 'X109083145S',
     isLabs: true
   },
   'link-bio-express': {
@@ -279,8 +279,8 @@ const PRODUCTS = {
     name: 'Link na Bio + QR Code Express',
     badge: 'Labs • Acesso Fundador',
     price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
+    checkoutUrl: 'https://pay.hotmart.com/T109083135G?s1=link-bio-express&sck=link-bio-express',
+    hotmartOfferCode: 'T109083135G',
     isLabs: true
   },
   'cupons-express': {
@@ -288,8 +288,8 @@ const PRODUCTS = {
     name: 'Sistema de Cupons & Promoções Express',
     badge: 'Labs • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/X109083145S?s1=cupons-express&sck=cupons-express',
+    hotmartOfferCode: 'X109083145S',
     isLabs: true
   },
   'oficina-express': {
@@ -297,8 +297,8 @@ const PRODUCTS = {
     name: 'Sistema para Oficina & Mecânica',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=oficina-express&sck=oficina-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'petshop-express': {
@@ -315,8 +315,8 @@ const PRODUCTS = {
     name: 'Kit para Advocacia Express',
     badge: 'Labs • Acesso Fundador',
     price: 247,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9wdm2ev8',
-    hotmartOfferCode: '9wdm2ev8',
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=advocacia-express&sck=advocacia-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'curriculo-express': {
@@ -324,8 +324,8 @@ const PRODUCTS = {
     name: 'Gerador de Currículo & Portfólio Express',
     badge: 'Labs • Acesso Fundador',
     price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
+    checkoutUrl: 'https://pay.hotmart.com/T109083135G?s1=curriculo-express&sck=curriculo-express',
+    hotmartOfferCode: 'T109083135G',
     isLabs: true
   },
   'certificado-express': {
@@ -333,8 +333,8 @@ const PRODUCTS = {
     name: 'Gerador de Certificados Express',
     badge: 'Labs • Acesso Fundador',
     price: 97,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=pfnco99l',
-    hotmartOfferCode: 'pfnco99l',
+    checkoutUrl: 'https://pay.hotmart.com/X109083145S?s1=certificado-express&sck=certificado-express',
+    hotmartOfferCode: 'X109083145S',
     isLabs: true
   },
   'sorteio-express': {
@@ -342,8 +342,8 @@ const PRODUCTS = {
     name: 'Sistema de Sorteios Express',
     badge: 'Labs • Acesso Fundador',
     price: 67,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=9sf8dtw1',
-    hotmartOfferCode: '9sf8dtw1',
+    checkoutUrl: 'https://pay.hotmart.com/T109083135G?s1=sorteio-express&sck=sorteio-express',
+    hotmartOfferCode: 'T109083135G',
     isLabs: true
   },
   'quiz-leads-express': {
@@ -351,8 +351,8 @@ const PRODUCTS = {
     name: 'Quiz Interativo para Captar Leads',
     badge: 'Labs • Acesso Fundador',
     price: 147,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
-    hotmartOfferCode: '7reglh9l',
+    checkoutUrl: 'https://pay.hotmart.com/S108971490D?s1=quiz-leads-express&sck=quiz-leads-express',
+    hotmartOfferCode: 'S108971490D',
     isLabs: true
   },
   'chatbot-express': {
@@ -369,8 +369,8 @@ const PRODUCTS = {
     name: 'Dashboard de Métricas do Instagram Express',
     badge: 'Labs • Acesso Fundador',
     price: 147,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=7reglh9l',
-    hotmartOfferCode: '7reglh9l',
+    checkoutUrl: 'https://pay.hotmart.com/S108971490D?s1=metricas-express&sck=metricas-express',
+    hotmartOfferCode: 'S108971490D',
     isLabs: true
   },
   'clube-templates': {
@@ -378,8 +378,8 @@ const PRODUCTS = {
     name: 'Clube de Templates Express (Assinatura)',
     badge: 'Labs • Assinatura (Em Definição)',
     price: 47,
-    checkoutUrl: '',
-    hotmartOfferCode: '',
+    checkoutUrl: 'https://pay.hotmart.com/E109083120U?s1=clube-templates&sck=clube-templates',
+    hotmartOfferCode: 'E109083120U',
     isLabs: true
   },
   'prompts-express': {
@@ -415,6 +415,13 @@ const HOTMART_PRODUCT_ID = '9146140';
 const HOTMART_CHECKOUT_BASE = 'https://pay.hotmart.com/T108789332B?checkoutMode=10';
 
 const HOTMART_OFFER_TO_PRODUCTS = {
+  // 5 Faixas Control4 Express (links oficiais)
+  e109083120u: ['clube-templates'],
+  t109083135g: ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express'],
+  x109083145s: ['kit-balcao', 'financas-casal', 'kit-posts-express', 'legendas-express', 'carrosseis-express', 'cupons-express', 'certificado-express'],
+  s108971490d: ['orcamento-express', 'proposta-express', 'captura-leads-express', 'quiz-leads-express', 'metricas-express'],
+  u109083161o: ['crm-estamparia', 'agenda-express', 'auto-vitrine', 'sistema-por-audio', 'crm-express', 'pagina-vendas-express', 'obra-express', 'oficina-express', 'advocacia-express'],
+  // Ofertas legadas (retrocompatibilidade)
   l07vdpwo: ['cofre-whatsapp'],
   '9sf8dtw1': ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express'],
   pfnco99l: ['kit-balcao', 'financas-casal', 'kit-posts-express', 'legendas-express', 'carrosseis-express', 'cupons-express', 'certificado-express'],
@@ -465,12 +472,26 @@ function listProducts() {
 
 function buildCheckoutUrl(code, opts = {}) {
   const product = getProduct(code);
-  const url = new URL(HOTMART_CHECKOUT_BASE);
-  if (product.hotmartOfferCode) {
+  const base = (product && product.checkoutUrl) || HOTMART_CHECKOUT_BASE;
+  const url = new URL(base);
+  if (
+    product &&
+    product.hotmartOfferCode &&
+    url.pathname.toUpperCase().includes('T108789332B') &&
+    !url.searchParams.has('off')
+  ) {
     url.searchParams.set('off', product.hotmartOfferCode);
   }
-  if (opts.sck) url.searchParams.set('sck', String(opts.sck).trim());
-  if (opts.s1) url.searchParams.set('s1', String(opts.s1).trim());
+  if (opts.sck) {
+    url.searchParams.set('sck', String(opts.sck).trim());
+  } else if (!url.searchParams.has('sck') && product && product.code) {
+    url.searchParams.set('sck', product.code);
+  }
+  if (opts.s1) {
+    url.searchParams.set('s1', String(opts.s1).trim());
+  } else if (!url.searchParams.has('s1') && product && product.code) {
+    url.searchParams.set('s1', product.code);
+  }
   if (opts.name) url.searchParams.set('name', String(opts.name).trim());
   if (opts.email) url.searchParams.set('email', String(opts.email).trim().toLowerCase());
   const rawPhone = opts.phone || opts.phonenumber || '';

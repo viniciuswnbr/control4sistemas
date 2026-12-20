@@ -246,6 +246,85 @@ function buildOnboardingNoEdit72hEmail({ slug, email, brandName, productCode }) 
   return { subject, html, text };
 }
 
+function buildCentralLicenseEmail({ productCode, buyerName, licenseKey, plan, maxSessions }) {
+  const names = {
+    'central-whatsapp': 'Central Multi-WhatsApp',
+    'central-social': 'Central Social (Instagram & Facebook)',
+    'central-emails': 'Central de E-mails'
+  };
+  const label = names[productCode] || 'Central Control 4';
+  const pageUrl = `${SITE_URL}/${encodeURIComponent(productCode || 'central-whatsapp')}`;
+  const safeName = escapeHtml(buyerName || 'Cliente');
+  const safeKey = escapeHtml(licenseKey || '');
+  const planLabel = plan === 'anual' ? 'Anual (12 meses)' : plan === 'mensal' ? 'Mensal' : 'Setup / Vitalício';
+
+  const subject = `🔑 Sua chave de acesso do ${label} chegou!`;
+  const html = `
+    <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#0f172a;background:#ffffff;">
+      <p style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#10b981;text-transform:uppercase;margin:0 0 12px;">CONTROL 4 SISTEMAS</p>
+      <h1 style="font-size:22px;margin:0 0 12px;color:#0f172a;">Olá, ${safeName}! Seu acesso ao ${escapeHtml(label)} está liberado</h1>
+      <p style="font-size:15px;line-height:1.6;color:#334155;">
+        Pagamento confirmado! Abaixo está sua chave oficial de ativação (guarde este e-mail — você usará a mesma chave em futuras atualizações):
+      </p>
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin:20px 0;">
+        <div style="font-size:12px;color:#64748b;text-transform:uppercase;font-weight:700;">Chave de Licença (${escapeHtml(planLabel)} • até ${Number(maxSessions) || 15} sessões)</div>
+        <div style="font-family:monospace;font-size:20px;font-weight:800;color:#0f172a;margin-top:6px;letter-spacing:0.06em;">${safeKey}</div>
+      </div>
+      <div style="margin:20px 0;">
+        <a href="${pageUrl}" style="display:inline-block;background:#10b981;color:#022c22;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:14px;">
+          Baixar Instalador &amp; Ver Instruções
+        </a>
+      </div>
+      <p style="font-size:13px;line-height:1.6;color:#475569;">
+        O PDF de boas-vindas também fica disponível na sua área de compras da Hotmart. Se precisar resetar sua chave no futuro, use a opção direto na tela de ativação do app.
+      </p>
+      <p style="font-size:12px;color:#64748b;">
+        Dúvidas? Responda este e-mail ou chame no WhatsApp: <a href="https://wa.me/5512988600746" style="color:#0284c7;">(12) 98860-0746</a>.
+      </p>
+    </div>
+  `;
+  const text = `Olá, ${buyerName || 'Cliente'}! Pagamento confirmado para ${label} (${planLabel}). Sua chave de ativação: ${licenseKey}. Baixe o instalador em: ${pageUrl}. Dúvidas: contato@control4sistemas.com.br ou WhatsApp (12) 98860-0746.`;
+
+  return { subject, html, text };
+}
+
+function buildExpressDeliveryEmail({ product, buyerName, transactionId }) {
+  const prod = product || { code: 'vitrine-express', name: 'Sistema Control 4 Express' };
+  const safeName = escapeHtml(buyerName || 'Cliente');
+  const safeProdName = escapeHtml(prod.name || prod.code);
+  const accessUrl = `${SITE_URL}/${encodeURIComponent(prod.code)}`;
+  const activateUrl = `${SITE_URL}/ativar?produto=${encodeURIComponent(prod.code)}`;
+
+  const subject = `✅ Acesso liberado: ${prod.name || 'Sistema Control 4 Express'}`;
+  const html = `
+    <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#0f172a;background:#ffffff;">
+      <p style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#10b981;text-transform:uppercase;margin:0 0 12px;">CONTROL 4 EXPRESS</p>
+      <h1 style="font-size:22px;margin:0 0 12px;color:#0f172a;">Olá, ${safeName}! Seu acesso a ${safeProdName} está pronto</h1>
+      <p style="font-size:15px;line-height:1.6;color:#334155;">
+        Recebemos a confirmação do seu pagamento na Hotmart${transactionId ? ` (transação <code>${escapeHtml(transactionId)}</code>)` : ''}.
+        Você já pode acessar e usar seu sistema agora mesmo pelos links abaixo:
+      </p>
+      <div style="margin:22px 0;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="${accessUrl}" style="display:inline-block;background:#10b981;color:#022c22;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:14px;">
+          🚀 Abrir ${safeProdName}
+        </a>
+        <a href="${activateUrl}" style="display:inline-block;background:#0284c7;color:#ffffff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:14px;">
+          ⚙️ Personalizar / Ativar Dados
+        </a>
+      </div>
+      <p style="font-size:13px;line-height:1.6;color:#475569;">
+        O PDF de boas-vindas da faixa também está disponível automaticamente no seu e-mail e área de compras da Hotmart.
+      </p>
+      <p style="font-size:12px;color:#64748b;">
+        Precisa de ajuda na configuração? Responda este e-mail ou chame no WhatsApp: <a href="https://wa.me/5512988600746" style="color:#0284c7;">(12) 98860-0746</a>.
+      </p>
+    </div>
+  `;
+  const text = `Olá, ${buyerName || 'Cliente'}! Pagamento confirmado para ${prod.name || prod.code}. Acesse agora: ${accessUrl} | Personalizar: ${activateUrl}. Suporte: contato@control4sistemas.com.br / WhatsApp (12) 98860-0746.`;
+
+  return { subject, html, text };
+}
+
 module.exports = {
   escapeHtml,
   sendResendEmail,
@@ -253,5 +332,7 @@ module.exports = {
   buildOnboardingDay1Email,
   buildOnboardingDay2Email,
   buildOnboardingDay7Email,
-  buildOnboardingNoEdit72hEmail
+  buildOnboardingNoEdit72hEmail,
+  buildCentralLicenseEmail,
+  buildExpressDeliveryEmail
 };

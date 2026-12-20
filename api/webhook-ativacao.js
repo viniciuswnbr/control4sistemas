@@ -4,10 +4,14 @@ const crypto = require('crypto');
 const {
   sendResendEmail,
   buildAbandonedCartEmail,
-  buildOnboardingDay1Email
+  buildOnboardingDay1Email,
+  buildCentralLicenseEmail,
+  buildExpressDeliveryEmail
 } = require('./_email');
-const { getProduct, getProductByOfferCode } = require('./_products');
+const { PRODUCTS, getProduct, getProductByOfferCode } = require('./_products');
 const { getNichePreset } = require('./_niche-seeds');
+
+const CONTROL4_CC_EMAIL = 'contato@control4sistemas.com.br';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.supabase.co';
 const SUPABASE_SERVICE_KEY =
@@ -81,7 +85,12 @@ const CENTRAL_HOTMART_PLANS = {
   X108971735P: { plan: 'anual', maxSessions: 30, durationDays: 365 }
 };
 
+const CENTRAL_PRODUCT_CODES = new Set(['central-whatsapp', 'central-social', 'central-emails']);
+
 function detectCentralProductCode(parsed) {
+  const slug = String(parsed.slug || '').trim().toLowerCase();
+  if (CENTRAL_PRODUCT_CODES.has(slug)) return slug;
+  if (slug && PRODUCTS && PRODUCTS[slug]) return '';
   const name = String(parsed.productName || '').toLowerCase();
   if (name.includes('social')) return 'central-social';
   if (name.includes('e-mail') || name.includes('email')) return 'central-emails';
@@ -176,11 +185,11 @@ async function provisionCentralLicenseIfApplicable(parsed, payload) {
 
   if (parsed.transactionId) {
     const existingByTx = await supabaseFetch(
-      `ct4_licenses?select=id,license_key&hotmart_transaction=eq.${encodeURIComponent(parsed.transactionId)}&limit=1`,
+      `ct4_licenses?select=id,status&hotmart_transaction=eq.${encodeURIComponent(parsed.transactionId)}&limit=1`,
       { method: 'GET' }
     );
     if (Array.isArray(existingByTx) && existingByTx[0]) {
-      return { license_key: existingByTx[0].license_key, renewed: false, existing: true };
+      return { renewed: false, existing: true, duplicate: true, emailSent: false };
     }
   }
 
@@ -209,7 +218,19 @@ async function provisionCentralLicenseIfApplicable(parsed, payload) {
         updated_at: nowIso
       })
     });
-    return { license_key: prev.license_key, renewed: true };
+    const emailRes = await sendResendEmail({
+      to: parsed.email,
+      cc: CONTROL4_CC_EMAIL,
+      replyTo: CONTROL4_CC_EMAIL,
+      ...buildCentralLicenseEmail({
+        productCode,
+        buyerName,
+        licenseKey: prev.license_key,
+        plan: planMeta.plan,
+        maxSessions: planMeta.maxSessions
+      })
+    });
+    return { renewed: true, emailSent: Boolean(emailRes && emailRes.sent) };
   }
 
   const licenseKey = generateCentralLicenseKey(productCode);
@@ -231,7 +252,19 @@ async function provisionCentralLicenseIfApplicable(parsed, payload) {
       notes: 'Gerada automaticamente via webhook Hotmart'
     })
   });
-  return { license_key: licenseKey, created: true };
+  const emailRes = await sendResendEmail({
+    to: parsed.email,
+    cc: CONTROL4_CC_EMAIL,
+    replyTo: CONTROL4_CC_EMAIL,
+    ...buildCentralLicenseEmail({
+      productCode,
+      buyerName,
+      licenseKey,
+      plan: planMeta.plan,
+      maxSessions: planMeta.maxSessions
+    })
+  });
+  return { created: true, emailSent: Boolean(emailRes && emailRes.sent) };
 }
 
 function parsePaymentApproval(payload, query) {
@@ -376,6 +409,19 @@ function parsePaymentApproval(payload, query) {
   };
 }
 
+async function hasProcessedApprovedTransaction(transactionId) {
+  if (!transactionId) return false;
+  try {
+    const rows = await supabaseFetch(
+      `sales_events?select=id&transaction_id=eq.${encodeURIComponent(transactionId)}&status=eq.approved&limit=1`,
+      { method: 'GET' }
+    );
+    return Array.isArray(rows) && rows.length > 0;
+  } catch (_err) {
+    return false;
+  }
+}
+
 async function recordSalesEvent(parsed, payload) {
   try {
     const p = payload && typeof payload === 'object' ? payload : {};
@@ -458,6 +504,9 @@ module.exports = async function handler(req, res) {
   }
 
   const parsed = parsePaymentApproval(payload, req.query);
+  const alreadyProcessed = parsed.approved
+    ? await hasProcessedApprovedTransaction(parsed.transactionId)
+    : false;
   await recordSalesEvent(parsed, payload);
 
   if (parsed.revoked) {
@@ -550,15 +599,55 @@ module.exports = async function handler(req, res) {
         });
         return;
       }
-      if (!parsed.slug && (parsed.productId || parsed.offerCode)) {
-        const fallbackProduct = getProductByOfferCode(parsed.offerCode);
+      if (parsed.slug || parsed.productId || parsed.offerCode) {
+        const directProduct =
+          parsed.slug && PRODUCTS && PRODUCTS[parsed.slug]
+            ? getProduct(parsed.slug)
+            : getProductByOfferCode(parsed.offerCode || parsed.productId, parsed.slug);
+
+        if (alreadyProcessed) {
+          res.status(200).json({
+            ok: true,
+            recorded: true,
+            duplicate: true,
+            provisioned: true,
+            delivery_type: 'express_email',
+            product_code: directProduct.code,
+            emailSent: false
+          });
+          return;
+        }
+
+        const buyerName = String(
+          (payload && payload.data && payload.data.buyer && payload.data.buyer.name) ||
+            (payload && payload.Customer && payload.Customer.full_name) ||
+            (parsed.email ? parsed.email.split('@')[0] : 'Cliente')
+        )
+          .trim()
+          .slice(0, 120);
+
+        const deliveryEmail = parsed.email
+          ? await sendResendEmail({
+              to: parsed.email,
+              cc: CONTROL4_CC_EMAIL,
+              replyTo: CONTROL4_CC_EMAIL,
+              ...buildExpressDeliveryEmail({
+                product: directProduct,
+                buyerName,
+                transactionId: parsed.transactionId
+              })
+            })
+          : { sent: false, skipped: true, reason: 'missing_buyer_email' };
+
         res.status(200).json({
           ok: true,
           recorded: true,
-          provisioned: false,
+          provisioned: true,
+          delivery_type: 'express_email',
           productId: parsed.productId || null,
           offer_code: parsed.offerCode || null,
-          product_code: fallbackProduct.code
+          product_code: directProduct.code,
+          emailSent: Boolean(deliveryEmail && deliveryEmail.sent)
         });
         return;
       }
@@ -567,6 +656,17 @@ module.exports = async function handler(req, res) {
     }
 
     const pending = pendingRows[0];
+    if (pending.status === 'provisioned' || alreadyProcessed) {
+      res.status(200).json({
+        ok: true,
+        slug: pending.slug,
+        product_code: pending.product_code || 'vitrine-express',
+        status: 'provisioned',
+        duplicate: true,
+        onboardingEmail: { sent: false, skipped: true, reason: 'already_provisioned' }
+      });
+      return;
+    }
     const productMeta = getProductByOfferCode(parsed.offerCode, pending.product_code);
     const preset = getNichePreset(pending.niche);
 
@@ -630,6 +730,8 @@ module.exports = async function handler(req, res) {
     const onboardingEmail = buyerEmail
       ? await sendResendEmail({
           to: buyerEmail,
+          cc: CONTROL4_CC_EMAIL,
+          replyTo: CONTROL4_CC_EMAIL,
           ...buildOnboardingDay1Email({
             slug: pending.slug,
             email: buyerEmail,
