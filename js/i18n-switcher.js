@@ -520,7 +520,7 @@
     'idx.pain4_badge': 'Pain #4 • Stuck / Missing Stock',
     'idx.pain4_title': 'Simple Stock Control + Minimum Alert',
     'idx.pain4_pain': 'Items run out right at checkout or cash stays trapped on shelves.',
-    'idx.pain4_buy': 'Hire R$ 197 (BRL) →',
+    'idx.pain4_buy': 'Hire R$ 247 (BRL) →',
     'idx.pain5_badge': 'Pain #5 • Weak Digital Presence',
     'idx.pain5_title': 'Vitrine Express + Profile Setup',
     'idx.pain5_pain': 'Customers ask for a catalog on WhatsApp and you send loose photos with no store link.',

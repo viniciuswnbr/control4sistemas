@@ -87,7 +87,7 @@ const SOLUTIONS = [
     headline: 'Controle ordens de serviço, laudos e garantias sem papelada',
     description: 'Gerencie entrada de aparelhos, orçamento, status do reparo e comprovante de entrega pelo celular ou balcão.',
     appName: 'OS Express — Assistência Técnica',
-    price: '197.00',
+    price: '247.00',
     painPoint: 'Elimine fichas de papel perdidas e dê transparência total ao cliente sobre o status do conserto.',
     benefits: [
       'Registro de defeito relatado, IMEI/série, peças e garantia',
@@ -104,7 +104,7 @@ const SOLUTIONS = [
     headline: 'Venda kits de marmitas fit no WhatsApp sem pagar comissão',
     description: 'Monte combos semanais, cardápio do dia e opções personalizadas com pedido estruturado e Pix automático.',
     appName: 'Marmita Express — Marmitaria Fit',
-    price: '197.00',
+    price: '247.00',
     painPoint: 'Simplifique pedidos recorrentes de kits de 5, 10 ou 20 marmitas sem erro de anotação.',
     benefits: [
       'Destaque para combos semanais e kits promocionais',
@@ -121,7 +121,7 @@ const SOLUTIONS = [
     headline: 'Agilize pedidos na mesa e no balcão da sua hamburgueria',
     description: 'Cardápio digital leve com QR Code para mesas, combos promocionais e integração direta com WhatsApp.',
     appName: 'Cardápio QR — Hamburgueria',
-    price: '197.00',
+    price: '247.00',
     painPoint: 'Reduza fila no balcão e atualize preços ou promoções em segundos sem reimprimir cardápio.',
     benefits: [
       'Placa QR Code pronta para imprimir e colocar nas mesas',
@@ -155,7 +155,7 @@ const SOLUTIONS = [
     headline: 'Controle maletas consignadas, devoluções e comissões sem planilhas',
     description: 'Ficha individual por revendedora com saída, acerto, comissão automática e resumo pronto para WhatsApp.',
     appName: 'Controle de Revendas',
-    price: '197.00',
+    price: '247.00',
     painPoint: 'Saiba exatamente quanto cada revendedora vendeu, devolveu e precisa acertar.',
     benefits: [
       'Registro de saída e devolução de peças por revendedora',
@@ -206,7 +206,7 @@ const SOLUTIONS = [
     headline: 'Acompanhe etapas da obra, materiais e medições sem dor de cabeça',
     description: 'Painel simples para empreiteiros, arquitetos e prestadores controlarem cronograma, gastos e parcelas.',
     appName: 'Obra Express',
-    price: '197.00',
+    price: '247.00',
     painPoint: 'Tenha clareza do que já foi executado e recebido em cada reforma.',
     benefits: [
       'Checklist de etapas e status da execução',
@@ -223,7 +223,7 @@ const SOLUTIONS = [
     headline: 'Saiba quem pagou e cobre vencimentos em 1 clique no WhatsApp',
     description: 'Gerencie alunos ativos, datas de vencimento, planos mensais e cobrança amigável via Pix.',
     appName: 'Mensalidade Express',
-    price: '197.00',
+    price: '247.00',
     painPoint: 'Reduza inadimplência com lembretes rápidos e visão clara dos vencimentos da semana.',
     benefits: [
       'Lista de alunos em dia, a vencer e em atraso',
@@ -240,7 +240,7 @@ const SOLUTIONS = [
     headline: 'Controle reservas, datas de retirada e caução sem planilhas',
     description: 'Painel para locadoras de vestidos, ternos, móveis de festa ou ferramentas controlarem prazos e devoluções.',
     appName: 'Locação Express',
-    price: '197.00',
+    price: '247.00',
     painPoint: 'Evite conflito de reservas na mesma data e controle devoluções pendentes.',
     benefits: [
       'Agenda de retirada e devolução por item',
@@ -257,7 +257,7 @@ const SOLUTIONS = [
     headline: 'Feche serviços com contrato claro e recibo assinado em minutos',
     description: 'Crie contratos de prestação de serviço e recibos com validade prática, PDF limpo e envio pelo WhatsApp.',
     appName: 'Contratos Express',
-    price: '127.00',
+    price: '147.00',
     painPoint: 'Proteja seu trabalho contra mal-entendidos sobre escopo, prazo e pagamento.',
     benefits: [
       'Modelos prontos editáveis para serviços e vendas',
@@ -274,7 +274,7 @@ const SOLUTIONS = [
     headline: 'Organize encomendas de bolos, doces e datas festivas sem atrasos',
     description: 'Registre pedidos sob encomenda, tema, massa, recheio, horário de entrega e sinal de 50% no Pix.',
     appName: 'Encomendas Express',
-    price: '197.00',
+    price: '247.00',
     painPoint: 'Nunca mais misture detalhes de recheio ou horário de retirada em caderno.',
     benefits: [
       'Agenda cronológica por data e hora de entrega',

@@ -35,9 +35,9 @@ const PRODUCTS = {
     code: 'controle-revendas',
     name: 'Controle de Revendas & Consignado',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=controle-revendas&sck=controle-revendas',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'orcamento-express': {
@@ -53,9 +53,9 @@ const PRODUCTS = {
     code: 'cardapio-qr',
     name: 'Cardápio QR Code de Mesa & Balcão',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=cardapio-qr&sck=cardapio-qr',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'agenda-express': {
@@ -71,27 +71,27 @@ const PRODUCTS = {
     code: 'encomendas-express',
     name: 'Controle de Encomendas & Prazos',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=encomendas-express&sck=encomendas-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'consignado-express': {
     code: 'consignado-express',
     name: 'Painel de Comissões & Consignado',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=consignado-express&sck=consignado-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'contratos-express': {
     code: 'contratos-express',
     name: 'Gerador de Contratos & Recibos',
     badge: 'Labs • Acesso Fundador',
-    price: 127,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=37n8ytlf',
-    hotmartOfferCode: '37n8ytlf',
+    price: 147,
+    checkoutUrl: 'https://pay.hotmart.com/S108971490D?s1=contratos-express&sck=contratos-express',
+    hotmartOfferCode: 'S108971490D',
     isLabs: true
   },
   'calc-pro': {
@@ -116,18 +116,18 @@ const PRODUCTS = {
     code: 'cofre-whatsapp',
     name: 'Cofre de Scripts & Respostas WhatsApp',
     badge: 'Labs • Acesso Fundador',
-    price: 37,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=l07vdpwo',
-    hotmartOfferCode: 'l07vdpwo',
+    price: 47,
+    checkoutUrl: 'https://pay.hotmart.com/E109083120U?s1=cofre-whatsapp&sck=cofre-whatsapp',
+    hotmartOfferCode: 'E109083120U',
     isLabs: true
   },
   'imob-express': {
     code: 'imob-express',
     name: 'Vitrine de Imóveis & Corretores',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=imob-express&sck=imob-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'auto-vitrine': {
@@ -143,27 +143,27 @@ const PRODUCTS = {
     code: 'marmita-express',
     name: 'Sistema para Pizzaria, Marmitaria & Planejador',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=marmita-express&sck=marmita-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'mensalidade-express': {
     code: 'mensalidade-express',
     name: 'Controle de Mensalidades & Alunos',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=mensalidade-express&sck=mensalidade-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'os-express': {
     code: 'os-express',
     name: 'Ordem de Serviço & Assistência Técnica',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=os-express&sck=os-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'obra-express': {
@@ -179,18 +179,18 @@ const PRODUCTS = {
     code: 'estetica-agenda',
     name: 'Sistema para Salão & Estética',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=estetica-agenda&sck=estetica-agenda',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'locacao-express': {
     code: 'locacao-express',
     name: 'Aluguel de Trajes, Festas & Equipamentos',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=locacao-express&sck=locacao-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'financas-casal': {
@@ -215,9 +215,9 @@ const PRODUCTS = {
     code: 'estoque-express',
     name: 'Controle de Estoque Simples',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=estoque-express&sck=estoque-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'pagina-vendas-express': {
@@ -305,9 +305,9 @@ const PRODUCTS = {
     code: 'petshop-express',
     name: 'Sistema para Pet Shop Express',
     badge: 'Labs • Acesso Fundador',
-    price: 197,
-    checkoutUrl: 'https://pay.hotmart.com/T108789332B?checkoutMode=10&off=a4hxo75s',
-    hotmartOfferCode: 'a4hxo75s',
+    price: 247,
+    checkoutUrl: 'https://pay.hotmart.com/U109083161O?s1=petshop-express&sck=petshop-express',
+    hotmartOfferCode: 'U109083161O',
     isLabs: true
   },
   'advocacia-express': {
@@ -416,11 +416,11 @@ const HOTMART_CHECKOUT_BASE = 'https://pay.hotmart.com/T108789332B?checkoutMode=
 
 const HOTMART_OFFER_TO_PRODUCTS = {
   // 5 Faixas Control4 Express (links oficiais)
-  e109083120u: ['clube-templates'],
+  e109083120u: ['clube-templates', 'cofre-whatsapp'],
   t109083135g: ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express'],
   x109083145s: ['kit-balcao', 'financas-casal', 'kit-posts-express', 'legendas-express', 'carrosseis-express', 'cupons-express', 'certificado-express'],
-  s108971490d: ['orcamento-express', 'proposta-express', 'captura-leads-express', 'quiz-leads-express', 'metricas-express'],
-  u109083161o: ['crm-estamparia', 'agenda-express', 'auto-vitrine', 'sistema-por-audio', 'crm-express', 'pagina-vendas-express', 'obra-express', 'oficina-express', 'advocacia-express'],
+  s108971490d: ['orcamento-express', 'proposta-express', 'captura-leads-express', 'quiz-leads-express', 'metricas-express', 'contratos-express'],
+  u109083161o: ['crm-estamparia', 'agenda-express', 'auto-vitrine', 'sistema-por-audio', 'crm-express', 'pagina-vendas-express', 'obra-express', 'oficina-express', 'advocacia-express', 'controle-revendas', 'cardapio-qr', 'encomendas-express', 'consignado-express', 'imob-express', 'marmita-express', 'mensalidade-express', 'os-express', 'estetica-agenda', 'locacao-express', 'estoque-express', 'petshop-express'],
   // Ofertas legadas (retrocompatibilidade)
   l07vdpwo: ['cofre-whatsapp'],
   '9sf8dtw1': ['calc-pro', 'link-bio-express', 'curriculo-express', 'sorteio-express'],
