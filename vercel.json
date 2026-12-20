@@ -12,6 +12,19 @@
       "schedule": "0 10 * * 1"
     }
   ],
+  "redirects": [
+    {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.control4sistemas.com.br"
+        }
+      ],
+      "destination": "https://control4sistemas.com.br/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/health-links",
