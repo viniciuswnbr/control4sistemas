@@ -305,6 +305,47 @@
       </div>
     </section>
 
+    <!-- VÍDEO DEMONSTRAÇÃO (exibido para produtos com vídeo publicado) -->
+    <section id="video-demo-section" class="no-print hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5 sm:p-8" aria-labelledby="video-demo-heading">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-400">
+            Veja na Prática
+          </span>
+          <h2 id="video-demo-heading" class="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-white"></h2>
+          <p id="video-demo-desc" class="mt-2 text-sm text-slate-400"></p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/90 p-2 sm:p-3 shadow-xl shadow-black/40">
+          <div class="aspect-video w-full overflow-hidden rounded-xl bg-slate-950">
+            <iframe
+              id="video-demo-iframe"
+              class="w-full h-full"
+              src=""
+              title=""
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-slate-400">
+            <span id="video-demo-label" class="font-mono"></span>
+            <a
+              id="video-demo-link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              <span>Abrir no YouTube</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Navegador Rápido entre os 9 Sistemas Labs -->
     <section class="no-print rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
       <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3" data-i18n="app.explore_more">
@@ -416,6 +457,36 @@
           : '';
       ctaBtn.href = kitCheckoutUrl || ('/ativar?produto=' + encodeURIComponent(app.code));
       var delivEl = document.getElementById('app-deliverables');
+
+      var APP_VIDEO_EMBEDS = {
+        'orcamento-express': {
+          id: 'z8g2PWDzHh4',
+          title: 'Orçamento Express PDF + Sinal Pix 50% para WhatsApp | Control 4 Sistemas',
+          heading: 'Orçamento em PDF + sinal de 50% no Pix em segundos',
+          description: 'Assista ao tour rápido do Orçamento Express: cálculo automático de desconto e sinal Pix 50%, PDF limpo e envio direto no WhatsApp sem mensalidade.',
+          label: 'Vídeo oficial • Orçamento Express'
+        },
+        'cardapio-qr': {
+          id: 'W7FCCg0QHvQ',
+          title: 'Cardápio QR Code de Mesa e Balcão Sem Taxa por Pedido | Control 4 Sistemas',
+          heading: 'Cardápio QR Code de mesa e balcão sem taxa por pedido',
+          description: 'Assista ao tour rápido do Cardápio QR Code: cadastro de pratos e combos, atualização de preços na hora e pedidos sem comissão por venda.',
+          label: 'Vídeo oficial • Cardápio QR Code'
+        }
+      };
+
+      var videoCfg = APP_VIDEO_EMBEDS[app.code];
+      var videoSection = document.getElementById('video-demo-section');
+      if (videoCfg && videoSection) {
+        document.getElementById('video-demo-heading').textContent = videoCfg.heading;
+        document.getElementById('video-demo-desc').textContent = videoCfg.description;
+        var videoIframe = document.getElementById('video-demo-iframe');
+        videoIframe.src = 'https://www.youtube.com/embed/' + videoCfg.id + '?rel=0';
+        videoIframe.title = videoCfg.title;
+        document.getElementById('video-demo-label').textContent = videoCfg.label;
+        document.getElementById('video-demo-link').href = 'https://youtu.be/' + videoCfg.id;
+        videoSection.classList.remove('hidden');
+      }
 
       var APP_EN_STRINGS = {
         // Category labels

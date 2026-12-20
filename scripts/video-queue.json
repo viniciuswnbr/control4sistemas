@@ -14,7 +14,7 @@
       "text": "#F8FAFC"
     }
   },
-  "updated_at": "2026-12-17T16:10:16-03:00",
+  "updated_at": "2026-12-20T11:36:00-03:00",
   "items": [
     {
       "id": "vitrine-express",
@@ -125,7 +125,8 @@
       "price": "R$ 197",
       "route": "/demo-controle-revendas",
       "cta_url": "https://control4sistemas.com.br/demo-controle-revendas",
-      "status": "scheduled",
+      "status": "published",
+      "published_at": "2026-12-18",
       "thumbnail_headline": "CONTROLE REVENDAS",
       "thumbnail_sub": "Comissões, Repasses e Lucro Sem Erro",
       "narration_text": "Trabalha com revendedores ou consignado e se perde nas contas no fim do mês? O Controle de Revendas da Control 4 Sistemas calcula automaticamente comissões, peças vendidas, devoluções e saldo a receber por vendedor. Pagamento único de 197 reais, sem mensalidade. Veja funcionando em control4sistemas.com.br.",
@@ -162,7 +163,8 @@
       "price": "R$ 147",
       "route": "/app.html?app=orcamento-express",
       "cta_url": "https://control4sistemas.com.br/orcamento-express",
-      "status": "scheduled",
+      "status": "published",
+      "published_at": "2026-12-19",
       "thumbnail_headline": "ORÇAMENTO + PIX",
       "thumbnail_sub": "PDF Profissional + Sinal 50% em 1 Clique",
       "narration_text": "Demorar para mandar orçamento faz você perder vendas no WhatsApp. Com o Orçamento Express PDF mais Pix da Control 4 Sistemas, você preenche cliente, serviço e valor, calcula o sinal de 50 por cento no Pix na hora, gera um PDF limpo e envia direto no WhatsApp. Pagamento único de 147 reais. Acesse control4sistemas.com.br.",
@@ -199,7 +201,8 @@
       "price": "R$ 197",
       "route": "/app.html?app=cardapio-qr",
       "cta_url": "https://control4sistemas.com.br/cardapio-qr",
-      "status": "scheduled",
+      "status": "published",
+      "published_at": "2026-12-20",
       "thumbnail_headline": "CARDÁPIO QR CODE",
       "thumbnail_sub": "Mesa & Balcão • Zero Taxa por Pedido",
       "narration_text": "Pagar comissão por cada pedido no balcão corrói a margem do seu restaurante ou lanchonete. Com o Cardápio QR Code da Control 4 Sistemas, você cadastra seus pratos, atualiza preços na hora e o cliente acessa direto pelo celular sem taxa por pedido. Pagamento único de 197 reais. Conheça em control4sistemas.com.br.",
