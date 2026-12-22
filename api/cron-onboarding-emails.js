@@ -26,7 +26,7 @@ function safeEqual(a, b) {
 
 function isAuthorizedCron(req) {
   if (!CRON_SECRET) {
-    return true;
+    return false;
   }
   const authHeader = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
   const customHeader = String(req.headers['x-cron-secret'] || '').trim();
