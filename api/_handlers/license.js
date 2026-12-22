@@ -7,9 +7,6 @@ const SUPABASE_URL = process.env.SUPABASE_URL || 'https://eyinimyrycqaafupkaaa.s
 const SUPABASE_SERVICE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || '';
 
-const DEFAULT_ADMIN_PASSWORD_HASH =
-  'd97a9973230aa340689733de75eb1be37963544a7e1708f02387abf6460d78c5';
-
 const OFFLINE_GRACE_HOURS = 72;
 
 const PRODUCT_PREFIX = {
@@ -119,25 +116,15 @@ function safeEqual(a, b) {
 }
 
 function verifyAdminAuth(req) {
-  const envAdminToken = process.env.ADMIN_API_TOKEN || '';
-  const envWebhookToken = process.env.WEBHOOK_SECRET_TOKEN || '';
+  const envAdminToken = String(process.env.ADMIN_API_TOKEN || '').trim();
+  if (!envAdminToken) return false;
   const providedToken = String(
     req.headers['x-admin-token'] ||
       String(req.headers.authorization || '').replace(/^Bearer\s+/i, '') ||
-      (req.query && req.query.token) ||
       ''
   ).trim();
-  const providedHash = String(req.headers['x-admin-hash'] || '').trim().toLowerCase();
-
-  if (envAdminToken && safeEqual(providedToken, envAdminToken)) return true;
-  if (envWebhookToken && safeEqual(providedToken, envWebhookToken)) return true;
-  if (providedHash && safeEqual(providedHash, DEFAULT_ADMIN_PASSWORD_HASH)) return true;
-  if (providedToken) {
-    const tokenSha = crypto.createHash('sha256').update(providedToken).digest('hex');
-    if (safeEqual(tokenSha, DEFAULT_ADMIN_PASSWORD_HASH)) return true;
-    if (safeEqual(providedToken.toLowerCase(), DEFAULT_ADMIN_PASSWORD_HASH)) return true;
-  }
-  return false;
+  if (!providedToken) return false;
+  return safeEqual(providedToken, envAdminToken);
 }
 
 async function handleVerify(req, res) {
@@ -271,6 +258,9 @@ async function handleVerify(req, res) {
 }
 
 async function handleAdmin(req, res) {
+  if (!String(process.env.ADMIN_API_TOKEN || '').trim()) {
+    return res.status(503).json({ error: 'Admin authentication not configured' });
+  }
   if (!verifyAdminAuth(req)) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
@@ -699,7 +689,7 @@ async function handleTrial(req, res) {
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-admin-token, x-admin-hash');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-admin-token');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();

@@ -9,10 +9,8 @@
   // --------------------------------------------------------------------------
   // CONSTANTES & STORAGE KEYS
   // --------------------------------------------------------------------------
-  const DEFAULT_PASSWORD_HASH = 'd97a9973230aa340689733de75eb1be37963544a7e1708f02387abf6460d78c5'; // control4@2026
   const STORAGE_KEYS = {
     AUTH_SESSION: 'c4_admin_session_ok',
-    PASSWORD_HASH: 'c4_admin_password_hash',
     ADMIN_TOKEN: 'c4_admin_token',
     CRM_LEADS: 'c4_crm_leads_v1',
     PLACES_PROVIDER: 'c4_places_provider',
@@ -234,13 +232,17 @@
 
     function lockPanel() {
       sessionStorage.removeItem(STORAGE_KEYS.AUTH_SESSION);
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_TOKEN);
       adminShell.classList.add('hidden');
       authGate.classList.remove('hidden');
       secretInput.value = '';
       loginError.classList.add('hidden');
     }
 
-    if (sessionStorage.getItem(STORAGE_KEYS.AUTH_SESSION) === '1') {
+    if (
+      sessionStorage.getItem(STORAGE_KEYS.AUTH_SESSION) === '1' &&
+      (sessionStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) || localStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN))
+    ) {
       unlockPanel();
     }
 
@@ -255,16 +257,21 @@
       const raw = secretInput.value.trim();
       if (!raw) return;
 
-      const expectedHash = localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH) || DEFAULT_PASSWORD_HASH;
-      const customToken = localStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN);
-      const inputHash = await sha256Hex(raw);
-
-      if (inputHash === expectedHash || (customToken && raw === customToken)) {
-        unlockPanel();
-      } else {
-        loginError.classList.remove('hidden');
-        secretInput.focus();
+      try {
+        const res = await fetch('/api/license/admin?product_code=all_filter&status=active', {
+          headers: { 'x-admin-token': raw },
+        });
+        if (res.ok) {
+          sessionStorage.setItem(STORAGE_KEYS.ADMIN_TOKEN, raw);
+          localStorage.setItem(STORAGE_KEYS.ADMIN_TOKEN, raw);
+          unlockPanel();
+          return;
+        }
+      } catch (_err) {
+        // fallback below
       }
+      loginError.classList.remove('hidden');
+      secretInput.focus();
     });
 
     logoutBtn?.addEventListener('click', lockPanel);
@@ -1374,10 +1381,10 @@
       localStorage.setItem(STORAGE_KEYS.PLACES_PROVIDER, $('#cfg-places-provider').value);
       localStorage.setItem(STORAGE_KEYS.PLACES_API_KEY, $('#cfg-places-apikey').value.trim());
 
-      const newPass = $('#cfg-new-password').value.trim();
-      if (newPass) {
-        const newHash = await sha256Hex(newPass);
-        localStorage.setItem(STORAGE_KEYS.PASSWORD_HASH, newHash);
+      const newToken = $('#cfg-new-password').value.trim();
+      if (newToken) {
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_TOKEN, newToken);
+        localStorage.setItem(STORAGE_KEYS.ADMIN_TOKEN, newToken);
       }
 
       modal.classList.add('hidden');
@@ -1389,11 +1396,12 @@
   // ABA 4: GESTÃO DE LICENÇAS
   // --------------------------------------------------------------------------
   function getLicenseHeaders() {
-    const passHash = localStorage.getItem(STORAGE_KEYS.PASSWORD_HASH) || DEFAULT_PASSWORD_HASH;
-    const token = localStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) || '';
+    const token =
+      sessionStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) ||
+      localStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) ||
+      '';
     const headers = {
       'Content-Type': 'application/json',
-      'x-admin-hash': passHash,
     };
     if (token) headers['x-admin-token'] = token;
     return headers;
