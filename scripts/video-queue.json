@@ -14,7 +14,7 @@
       "text": "#F8FAFC"
     }
   },
-  "updated_at": "2026-12-22T09:50:00-03:00",
+  "updated_at": "2026-12-22T11:33:00-03:00",
   "items": [
     {
       "id": "vitrine-express",
@@ -276,7 +276,8 @@
       "price": "R$ 247",
       "route": "/app.html?app=encomendas-express",
       "cta_url": "https://control4sistemas.com.br/encomendas-express",
-      "status": "scheduled",
+      "status": "published",
+      "published_at": "2026-12-22",
       "thumbnail_headline": "ENCOMENDAS & PRAZOS",
       "thumbnail_sub": "Sinal, Entrega e Status em Dia",
       "narration_text": "Nunca mais atrase uma encomenda ou esqueça quem já pagou o sinal. O Controle de Encomendas e Prazos da Control 4 Sistemas organiza pedidos por data de entrega e saldo restante em segundos. Pagamento único de 197 reais.",
