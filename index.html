@@ -224,7 +224,8 @@
   <!-- Rastreamento Global de Conversão (enriquecido pelo app.js com UTM) -->
   <script>
     function registrarConversao(origem) {
-      if (typeof gtag === 'function') {
+      var isRealLead = /^(contato_formulario|contato_whatsapp|whatsapp_flutuante_|diagnostico_.*wa|diagnostico_whatsapp|obrigado_reabrir_whatsapp|parceiros_whatsapp)/.test(String(origem || ''));
+      if (isRealLead && typeof gtag === 'function') {
         gtag('event', 'generate_lead', {
           event_category: 'contato',
           event_label: origem,
@@ -260,7 +261,7 @@
           <a href="/diagnostico" class="text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors" data-i18n="nav.diag">Diagnóstico</a>
         </nav>
         <div class="shrink-0 flex items-center gap-3">
-          <a href="/testar" onclick="registrarConversao('navbar_testar')" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors">
+          <a href="/testar" data-cta="navbar_testar" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors">
             <span data-i18n="idx.hero_cta_test">Testar Vitrine Grátis</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
@@ -300,11 +301,11 @@
               Escolha o pacote pronto para o gargalo do seu negócio ou ative a Central Multi-WhatsApp. Pagamento único a partir de <strong class="text-slate-900">R$ 67</strong>, sem comissão por venda.
             </p>
             <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
-              <a href="#pacotes-dor" onclick="registrarConversao('hero_ver_dores')" class="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-sm hover:bg-sky-700 transition-colors">
+              <a href="#pacotes-dor" data-cta="hero_ver_dores" class="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-sm hover:bg-sky-700 transition-colors">
                 <i data-lucide="layers" class="w-4 h-4"></i>
                 <span data-i18n="idx.hero_cta_pains">Ver os 5 Pacotes por Dor</span>
               </a>
-              <a href="/testar" onclick="registrarConversao('hero_testar_loja')" class="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-600 bg-emerald-50 px-5 py-3.5 text-sm sm:text-base font-bold text-emerald-800 hover:bg-emerald-100 transition-colors">
+              <a href="/testar" data-cta="hero_testar_loja" class="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-600 bg-emerald-50 px-5 py-3.5 text-sm sm:text-base font-bold text-emerald-800 hover:bg-emerald-100 transition-colors">
                 <i data-lucide="zap" class="w-4 h-4"></i>
                 <span data-i18n="idx.hero_cta_test">Testar Vitrine Grátis</span>
               </a>
@@ -314,7 +315,7 @@
               <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i><span data-i18n="idx.hero_p2">Sem Mensalidade por Usuário</span></span>
               <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-sky-600"></i><span data-i18n="idx.hero_p3">Ativação em até 24h</span></span>
             </div>
-            <a href="/sistema-por-audio" onclick="registrarConversao('hero_sistema_por_audio')" class="inline-flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-50/80 px-3.5 py-2 text-xs font-semibold text-sky-800 hover:bg-sky-100 transition-colors">
+            <a href="/sistema-por-audio" data-cta="hero_sistema_por_audio" class="inline-flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-50/80 px-3.5 py-2 text-xs font-semibold text-sky-800 hover:bg-sky-100 transition-colors">
               <i data-lucide="mic" class="w-3.5 h-3.5 text-sky-600"></i>
               <span data-i18n="idx.hero_audio">Prefere explicar por áudio no WhatsApp? Montamos seu sistema em 24h &rarr;</span>
             </a>
@@ -338,7 +339,7 @@
                 Teste 7 dias grátis &bull; Depois R$ 147 + R$ 47/mês ou R$ 697 anual
               </div>
               <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                <a href="/central-whatsapp#teste-gratis" data-cta="home_cw_trial_7d" onclick="registrarConversao('hero_cw_trial')" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition-colors">
+                <a href="/central-whatsapp#teste-gratis" data-cta="home_cw_trial_7d" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition-colors">
                   <span>Testar 7 Dias Grátis &rarr;</span>
                 </a>
                 <a href="/central-whatsapp" data-cta="home_cw_details" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.hero_cw_details">
@@ -349,7 +350,7 @@
                 <a href="https://wa.me/5512988600746?text=Ol%C3%A1!%20Quero%20tirar%20d%C3%BAvida%20sobre%20a%20Central%20Multi-WhatsApp." target="_blank" rel="noopener noreferrer" data-cta="home_cw_whatsapp" class="font-semibold text-emerald-700 hover:underline">
                   Tirar dúvida no WhatsApp &rarr;
                 </a>
-                <a href="https://pay.hotmart.com/S108971490D" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('hero_cw_buy')" class="font-medium text-slate-500 hover:text-slate-800 hover:underline">
+                <a href="https://pay.hotmart.com/S108971490D" target="_blank" rel="noopener noreferrer" data-cta="home_cw_buy" class="font-medium text-slate-500 hover:text-slate-800 hover:underline">
                   Contratar direto
                 </a>
               </div>
@@ -396,8 +397,8 @@
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain1_pain">Não sabe quanto sobra no mês nem quando vence cada conta.</p>
             </div>
             <div class="mt-5 flex items-center gap-2.5">
-              <a href="https://pay.hotmart.com/T108891225H" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('pain1_buy')" class="flex-1 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain1_buy">Contratar R$ 67 &rarr;</a>
-              <a href="/planilha-financeira-express" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain_test_btn">Ver / Testar</a>
+              <a href="https://pay.hotmart.com/T108891225H" target="_blank" rel="noopener noreferrer" data-cta="pain1_buy" class="flex-1 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain1_buy">Contratar R$ 67 &rarr;</a>
+              <a href="/planilha-financeira-express" data-cta="pain1_test" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain_test_btn">Ver / Testar</a>
             </div>
           </article>
 
@@ -412,8 +413,8 @@
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain2_pain">Vende bastante, mas as taxas do cartão, marketplace e impostos comem seu lucro.</p>
             </div>
             <div class="mt-5 flex items-center gap-2.5">
-              <a href="https://pay.hotmart.com/T109083135G?s1=calc-pro&amp;sck=calc-pro" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('pain2_buy')" class="flex-1 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain2_buy">Contratar R$ 67 &rarr;</a>
-              <a href="/calc-pro" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain_test_btn">Ver / Testar</a>
+              <a href="https://pay.hotmart.com/T109083135G?s1=calc-pro&amp;sck=calc-pro" target="_blank" rel="noopener noreferrer" data-cta="pain2_buy" class="flex-1 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain2_buy">Contratar R$ 67 &rarr;</a>
+              <a href="/calc-pro" data-cta="pain2_test" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain_test_btn">Ver / Testar</a>
             </div>
           </article>
 
@@ -428,8 +429,8 @@
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain3_pain">Envia orçamento, esquece de cobrar retorno no WhatsApp e perde a venda.</p>
             </div>
             <div class="mt-5 flex items-center gap-2.5">
-              <a href="https://pay.hotmart.com/U109083161O?s1=crm-express&amp;sck=crm-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('pain3_buy')" class="flex-1 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain3_buy">Contratar R$ 247 &rarr;</a>
-              <a href="/crm-express" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain_test_btn">Ver / Testar</a>
+              <a href="https://pay.hotmart.com/U109083161O?s1=crm-express&amp;sck=crm-express" target="_blank" rel="noopener noreferrer" data-cta="pain3_buy" class="flex-1 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain3_buy">Contratar R$ 247 &rarr;</a>
+              <a href="/crm-express" data-cta="pain3_test" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain_test_btn">Ver / Testar</a>
             </div>
           </article>
 
@@ -444,8 +445,8 @@
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain4_pain">Falta produto na hora de vender ou sobra dinheiro parado na prateleira.</p>
             </div>
             <div class="mt-5 flex items-center gap-2.5">
-              <a href="https://pay.hotmart.com/U109083161O?s1=estoque-express&amp;sck=estoque-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('pain4_buy')" class="flex-1 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain4_buy">Contratar R$ 247 &rarr;</a>
-              <a href="/estoque-express" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain_test_btn">Ver / Testar</a>
+              <a href="https://pay.hotmart.com/U109083161O?s1=estoque-express&amp;sck=estoque-express" target="_blank" rel="noopener noreferrer" data-cta="pain4_buy" class="flex-1 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain4_buy">Contratar R$ 247 &rarr;</a>
+              <a href="/estoque-express" data-cta="pain4_test" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain_test_btn">Ver / Testar</a>
             </div>
           </article>
 
@@ -460,7 +461,7 @@
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain5_pain">Cliente pede catálogo no WhatsApp e você manda foto solta sem link profissional nem Pix automático.</p>
             </div>
             <div class="mt-5 flex flex-wrap items-center gap-2.5">
-              <a href="https://pay.hotmart.com/T108789332B?checkoutMode=10&off=iz12wh6q" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('pain5_buy')" class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain5_buy">Contratar R$ 397 &rarr;</a>
+              <a href="https://pay.hotmart.com/T108789332B?checkoutMode=10&off=iz12wh6q" target="_blank" rel="noopener noreferrer" data-cta="pain5_buy" class="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors" data-i18n="idx.pain5_buy">Contratar R$ 397 &rarr;</a>
               <a href="/testar" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.pain5_test_btn">Testar Grátis</a>
               <a href="/loja/atelie-fio-e-alma" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors">Ver Loja Real ↗</a>
             </div>
@@ -495,7 +496,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/orcamento-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/S108971490D?s1=orcamento-express&amp;sck=orcamento-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_orcamento-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
+                  <a href="https://pay.hotmart.com/S108971490D?s1=orcamento-express&amp;sck=orcamento-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_orcamento-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -508,7 +509,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/cardapio-qr" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=cardapio-qr&amp;sck=cardapio-qr" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_cardapio-qr')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=cardapio-qr&amp;sck=cardapio-qr" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_cardapio-qr" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -521,7 +522,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/cofre-whatsapp" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/E109083120U?s1=cofre-whatsapp&amp;sck=cofre-whatsapp" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_cofre-whatsapp')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 47</a>
+                  <a href="https://pay.hotmart.com/E109083120U?s1=cofre-whatsapp&amp;sck=cofre-whatsapp" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_cofre-whatsapp" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 47</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -534,7 +535,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/imob-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=imob-express&amp;sck=imob-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_imob-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=imob-express&amp;sck=imob-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_imob-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -547,7 +548,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/auto-vitrine" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=auto-vitrine&amp;sck=auto-vitrine" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_auto-vitrine')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=auto-vitrine&amp;sck=auto-vitrine" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_auto-vitrine" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -560,7 +561,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/marmita-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=marmita-express&amp;sck=marmita-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_marmita-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=marmita-express&amp;sck=marmita-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_marmita-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -573,7 +574,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/estetica-agenda" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=estetica-agenda&amp;sck=estetica-agenda" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_estetica-agenda')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=estetica-agenda&amp;sck=estetica-agenda" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_estetica-agenda" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -586,7 +587,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/pagina-vendas-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=pagina-vendas-express&amp;sck=pagina-vendas-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_pagina-vendas-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=pagina-vendas-express&amp;sck=pagina-vendas-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_pagina-vendas-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -599,7 +600,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/proposta-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/S108971490D?s1=proposta-express&amp;sck=proposta-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_proposta-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
+                  <a href="https://pay.hotmart.com/S108971490D?s1=proposta-express&amp;sck=proposta-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_proposta-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -612,7 +613,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/captura-leads-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/S108971490D?s1=captura-leads-express&amp;sck=captura-leads-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_captura-leads-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
+                  <a href="https://pay.hotmart.com/S108971490D?s1=captura-leads-express&amp;sck=captura-leads-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_captura-leads-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -625,7 +626,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/kit-posts-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/X109083145S?s1=kit-posts-express&amp;sck=kit-posts-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_kit-posts-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/X109083145S?s1=kit-posts-express&amp;sck=kit-posts-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_kit-posts-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -638,7 +639,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/legendas-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/X109083145S?s1=legendas-express&amp;sck=legendas-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_legendas-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/X109083145S?s1=legendas-express&amp;sck=legendas-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_legendas-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -651,7 +652,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/carrosseis-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/X109083145S?s1=carrosseis-express&amp;sck=carrosseis-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_carrosseis-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/X109083145S?s1=carrosseis-express&amp;sck=carrosseis-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_carrosseis-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -664,7 +665,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/link-bio-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/T109083135G?s1=link-bio-express&amp;sck=link-bio-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_link-bio-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 67</a>
+                  <a href="https://pay.hotmart.com/T109083135G?s1=link-bio-express&amp;sck=link-bio-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_link-bio-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 67</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -677,7 +678,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/cupons-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/X109083145S?s1=cupons-express&amp;sck=cupons-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_cupons-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/X109083145S?s1=cupons-express&amp;sck=cupons-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_cupons-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -690,7 +691,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/sorteio-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/T109083135G?s1=sorteio-express&amp;sck=sorteio-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_sorteio-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 67</a>
+                  <a href="https://pay.hotmart.com/T109083135G?s1=sorteio-express&amp;sck=sorteio-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_sorteio-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 67</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -703,7 +704,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/quiz-leads-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/S108971490D?s1=quiz-leads-express&amp;sck=quiz-leads-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_quiz-leads-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
+                  <a href="https://pay.hotmart.com/S108971490D?s1=quiz-leads-express&amp;sck=quiz-leads-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_quiz-leads-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -729,7 +730,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/metricas-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/S108971490D?s1=metricas-express&amp;sck=metricas-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_metricas-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
+                  <a href="https://pay.hotmart.com/S108971490D?s1=metricas-express&amp;sck=metricas-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_metricas-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -742,7 +743,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/clube-templates" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/E109083120U?s1=clube-templates&amp;sck=clube-templates" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_clube-templates')" class="inline-flex items-center rounded-md bg-sky-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-sky-700 transition-colors whitespace-nowrap">Contratar R$ 47</a>
+                  <a href="https://pay.hotmart.com/E109083120U?s1=clube-templates&amp;sck=clube-templates" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_clube-templates" class="inline-flex items-center rounded-md bg-sky-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-sky-700 transition-colors whitespace-nowrap">Contratar R$ 47</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -755,7 +756,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/scripts-whatsapp-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/K108891281X" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_scripts-whatsapp-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/K108891281X" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_scripts-whatsapp-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
             </div>
@@ -777,7 +778,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/sistema-por-audio" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=sistema-por-audio&amp;sck=sistema-por-audio" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_sistema-por-audio')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=sistema-por-audio&amp;sck=sistema-por-audio" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_sistema-por-audio" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -790,7 +791,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/demo-crm-estamparia" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=crm-estamparia&amp;sck=crm-estamparia" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_crm-estamparia')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=crm-estamparia&amp;sck=crm-estamparia" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_crm-estamparia" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -803,7 +804,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/demo-controle-revendas" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=controle-revendas&amp;sck=controle-revendas" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_controle-revendas')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=controle-revendas&amp;sck=controle-revendas" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_controle-revendas" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -816,7 +817,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/agenda-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=agenda-express&amp;sck=agenda-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_agenda-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=agenda-express&amp;sck=agenda-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_agenda-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -829,7 +830,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/encomendas-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=encomendas-express&amp;sck=encomendas-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_encomendas-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=encomendas-express&amp;sck=encomendas-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_encomendas-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -842,7 +843,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/consignado-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=consignado-express&amp;sck=consignado-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_consignado-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=consignado-express&amp;sck=consignado-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_consignado-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -855,7 +856,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/contratos-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/S108971490D?s1=contratos-express&amp;sck=contratos-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_contratos-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
+                  <a href="https://pay.hotmart.com/S108971490D?s1=contratos-express&amp;sck=contratos-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_contratos-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 147</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -868,7 +869,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/kit-balcao" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/X109083145S?s1=kit-balcao&amp;sck=kit-balcao" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_kit-balcao')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/X109083145S?s1=kit-balcao&amp;sck=kit-balcao" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_kit-balcao" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -881,7 +882,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/mensalidade-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=mensalidade-express&amp;sck=mensalidade-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_mensalidade-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=mensalidade-express&amp;sck=mensalidade-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_mensalidade-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -894,7 +895,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/os-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=os-express&amp;sck=os-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_os-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=os-express&amp;sck=os-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_os-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -907,7 +908,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/obra-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=obra-express&amp;sck=obra-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_obra-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=obra-express&amp;sck=obra-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_obra-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -920,7 +921,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/locacao-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=locacao-express&amp;sck=locacao-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_locacao-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=locacao-express&amp;sck=locacao-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_locacao-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -933,7 +934,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/financas-casal" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/X109083145S?s1=financas-casal&amp;sck=financas-casal" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_financas-casal')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/X109083145S?s1=financas-casal&amp;sck=financas-casal" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_financas-casal" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -946,7 +947,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/oficina-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=oficina-express&amp;sck=oficina-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_oficina-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=oficina-express&amp;sck=oficina-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_oficina-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -959,7 +960,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/petshop-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=petshop-express&amp;sck=petshop-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_petshop-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=petshop-express&amp;sck=petshop-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_petshop-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -972,7 +973,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/advocacia-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/U109083161O?s1=advocacia-express&amp;sck=advocacia-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_advocacia-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
+                  <a href="https://pay.hotmart.com/U109083161O?s1=advocacia-express&amp;sck=advocacia-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_advocacia-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 247</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -985,7 +986,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/curriculo-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/T109083135G?s1=curriculo-express&amp;sck=curriculo-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_curriculo-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 67</a>
+                  <a href="https://pay.hotmart.com/T109083135G?s1=curriculo-express&amp;sck=curriculo-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_curriculo-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 67</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -998,7 +999,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/certificado-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/X109083145S?s1=certificado-express&amp;sck=certificado-express" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_certificado-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/X109083145S?s1=certificado-express&amp;sck=certificado-express" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_certificado-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3.5 hover:border-sky-300 transition-colors">
@@ -1011,7 +1012,7 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <a href="/prompts-express" class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap">Testar</a>
-                  <a href="https://pay.hotmart.com/N108891174P" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('cat_buy_prompts-express')" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
+                  <a href="https://pay.hotmart.com/N108891174P" target="_blank" rel="noopener noreferrer" data-cta="cat_buy_prompts-express" class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition-colors whitespace-nowrap">Contratar R$ 97</a>
                 </div>
               </div>
             </div>
@@ -1257,7 +1258,7 @@
           <a href="/calculadora-margem" class="hover:text-sky-600 transition-colors" data-i18n="nav.margin">Calculadora de Margem</a>
           <a href="/kit-parceiro" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_partner_kit">Kit Parceiro</a>
           <a href="/parceiros" class="hover:text-sky-600 transition-colors" data-i18n="nav.partners">Parceiros</a>
-          <a href="#contato" onclick="registrarConversao('footer')" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_quote">Orçamento</a>
+          <a href="#contato" data-cta="footer_quote" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_quote">Orçamento</a>
         </nav>
 
         <div class="md:col-span-3 md:text-right">

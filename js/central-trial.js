@@ -58,7 +58,9 @@
           window.gtag('event', 'cta_click', {
             site: 'control4',
             page: (window.location && window.location.pathname) || '/central-whatsapp',
-            destination: 'trial_submit_' + productCode
+            destination: 'trial_submit_' + productCode,
+            cta_text: String(defaultBtnText || '').replace(/\s+/g, ' ').trim().slice(0, 120),
+            cta_id: (submitBtn && submitBtn.getAttribute('data-cta')) || ('trial_submit_' + productCode)
           });
         }
 
@@ -79,6 +81,12 @@
           })
           .then(function (result) {
             if (result.ok && result.data && result.data.ok) {
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'generate_lead', {
+                  event_category: 'trial_form',
+                  event_label: productCode
+                });
+              }
               if (feedbackEl) {
                 feedbackEl.textContent = result.data.message || (
                   lang === 'en'

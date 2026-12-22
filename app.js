@@ -52,12 +52,17 @@
 
   const activeUtm = captureUtmSource();
 
+  function isConfirmedLeadOrigin(origem) {
+    return /^(contato_formulario|contato_whatsapp|whatsapp_flutuante_|diagnostico_.*wa|diagnostico_whatsapp|obrigado_reabrir_whatsapp|parceiros_whatsapp)/.test(String(origem || ''));
+  }
+
   // Sobrescreve/expõe registrarConversao globalmente com suporte a UTM
+  // generate_lead só dispara em envio de formulário confirmado ou clique de WhatsApp confirmado.
   window.registrarConversao = function registrarConversao(origem) {
     const utmSource = getUtmSource() || 'direto';
     const labelComUtm = `${origem} | utm:${utmSource}`;
 
-    if (typeof window.gtag === 'function') {
+    if (isConfirmedLeadOrigin(origem) && typeof window.gtag === 'function') {
       window.gtag('event', 'generate_lead', {
         event_category: 'contato',
         event_label: labelComUtm,
@@ -472,7 +477,6 @@
     if (btnEliminarPrejuizo) {
       btnEliminarPrejuizo.addEventListener('click', () => {
         const stats = updateLossCalculator();
-        window.registrarConversao('calculadora_prejuizo');
 
         const desafioField = document.getElementById('desafio');
         if (desafioField && stats) {

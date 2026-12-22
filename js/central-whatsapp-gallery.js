@@ -37,6 +37,11 @@
           if (vid && !vid.paused) {
             vid.pause();
           }
+        } else {
+          var activeVid = slide.querySelector('video');
+          if (activeVid && activeVid.readyState === 0) {
+            activeVid.load();
+          }
         }
       });
 
@@ -122,5 +127,38 @@
     render(defaultIndex);
   }
 
+  function initVideoOverlays() {
+    document.querySelectorAll('[data-cw-video-box]').forEach(function (box) {
+      var video = box.querySelector('video');
+      var playBtn = box.querySelector('[data-cw-video-play]');
+      if (!video || !playBtn) return;
+
+      function hideOverlay() {
+        playBtn.hidden = true;
+        playBtn.classList.add('hidden');
+      }
+
+      function showOverlay() {
+        playBtn.hidden = false;
+        playBtn.classList.remove('hidden');
+      }
+
+      playBtn.addEventListener('click', function () {
+        hideOverlay();
+        var promise = video.play();
+        if (promise && typeof promise.catch === 'function') {
+          promise.catch(function () {
+            video.muted = true;
+            video.play().catch(showOverlay);
+          });
+        }
+      });
+
+      video.addEventListener('play', hideOverlay);
+      video.addEventListener('ended', showOverlay);
+    });
+  }
+
   document.querySelectorAll('[data-cw-gallery]').forEach(initGallery);
+  initVideoOverlays();
 })();

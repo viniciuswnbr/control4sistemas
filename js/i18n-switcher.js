@@ -1601,13 +1601,16 @@
     if (typeof fn === 'function') listeners.push(fn);
   }
 
-  function trackCtaClick(destination, label) {
+  function trackCtaClick(destination, ctaText, ctaId) {
     if (typeof root.gtag !== 'function') return;
-    root.gtag('event', 'cta_click', {
+    var payload = {
       site: 'control4',
       page: (root.location && root.location.pathname) || '/',
-      destination: String(destination || label || 'cta').slice(0, 200)
-    });
+      destination: String(destination || ctaId || ctaText || 'cta').slice(0, 200)
+    };
+    if (ctaText) payload.cta_text = String(ctaText).slice(0, 120);
+    if (ctaId) payload.cta_id = String(ctaId).slice(0, 100);
+    root.gtag('event', 'cta_click', payload);
   }
 
   function initCtaTracking() {
@@ -1617,6 +1620,8 @@
         : null;
       if (!target) return;
       var href = target.getAttribute('href') || '';
+      var ctaId = target.getAttribute('data-cta') || target.getAttribute('data-checkout-plan') || target.id || '';
+      var inPrimaryProductSection = Boolean(target.closest('#hero, #pacotes-dor, #catalogo-completo, #novidades'));
       var isCheckoutOrCta =
         href.indexOf('pay.hotmart.com') !== -1 ||
         href.indexOf('go.hotmart.com') !== -1 ||
@@ -1624,12 +1629,23 @@
         href.indexOf('/testar') === 0 ||
         href.indexOf('/ativar') === 0 ||
         href.indexOf('/central-whatsapp') === 0 ||
+        href.indexOf('/central-social') === 0 ||
+        href.indexOf('/central-emails') === 0 ||
         href.indexOf('/diagnostico') === 0 ||
+        href.indexOf('/comecar') === 0 ||
+        href.indexOf('/sistema-por-audio') === 0 ||
+        href.indexOf('/planilha-financeira-express') === 0 ||
+        href.indexOf('/calc-pro') === 0 ||
+        href.indexOf('/crm-express') === 0 ||
+        href.indexOf('/estoque-express') === 0 ||
+        href.indexOf('/vitrine-express') === 0 ||
         target.hasAttribute('data-cta') ||
-        (target.getAttribute('onclick') || '').indexOf('registrarConversao') !== -1;
+        target.hasAttribute('data-checkout-plan') ||
+        (inPrimaryProductSection && Boolean(href) && href !== '#');
       if (!isCheckoutOrCta) return;
-      var dest = href || target.id || (target.textContent || '').trim().slice(0, 80);
-      trackCtaClick(dest, target.id);
+      var ctaText = (target.textContent || target.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+      var dest = href || ctaId || ctaText;
+      trackCtaClick(dest, ctaText, ctaId);
     }, { capture: true, passive: true });
   }
 

@@ -369,17 +369,29 @@
         </div>
 
         <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-2.5 sm:p-4 shadow-2xl">
-          <video
-            controls
-            playsinline
-            preload="none"
-            poster="/public/central-whatsapp-video-poster.png"
-            aria-label="Vídeo demonstrativo da Central Multi-WhatsApp v0.3.0 no Windows"
-            class="w-full max-h-[520px] rounded-xl border border-emerald-500/30 bg-[#0b141a]"
-          >
-            <source src="/public/central-whatsapp-demo.mp4" type="video/mp4" />
-            Seu navegador não suporta vídeo HTML5.
-          </video>
+          <div class="relative rounded-xl overflow-hidden border border-emerald-500/30 bg-[#0b141a]" data-cw-video-box>
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="/public/central-whatsapp-video-poster.png"
+              aria-label="Vídeo demonstrativo da Central Multi-WhatsApp v0.3.0 no Windows"
+              class="w-full max-h-[520px] block bg-[#0b141a]"
+            >
+              <source src="/public/central-whatsapp-demo.mp4" type="video/mp4" />
+            </video>
+            <button
+              type="button"
+              data-cw-video-play
+              data-cta="cw_video_demo_play"
+              aria-label="Reproduzir vídeo demonstrativo da Central Multi-WhatsApp (25s)"
+              class="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/35 hover:bg-slate-950/20 transition-colors cursor-pointer group"
+            >
+              <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-xl group-hover:bg-emerald-400 transition-colors">
+                &#9654; Assistir vídeo (25s)
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -399,7 +411,7 @@
               Capturas demonstrativas da versão <strong class="text-slate-200">v0.3.0</strong> preenchidas exclusivamente com setores e conversas de teste fictícias — nenhum dado ou número real de cliente é exibido.
             </p>
           </div>
-          <span class="inline-flex items-center self-start sm:self-auto gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-mono text-amber-300">
+          <span class="inline-flex items-center self-start sm:self-auto gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-mono text-amber-300 select-none cursor-default">
             Exemplo com dados fictícios
           </span>
         </div>
@@ -499,17 +511,29 @@
             </div>
 
             <div data-gallery-slide hidden aria-hidden="true" data-title="5. Vídeo prévio fiel ao app Central Multi-WhatsApp (25s)" data-caption="Gravação direta da interface real v0.3.0 com dados fictícios: chegada de badges em tempo real, troca rápida Ctrl+1..9, modo espera manual para economizar RAM e planos a partir de R$ 147 + R$ 47/mês." class="hidden p-2 sm:p-4 items-center justify-center min-h-[220px] sm:min-h-[500px] lg:min-h-[560px]">
-              <video
-                controls
-                playsinline
-                preload="none"
-                poster="/public/central-whatsapp-video-poster.png"
-                aria-label="Vídeo prévio da Central Multi-WhatsApp v0.3.0 mostrando sidebar por setor, chegada de badges, atalhos Ctrl+1..9 e conversa fictícia"
-                class="max-h-[480px] sm:max-h-[540px] w-full rounded-lg border border-emerald-500/30 shadow-2xl bg-[#0b141a]"
-              >
-                <source src="/public/central-whatsapp-demo.mp4" type="video/mp4" />
-                Seu navegador não suporta vídeo HTML5.
-              </video>
+              <div class="relative w-full rounded-lg overflow-hidden border border-emerald-500/30 shadow-2xl bg-[#0b141a]" data-cw-video-box>
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="/public/central-whatsapp-video-poster.png"
+                  aria-label="Vídeo prévio da Central Multi-WhatsApp v0.3.0 mostrando sidebar por setor, chegada de badges, atalhos Ctrl+1..9 e conversa fictícia"
+                  class="max-h-[480px] sm:max-h-[540px] w-full block bg-[#0b141a]"
+                >
+                  <source src="/public/central-whatsapp-demo.mp4" type="video/mp4" />
+                </video>
+                <button
+                  type="button"
+                  data-cw-video-play
+                  data-cta="cw_gallery_video_play"
+                  aria-label="Reproduzir vídeo prévio da galeria (25s)"
+                  class="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/35 hover:bg-slate-950/20 transition-colors cursor-pointer group"
+                >
+                  <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-xl group-hover:bg-emerald-400 transition-colors">
+                    &#9654; Reproduzir vídeo (25s)
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1019,13 +1043,16 @@
 
   <script>
     (function () {
-      function trackCtaClick(destination) {
+      function trackCtaClick(destination, ctaText, ctaId) {
         if (typeof gtag === 'function') {
-          gtag('event', 'cta_click', {
+          var payload = {
             site: 'control4',
             page: (window.location && window.location.pathname) || '/central-whatsapp',
-            destination: String(destination || 'cta').slice(0, 200)
-          });
+            destination: String(destination || ctaId || ctaText || 'cta').slice(0, 200)
+          };
+          if (ctaText) payload.cta_text = String(ctaText).slice(0, 120);
+          if (ctaId) payload.cta_id = String(ctaId).slice(0, 100);
+          gtag('event', 'cta_click', payload);
         }
       }
 
@@ -1043,7 +1070,9 @@
           href === '#teste-gratis' ||
           href === '#planos';
         if (!isTracked) return;
-        trackCtaClick(ctaAttr || planAttr || href);
+        var ctaText = (target.textContent || target.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+        var ctaId = ctaAttr || (planAttr ? 'checkout_' + planAttr : target.id || '');
+        trackCtaClick(href || ctaId || ctaText, ctaText, ctaId);
       }, { capture: true, passive: true });
     })();
   </script>

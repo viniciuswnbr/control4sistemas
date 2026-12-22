@@ -407,17 +407,29 @@
             </div>
 
             <div data-gallery-slide hidden aria-hidden="true" data-title="5. Faithful 25s app preview video (PT-BR captions)" data-caption="Direct recording of the real v0.3.0 interface with fictional data: live unread badges, Ctrl+1..9 quick switching, manual sleep mode to save RAM, and pricing at R$ 147 + R$ 47/mo." class="hidden p-2 sm:p-4 items-center justify-center min-h-[220px] sm:min-h-[500px] lg:min-h-[560px]">
-              <video
-                controls
-                playsinline
-                preload="metadata"
-                poster="/public/central-whatsapp-video-poster.png"
-                aria-label="Central Multi-WhatsApp v0.3.0 preview video showing department sidebar, live badges, Ctrl+1..9 shortcuts, and fictional chat"
-                class="max-h-[480px] sm:max-h-[540px] w-full rounded-lg border border-emerald-500/30 shadow-2xl bg-[#0b141a]"
-              >
-                <source src="/public/central-whatsapp-demo.mp4" type="video/mp4" />
-                Your browser does not support HTML5 video.
-              </video>
+              <div class="relative w-full rounded-lg overflow-hidden border border-emerald-500/30 shadow-2xl bg-[#0b141a]" data-cw-video-box>
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="/public/central-whatsapp-video-poster.png"
+                  aria-label="Central Multi-WhatsApp v0.3.0 preview video showing department sidebar, live badges, Ctrl+1..9 shortcuts, and fictional chat"
+                  class="max-h-[480px] sm:max-h-[540px] w-full block bg-[#0b141a]"
+                >
+                  <source src="/public/central-whatsapp-demo.mp4" type="video/mp4" />
+                </video>
+                <button
+                  type="button"
+                  data-cw-video-play
+                  data-cta="cw_gallery_video_play"
+                  aria-label="Play gallery preview video (25s)"
+                  class="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/35 hover:bg-slate-950/20 transition-colors cursor-pointer group"
+                >
+                  <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-xl group-hover:bg-emerald-400 transition-colors">
+                    &#9654; Play video (25s)
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
 
