@@ -1601,9 +1601,42 @@
     if (typeof fn === 'function') listeners.push(fn);
   }
 
+  function trackCtaClick(destination, label) {
+    if (typeof root.gtag !== 'function') return;
+    root.gtag('event', 'cta_click', {
+      site: 'control4',
+      page: (root.location && root.location.pathname) || '/',
+      destination: String(destination || label || 'cta').slice(0, 200)
+    });
+  }
+
+  function initCtaTracking() {
+    document.addEventListener('click', function (ev) {
+      var target = ev.target && ev.target.closest
+        ? ev.target.closest('a, button')
+        : null;
+      if (!target) return;
+      var href = target.getAttribute('href') || '';
+      var isCheckoutOrCta =
+        href.indexOf('pay.hotmart.com') !== -1 ||
+        href.indexOf('go.hotmart.com') !== -1 ||
+        href.indexOf('wa.me/') !== -1 ||
+        href.indexOf('/testar') === 0 ||
+        href.indexOf('/ativar') === 0 ||
+        href.indexOf('/central-whatsapp') === 0 ||
+        href.indexOf('/diagnostico') === 0 ||
+        target.hasAttribute('data-cta') ||
+        (target.getAttribute('onclick') || '').indexOf('registrarConversao') !== -1;
+      if (!isCheckoutOrCta) return;
+      var dest = href || target.id || (target.textContent || '').trim().slice(0, 80);
+      trackCtaClick(dest, target.id);
+    }, { capture: true, passive: true });
+  }
+
   function initI18n() {
     mountSwitcher();
     applyLanguage(getInitialLang());
+    initCtaTracking();
   }
 
   if (document.readyState === 'loading') {
