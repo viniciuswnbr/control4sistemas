@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Central Multi-WhatsApp v0.3.0 — Gerenciar Vários WhatsApp no PC | Control 4 Sistemas</title>
+  <title>Central Multi-WhatsApp v0.3.0 — Vários WhatsApp no Mesmo PC (7 Dias Grátis) | Control 4 Sistemas</title>
   <meta
     name="description"
-    content="Gerencie vários números de WhatsApp em um só lugar no Windows. Central de atendimento WhatsApp para empresas com avisos em tempo real, cores por chip e WhatsApp Web oficial."
+    content="Gerencie vários números de WhatsApp em uma única janela no Windows 10/11. Teste grátis por 7 dias sem cartão, zero risco de banimento, cores por chip e atalhos Ctrl+1..9. Setup R$ 147 + R$ 47/mês."
   />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://control4sistemas.com.br/central-whatsapp" />
@@ -39,7 +39,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Google Analytics 4 (gtag.js) -->
@@ -145,6 +153,38 @@
             "@type": "Answer",
             "text": "Não trabalhamos com plano vitalício. Você escolhe entre o plano principal (Ativação R$ 147 + R$ 47/mês) ou o plano de 12 meses (R$ 697 único com renovação opcional após 1 ano)."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso testar 7 dias grátis sem cadastrar cartão?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Você informa apenas seu nome e e-mail no formulário de teste grátis, recebe o instalador Windows (.exe) e uma chave temporária de 7 dias sem precisar de cartão de crédito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona o pagamento e posso cancelar a mensalidade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No plano principal, você faz a ativação única de R$ 147 e a assinatura mensal de R$ 47/mês pela Hotmart, podendo cancelar a assinatura a qualquer momento. Se preferir, há o plano único de 12 meses por R$ 697 sem cobrança mensal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E se o Windows mostrar o aviso azul do SmartScreen na instalação?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É normal em instaladores novos sem certificado corporativo pago. Basta clicar em Mais informações e depois em Executar assim mesmo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quantos números de WhatsApp posso usar ao mesmo tempo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Você pode conectar vários números na mesma janela (atalhos Ctrl+1..9 para os 9 primeiros). Cada chip ativo usa cerca de 200 MB de RAM e você pode colocar chips menos usados em espera manual."
+          }
         }
       ]
     }
@@ -171,7 +211,7 @@
         <strong class="text-sm sm:text-base text-white truncate">Central Multi-WhatsApp</strong>
       </div>
 
-      <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
         <a
           href="/en/central-whatsapp"
           class="inline-flex items-center rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-mono font-semibold text-slate-300 hover:border-sky-400 hover:text-white transition-colors"
@@ -180,10 +220,20 @@
           EN
         </a>
         <a
-          href="#planos"
+          href="https://wa.me/5512988600746?text=Ol%C3%A1!%20Tenho%20d%C3%BAvida%20sobre%20a%20Central%20Multi-WhatsApp%20v0.3.0."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="cw_header_whatsapp"
+          class="hidden sm:inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-400 hover:text-white transition-colors"
+        >
+          WhatsApp
+        </a>
+        <a
+          href="#teste-gratis"
+          data-cta="cw_header_trial_7d"
           class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
         >
-          Ver Planos &rarr;
+          Testar 7 Dias Grátis &rarr;
         </a>
       </div>
     </div>
@@ -230,21 +280,26 @@
           <div class="pt-1 flex flex-col sm:flex-row flex-wrap gap-2.5">
             <a
               href="#teste-gratis"
+              data-cta="cw_hero_trial_7d"
               class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20 whitespace-nowrap"
             >
               Testar 7 dias grátis &rarr;
             </a>
             <a
               href="#planos"
+              data-cta="cw_hero_plans"
               class="inline-flex items-center justify-center rounded-xl border border-emerald-500/50 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition-colors whitespace-nowrap"
             >
-              Planos: R$ 147 + R$ 47/mês
+              R$ 147 + R$ 47/mês
             </a>
             <a
-              href="#galeria-exemplos"
-              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:border-sky-400 hover:text-white transition-colors whitespace-nowrap"
+              href="https://wa.me/5512988600746?text=Ol%C3%A1!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20Central%20Multi-WhatsApp%20v0.3.0."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="cw_hero_whatsapp"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:border-emerald-400 hover:text-white transition-colors whitespace-nowrap"
             >
-              Ver Galeria e Vídeo
+              Tirar dúvida no WhatsApp
             </a>
           </div>
         </div>
@@ -259,17 +314,25 @@
                 <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80 shrink-0"></span>
                 <span class="ml-1.5 text-[11px] sm:text-xs font-mono text-slate-400 truncate">Central Multi-WhatsApp v0.3.0 — Janela única</span>
               </div>
-              <span class="text-[10px] sm:text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full shrink-0">
-                Sidebar + Conversa
-              </span>
+              <a href="#video-demo" data-cta="cw_hero_video_badge" class="text-[10px] sm:text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full shrink-0 hover:bg-emerald-500/20 transition-colors">
+                &#9654; Ver vídeo (25s)
+              </a>
             </div>
-            <img
-              src="/public/central-whatsapp-exemplo-02-conversa.png"
-              alt="Janela completa da Central Multi-WhatsApp v0.3.0 mostrando barra lateral com 5 chips coloridos (Vendas, Suporte, Financeiro, Loja 1), badges em tempo real (14 no topo), medidor de RAM (948 MB) e conversa aberta lado a lado"
-              class="w-full h-auto block rounded-xl border border-slate-800/90"
-              loading="eager"
-              decoding="async"
-            />
+            <a href="#video-demo" data-cta="cw_hero_mockup_click" class="block group relative rounded-xl overflow-hidden border border-slate-800/90">
+              <img
+                src="/public/central-whatsapp-exemplo-02-conversa.png"
+                alt="Janela completa da Central Multi-WhatsApp v0.3.0 mostrando barra lateral com 5 chips coloridos (Vendas, Suporte, Financeiro, Loja 1), badges em tempo real (14 no topo), medidor de RAM (948 MB) e conversa aberta lado a lado"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+                class="w-full h-auto block"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 border border-emerald-400/60 px-3 py-1.5 text-xs font-bold text-emerald-300 shadow-lg group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors">
+                &#9654; Assistir demo (25s)
+              </span>
+            </a>
             <div class="mt-2.5 px-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <p class="leading-relaxed">
                 <strong class="text-slate-200">v0.3.0 validada em piloto real:</strong> badge total (<strong class="text-rose-300">14</strong>),
@@ -277,6 +340,46 @@
               </p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vídeo Embed Dedicado (Prévia Real 25s) -->
+    <section id="video-demo" class="py-12 sm:py-14 border-b border-slate-800/80 bg-slate-950">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+              Demonstração em vídeo &bull; 25 segundos
+            </span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+              Veja na prática como trocar entre vários WhatsApp em 1 segundo
+            </h2>
+            <p class="mt-1.5 text-sm text-slate-300">
+              Gravação real da Central Multi-WhatsApp v0.3.0: badges em tempo real, atalhos <code class="font-mono text-xs text-sky-300">Ctrl+1..9</code> e economia de RAM.
+            </p>
+          </div>
+          <a
+            href="#teste-gratis"
+            data-cta="cw_video_trial_7d"
+            class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shrink-0"
+          >
+            Testar 7 dias grátis &rarr;
+          </a>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-2.5 sm:p-4 shadow-2xl">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="/public/central-whatsapp-video-poster.png"
+            aria-label="Vídeo demonstrativo da Central Multi-WhatsApp v0.3.0 no Windows"
+            class="w-full max-h-[520px] rounded-xl border border-emerald-500/30 bg-[#0b141a]"
+          >
+            <source src="/public/central-whatsapp-demo.mp4" type="video/mp4" />
+            Seu navegador não suporta vídeo HTML5.
+          </video>
         </div>
       </div>
     </section>
@@ -399,7 +502,7 @@
               <video
                 controls
                 playsinline
-                preload="metadata"
+                preload="none"
                 poster="/public/central-whatsapp-video-poster.png"
                 aria-label="Vídeo prévio da Central Multi-WhatsApp v0.3.0 mostrando sidebar por setor, chegada de badges, atalhos Ctrl+1..9 e conversa fictícia"
                 class="max-h-[480px] sm:max-h-[540px] w-full rounded-lg border border-emerald-500/30 shadow-2xl bg-[#0b141a]"
@@ -426,7 +529,7 @@
           <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span data-gallery-counter class="font-mono text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">2 / 4</span>
+                <span data-gallery-counter class="font-mono text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">2 / 5</span>
                 <h3 data-gallery-title class="text-sm font-semibold text-white">2. Conversa aberta em Vendas (atendimento fictício)</h3>
               </div>
               <p data-gallery-caption class="text-xs text-slate-400 leading-relaxed">
@@ -486,6 +589,64 @@
       </div>
     </section>
 
+    <!-- Prova Social & Piloto Real -->
+    <section id="prova-social" class="py-14 sm:py-16 border-b border-slate-800/80 bg-slate-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Prova operacional &bull; Piloto real
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">
+            Validado em rotina comercial com múltiplos números no Windows
+          </h2>
+          <p class="mt-2 text-sm text-slate-300">
+            Números reais medidos no piloto da versão <strong class="text-white">v0.3.0</strong> em operação diária:
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">0</div>
+            <div class="mt-1 text-sm font-bold text-white">Banimentos registrados</div>
+            <p class="mt-1 text-xs text-slate-400">100% sessões oficiais do WhatsApp Web isoladas, sem disparo em massa.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 font-mono">&lt; 1s</div>
+            <div class="mt-1 text-sm font-bold text-white">Troca entre chips</div>
+            <p class="mt-1 text-xs text-slate-400">Atalhos Ctrl+1..9 sem caçar aba perdida no Chrome.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">100%</div>
+            <div class="mt-1 text-sm font-bold text-white">Logins preservados</div>
+            <p class="mt-1 text-xs text-slate-400">Atualizações instaladas por cima mantêm QR Codes e cores salvas.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300 font-mono">7 dias</div>
+            <div class="mt-1 text-sm font-bold text-white">Teste grátis sem cartão</div>
+            <p class="mt-1 text-xs text-slate-400">Instale no seu PC e valide com sua equipe antes de pagar.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-500/30 bg-slate-950/70 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-emerald-400">Garantia &amp; Suporte Direto</div>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              Travou na instalação ou na leitura do QR Code? Nosso suporte atende direto no WhatsApp e a Hotmart oferece <strong class="text-white">7 dias de garantia</strong> após a contratação.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5512988600746?text=Ol%C3%A1!%20Vi%20os%20dados%20do%20piloto%20da%20Central%20Multi-WhatsApp%20e%20quero%20tirar%20uma%20d%C3%BAvida."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="cw_proof_whatsapp"
+            class="inline-flex items-center justify-center rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-200 hover:bg-emerald-500 hover:text-slate-950 transition-colors shrink-0"
+          >
+            Falar com Suporte no WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Teste Grátis 7 Dias -->
     <section id="teste-gratis" class="py-12 sm:py-16 border-b border-slate-800/80 bg-slate-950">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
@@ -519,6 +680,7 @@
             />
             <button
               type="submit"
+              data-cta="cw_trial_submit"
               class="sm:col-span-2 cursor-pointer inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
             >
               Receber instalador + chave de 7 dias por e-mail &rarr;
@@ -532,6 +694,7 @@
             </p>
             <a
               data-trial-download
+              data-cta="cw_trial_download_exe"
               href="https://github.com/viniciuswnbr/central-whatsapp-releases/releases/download/v0.3.0/Central-WhatsApp-Setup-0.3.0.exe"
               class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
             >
@@ -808,21 +971,82 @@
               Não trabalhamos com plano vitalício. Você escolhe entre o plano principal (Setup R$ 147 + R$ 47/mês) ou o plano de 12 meses (R$ 697 único com renovação opcional após 1 ano).
             </p>
           </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Posso testar 7 dias grátis sem cadastrar cartão?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Sim. Basta informar seu nome e e-mail no formulário acima para receber o instalador Windows (.exe) e uma chave temporária de 7 dias, sem precisar informar cartão de crédito.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Como funciona o pagamento e posso cancelar a mensalidade?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              No plano principal, você contrata a Ativação única (R$ 147) e a Assinatura mensal (R$ 47/mês) pela Hotmart, podendo cancelar a mensalidade a qualquer momento sem multa. Se preferir sem mensalidade, o plano de 12 meses custa R$ 697 único.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">E se o Windows mostrar o aviso azul do SmartScreen na instalação?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Isso ocorre em instaladores desktop novos sem certificado corporativo pago. Basta clicar em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.
+            </p>
+          </details>
+          <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+            <summary class="font-semibold text-white cursor-pointer">Quantos números de WhatsApp posso usar ao mesmo tempo?</summary>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Você pode conectar vários números na mesma janela (atalhos <code class="font-mono text-xs text-sky-300">Ctrl+1..9</code> para os 9 primeiros). Cada chip ativo consome ~200 MB de RAM e chips pouco usados podem ficar em espera manual.
+            </p>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="border-t border-slate-800 bg-slate-950 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div>Control 4 Sistemas &bull; Central Multi-WhatsApp v0.3.0</div>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="hover:text-white transition-colors">Home Control 4</a>
+        <a href="/gerador-link-whatsapp" class="text-emerald-300 hover:text-white transition-colors">Gerador Link WhatsApp Grátis</a>
+        <a href="/central-social" class="hover:text-white transition-colors">Central Social</a>
+        <a href="/central-emails" class="hover:text-white transition-colors">Central E-mails</a>
+        <a href="/testar" class="hover:text-white transition-colors">Testar Vitrine Grátis</a>
+        <a href="/diagnostico" class="hover:text-white transition-colors">Diagnóstico</a>
         <a href="/privacidade" class="hover:text-white transition-colors">Privacidade</a>
         <a href="/termos" class="hover:text-white transition-colors">Termos</a>
         <a href="/en/central-whatsapp" class="hover:text-white transition-colors">English</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      function trackCtaClick(destination) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'cta_click', {
+            site: 'control4',
+            page: (window.location && window.location.pathname) || '/central-whatsapp',
+            destination: String(destination || 'cta').slice(0, 200)
+          });
+        }
+      }
+
+      document.addEventListener('click', function (ev) {
+        var target = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!target) return;
+        var href = target.getAttribute('href') || '';
+        var ctaAttr = target.getAttribute('data-cta') || '';
+        var planAttr = target.getAttribute('data-checkout-plan') || '';
+        var isTracked =
+          Boolean(ctaAttr) ||
+          Boolean(planAttr) ||
+          href.indexOf('pay.hotmart.com') !== -1 ||
+          href.indexOf('wa.me/') !== -1 ||
+          href === '#teste-gratis' ||
+          href === '#planos';
+        if (!isTracked) return;
+        trackCtaClick(ctaAttr || planAttr || href);
+      }, { capture: true, passive: true });
+    })();
+  </script>
 
   <script>
     (function () {

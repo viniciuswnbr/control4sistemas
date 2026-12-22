@@ -54,6 +54,14 @@
           submitBtn.textContent = lang === 'en' ? 'Generating 7-day trial...' : 'Liberando teste de 7 dias...';
         }
 
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'cta_click', {
+            site: 'control4',
+            page: (window.location && window.location.pathname) || '/central-whatsapp',
+            destination: 'trial_submit_' + productCode
+          });
+        }
+
         fetch('/api/license/trial', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

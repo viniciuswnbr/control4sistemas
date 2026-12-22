@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control 4 Sistemas | Sistemas de Gestão Sob Medida no Vale do Paraíba, SP e Brasil</title>
+  <title>Control 4 Sistemas | Central Multi-WhatsApp, Vitrine Digital e Sistemas Prontos</title>
   <meta
     name="description"
-    content="Desenvolvimento de sistemas web sob medida para gerenciamento, controle financeiro, estoque, pedidos, ordens de serviço e automação no Vale do Paraíba (SP) e em todo o Brasil."
+    content="Central Multi-WhatsApp com teste grátis de 7 dias, Vitrine Express e sistemas web prontos sem mensalidade. Resolva sua operação no Vale do Paraíba (SP) e em todo o Brasil em até 24h."
   />
   <meta name="robots" content="index, follow" />
   <meta name="geo.region" content="BR-SP" />
@@ -147,7 +147,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -327,14 +335,22 @@
                 Várias contas de WhatsApp organizadas em um único app desktop com sessões isoladas, alertas de mensagem e atalhos rápidos.
               </p>
               <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm font-bold text-emerald-900" data-i18n="idx.hero_cw_price">
-                Setup R$ 147 + R$ 47/mês ou R$ 697 anual
+                Teste 7 dias grátis &bull; Depois R$ 147 + R$ 47/mês ou R$ 697 anual
               </div>
               <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                <a href="https://pay.hotmart.com/S108971490D" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('hero_cw_buy')" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition-colors">
-                  <span data-i18n="idx.hero_cw_buy">Contratar Central Agora &rarr;</span>
+                <a href="/central-whatsapp#teste-gratis" data-cta="home_cw_trial_7d" onclick="registrarConversao('hero_cw_trial')" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition-colors">
+                  <span>Testar 7 Dias Grátis &rarr;</span>
                 </a>
-                <a href="/central-whatsapp" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.hero_cw_details">
+                <a href="/central-whatsapp" data-cta="home_cw_details" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors" data-i18n="idx.hero_cw_details">
                   Ver Detalhes
+                </a>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
+                <a href="https://wa.me/5512988600746?text=Ol%C3%A1!%20Quero%20tirar%20d%C3%BAvida%20sobre%20a%20Central%20Multi-WhatsApp." target="_blank" rel="noopener noreferrer" data-cta="home_cw_whatsapp" class="font-semibold text-emerald-700 hover:underline">
+                  Tirar dúvida no WhatsApp &rarr;
+                </a>
+                <a href="https://pay.hotmart.com/S108971490D" target="_blank" rel="noopener noreferrer" onclick="registrarConversao('hero_cw_buy')" class="font-medium text-slate-500 hover:text-slate-800 hover:underline">
+                  Contratar direto
                 </a>
               </div>
             </div>
@@ -370,13 +386,13 @@
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           <!-- Dor 1 -->
-          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:shadow-md hover:border-sky-300 transition-all flex flex-col justify-between">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[11px] font-bold uppercase text-sky-700" data-i18n="idx.pain1_badge">Dor #1 • Caixa sem visibilidade</span>
                 <span class="font-mono text-base font-extrabold text-emerald-700">R$ 67</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900" data-i18n="idx.pain1_title">Planilha Financeira Inteligente + Alerta de Vencimento</h3>
+              <h3 class="text-lg font-extrabold text-slate-900"><a href="/planilha-financeira-express" class="hover:text-sky-600 transition-colors" data-i18n="idx.pain1_title">Planilha Financeira Inteligente + Alerta de Vencimento</a></h3>
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain1_pain">Não sabe quanto sobra no mês nem quando vence cada conta.</p>
             </div>
             <div class="mt-5 flex items-center gap-2.5">
@@ -386,13 +402,13 @@
           </article>
 
           <!-- Dor 2 -->
-          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:shadow-md hover:border-sky-300 transition-all flex flex-col justify-between">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[11px] font-bold uppercase text-sky-700" data-i18n="idx.pain2_badge">Dor #2 • Precificação errada</span>
                 <span class="font-mono text-base font-extrabold text-emerald-700">R$ 67</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900" data-i18n="idx.pain2_title">Calculadora Pro de Preço (Custo, Taxa, Imposto e Margem)</h3>
+              <h3 class="text-lg font-extrabold text-slate-900"><a href="/calc-pro" class="hover:text-sky-600 transition-colors" data-i18n="idx.pain2_title">Calculadora Pro de Preço (Custo, Taxa, Imposto e Margem)</a></h3>
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain2_pain">Vende bastante, mas as taxas do cartão, marketplace e impostos comem seu lucro.</p>
             </div>
             <div class="mt-5 flex items-center gap-2.5">
@@ -402,13 +418,13 @@
           </article>
 
           <!-- Dor 3 -->
-          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:shadow-md hover:border-sky-300 transition-all flex flex-col justify-between">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[11px] font-bold uppercase text-sky-700" data-i18n="idx.pain3_badge">Dor #3 • Orçamento esquecido</span>
                 <span class="font-mono text-base font-extrabold text-emerald-700">R$ 247</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900" data-i18n="idx.pain3_title">CRM Leve com Follow-up no WhatsApp</h3>
+              <h3 class="text-lg font-extrabold text-slate-900"><a href="/crm-express" class="hover:text-sky-600 transition-colors" data-i18n="idx.pain3_title">CRM Leve com Follow-up no WhatsApp</a></h3>
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain3_pain">Envia orçamento, esquece de cobrar retorno no WhatsApp e perde a venda.</p>
             </div>
             <div class="mt-5 flex items-center gap-2.5">
@@ -418,13 +434,13 @@
           </article>
 
           <!-- Dor 4 -->
-          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:shadow-md hover:border-sky-300 transition-all flex flex-col justify-between">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[11px] font-bold uppercase text-sky-700" data-i18n="idx.pain4_badge">Dor #4 • Estoque parado/faltando</span>
                 <span class="font-mono text-base font-extrabold text-emerald-700">R$ 247</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900" data-i18n="idx.pain4_title">Estoque Simples com Alerta de Mínimo</h3>
+              <h3 class="text-lg font-extrabold text-slate-900"><a href="/estoque-express" class="hover:text-sky-600 transition-colors" data-i18n="idx.pain4_title">Estoque Simples com Alerta de Mínimo</a></h3>
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain4_pain">Falta produto na hora de vender ou sobra dinheiro parado na prateleira.</p>
             </div>
             <div class="mt-5 flex items-center gap-2.5">
@@ -434,13 +450,13 @@
           </article>
 
           <!-- Dor 5 -->
-          <article class="rounded-2xl border-2 border-sky-500/70 bg-white p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <article class="rounded-2xl border-2 border-sky-500/70 bg-white p-5 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-2">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="rounded-full bg-sky-600 px-2.5 py-0.5 text-[11px] font-bold uppercase text-white" data-i18n="idx.pain5_badge">Dor #5 • Presença digital fraca</span>
                 <span class="font-mono text-base font-extrabold text-emerald-700">R$ 397</span>
               </div>
-              <h3 class="text-lg font-extrabold text-slate-900" data-i18n="idx.pain5_title">Vitrine Express + Setup de Perfil</h3>
+              <h3 class="text-lg font-extrabold text-slate-900"><a href="/testar" class="hover:text-sky-600 transition-colors" data-i18n="idx.pain5_title">Vitrine Express + Setup de Perfil</a></h3>
               <p class="mt-2 text-sm text-slate-600" data-i18n="idx.pain5_pain">Cliente pede catálogo no WhatsApp e você manda foto solta sem link profissional nem Pix automático.</p>
             </div>
             <div class="mt-5 flex flex-wrap items-center gap-2.5">
@@ -1230,9 +1246,11 @@
         </div>
 
         <nav class="md:col-span-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600" aria-label="Links do rodapé">
-          <a href="#pacotes" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_packages">Pacotes</a>
-          <a href="#bases" class="hover:text-sky-600 transition-colors" data-i18n="nav.bases">Bases Prontas</a>
-          <a href="#projetos" class="hover:text-sky-600 transition-colors" data-i18n="nav.portfolio">Portfólio V1</a>
+          <a href="/central-whatsapp" class="font-semibold text-emerald-700 hover:text-sky-600 transition-colors">Central WhatsApp</a>
+          <a href="/central-social" class="hover:text-sky-600 transition-colors">Central Social</a>
+          <a href="/central-emails" class="hover:text-sky-600 transition-colors">Central E-mails</a>
+          <a href="#pacotes-dor" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_packages">Pacotes</a>
+          <a href="/gerador-link-whatsapp" class="hover:text-sky-600 transition-colors">Gerador Link WhatsApp</a>
           <a href="/auditoria" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_audit">Auditoria Grátis</a>
           <a href="/placa-pix" class="hover:text-sky-600 transition-colors" data-i18n="idx.footer_pix">Placa Pix Grátis</a>
           <a href="/diagnostico" class="hover:text-sky-600 transition-colors" data-i18n="nav.diag">Diagnóstico</a>
