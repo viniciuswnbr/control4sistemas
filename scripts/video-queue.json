@@ -14,7 +14,7 @@
       "text": "#F8FAFC"
     }
   },
-  "updated_at": "2026-12-20T11:36:00-03:00",
+  "updated_at": "2026-12-22T09:50:00-03:00",
   "items": [
     {
       "id": "vitrine-express",
@@ -239,7 +239,8 @@
       "price": "R$ 247",
       "route": "/app.html?app=agenda-express",
       "cta_url": "https://control4sistemas.com.br/agenda-express",
-      "status": "scheduled",
+      "status": "published",
+      "published_at": "2026-12-21",
       "thumbnail_headline": "AGENDA EXPRESS",
       "thumbnail_sub": "Horários, Clientes e Confirmação WhatsApp",
       "narration_text": "Evite furos na agenda e horários duplicados no seu salão, clínica ou barbearia. A Agenda Rápida de Serviços da Control 4 Sistemas organiza atendimentos, valores e lembrete no WhatsApp em uma tela leve. Pagamento único de 247 reais, sem mensalidade.",
