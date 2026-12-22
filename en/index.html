@@ -190,7 +190,24 @@
       dataLayer.push(arguments);
     }
     gtag('js', new Date());
-    gtag('config', 'G-FXN3Y3MRDR');
+    (function () {
+      var params = new URLSearchParams(window.location.search || '');
+      if (params.get('internal') === '1' || params.get('ct4_internal') === '1') {
+        try { localStorage.setItem('ct4_internal_traffic', '1'); } catch (_e) {}
+      } else if (params.get('internal') === '0' || params.get('ct4_internal') === '0') {
+        try { localStorage.removeItem('ct4_internal_traffic'); } catch (_e) {}
+      }
+      var isInternal = false;
+      try { isInternal = localStorage.getItem('ct4_internal_traffic') === '1'; } catch (_e) {}
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        isInternal = true;
+      }
+      window.__ct4InternalTraffic = isInternal;
+      var cfg = {};
+      if (isInternal) cfg.traffic_type = 'internal';
+      if (isInternal || params.get('debug_mode') === '1') cfg.debug_mode = true;
+      gtag('config', 'G-FXN3Y3MRDR', cfg);
+    })();
   </script>
 
   <!-- Microsoft Clarity -->

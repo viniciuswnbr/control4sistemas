@@ -48,7 +48,24 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', 'G-FXN3Y3MRDR');
+    (function () {
+      var params = new URLSearchParams(window.location.search || '');
+      if (params.get('internal') === '1' || params.get('ct4_internal') === '1') {
+        try { localStorage.setItem('ct4_internal_traffic', '1'); } catch (_e) {}
+      } else if (params.get('internal') === '0' || params.get('ct4_internal') === '0') {
+        try { localStorage.removeItem('ct4_internal_traffic'); } catch (_e) {}
+      }
+      var isInternal = false;
+      try { isInternal = localStorage.getItem('ct4_internal_traffic') === '1'; } catch (_e) {}
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        isInternal = true;
+      }
+      window.__ct4InternalTraffic = isInternal;
+      var cfg = {};
+      if (isInternal) cfg.traffic_type = 'internal';
+      if (isInternal || params.get('debug_mode') === '1') cfg.debug_mode = true;
+      gtag('config', 'G-FXN3Y3MRDR', cfg);
+    })();
   </script>
 
   <!-- Microsoft Clarity -->
@@ -803,6 +820,66 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      function inferCtaLocation(el) {
+        if (!el || !el.getAttribute) return 'page';
+        var explicit = el.getAttribute('data-cta-location');
+        if (explicit) return explicit;
+        if (el.closest('header')) return 'header';
+        if (el.closest('footer')) return 'footer';
+        if (el.closest('#hero')) return 'hero';
+        if (el.closest('#video-demo')) return 'video_demo';
+        if (el.closest('#galeria-exemplos')) return 'galeria';
+        if (el.closest('#teste-gratis, #free-trial')) return 'teste_gratis';
+        if (el.closest('#planos, #plans')) return 'planos';
+        return 'page';
+      }
+
+      document.addEventListener('click', function (ev) {
+        var target = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!target) return;
+        var href = target.getAttribute('href') || '';
+        var ctaAttr = target.getAttribute('data-cta') || '';
+        var planAttr = target.getAttribute('data-checkout-plan') || '';
+        var inFooter = Boolean(target.closest('footer'));
+        var isTracked =
+          Boolean(ctaAttr) ||
+          Boolean(planAttr) ||
+          href.indexOf('pay.hotmart.com') !== -1 ||
+          href.indexOf('wa.me/') !== -1 ||
+          href === '#teste-gratis' ||
+          href === '#free-trial' ||
+          href === '#planos' ||
+          href === '#plans' ||
+          (inFooter && Boolean(href) && href !== '#');
+        if (!isTracked) return;
+        var ctaText = (target.textContent || target.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+        var ctaId = ctaAttr || (planAttr ? 'checkout_' + planAttr : target.id || '');
+        var ctaLocation = inferCtaLocation(target);
+        if (typeof gtag === 'function') {
+          gtag('event', 'cta_click', {
+            site: 'control4',
+            page: (window.location && window.location.pathname) || '/en/central-whatsapp',
+            destination: String(href || ctaId || ctaText || 'cta').slice(0, 200),
+            cta_label: String(ctaText || ctaId || 'cta').slice(0, 120),
+            cta_text: ctaText,
+            cta_id: ctaId,
+            cta_location: ctaLocation
+          });
+          if (href.indexOf('wa.me/') !== -1 || href.indexOf('pay.hotmart.com') !== -1 || Boolean(planAttr)) {
+            gtag('event', 'generate_lead', {
+              event_category: 'contato',
+              event_label: ctaId || (href.indexOf('wa.me/') !== -1 ? 'whatsapp_juliana' : 'hotmart_checkout'),
+              cta_location: ctaLocation,
+              cta_label: ctaText
+            });
+          }
+        }
+      }, { capture: true, passive: true });
+    })();
+  </script>
 
   <script>
     (function () {

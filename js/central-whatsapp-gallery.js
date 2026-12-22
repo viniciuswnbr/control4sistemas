@@ -154,6 +154,12 @@
         }
       });
 
+      video.addEventListener('click', function () {
+        if (video.paused && playBtn.hidden) {
+          video.play().catch(function () {});
+        }
+      });
+
       video.addEventListener('play', hideOverlay);
       video.addEventListener('ended', showOverlay);
     });

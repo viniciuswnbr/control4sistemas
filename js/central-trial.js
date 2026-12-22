@@ -55,12 +55,15 @@
         }
 
         if (typeof window.gtag === 'function') {
+          var btnLabel = String(defaultBtnText || '').replace(/\s+/g, ' ').trim().slice(0, 120);
           window.gtag('event', 'cta_click', {
             site: 'control4',
             page: (window.location && window.location.pathname) || '/central-whatsapp',
             destination: 'trial_submit_' + productCode,
-            cta_text: String(defaultBtnText || '').replace(/\s+/g, ' ').trim().slice(0, 120),
-            cta_id: (submitBtn && submitBtn.getAttribute('data-cta')) || ('trial_submit_' + productCode)
+            cta_label: btnLabel,
+            cta_text: btnLabel,
+            cta_id: (submitBtn && submitBtn.getAttribute('data-cta')) || ('trial_submit_' + productCode),
+            cta_location: 'teste_gratis'
           });
         }
 

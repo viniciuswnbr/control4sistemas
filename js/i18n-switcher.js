@@ -1601,12 +1601,29 @@
     if (typeof fn === 'function') listeners.push(fn);
   }
 
-  function trackCtaClick(destination, ctaText, ctaId) {
+  function inferCtaLocation(el) {
+    if (!el || !el.getAttribute) return 'page';
+    var explicit = el.getAttribute('data-cta-location');
+    if (explicit) return explicit;
+    if (el.closest('header, #navbar')) return 'header';
+    if (el.closest('footer')) return 'footer';
+    if (el.closest('#hero')) return 'hero';
+    if (el.closest('#pacotes-dor')) return 'card_produto';
+    if (el.closest('#catalogo-completo')) return 'catalogo';
+    if (el.closest('#novidades')) return 'novidades';
+    if (el.closest('#ecossistema-labs')) return 'ecossistema';
+    return 'page';
+  }
+
+  function trackCtaClick(destination, ctaText, ctaId, ctaLocation) {
     if (typeof root.gtag !== 'function') return;
+    var label = String(ctaText || ctaId || destination || 'cta').slice(0, 120);
     var payload = {
       site: 'control4',
       page: (root.location && root.location.pathname) || '/',
-      destination: String(destination || ctaId || ctaText || 'cta').slice(0, 200)
+      destination: String(destination || ctaId || ctaText || 'cta').slice(0, 200),
+      cta_label: label,
+      cta_location: String(ctaLocation || 'page').slice(0, 80)
     };
     if (ctaText) payload.cta_text = String(ctaText).slice(0, 120);
     if (ctaId) payload.cta_id = String(ctaId).slice(0, 100);
@@ -1621,7 +1638,7 @@
       if (!target) return;
       var href = target.getAttribute('href') || '';
       var ctaId = target.getAttribute('data-cta') || target.getAttribute('data-checkout-plan') || target.id || '';
-      var inPrimaryProductSection = Boolean(target.closest('#hero, #pacotes-dor, #catalogo-completo, #novidades'));
+      var inPrimaryProductSection = Boolean(target.closest('#hero, #pacotes-dor, #catalogo-completo, #novidades, footer'));
       var isCheckoutOrCta =
         href.indexOf('pay.hotmart.com') !== -1 ||
         href.indexOf('go.hotmart.com') !== -1 ||
@@ -1645,7 +1662,8 @@
       if (!isCheckoutOrCta) return;
       var ctaText = (target.textContent || target.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
       var dest = href || ctaId || ctaText;
-      trackCtaClick(dest, ctaText, ctaId);
+      var ctaLocation = inferCtaLocation(target);
+      trackCtaClick(dest, ctaText, ctaId, ctaLocation);
     }, { capture: true, passive: true });
   }
 
