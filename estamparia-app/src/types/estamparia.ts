@@ -118,6 +118,10 @@ export interface EstampariaPedido {
     altura: number;
     presetLabel?: string;
   } | null;
+  origem?: 'crm' | 'vitrine';
+  tracking_token?: string;
+  vitrine_arte_ref?: string;
+  idempotency_key?: string;
 }
 
 export type TipoLancamento = 'entrada' | 'saida';

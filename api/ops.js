@@ -7,6 +7,8 @@ const HANDLERS = {
   'reset-pin': require('./_handlers/reset-pin'),
   'generate-copy': require('./_handlers/generate-copy'),
   'license': require('./_handlers/license'),
+  'estamparia': require('./_handlers/estamparia'),
+  'estamparia-admin': require('./_handlers/estamparia-admin'),
 };
 
 module.exports = async function handler(req, res) {

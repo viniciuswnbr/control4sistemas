@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { ClipboardList, FilePlus2, LogOut, Ruler, UploadCloud, Wallet } from 'lucide-react';
 import { LoginEstamparia } from './components/LoginEstamparia';
+import { AcompanhamentoOS } from './components/AcompanhamentoOS';
 import { ModalSaidaOS } from './components/ModalSaidaOS';
 import { TabFinancas } from './components/TabFinancas';
 import { TabInsumosDTF } from './components/TabInsumosDTF';
@@ -45,6 +46,11 @@ import { DEFAULT_INSUMOS_CONFIG } from './utils/estampariaCalc';
 type AbaAtiva = 'os' | 'pedidos' | 'insumos' | 'financas';
 
 export function App() {
+  const trackToken = useMemo(() => {
+    const params = new URLSearchParams(window.location.search);
+    return (params.get('acompanhar') || '').trim();
+  }, []);
+
   const demoMode = isDemoMode();
   const [authReady, setAuthReady] = useState<boolean>(demoMode);
   const [session, setSession] = useState<Session | null>(null);
@@ -265,6 +271,10 @@ export function App() {
     setLancamentos([]);
     setFornecedores([]);
   };
+
+  if (trackToken) {
+    return <AcompanhamentoOS token={trackToken} />;
+  }
 
   if (!authReady) {
     return (

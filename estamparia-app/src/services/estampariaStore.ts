@@ -138,6 +138,10 @@ type PedidoMetaExt = Pick<
   | 'custo_malha_unit_estimado'
   | 'custo_estampa_unit_estimado'
   | 'dtf_dimensao_cm'
+  | 'origem'
+  | 'tracking_token'
+  | 'vitrine_arte_ref'
+  | 'idempotency_key'
 >;
 
 type OfflineOp =
@@ -238,6 +242,10 @@ function extractMetaExt(payload: Partial<EstampariaPedido>): PedidoMetaExt {
     custo_malha_unit_estimado: payload.custo_malha_unit_estimado,
     custo_estampa_unit_estimado: payload.custo_estampa_unit_estimado,
     dtf_dimensao_cm: payload.dtf_dimensao_cm,
+    origem: payload.origem,
+    tracking_token: payload.tracking_token,
+    vitrine_arte_ref: payload.vitrine_arte_ref,
+    idempotency_key: payload.idempotency_key,
   };
 }
 
@@ -792,8 +800,15 @@ export async function criarPedido(
     custo_malha_unit_estimado,
     custo_estampa_unit_estimado,
     dtf_dimensao_cm,
+    origem,
+    tracking_token,
+    vitrine_arte_ref,
+    idempotency_key,
     ...corePayload
   } = payload;
+
+  const generatedToken =
+    tracking_token || generateUuid().replace(/-/g, '').slice(0, 24);
 
   const metaExt: PedidoMetaExt = {
     data_pedido,
@@ -811,6 +826,10 @@ export async function criarPedido(
     custo_malha_unit_estimado,
     custo_estampa_unit_estimado,
     dtf_dimensao_cm,
+    origem: origem || 'crm',
+    tracking_token: generatedToken,
+    vitrine_arte_ref,
+    idempotency_key,
   };
 
   const nowIso = new Date().toISOString();

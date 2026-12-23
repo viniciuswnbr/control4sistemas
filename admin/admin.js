@@ -297,6 +297,9 @@
     if (tabName === 'licencas' && typeof window.__c4LoadLicenses === 'function') {
       window.__c4LoadLicenses();
     }
+    if (tabName === 'estamparia' && typeof window.__c4LoadEstamparia === 'function') {
+      window.__c4LoadEstamparia();
+    }
     refreshIcons();
   }
 
@@ -1543,6 +1546,184 @@
   // --------------------------------------------------------------------------
   let modulesInitialized = false;
 
+  function initEstampariaAdmin() {
+    const searchInput = $('#est-search-input');
+    const searchBtn = $('#est-search-btn');
+    const refreshBtn = $('#est-refresh-btn');
+    const quickResendBtn = $('#est-quick-resend-faro');
+    const listEl = $('#est-tenants-list');
+    const auditEl = $('#est-audit-tbody');
+    const feedbackEl = $('#est-feedback');
+    if (!listEl) return;
+
+    let cachedTenants = [];
+
+    function showEstFeedback(msg, isError = false) {
+      if (!feedbackEl) return;
+      feedbackEl.textContent = msg;
+      feedbackEl.className = `rounded-xl border px-3 py-2 text-xs font-semibold ${
+        isError
+          ? 'bg-rose-50 border-rose-200 text-rose-700'
+          : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+      }`;
+      feedbackEl.classList.remove('hidden');
+    }
+
+    async function loadEstamparia() {
+      const q = (searchInput?.value || '').trim();
+      const token =
+        sessionStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) ||
+        localStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) ||
+        '';
+      listEl.innerHTML = '<p class="text-xs text-slate-500">Carregando acessos...</p>';
+      try {
+        const res = await fetch(`/api/estamparia/admin${q ? `?q=${encodeURIComponent(q)}` : ''}`, {
+          headers: { 'x-admin-token': token },
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          throw new Error(data?.error || `HTTP ${res.status}`);
+        }
+        cachedTenants = data.tenants || [];
+        renderTenants(cachedTenants);
+        renderAudits(data.audits || []);
+      } catch (err) {
+        listEl.innerHTML = `<p class="text-xs text-rose-600 font-semibold">${escapeHtml(err.message || 'Erro ao carregar')}</p>`;
+      }
+    }
+
+    async function runAction(action, tenant) {
+      if (!tenant?.user_id) {
+        showEstFeedback('Esta loja ainda não possui usuário Auth vinculado.', true);
+        return;
+      }
+      const labels = {
+        resend_magic_link: `Reenviar link mágico para ${tenant.nome_empresa} (${tenant.email_masked || 'cliente'})?`,
+        send_recovery_link: `Enviar link de recuperação de curta duração para ${tenant.nome_empresa}?`,
+        revoke_sessions: `Revogar todas as sessões ativas de ${tenant.nome_empresa}?`,
+        set_temp_password: `Definir senha temporária para ${tenant.nome_empresa}?`,
+      };
+      let tempPassword = '';
+      if (action === 'set_temp_password') {
+        tempPassword = window.prompt('Digite a senha temporária (mínimo 8 caracteres):') || '';
+        if (tempPassword.length < 8) {
+          showEstFeedback('Senha temporária cancelada (mínimo 8 caracteres).', true);
+          return;
+        }
+      }
+      if (!window.confirm(labels[action] || 'Confirmar ação?')) return;
+
+      const token =
+        sessionStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) ||
+        localStorage.getItem(STORAGE_KEYS.ADMIN_TOKEN) ||
+        '';
+      try {
+        const res = await fetch('/api/estamparia/admin', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-token': token,
+          },
+          body: JSON.stringify({
+            action,
+            user_id: tenant.user_id,
+            slug: tenant.slug,
+            confirmed: true,
+            ...(tempPassword ? { temp_password: tempPassword } : {}),
+          }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+          throw new Error(data?.error || `HTTP ${res.status}`);
+        }
+        showEstFeedback(data.message || 'Ação concluída com sucesso.');
+        loadEstamparia();
+      } catch (err) {
+        showEstFeedback(err.message || 'Erro ao executar ação.', true);
+      }
+    }
+
+    function renderTenants(tenants) {
+      if (!tenants.length) {
+        listEl.innerHTML = '<p class="text-xs text-slate-500">Nenhuma loja encontrada.</p>';
+        return;
+      }
+      listEl.innerHTML = tenants
+        .map(
+          (t) => `
+          <div class="rounded-xl border border-brand-border p-4 space-y-3 bg-slate-50/50">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-slate-900">${escapeHtml(t.nome_empresa)}</span>
+                  <span class="text-[11px] font-mono bg-white border border-brand-border px-2 py-0.5 rounded">${escapeHtml(t.slug)}</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  E-mail: <strong>${escapeHtml(t.email_masked || 'Não vinculado')}</strong>
+                  &bull; Status: <strong>${escapeHtml(t.status)}</strong>
+                  &bull; Último acesso: <strong>${t.last_sign_in_at ? new Date(t.last_sign_in_at).toLocaleString('pt-BR') : 'Nunca'}</strong>
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-est-action="resend_magic_link" data-uid="${escapeHtml(t.user_id || '')}" data-slug="${escapeHtml(t.slug)}" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Reenviar Magic Link</button>
+              <button type="button" data-est-action="send_recovery_link" data-uid="${escapeHtml(t.user_id || '')}" data-slug="${escapeHtml(t.slug)}" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-brand-border text-slate-800 text-xs font-semibold transition">Recuperação</button>
+              <button type="button" data-est-action="set_temp_password" data-uid="${escapeHtml(t.user_id || '')}" data-slug="${escapeHtml(t.slug)}" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-brand-border text-slate-800 text-xs font-semibold transition">Senha Temp.</button>
+              <button type="button" data-est-action="revoke_sessions" data-uid="${escapeHtml(t.user_id || '')}" data-slug="${escapeHtml(t.slug)}" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold transition">Revogar Sessões</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      listEl.querySelectorAll('[data-est-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.estAction;
+          const uid = btn.dataset.uid;
+          const target = cachedTenants.find((x) => x.user_id === uid);
+          runAction(action, target);
+        });
+      });
+    }
+
+    function renderAudits(audits) {
+      if (!auditEl) return;
+      if (!audits.length) {
+        auditEl.innerHTML = '<tr><td colspan="4" class="py-3 text-slate-400">Nenhuma ação registrada.</td></tr>';
+        return;
+      }
+      auditEl.innerHTML = audits
+        .map(
+          (a) => `
+          <tr>
+            <td class="py-2 pr-3 text-slate-600">${new Date(a.created_at).toLocaleString('pt-BR')}</td>
+            <td class="py-2 pr-3 font-mono text-slate-800">${escapeHtml(a.action)}</td>
+            <td class="py-2 pr-3 text-slate-700">${escapeHtml(a.target_slug || '-')}</td>
+            <td class="py-2 pr-3"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${a.status === 'ok' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${escapeHtml(a.status)}</span></td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    searchBtn?.addEventListener('click', loadEstamparia);
+    refreshBtn?.addEventListener('click', loadEstamparia);
+    searchInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loadEstamparia();
+    });
+    quickResendBtn?.addEventListener('click', async () => {
+      if (!cachedTenants.length) await loadEstamparia();
+      const faro = cachedTenants.find((t) => t.slug === 'faro') || cachedTenants[0];
+      if (!faro) {
+        showEstFeedback('Nenhuma loja Estamparia encontrada.', true);
+        return;
+      }
+      runAction('resend_magic_link', faro);
+    });
+
+    window.__c4LoadEstamparia = loadEstamparia;
+  }
+
   function initAppModules() {
     if (modulesInitialized) return;
     modulesInitialized = true;
@@ -1555,6 +1736,7 @@
     initProposalGenerator();
     initProspector();
     initLicenses();
+    initEstampariaAdmin();
     initSettingsModal();
     switchTab('crm');
   }

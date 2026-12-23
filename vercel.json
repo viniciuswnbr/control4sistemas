@@ -75,6 +75,18 @@
       "destination": "/api/ops?fn=license"
     },
     {
+      "source": "/api/estamparia/quote",
+      "destination": "/api/ops?fn=estamparia&action=quote"
+    },
+    {
+      "source": "/api/estamparia/track",
+      "destination": "/api/ops?fn=estamparia&action=track"
+    },
+    {
+      "source": "/api/estamparia/admin",
+      "destination": "/api/ops?fn=estamparia-admin"
+    },
+    {
       "source": "/api/doc/:slug",
       "destination": "https://control4-hq.vercel.app/api/doc/:slug"
     },
