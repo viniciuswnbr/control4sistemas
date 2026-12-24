@@ -8,6 +8,9 @@ const SUPABASE_SERVICE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || '';
 
 const OFFLINE_GRACE_HOURS = 72;
+const OWNER_LICENSE_EMAIL = String(process.env.OWNER_LICENSE_EMAIL || 'viniciuswn@gmail.com')
+  .trim()
+  .toLowerCase();
 
 const PRODUCT_PREFIX = {
   'central-whatsapp': 'W',
@@ -517,7 +520,21 @@ async function handleTrial(req, res) {
   const maxSessions =
     productCode === 'central-whatsapp' && Number(body.maxSessions) === 30 ? 30 : 15;
 
-  const productMeta = CENTRAL_PRODUCTS[productCode];
+  const isOwnerEmail = email === OWNER_LICENSE_EMAIL;
+  const effectiveProductCode = isOwnerEmail && productCode === 'all' ? 'all' : productCode;
+
+  const productMeta =
+    effectiveProductCode === 'all'
+      ? {
+          namePt: 'Todas as Centrais Control4 (Master)',
+          nameEn: 'All Control4 Hubs (Master)',
+          installerUrl: 'https://control4sistemas.com.br/central-delivery',
+          deliveryUrl: 'https://control4sistemas.com.br/central-delivery-entrega',
+          pageUrlPt: 'https://control4sistemas.com.br/',
+          pageUrlEn: 'https://control4sistemas.com.br/en/'
+        }
+      : CENTRAL_PRODUCTS[effectiveProductCode];
+
   if (!productMeta) {
     return res.status(400).json({
       ok: false,
@@ -539,6 +556,88 @@ async function handleTrial(req, res) {
       ok: false,
       reason: 'invalid_email',
       error: lang === 'en' ? 'Please enter a valid email address.' : 'Informe um e-mail válido.'
+    });
+  }
+
+  if (isOwnerEmail) {
+    const existingOwner = await supabaseFetch(
+      `ct4_licenses?select=id,license_key,product_code&customer_email=eq.${encodeURIComponent(email)}&plan=eq.vitalicio&status=eq.active&product_code=in.(${encodeURIComponent(effectiveProductCode)},all)&order=created_at.desc&limit=1`,
+      { method: 'GET' }
+    );
+
+    let ownerRow = Array.isArray(existingOwner) && existingOwner.length > 0 ? existingOwner[0] : null;
+    let ownerCreatedId = null;
+
+    if (!ownerRow) {
+      const newOwnerKey = generateLicenseKey(effectiveProductCode);
+      const insertedOwner = await supabaseFetch('ct4_licenses', {
+        method: 'POST',
+        headers: { Prefer: 'return=representation' },
+        body: JSON.stringify({
+          license_key: newOwnerKey,
+          customer_name: name || 'Vinicius (Proprietário)',
+          customer_email: email,
+          product_code: effectiveProductCode,
+          plan: 'vitalicio',
+          status: 'active',
+          max_sessions: 30,
+          max_machines: 10,
+          machine_ids: [],
+          expires_at: null,
+          notes: `Chave vitalícia proprietário (${effectiveProductCode}) gerada em ${new Date().toISOString()}`
+        })
+      });
+      ownerRow = Array.isArray(insertedOwner) ? insertedOwner[0] : insertedOwner;
+      ownerCreatedId = ownerRow && ownerRow.id ? ownerRow.id : null;
+    }
+
+    const ownerKey = ownerRow && ownerRow.license_key ? ownerRow.license_key : '';
+    const productLabel = lang === 'en' ? productMeta.nameEn : productMeta.namePt;
+
+    const ownerEmailRes = await sendResendEmail({
+      to: email,
+      replyTo: 'contato@control4sistemas.com.br',
+      subject: `Chave Vitalícia Control4 — ${productLabel}`,
+      html: `
+        <div style="font-family:Inter,Arial,sans-serif;max-width:580px;margin:0 auto;padding:24px;color:#0f172a;background:#ffffff;">
+          <p style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#0284c7;text-transform:uppercase;margin:0 0 10px;">CONTROL 4 SISTEMAS • LICENÇA VITALÍCIA PROPRIETÁRIO</p>
+          <h1 style="font-size:21px;margin:0 0 12px;color:#0f172a;">Chave vitalícia — ${escapeHtml(productLabel)}</h1>
+          <p style="font-size:14px;line-height:1.6;color:#334155;">
+            Chave sem expiração (até 10 máquinas, 30 sessões) para <strong>${escapeHtml(ownerRow.product_code)}</strong>:
+          </p>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:18px 0;text-align:center;">
+            <span style="display:block;font-size:12px;color:#64748b;margin-bottom:6px;">CHAVE VITALÍCIA (${escapeHtml(ownerRow.product_code)})</span>
+            <strong style="font-size:22px;letter-spacing:0.08em;font-family:monospace;color:#0f172a;">${escapeHtml(ownerKey)}</strong>
+          </div>
+          <p style="font-size:13px;color:#475569;">
+            Instalador: <a href="${productMeta.installerUrl}" style="color:#0284c7;">${productMeta.installerUrl}</a>
+          </p>
+        </div>
+      `,
+      text: `Chave vitalicia Control4 (${ownerRow.product_code}): ${ownerKey}\nInstalador: ${productMeta.installerUrl}`
+    });
+
+    if (!ownerEmailRes.sent) {
+      if (ownerCreatedId) {
+        await supabaseFetch(`ct4_licenses?id=eq.${encodeURIComponent(ownerCreatedId)}`, {
+          method: 'DELETE',
+          headers: { Prefer: 'return=minimal' }
+        }).catch(() => {});
+      }
+      return res.status(502).json({
+        ok: false,
+        reason: ownerEmailRes.reason || ownerEmailRes.error || 'email_failed',
+        error: 'Não foi possível enviar a chave vitalícia por e-mail agora.'
+      });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      owner: true,
+      productCode: ownerRow.product_code,
+      installerUrl: productMeta.installerUrl,
+      deliveryUrl: productMeta.deliveryUrl,
+      message: 'Chave vitalícia enviada para viniciuswn@gmail.com! Confira sua caixa de entrada.'
     });
   }
 
