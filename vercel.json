@@ -171,6 +171,18 @@
       "destination": "/en/central-emails.html"
     },
     {
+      "source": "/central-delivery",
+      "destination": "/central-delivery.html"
+    },
+    {
+      "source": "/central-delivery-entrega",
+      "destination": "/central-delivery-entrega.html"
+    },
+    {
+      "source": "/en/central-delivery",
+      "destination": "/en/central-delivery.html"
+    },
+    {
       "source": "/duvidas",
       "destination": "/duvidas.html"
     },

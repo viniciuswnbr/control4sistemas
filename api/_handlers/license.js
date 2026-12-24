@@ -13,6 +13,7 @@ const PRODUCT_PREFIX = {
   'central-whatsapp': 'W',
   'central-social': 'S',
   'central-emails': 'E',
+  'central-delivery': 'D',
   all: 'A'
 };
 
@@ -43,6 +44,15 @@ const CENTRAL_PRODUCTS = {
     deliveryUrl: 'https://control4sistemas.com.br/central-emails-entrega',
     pageUrlPt: 'https://control4sistemas.com.br/central-emails',
     pageUrlEn: 'https://control4sistemas.com.br/en/central-emails'
+  },
+  'central-delivery': {
+    namePt: 'Central Delivery',
+    nameEn: 'Delivery Hub',
+    installerUrl:
+      'https://github.com/viniciuswnbr/central-delivery-releases/releases/download/v0.1.0/Central-Delivery-Setup-0.1.0.exe',
+    deliveryUrl: 'https://control4sistemas.com.br/central-delivery-entrega',
+    pageUrlPt: 'https://control4sistemas.com.br/central-delivery',
+    pageUrlEn: 'https://control4sistemas.com.br/en/central-delivery'
   }
 };
 

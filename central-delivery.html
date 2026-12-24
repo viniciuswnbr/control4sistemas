@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central Delivery v0.1.0 — Várias Contas iFood, Zé Delivery e 99Food no PC | Control 4 Sistemas</title>
+  <meta
+    name="description"
+    content="Organize suas contas próprias de iFood, Zé Delivery e 99Food em uma única janela no Windows. Perfis persistentes isolados do Chrome, login oficial sem guardar senhas, grade de contas e atalhos para cupons, promoções e pedidos."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://control4sistemas.com.br/central-delivery" />
+  <link rel="alternate" hreflang="pt-BR" href="https://control4sistemas.com.br/central-delivery" />
+  <link rel="alternate" hreflang="en" href="https://control4sistemas.com.br/en/central-delivery" />
+  <link rel="alternate" hreflang="x-default" href="https://control4sistemas.com.br/central-delivery" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXN3Y3MRDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FXN3Y3MRDR');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zh9ji51ore');
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <script src="/config/central-delivery-checkout.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-rose-500 selection:text-white">
+
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 text-white font-bold tracking-tight">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-600 text-xs font-mono font-bold text-white">C4</span>
+        <span>Control 4 Sistemas</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#recursos" class="hover:text-white transition-colors">Recursos</a>
+        <a href="#teste-gratis" class="hover:text-emerald-300 transition-colors">Teste 7 dias</a>
+        <a href="#planos" class="hover:text-white transition-colors">Planos</a>
+        <a href="#requisitos" class="hover:text-white transition-colors">Requisitos</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="/en/central-delivery" class="rounded-lg border border-slate-800 px-2.5 py-1.5 text-xs text-slate-300 hover:border-slate-600 hover:text-white">EN</a>
+        <a href="#teste-gratis" class="rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors">Testar 7 dias</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-slate-800/80 py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-rose-500/35 bg-rose-500/10 px-3 py-1 text-xs font-mono font-semibold text-rose-300">
+            MVP Windows v0.1.0 &bull; iFood, Zé Delivery e 99Food
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Suas contas próprias de delivery organizadas em <span class="text-rose-400">sessões isoladas</span>.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Alterne entre várias contas pessoais de <strong>iFood</strong>, <strong>Zé Delivery</strong> e <strong>99Food</strong> no Windows sem misturar cookies, com grade de contas, atalhos oficiais para cupons, promoções e pedidos, e login direto no site oficial.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#teste-gratis" class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20">
+              Testar grátis por 7 dias &rarr;
+            </a>
+            <a href="#planos" class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white hover:border-rose-400 transition-colors">
+              Ver planos (R$ 147 + R$ 47/mês)
+            </a>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            <strong>Uso legítimo e transparente:</strong> organizador pessoal para contas próprias, sem afiliação com iFood, Zé Delivery ou 99. Nunca guarda senhas, nunca captura códigos 2FA e não faz automação de pedidos ou cupons.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-mono uppercase tracking-wider text-rose-400">Grade de Contas &bull; Perfis Isolados</span>
+              <span class="text-[11px] font-mono text-slate-400">Ctrl+1..9</span>
+            </div>
+            <div class="space-y-3">
+              <div class="rounded-xl border border-rose-500/40 bg-slate-950 p-3.5 flex items-center justify-between">
+                <div>
+                  <span class="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold bg-rose-500/20 text-rose-300 mr-1.5">iFood</span>
+                  <strong class="text-sm text-white">Minha Conta iFood</strong>
+                  <div class="text-[11px] text-slate-400 mt-1">Atalhos: Início &bull; Cupons &bull; Promoções &bull; Pedidos</div>
+                </div>
+                <span class="text-xs text-amber-400">★</span>
+              </div>
+              <div class="rounded-xl border border-amber-500/30 bg-slate-950 p-3.5 flex items-center justify-between">
+                <div>
+                  <span class="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 mr-1.5">Zé Delivery</span>
+                  <strong class="text-sm text-white">Zé Delivery Casa</strong>
+                  <div class="text-[11px] text-slate-400 mt-1">Perfil persistente isolado em Chrome real</div>
+                </div>
+                <span class="text-xs text-slate-500">☆</span>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
+                <div>
+                  <span class="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold bg-yellow-500/20 text-yellow-300 mr-1.5">99Food</span>
+                  <strong class="text-sm text-white">99Food (Portal Oficial)</strong>
+                  <div class="text-[11px] text-amber-300/90 mt-1">Limitação declarada: pedidos/login do consumidor concentram-se no app 99.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recursos -->
+    <section id="recursos" class="py-14 sm:py-18 border-b border-slate-800/80 bg-slate-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-rose-400">Feito para segurança</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">O que a Central Delivery faz por você</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Perfis isolados em Chrome real</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Cada conta roda em sua própria pasta de perfil persistente no disco, mantendo cookies e sessões totalmente separados.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Grade + Atalhos oficiais</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Visualize suas contas por cor, nome e favoritos, e abra direto Início, Cupons, Promoções ou Pedidos no site oficial.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 space-y-2">
+            <h3 class="text-base font-bold text-white">Apagar conta remove o perfil</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Ao excluir uma conta, a Central encerra a sessão e apaga a pasta do perfil local do disco imediatamente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teste grátis 7 dias -->
+    <section id="teste-gratis" class="py-14 sm:py-20 border-b border-slate-800/80">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="rounded-2xl border-2 border-emerald-500/50 bg-slate-900/90 p-6 sm:p-8 shadow-xl shadow-emerald-500/10 space-y-6">
+          <div class="text-center space-y-2">
+            <span class="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/35 px-3 py-1 text-xs font-mono font-semibold text-emerald-300">
+              Teste grátis por 7 dias
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              Teste a Central Delivery no seu Windows
+            </h2>
+            <p class="text-sm text-slate-300">
+              Informe seu nome e e-mail para receber o instalador Windows (<code class="font-mono text-xs">.exe</code>) e sua chave temporária de 7 dias.
+            </p>
+          </div>
+
+          <form data-central-trial-form data-product-code="central-delivery" data-lang="pt" class="grid sm:grid-cols-2 gap-3">
+            <input
+              type="text"
+              name="name"
+              placeholder="Seu nome"
+              required
+              class="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Seu melhor e-mail"
+              required
+              class="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+            />
+            <button
+              type="submit"
+              data-cta="trial_submit_central-delivery"
+              class="sm:col-span-2 cursor-pointer inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+            >
+              Receber instalador + chave de 7 dias por e-mail &rarr;
+            </button>
+            <p data-trial-feedback class="sm:col-span-2 text-xs text-center font-medium" hidden></p>
+          </form>
+
+          <div data-trial-success hidden class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-center space-y-3">
+            <p class="text-xs sm:text-sm text-emerald-200">
+              Tudo certo! Confira seu e-mail (e a caixa de spam) para copiar sua chave temporária de 7 dias.
+            </p>
+            <a
+              data-trial-download
+              href="https://github.com/viniciuswnbr/central-delivery-releases/releases/download/v0.1.0/Central-Delivery-Setup-0.1.0.exe"
+              class="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+            >
+              Baixar Instalador Windows (.exe) agora &darr;
+            </a>
+          </div>
+
+          <p class="text-[11px] text-slate-400 text-center">
+            1 teste grátis por e-mail. Depois dos 7 dias, contrate por R$ 147 + R$ 47/mês ou R$ 697 (12 meses). Dúvidas no WhatsApp:
+            <a href="https://wa.me/5512988600746" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-semibold">(12) 98860-0746</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section id="planos" class="py-14 sm:py-20 bg-slate-900/40 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Planos transparentes</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Escolha como ativar a Central Delivery</h2>
+        </div>
+
+        <div class="rounded-2xl border-2 border-emerald-500/60 bg-slate-900 p-6 sm:p-8 shadow-xl shadow-emerald-500/10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-5">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Ativação Inicial + Mensalidade Contínua</h3>
+              <p class="mt-1 text-sm text-slate-300">Ativação única (R$ 147) + recorrência mensal (R$ 47/mês) para atualizações e suporte.</p>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">R$ 147 + R$ 47/mês</div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1">Passo 1 &bull; Pagamento único</div>
+                <div class="text-lg font-bold text-white">Ativação / Setup — R$ 147</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">Liberação da licença inicial e acesso imediato ao instalador Windows.</p>
+              </div>
+              <div>
+                <a href="#" data-checkout-plan="setup" class="w-full inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition-colors">
+                  1. Pagar Ativação (R$ 147) &rarr;
+                </a>
+                <p data-checkout-note="setup" class="mt-2 text-[11px] text-slate-400 text-center"></p>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1">Passo 2 &bull; Assinatura mensal</div>
+                <div class="text-lg font-bold text-white">Mensalidade — R$ 47/mês</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-300">Atualizações contínuas de compatibilidade e suporte técnico.</p>
+              </div>
+              <div>
+                <a href="#" data-checkout-plan="mensal" class="w-full inline-flex items-center justify-center rounded-xl border border-emerald-500/60 bg-emerald-500/15 px-5 py-3 text-sm font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition-colors">
+                  2. Assinar Mensalidade (R$ 47/mês) &rarr;
+                </a>
+                <p data-checkout-note="mensal" class="mt-2 text-[11px] text-slate-400 text-center"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <h3 class="text-xl font-bold text-white">Plano 12 Meses — R$ 697 único</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">12 meses completos de acesso e atualizações em um único pagamento (renovação opcional após 1 ano).</p>
+          </div>
+          <div class="shrink-0 w-full md:w-64">
+            <a href="#" data-checkout-plan="anual" class="w-full inline-flex items-center justify-center rounded-xl bg-sky-500 px-5 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 transition-colors">
+              Pagar R$ 697 (12 Meses) &rarr;
+            </a>
+            <p data-checkout-note="anual" class="mt-2 text-[11px] text-slate-400 text-center"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requisitos -->
+    <section id="requisitos" class="py-14 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+        <h2 class="text-2xl font-bold text-white">Requisitos e Limitações Declaradas</h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Sistema</div>
+            <div class="mt-1.5 text-lg font-bold text-white">Windows 10 / 11</div>
+            <p class="mt-1 text-xs text-slate-300">64-bit com Google Chrome instalado.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">99Food</div>
+            <div class="mt-1.5 text-lg font-bold text-amber-300">App-first</div>
+            <p class="mt-1 text-xs text-slate-300">Pedidos e login do consumidor ficam no app da 99; na web abre o portal oficial.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
+            <div class="text-xs font-mono text-slate-400 uppercase">Zé Delivery</div>
+            <div class="mt-1.5 text-lg font-bold text-white">Web +18</div>
+            <p class="mt-1 text-xs text-slate-300">Exige confirmação de idade (+18) e endereço no site oficial.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>Control 4 Sistemas &bull; Central Delivery v0.1.0</div>
+      <div class="flex items-center gap-4">
+        <a href="/privacidade" class="hover:text-white transition-colors">Privacidade</a>
+        <a href="/termos" class="hover:text-white transition-colors">Termos</a>
+        <a href="/en/central-delivery" class="hover:text-white transition-colors">English</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cfg = window.CENTRAL_DELIVERY_CHECKOUT || {};
+      var waNum = cfg.whatsappNumber || '5512988600746';
+
+      function bindCheckoutButton(planKey, rawUrl, messageText) {
+        var btn = document.querySelector('[data-checkout-plan="' + planKey + '"]');
+        var note = document.querySelector('[data-checkout-note="' + planKey + '"]');
+        if (!btn) return;
+        var hasHotmart = typeof rawUrl === 'string' && rawUrl.indexOf('https://pay.hotmart.com/') === 0;
+        if (hasHotmart) {
+          btn.setAttribute('href', rawUrl);
+          btn.setAttribute('target', '_blank');
+          btn.setAttribute('rel', 'noopener noreferrer');
+          if (note) note.textContent = 'Checkout seguro via Hotmart • Entrega automática no pós-compra.';
+        } else {
+          if (note) note.textContent = 'Atendimento direto no WhatsApp enquanto o checkout é vinculado.';
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(messageText), '_blank', 'noopener,noreferrer');
+          });
+        }
+      }
+
+      bindCheckoutButton('setup', cfg.setupUrl, 'Olá! Quero pagar o Setup/Ativação (R$ 147) da Central Delivery v0.1.0.');
+      bindCheckoutButton('mensal', cfg.mensalUrl, 'Olá! Quero assinar a mensalidade (R$ 47/mês) da Central Delivery v0.1.0.');
+      bindCheckoutButton('anual', cfg.anual12MesesUrl, 'Olá! Quero ativar a Central Delivery v0.1.0 no plano de 12 meses (R$ 697).');
+    })();
+  </script>
+  <script src="/js/central-trial.js" defer></script>
+</body>
+</html>
