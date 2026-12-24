@@ -211,7 +211,19 @@
                 placeholder="Ex: 12988600746 ou seu@email.com"
                 class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
               />
-              <p class="mt-1 text-[11px] text-slate-500">Para celular com DDD (ex: 12988600746), formatamos automaticamente para +55 no padrão do Banco Central.</p>
+              <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                <p class="text-[11px] text-slate-500">Celular com DDD (ex: 12988600746) vira +55 automaticamente.</p>
+                <select
+                  id="pix-key-type"
+                  aria-label="Tipo da chave Pix"
+                  class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 focus:border-emerald-500 focus:outline-none"
+                >
+                  <option value="auto">Detectar automático</option>
+                  <option value="phone">Forçar Telefone (+55)</option>
+                  <option value="cpf">Forçar CPF</option>
+                </select>
+              </div>
+              <p id="pix-key-normalized" class="mt-1 text-[11px] font-mono text-emerald-700"></p>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
